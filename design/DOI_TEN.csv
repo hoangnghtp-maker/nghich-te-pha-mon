@@ -1,0 +1,18 @@
+﻿loại,ID,tên cũ,tên mới,ghi chú
+game,index.html:title,Vọng Triều • Bốn hồi chuông,Nghịch Tế Phá Môn,tiêu đề
+game,ui/menu.js:h1,Vọng Triều,Nghịch Tế Phá Môn,tên game
+UI,ui/menu.js:brand,MÙA 1 • GIẢI PHÓNG TRÁI ĐẤT,MÙA 1,nhãn mùa
+hệ thống,season.name,Mùa 1 • Giải Phóng Trái Đất,Mùa 1,tên mùa
+UI,heroId,Thủ Chung Nhân,Thức tỉnh giả,danh xưng
+UI,ui/main.js:create,Chọn Thủ Chung Nhân,Chọn kiểu thức tỉnh,màn chọn class
+hệ thống,v12,Vọng Âm Tháp,Tháp thử luyện,giữ 100 tầng
+hệ thống,ui/season.js:save,Chuông Lưu,Điểm lưu,giữ lưu cố định
+trùm,b27,Vọng Âm,Sứ giả Dị Quân,bản sao ở tháp thử luyện
+vật phẩm,hoi_chuong,Cuộn Hồi Chuông,Cuộn trở về,giữ tác dụng
+UI,p.crown,Vạn Chung Chi Chủ,Bậc thầy thử luyện,giữ thưởng
+UI,ui/main.js:travel,Chuyển hồi,Chuyển vùng,3 vùng
+UI,ui/main.js:clear,Đã hạ trùm Hồi,Đã hạ trùm,không còn 4 hồi
+UI,hoi_a0,Hồi 1 • Vô Ảnh Tân,Vùng I • Vô Ảnh Tân,tiêu đề
+UI,hoi_a1,Hồi 2 • Thái Dương Thị,Vùng II • Thái Dương Thị,tiêu đề
+UI,hoi_a2,Hồi 3 • Vân Lô,Vùng III • Vân Lô,tiêu đề
+UI,hoi_a3,Hồi 4 • Mạt Thế Đê,Vùng III • Mạt Thế Đê,tiêu đề

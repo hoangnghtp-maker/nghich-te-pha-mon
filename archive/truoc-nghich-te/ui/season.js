@@ -1,0 +1,51 @@
+let lockedLine=-1
+function bellHud(){
+ const [n,m]=elapsed()
+ return '<div id="progress" style="color:'+(n>=5||m>=10?'#ff8052':'#ffdc98')+'">Tiến độ chưa lưu: '+n+' trận / '+m+' phút</div>'
+}
+function bellControls(){
+ if(p.fight)return ''
+ let controls=''
+ if(atBell()){
+  controls=B('Chuông Lưu • '+bellName(),()=>alert(save()?'Đã lưu vào ô '+(slot+1):'Không thể lưu. Kiểm tra dung lượng hoặc tải lại ô nếu vừa lưu ở thẻ khác.'),'main')
+  if(p.won&&!p.realm)controls+=B('Chạy Boss',()=>openPanel('Chạy Boss'))+B('Thư Viện Báu Vật',()=>openPanel('Thư Viện Báu Vật'))
+  if(p.won&&inTown())controls+=B('Bàn Mở Giới',()=>openPanel('Bàn Mở Giới'))
+ }else if(!p.realm)controls=B('Đi bộ về Điểm Lưu gần nhất • 30 giây, tối đa 3 sức',walk)
+ if(!inTown()&&checkpoint)controls+=B('Hồi Chuông • '+bellName(checkpoint.p)+' • 1 cuộn',recall)
+ return '<div>'+controls+'</div>'
+}
+function realmLabel(x){
+ let r=generateRealm(x)
+ return 'Bậc '+r.tier+' • '+maps[r.map].name+' • thưởng ×'+r.mult.toFixed(2)+join(r.laws,id=>{const a=rules.find(z=>z.id===id);return line(a.name+' • '+a.desc)})
+}
+function mapDesk(){
+ return H('Bàn Mở Giới')+line('Đã vượt '+p.runs+' giới. Đặt một bản đồ từ túi. Chỉ lưu được ở cổng vào. Rời giới sẽ mất bản đồ.')+
+ (join(p.bag,(x,i)=>x.id==='ban_do'?row(art(x.id)+realmLabel(x)+B('Đặt và mở giới',()=>{openRealm(i);panel=''})):'' )||line('Tìm Bản Đồ trong rương, khi săn quái hoặc chạy trùm. Kiểm tra cả rương riêng.'))
+}
+function realmView(){
+ let r=currentRealm()
+ return H('Giới '+r.tier+' • '+maps[r.map].name)+realmLabel(r)+B(p.realm.step===3?'Thách đấu '+foes[r.waves[3][0]].name:'Dẹp đợt '+(p.realm.step+1)+'/3',realmFight,'main')+B('Rời giới',()=>{if(confirm('Bỏ giới và mất bản đồ đang dùng?'))leaveRealm()})
+}
+function runsView(){
+ return H('Chạy Boss')+line('Đủ năm vật báu khác nhau, chọn cả năm trong lò chế tác ở trấn để gặp Vọng Âm tối thượng.')+join(runners,b=>{
+ let d=b.drop
+ return row(art(b.id,'face')+b.name+' • '+modes[d.min]+(d.seal?line(art(d.seal)+materials[d.seal].name+' • 22%'):'')+
+ line('Bộ '+artIndex[d.set].x.name+' • bản đồ đến bậc '+d.map)+line(d.unique.map(id=>artIndex[id].x.name).join(' · '))+
+ (p.diff>=d.min?B('Thách đấu',()=>{runBoss(b);panel=''}):'Chưa mở'))
+ })
+}
+function treasury(){
+ return H('Thư Viện Báu Vật')+(p.crown?line('Vạn Chung Chi Chủ • +15% tìm đồ'):'')+join(shelves,([name,xs,reward],i)=>{
+ const n=xs.filter(x=>p.book.includes(x.id)).length
+ return '<details><summary>'+name+' • '+n+'/'+xs.length+' • '+Math.floor(n*100/xs.length)+'% • '+(complete(i)?'Đã nhận ':'')+reward+'</summary>'+join(xs,x=>line((p.book.includes(x.id)?'◆ ':'◇ ')+x.name))+'</details>'
+ })
+}
+function craftExtras(){
+ const x=mix.map(i=>p.bag[i]).find(isGear)
+ return x&&mix.some(i=>p.bag[i]?.id===jewels[5].id)?join(x.mods,(v,i)=>v?B('Khóa '+[...stats,'Hút máu','Hút năng lượng','May mắn','Giáp'][i]+' +'+v,()=>lockedLine=i,i===lockedLine?'active':''):''):''
+}
+function choiceView(){
+ let q=quests[p.pendingChoice]
+ sky(maps[p.map].id)
+ return '<section class="reader"><div class="duet">'+art(classes[p.c].id+'_lung','actor')+art(q.npc,'actor')+'</div>'+H(q.name)+line(q.text)+join(choices[q.a].slice(0,2),(s,j)=>B(s+(j?' • 180 vàng':' • +4 '+stats[q.a]),()=>chooseBranch(j)))+'</section>'
+}

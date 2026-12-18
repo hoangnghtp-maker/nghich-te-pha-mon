@@ -1,0 +1,96 @@
+load
+ĐẠT load
+pending
+Đã kiểm 179 trang, không còn ô chờ.
+ĐẠT pending
+validate
+Cảnh báo ảnh • missing • 868 • node tools/check-assets.js
+868 mục ảnh; 52 nhiệm vụ; 108 kẻ địch; 44 công thức
+Đã thử 135 kỹ năng và các phép chế tác trang bị
+174 trang đã kích hoạt, 553 ô, 49 thành tựu.
+Tự Chạy hoàn thành toàn bộ hội thoại.
+ĐẠT validate
+dialogue
+174 trang đã kích hoạt, 553 ô, 49 thành tựu.
+Tự Chạy hoàn thành toàn bộ hội thoại.
+ĐẠT dialogue
+dialogue --release
+174 trang đã kích hoạt, 553 ô, 49 thành tựu.
+Tự Chạy hoàn thành toàn bộ hội thoại.
+ĐẠT dialogue --release
+season
+Đạt kiểm tra kho chung, bản cũ, trùm Hồi, 8 ngọc, 10 cuộc săn, nghi lễ và 6 nhóm sưu tầm.
+ĐẠT season
+assets
+Kiểm tra định dạng, kích thước, ảnh thiếu, thừa và trùng đạt.
+ĐẠT assets
+voice-lint
+CẢNH BÁO [CHỜ CHATGPT] 66 an_0_0, an_0_1, an_0_2, an_0_3, an_0_4, an_0_5, an_1_0, an_1_1, an_1_2, an_1_3, an_1_4, an_1_5, an_2_0, an_2_1, an_2_2, an_2_3, an_2_4, an_2_5, an_3_0, an_3_1, an_3_2, an_3_3, an_3_4, an_3_5, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50, q51, chon_dong_hanh, gap_su_gia, ha_su_gia, nhan_q41, tra_q41, nhan_q42, tra_q42, nhan_q43, tra_q43, nhan_q44, tra_q44, nhan_q45, tra_q45, nhan_q46, tra_q46, nhan_q47, tra_q47, nhan_q48, tra_q48, nhan_q49, tra_q49, roll_trung, roll_truot, chon_merge, chon_doi_class, dong_hanh_di, dong_hanh_ve, dong_hanh_bi_thuong, dong_hanh_chet, dong_hanh_hoi_sinh
+Đạt 179 trang, 553 ô, 192 nhánh, 52 nhiệm vụ. Không phát hiện lỗi giọng văn.
+ĐẠT voice-lint
+voice-lint --release
+CẢNH BÁO [CHỜ CHATGPT] 66 an_0_0, an_0_1, an_0_2, an_0_3, an_0_4, an_0_5, an_1_0, an_1_1, an_1_2, an_1_3, an_1_4, an_1_5, an_2_0, an_2_1, an_2_2, an_2_3, an_2_4, an_2_5, an_3_0, an_3_1, an_3_2, an_3_3, an_3_4, an_3_5, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50, q51, chon_dong_hanh, gap_su_gia, ha_su_gia, nhan_q41, tra_q41, nhan_q42, tra_q42, nhan_q43, tra_q43, nhan_q44, tra_q44, nhan_q45, tra_q45, nhan_q46, tra_q46, nhan_q47, tra_q47, nhan_q48, tra_q48, nhan_q49, tra_q49, roll_trung, roll_truot, chon_merge, chon_doi_class, dong_hanh_di, dong_hanh_ve, dong_hanh_bi_thuong, dong_hanh_chet, dong_hanh_hoi_sinh
+Đạt 179 trang, 553 ô, 192 nhánh, 52 nhiệm vụ. Không phát hiện lỗi giọng văn.
+ĐẠT voice-lint --release
+nghichte
+Save Playcheck và kho khớp
+9 lõi, q41, bản sao, tốc độ và chốt Huyết Tế đạt
+Đồng hành, 8 ô, điều đi, chữa trị, sinh tử đạt
+Roll 520 /2000, MERGE, đổi hẳn, nhánh độc lập đạt
+24 kỹ năng ẩn, q42 → q46 → q52 → q56 và chống nạp lại đạt
+ĐẠT nghichte
+simulate
+Cuồng Chiến Hồi I 7 211 21
+Địa Ngục 54
+Pháp Sư Hồi I 8 15 22
+Địa Ngục 55
+Tử Linh Sư Hồi I 8 34 26
+Địa Ngục 54
+Hiệp Sĩ Thánh Hồi I 8 91 23
+Địa Ngục 55
+Xạ Thủ Hồi I 8 28 20
+Địa Ngục 54
+Đã mở và vượt cả sáu hầm
+Đã vượt 100 tầng, cấp 60
+Đã đọc 1242 lượt trang với 128 trang khác nhau.
+Cuồng Chiến • ba giới, chuông, thư viện đạt
+Pháp Sư • ba giới, chuông, thư viện đạt
+Tử Linh Sư • ba giới, chuông, thư viện đạt
+Hiệp Sĩ Thánh • ba giới, chuông, thư viện đạt
+Xạ Thủ • ba giới, chuông, thư viện đạt
+ĐẠT simulate
+600 1
+1200 1
+1800 1
+2400 1
+3000 2
+3600 2
+4200 2
+4800 2
+5400 3
+6000 3
+6600 3
+7200 3
+7800 4
+8400 5
+9000 6
+9600 6
+10200 7
+10800 8
+11400 8
+12000 8
+[
+  '| 93.788 | 81 | 355 | 46894 | 0 |',
+  '',
+  'Số lần gặp từng trùm theo thứ tự b0 (4931), b1 (4841), b3 (4841), b4 (4742), b6 (4742), b7 (4642), b9 (4642), b10 (4541), b12 (4541), b13 (4431).',
+  '',
+  'Hai lần hạ b27 bằng công thức năm di vật. Có danh hiệu Bậc thầy thử luyện. Tìm đồ tăng 15 điểm phần trăm lần đầu và 0 lần sau.',
+  ''
+]
+6000 [
+    5, 4.5,   9,   4, 6, 6,
+  4.5,   9,   6, 0.5, 1, 1,
+  2.5, 3.5, 5.5
+]
+balance-nt 0
+playcheck 0

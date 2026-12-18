@@ -1,0 +1,483 @@
+ĐỐI CHIẾU HỒI I — 18/12/2026
+Mốc: ZIP Hồi I đã biên tập, 35 trang Hồi I + 5 trang nghe theo lớp; đối chiếu dialogue.js hiện tại. Không sửa nguồn.
+Phân loại: chữ = diễn đạt/rút gọn (có thể mất sắc thái); tình tiết = đổi/thêm/bỏ dữ kiện hoặc hành động đáng kể. Đây là phân loại biên tập, không khẳng định ai thực hiện từng thay đổi.
+
+hoi_a0 | hoi_a0_o1 | TÌNH TIẾT — Đổi cảnh nắng hong ván thành sương tan; bỏ việc đem cá.
+Bản em: Sáng ấy Ngư Thương vẫn đem cá ra bến như mọi ngày. Nắng đã hong khô một nửa ván cầu, dưới chân người bán cá lại chẳng còn chút bóng nào.
+Hiện tại: Sương tan đến đâu, ván bến hiện ra đến đấy. Riêng bóng Ngư Thương thì mất.
+
+hoi_a0 | hoi_a0_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Hôm qua bác ấy còn bảo ta hoa mắt. Nay cả dãy chợ đều mất bóng rồi. Khách xem, vệt muối này kéo mãi về phía rừng.
+Hiện tại: Hôm qua một người, nay mất cả dãy chợ. Muối kéo vệt vào rừng kìa.
+
+hoi_a0 | hoi_a0_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Cô ghé đò vào bờ đi. Ta muốn biết thứ gì để lại vệt muối ấy.
+Hiện tại: Ôn Lam, ghé thuyền sát bờ. Ta theo dấu muối.
+
+nhan_q0 | nhan_q0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Muối đã se trắng ở góc phố, ngay chỗ những người ở bến thường qua lại. Ôn Lam đứng đó một lúc lâu mới cất lời nhờ khách.
+Hiện tại: Muối đọng bên chân Ôn Lam.
+
+nhan_q0 | nhan_q0_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Trong Lô Hoa Lâm có Liễu Bi ghi tên người giữ bến. Nghe nói mấy hàng chữ đã mất. Phiền khách đến xem hộ, có dấu ai đục vào bia không?
+Hiện tại: Liễu Bi ghi tên người giữ bến. Ai vừa chùi đi mất?
+
+nhan_q0 | nhan_q0_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Chữ khắc sâu trong đá, đâu dễ xóa như chữ trên giấy. Ta vào rừng xem thử.
+Hiện tại: Để ta sờ thử những chỗ lõm.
+
+tra_q0 | tra_q0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Khi khách trở về, bùn từ gấu áo rỏ xuống ván cầu. Từ góc phố ra đến bến, những hạt muối đã khô trắng cả mặt đất.
+Hiện tại: Bùn còn nhỏ từ gấu áo xuống ván cầu.
+
+tra_q0 | tra_q0_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta đã sờ vào những chỗ lõm. Mép bia còn ướt cả tay, nước đọng ở đấy mặn như nước biển.
+Hiện tại: Mé bia ướt cả tay ta. Nếm thử, mặn lắm.
+
+tra_q0 | tra_q0_o3 | TÌNH TIẾT — Đảo trạng thái muối đã khô thành chưa khô.
+Bản em: Ngoài này muối đã khô hết rồi. Vậy kẻ động vào bia có lẽ còn quanh quẩn trong rừng. Khách nghỉ chân đi, ta hỏi thăm thêm đã.
+Hiện tại: Muối chưa khô… kẻ ấy còn quanh quẩn đâu đây.
+
+nhan_q1 | nhan_q1_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ôn Lam đợi sau tấm phên. Ngoài chợ, người ta đã bắt đầu thu dọn những sạp hàng gần lối vào rừng.
+Hiện tại: Ôn Lam nép sau tấm phên chợ.
+
+nhan_q1 | nhan_q1_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Bọn lính ở Lô Hoa Lâm không cho dân qua bãi. Ta thấy chúng giấu vật gì trong áo. Khách có thể dẹp chúng đi được chăng?
+Hiện tại: Bọn lính án lối ra bãi cứ giấu tay vào ngực áo.
+
+nhan_q1 | nhan_q1_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta sẽ xem chúng giữ thứ gì. Cô cứ ở lại với dân chợ.
+Hiện tại: Ta dẹp chúng rồi xem bên trong giấu gì.
+
+tra_q1 | tra_q1_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Khi người đi rừng trở về, bùn trên áo đã se lại, chỉ chỗ gấu áo quệt vào phên còn ướt.
+Hiện tại: Vạt áo lấm bùn quệt ngang phên trúc.
+
+tra_q1 | tra_q1_o2 | TÌNH TIẾT — Đổi lính trong rừng thành lính gác bến.
+Bản em: Ta tìm được dấu triện này trên người bọn lính. Hai chữ Ôn Miên, có phải người nhà cô không?
+Hiện tại: Lính gác bến mang triện Ôn Miên. Cô biết người này chứ?
+
+tra_q1 | tra_q1_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Chị ruột ta. Chị mất trong trận vỡ đê năm ấy. Khách đừng cất vội, cho ta nhìn thêm một lát.
+Hiện tại: Chị ta… mất từ bận vỡ đê kia mà.
+
+nhan_q2 | nhan_q2_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Từ phía bãi Thiết Miêu Than, tiếng chân nặng nề vọng đến tận chợ. Ôn Lam đã nghe quen mà vẫn không yên lòng.
+Hiện tại: Một góc khăn chàm lay bên cọc bến.
+
+nhan_q2 | nhan_q2_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Con Đồng Ngưu cứ lần theo dấu chân người mà giẫm. Khách giúp ta hạ nó, rồi xem dưới móng có gì lạ nhé.
+Hiện tại: Đồng Ngưu cứ giẫm theo chân người. Xem kỹ móng nó giùm ta.
+
+nhan_q2 | nhan_q2_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta đi ngay. Nếu nghe tiếng động ngoài bãi, cô cũng đừng ra. Lúc trở về ta còn muốn có người đưa đò đấy.
+Hiện tại: Ta tới Thiết Miêu Than. Cô chớ theo.
+
+tra_q2 | tra_q2_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Vừa thấy khách trở về, Ôn Lam đã nhìn xuống đôi hài bê bết bùn. Nàng thở phào khi thấy người vẫn bước đi vững vàng.
+Hiện tại: Ôn Lam cúi nhìn đôi hài bê bết bùn.
+
+tra_q2 | tra_q2_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Móng nó bằng đồng. Dưới mỗi móng có dấu triện, hẳn có kẻ muốn in dấu ấy xuống đất.
+Hiện tại: Móng trâu đúc bằng đồng. Dấu triện in ở mặt dưới.
+
+tra_q2 | tra_q2_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Vậy những vết chân ngoài bãi đều do nó để lại ư? Ta cứ tưởng chỉ cần tránh đường nó đi là được.
+Hiện tại: Khắc sâu ngần ấy… định đóng triện cả bến hay sao?
+
+nhan_q3 | nhan_q3_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Sương trên bến chưa tan hết. Ôn Lam nhìn về phía đầm, nơi những chuyến đò thường khuất sau bờ lau.
+Hiện tại: Sương lùa qua chỗ Ôn Lam đứng đợi.
+
+nhan_q3 | nhan_q3_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Có chiếc Phúc Chu trôi vào Tang Trạch mà chẳng thấy người chèo. Khách lên đò xem thử, biết đâu còn có người cần cứu.
+Hiện tại: Có chuyến đò trôi vào đầm, chẳng thấy ai chèo.
+
+nhan_q3 | nhan_q3_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta sẽ tìm cả trong khoang. Cô có biết ai thường chèo chiếc đò ấy không?
+Hiện tại: Phúc Chu còn nổi, ta lên xem đò chở gì.
+
+tra_q3 | tra_q3_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Bùn đầm đã thấm qua tay áo. Người trở về mang theo tin tức chẳng giống điều hai người mong đợi.
+Hiện tại: Bùn đầm vấy đen một bên tay áo.
+
+tra_q3 | tra_q3_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Không thấy người nào. Trên Phúc Chu chỉ có một quả chuông, bên trong trống rỗng.
+Hiện tại: Chỉ có một quả chuông trên đò. Ruột rỗng.
+
+tra_q3 | tra_q3_o3 | TÌNH TIẾT — Đổi suy đoán thuê đò/bỏ đò thành xác nhận vận chuyển đường thủy.
+Bản em: Một quả chuông nặng như thế, hẳn phải có người thuê đò chở đi. Sao họ lại bỏ cả đò giữa đầm?
+Hiện tại: Thì ra họ chở nó đi đường thủy.
+
+nhan_q4 | nhan_q4_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tua khăn chàm rủ xuống vai Ôn Lam. Nàng nhắc đến người đánh cá trong đầm bằng giọng khác hẳn lúc nói về Đồng Ngưu.
+Hiện tại: Gió đã lặng, tua khăn Ôn Lam rủ xuống.
+
+nhan_q4 | nhan_q4_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Hư Linh Ngư Lão ở Tang Trạch đã chẳng còn như trước. Áo lão phồng lên dù trời lặng gió, đường khâu cũng rất lạ.
+Hiện tại: Không gió mà áo Hư Linh Ngư Lão vẫn phồng. Có đường khâu lạ.
+
+nhan_q4 | nhan_q4_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta sẽ xem đường khâu ấy. Nếu lão còn nhận ra người quen, ta cũng chẳng muốn làm lão bị thương.
+Hiện tại: Vậy ta đến Tang Trạch mượn lão chiếc áo.
+
+tra_q4 | tra_q4_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Hai hàng dấu bùn dừng trước đầu ngõ. Ôn Lam nhận ra dấu triện trên mảnh áo trước khi người khách kịp nói hết.
+Hiện tại: Hai hàng dấu bùn dừng nơi đầu ngõ.
+
+tra_q4 | tra_q4_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Cùng một dấu với móng Đồng Ngưu. Cô xem, có lẽ cả hai đều do một người sai khiến.
+Hiện tại: Cô nhìn xem, triện trên áo lão giống hệt dấu dưới móng trâu.
+
+tra_q4 | tra_q4_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Lão từng ăn cơm ở nhà ta. Hồi ấy ta còn nhỏ. Không ngờ đến cả lão cũng bị cuốn vào chuyện này.
+Hiện tại: Lão cũng ăn cơm nhà ấy… Ta biết rồi.
+
+nhan_q5 | nhan_q5_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Cuối chợ đã vắng người. Ôn Lam đứng nghe tiếng nước ngoài Triều Khẩu, nơi tiếng chuông vừa dứt giữa chừng.
+Hiện tại: Nơi cuối chợ, Ôn Lam nghiêng tai về phía biển.
+
+nhan_q5 | nhan_q5_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Á Kình nuốt mất vật phát ra tiếng chuông rồi. Khách có thể hạ nó và tìm lại vật ấy không? Ta cần biết nó đã nuốt thứ gì.
+Hiện tại: Chuông tắt ngay họng Á Kình. Vật nó nuốt… còn lấy lại được chứ?
+
+nhan_q5 | nhan_q5_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta đi lúc nước rút. Khi về, ta có chuyện muốn hỏi cô về những dấu triện ấy.
+Hiện tại: Đợi ta ở bến. Triều Khẩu sắp rút nước rồi.
+
+tra_q5 | tra_q5_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Nước ngập đến mắt cá chân mà Ôn Lam vẫn đứng đợi. Khi thấy tờ phiếu được mang về, nàng quên cả bước lên ván cầu.
+Hiện tại: Ôn Lam đón người về ở chỗ bùn ngập mắt cá.
+
+tra_q5 | tra_q5_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Đây là phiếu chở chuông. Đường ghi trên giấy dẫn về chợ. Cô nhận ra chữ của người viết chứ?
+Hiện tại: Mực trên phiếu chở chuông còn rõ… Ôn Lam, lối này ra chợ ư?
+
+tra_q5 | tra_q5_o3 | TÌNH TIẾT — Thêm triện vào chứng cứ chữ viết.
+Bản em: Chữ chị Miên. Ngày trước chị dạy ta viết, cứ chê ta hất nét cuối cao quá. Khách cho ta giữ tờ giấy này một lát.
+Hiện tại: Triện của chị Miên… Cả nét hất đuôi cũng là chữ chị.
+
+nghe_c0 | nghe_c0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Thuở biển còn treo trên trời, dân bốn làng đúc bốn quả chuông gọi đất lên. Người đời sau cứ khắc thêm một cái tên vào lòng đồng, đất dưới chân lại vững thêm một tấc.
+Hiện tại: Thuở biển còn ở trên trời, bốn làng đúc bốn chuông gọi đất lên. Một tên khắc vào đồng giữ nổi một tấc đất.
+
+nghe_c0 | nghe_c0_o2 | TÌNH TIẾT — Thêm hồi ức bổ cây sồi.
+Bản em: Rìu này theo ta qua bao phen sống chết. Cớ sao nước soi rõ từng ngọn cỏ mà chẳng giữ nổi bóng lưỡi rìu?
+Hiện tại: Một nhát bổ đôi cây sồi… sao dưới nước mất lưỡi rìu rồi?
+
+nghe_c0 | nghe_c0_o3 | TÌNH TIẾT — Đổi chỉ dẫn đứng yên thành đi theo tiếng chèo.
+Bản em: Khách đứng yên đấy, bờ trơn lắm. Ta là Ôn Lam. Đợi ta chèo lại gần, đừng bước xuống nước.
+Hiện tại: Còn nghe ta không? Ôn Lam đây, cứ theo tiếng chèo.
+
+nghe_c1 | nghe_c1_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Người xưa kể rằng đất từng nằm dưới vòm biển. Bốn làng đúc chuông gọi đất nổi lên; từ đó, mỗi tên người khắc trong đồng giữ được một tấc đất.
+Hiện tại: Ngày xưa, bốn làng gióng bốn chuông, đất mới nhô khỏi biển trời. Thêm một tên vào đồng là giữ được một tấc.
+
+nghe_c1 | nghe_c1_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Lửa xanh vẫn cháy, băng vẫn nguyên. Nếu nước còn soi được trời, vì sao cả lửa lẫn băng đều chẳng có bóng?
+Hiện tại: Lửa xanh cháy trên băng mà băng chẳng tan… Bóng cả hai đâu rồi?
+
+nghe_c1 | nghe_c1_o3 | TÌNH TIẾT — Đổi chỉ dẫn cất trượng thành bước tới.
+Bản em: Khách cất trượng đi kẻo vướng mạn thuyền. Ta tên Ôn Lam. Nghe tiếng chèo thì biết ta ở đâu rồi đấy.
+Hiện tại: Nhìn sang đây. Ta là Ôn Lam, nghe chèo khua thì bước tới.
+
+nghe_c2 | nghe_c2_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Dưới vòm biển thuở hồng hoang, bốn làng nhờ tiếng chuông mà có đất dựng nhà. Mỗi tên người khắc trong đồng giữ lại một tấc đất; lệ ấy truyền từ đời này sang đời khác.
+Hiện tại: Biển thuở ấy treo trên cao, bốn chuông của bốn làng gọi đất từ sâu thẳm. Trong chuông, mỗi tên người níu một tấc đất.
+
+nghe_c2 | nghe_c2_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta từng nghe người chết gọi nhau, nhưng những cái tên dưới nước đêm nay đều thuộc về người đang sống. Họ gặp chuyện gì rồi?
+Hiện tại: Nước lên, người chết lại gọi… Đêm nay toàn tên người sống!
+
+nghe_c2 | nghe_c2_o3 | TÌNH TIẾT — Thêm cảnh báo không nghe tiếng gọi.
+Bản em: Khách có nghe tiếng chèo không? Ta là Ôn Lam. Đợi một chút, ta đưa khách sang bến.
+Hiện tại: Đừng nghe họ. Theo mái chèo của ta, ta là Ôn Lam.
+
+nghe_c3 | nghe_c3_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tương truyền, bốn làng có đất dựng nhà từ ngày bốn quả chuông đồng cất tiếng dưới vòm biển. Mỗi tên người khắc trong chuông giữ lấy một tấc đất.
+Hiện tại: Bốn làng từng đúc chuông dưới biển trời, mỗi làng một quả. Đất theo tiếng đồng nổi lên, một tấc nhờ một tên người.
+
+nghe_c3 | nghe_c3_o2 | TÌNH TIẾT — Đổi lời thề đã có thành vừa thề.
+Bản em: Ta đã thề giữ bến này. Tên sư phụ trên khiên lại nhạt đi từng nét; chẳng lẽ ngay cả lời thề cũng có ngày mất dấu?
+Hiện tại: Ta vừa thề giữ bến… tên sư phụ trên khiên đã nhạt mất rồi.
+
+nghe_c3 | nghe_c3_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Các hạ đợi ta cập bờ nhé. Ta là Ôn Lam, người chèo đò. Đêm nay đứng một mình ngoài ấy lạnh lắm.
+Hiện tại: Ôn Lam ở bên thuyền này. Các hạ nghe tiếng chèo chứ?
+
+nghe_c4 | nghe_c4_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Thuở biển còn ở trên trời, tiếng chuông của bốn làng gọi đất từ đáy sâu nổi lên. Từ ấy, một tên người khắc trong đồng giữ được một tấc đất.
+Hiện tại: Đất nổi từ thuở bốn làng đánh bốn quả chuông dưới vòm biển. Một tấc đất buộc vào một tên người khắc trong đồng.
+
+nghe_c4 | nghe_c4_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Mũi tên vẫn cắm trên cọc, nước lại chỉ in bóng cọc. Lạ thật, lúc nãy ta còn trông thấy cả bóng dây cung.
+Hiện tại: Tên ghim trúng cọc. Sao nước chỉ in mỗi bóng cọc thôi?
+
+nghe_c4 | nghe_c4_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Khách ở phía cọc gỗ phải không? Ta là Ôn Lam. Cứ nghe tiếng chèo, ta sắp tới rồi.
+Hiện tại: Ta là Ôn Lam. Sương dày, cứ men theo tiếng mái chèo của ta.
+
+nhan_q24 | nhan_q24_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tử Vân giữ sổ đò đã quen, chuyến nào về bến cũng gạch một nét. Sáng nay ông mở sổ, còn một chuyến chưa gạch, bên tên người lái đò vẫn để phần tiền công.
+Hiện tại: Tử Vân ngồi đếm những chuyến đò hụt.
+
+nhan_q24 | nhan_q24_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Lão lái đò chưa về lĩnh tiền công. Trong rương ngoài Lô Hoa Lâm có cuống vé chuyến chót, phiền người tìm giúp ta.
+Hiện tại: Cuống vé chuyến chót, tìm trong rương ngoài rừng giúp ta.
+
+nhan_q24 | nhan_q24_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta đi tìm cuống vé. Ông giữ chỗ ngồi này nhé, để khi về ta khỏi phải tìm ông khắp bến.
+Hiện tại: Ta mang vé về, ông giữ chỗ ngồi này nhé.
+
+tra_q24 | tra_q24_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tử Vân đã ngồi đợi đến lúc bậc cầu lấm bùn. Thấy khách trở về, ông dọn chỗ bên cạnh mình như thể vẫn còn đợi một người nữa.
+Hiện tại: Tử Vân gạt bùn khỏi bậc ngồi.
+
+tra_q24 | tra_q24_o2 | TÌNH TIẾT — Xác định vé thuộc Độ Phu.
+Bản em: Cuống vé vẫn nguyên. Giờ ghi ở đây là giờ chiếc chuông được chở khỏi bến, ông đối lại xem có đúng chăng.
+Hiện tại: Vé của Độ Phu ghi rõ giờ chuông rời bến.
+
+tra_q24 | tra_q24_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Cuống vé chưa xé. Ta vẫn để phần tiền công của lão trong sổ. Khách khoan đi, nếu còn kịp cứu lão, ta xin nhờ người.
+Hiện tại: Cuống chưa xé. Lão còn chưa lĩnh bạc… kịp đấy!
+
+nhan_q25 | nhan_q25_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tử Vân xòe bàn tay, những đường nứt trên da còn đọng muối. Ông từng ghi cả số muối dân làng nộp đi, nhưng chẳng giữ được tờ lệnh.
+Hiện tại: Tử Vân lật ngửa hai bàn tay chai muối.
+
+nhan_q25 | nhan_q25_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Trong rương ở Thiết Miêu Than có lệnh trưng muối. Phiền người lấy về, ta muốn biết ai đã ký.
+Hiện tại: Lệnh thu muối cất trong rương ở than. Người lấy về được chứ?
+
+nhan_q25 | nhan_q25_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Nếu giấy còn nguyên, ta sẽ đem về cho ông đối chiếu.
+Hiện tại: Ta ra Thiết Miêu Than ngay.
+
+tra_q25 | tra_q25_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Bùn trên gấu áo đã khô thành một lớp trắng. Thủ Chung Nhân đem tờ lệnh đặt trước mặt người giữ sổ.
+Hiện tại: Vết bùn mặn trắng dần bên gấu áo.
+
+tra_q25 | tra_q25_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ông xem chữ ký cuối tờ giấy này. Là Ôn Trầm.
+Hiện tại: Cuối lệnh trưng muối là chữ ký Ôn Trầm.
+
+tra_q25 | tra_q25_o3 | TÌNH TIẾT — Đổi giữ chứng cứ thành ý định đòi người chịu trách nhiệm.
+Bản em: Hồi ấy người ta bảo nộp muối để lo việc chung. Ta đã ghi đủ từng sọt. Phải giữ lấy tờ này.
+Hiện tại: Từng sọt muối ta còn nhớ. Nay đã rõ phải đòi ai.
+
+nhan_q26 | nhan_q26_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Mưa lọt qua mái, nhỏ xuống bên cạnh Tử Vân. Ông nhích chỗ ngồi, cẩn thận tránh để nước rơi vào sổ.
+Hiện tại: Tử Vân tránh giọt mưa xuyên mái.
+
+nhan_q26 | nhan_q26_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Có người thoát nạn năm ấy để lại một bức thư. Rương đã trôi về Tang Trạch. Ta chỉ sợ giấy mục mất.
+Hiện tại: Người sống qua trận lũ có gửi thư. Rương ấy trôi về đầm.
+
+nhan_q26 | nhan_q26_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta sẽ mở rương cẩn thận. Giấy cũ mà ngấm nước thì khó giữ được nguyên chữ.
+Hiện tại: Để ta mở rương trước khi thư ngấm nước.
+
+tra_q26 | tra_q26_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Bùn đầm còn bám trên tay nải. Suốt đường về, Thủ Chung Nhân vẫn giữ bức thư tránh xa chỗ ẩm.
+Hiện tại: Một vệt bùn đầm in ngang tay nải.
+
+tra_q26 | tra_q26_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Trong thư có kể chuyện đê vỡ. Ông muốn tự đọc hay để ta đọc giúp?
+Hiện tại: Thư kể chuyện nước phá đê năm ấy. Ông đọc nổi chăng?
+
+tra_q26 | tra_q26_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Để ta đọc. Mười bảy năm rồi, con cháu những nhà ấy cũng nên được nghe chuyện của cha ông mình.
+Hiện tại: Mười bảy năm, mực vẫn đen. Ta đọc cho con cháu họ nghe.
+
+nhan_q27 | nhan_q27_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tử Vân lần tay dọc mép bàn, cố nhớ lại lời chỉ dẫn về một con đường ít người qua lại.
+Hiện tại: Tử Vân lần ngón tay dọc mép bàn.
+
+nhan_q27 | nhan_q27_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ở Triều Khẩu có chiếc rương đựng khúc xương. Người xưa giấu địa đồ trong ấy để khỏi ướt. Nhờ người tìm hộ.
+Hiện tại: Trong rương ở cửa triều có khúc xương bọc địa đồ.
+
+nhan_q27 | nhan_q27_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ta sẽ đem khúc xương về nguyên vẹn, ông xem nên mở ở đâu.
+Hiện tại: Ta lấy cả xương về cho ông.
+
+tra_q27 | tra_q27_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Đất bùn từ cửa triều rơi xuống chân bàn. Trên tay Thủ Chung Nhân là tấm địa đồ vừa lấy ra khỏi khúc xương.
+Hiện tại: Bùn cửa triều theo bước chân tới tận bàn.
+
+tra_q27 | tra_q27_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Đường này đi vào miền cát. Ông có nhận ra chỗ đánh dấu ở đầu đường không?
+Hiện tại: Tách xương ra mới thấy đường qua cát.
+
+tra_q27 | tra_q27_o3 | TÌNH TIẾT — Bỏ lời dặn mang nước, thêm nhận định vị trí gần.
+Bản em: Ngay dưới hàm Á Kình đấy. Nếu sang miền cát, khách nhớ mang đủ nước. Bên ấy chẳng được như quê ta.
+Hiện tại: Chấm đầu tiên ở dưới hàm Á Kình. Sát đây thôi.
+
+gap_b0 | gap_b0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Khắp bãi Thiết Miêu Than, dấu móng chồng lên nhau thành từng hõm sâu. Con trâu đồng quanh quẩn mãi trên một khoảnh đất, như chẳng tìm được lối ra.
+Hiện tại: Bãi Thiết Miêu Than đầy vết móng, cái sau đè khít cái trước.
+
+gap_b0 | gap_b0_o2 | TÌNH TIẾT — Đổi tiếng thú thành lời nói có chủ ý.
+Bản em: ỤM—!
+Hiện tại: Nhấc chân lên! Còn thiếu dấu của ta.
+
+gap_b0 | gap_b0_o3 | TÌNH TIẾT — Đổi chiến thuật né thành dùng Sét.
+Bản em: Móng nó nặng, dưới chân lại toàn nước. Đợi nó dồn sức giẫm xuống rồi tránh sang một bên.
+Hiện tại: Móng đồng chạm nước… dẫn Sét xuống đó.
+
+ha_b0 | ha_b0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Con trâu quỵ xuống, hai móng trước lún sâu vào đất ướt. Thủ Chung Nhân hạ binh khí, nhưng vẫn đứng cách nó một quãng.
+Hiện tại: Đồng Ngưu khuỵu hai chân trước. Binh khí cũng hạ theo.
+
+ha_b0 | ha_b0_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Dưới móng, chỗ gỉ xanh vừa bong để lộ một dấu triện. Nét khắc nằm sâu trong đồng, chẳng giống những vết đá cào ngoài bãi.
+Hiện tại: Gỉ xanh bong dưới móng, lộ một dấu triện.
+
+ha_b0 | ha_b0_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ai lại tỉ mẩn khắc một con dấu dưới móng trâu? Ta phải đem dấu này về cho Ôn Lam xem.
+Hiện tại: Phải đem dấu này về bến cho Ôn Lam nhìn.
+
+gap_b1 | gap_b1_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Giữa đầm Tang Trạch, một chiếc áo rộng nổi trên mặt nước. Nước lặng đến nỗi khó tin bên trong áo có vật đang thở.
+Hiện tại: Giữa Tang Trạch có chiếc áo phồng căng, bên dưới chẳng gợn một vòng nước.
+
+gap_b1 | gap_b1_o2 | TÌNH TIẾT — Đổi lời giữ áo thành câu hỏi về thân áo rỗng.
+Bản em: Khách qua đầm, chớ có giằng áo lão!
+Hiện tại: Áo rỗng thế này… khách định bắt ai?
+
+gap_b1 | gap_b1_o3 | TÌNH TIẾT — Đổi cảnh giác thành dùng Độc.
+Bản em: Áo phồng lên mà nước chẳng động. Phải coi chừng thứ ẩn trong lớp vải ấy.
+Hiện tại: Độc theo hơi vào được kẽ áo kia.
+
+ha_b1 | ha_b1_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Chiếc áo xẹp xuống, từng nếp vải dính vào nhau. Thủ Chung Nhân thôi ra đòn, chờ xem lão còn cử động chăng.
+Hiện tại: Hư Linh Ngư Lão co lại trong nếp áo xẹp lép.
+
+ha_b1 | ha_b1_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Một đường chỉ đứt để lộ dấu triện. Dấu ấy giống hệt thứ từng thấy dưới móng con trâu đồng.
+Hiện tại: Chỉ bục từng mũi một, dấu triện cũ ló ra.
+
+ha_b1 | ha_b1_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Hai nơi cách xa nhau, sao lại cùng một dấu? Ta phải hỏi Ôn Lam cho rõ.
+Hiện tại: Lại triện ấy… Ôn Lam còn ở bến chứ?
+
+gap_b2 | gap_b2_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ngoài Triều Khẩu, sống lưng Á Kình chắn ngang luồng nước. Những con sóng dồn lại phía sau nó, không sao tìm được đường ra biển.
+Hiện tại: Một sống lưng đen nhô lên chắn ngang Triều Khẩu.
+
+gap_b2 | gap_b2_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Hàm cá mở ra. Tiếng sóng đang ầm ầm bỗng tắt, chỉ còn mặt nước cuộn về phía cái miệng đen ngòm.
+Hiện tại: Á Kình mở miệng nuốt sóng. Mặt biển từ đó câm bặt.
+
+gap_b2 | gap_b2_o3 | TÌNH TIẾT — Đổi tránh dòng nước thành dùng Lửa.
+Bản em: Nó nuốt được cả sóng. Chớ để mình bị cuốn vào cùng dòng nước.
+Hiện tại: Miệng nó đã mở. Thử đưa Lửa vào.
+
+ha_b2 | ha_b2_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Khi binh khí rời khỏi hàm cá, tiếng nước vỗ bờ trở lại. Đến bấy giờ mới hay sự im lặng ban nãy đáng sợ đến nhường nào.
+Hiện tại: Binh khí rời khỏi hàm Á Kình, sóng mới dám vỗ bờ.
+
+ha_b2 | ha_b2_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Giữa những đợt sóng nhỏ có một tờ phiếu nổi lên. Giấy đã qua bụng cá mà nét mực vẫn còn nguyên.
+Hiện tại: Tờ phiếu nổi lềnh bềnh, nét mực vẫn sắc.
+
+ha_b2 | ha_b2_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Chữ nhỏ quá, ở đây khó đọc. Đem về bến nhờ Ôn Lam xem cùng vậy.
+Hiện tại: Chữ nhỏ quá. Về Vô Ảnh Tân soi đèn mới đọc nổi.
+
+gap_b12 | gap_b12_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Rong biển mọc kín Hải Tảo Cung. Giữa đám rong rẽ lối, Tảo Bà hiện ra, mang theo một chiếc nôi đã ngấm nước từ lâu.
+Hiện tại: Rong trong Hải Tảo Cung rẽ đôi, nhường chỗ cho Tảo Bà.
+
+gap_b12 | gap_b12_o2 | TÌNH TIẾT — Đổi đứa trẻ đang trong nôi thành nôi đã xuống biển.
+Bản em: Đừng đến gần! Con ta đang nằm trong nôi!
+Hiện tại: Nôi của con… bà đem xuống đáy biển rồi.
+
+gap_b12 | gap_b12_o3 | TÌNH TIẾT — Đổi suy đoán về trẻ thành chiến thuật Sét.
+Bản em: Bà ấy tưởng ta đến bắt đứa trẻ chăng? Rong đã vây kín lối rồi.
+Hiện tại: Rong ướt đến tận rễ, Sét sẽ lan nhanh.
+
+ha_b12 | ha_b12_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tảo Bà gục bên đám rong. Thủ Chung Nhân hạ binh khí, nghe tiếng nước rỏ xuống giữa khoảng cung điện vắng.
+Hiện tại: Tảo Bà rũ xuống bên mớ rong nhàu.
+
+ha_b12 | ha_b12_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Rong tuột khỏi thành nôi. Trong đó chẳng có đứa trẻ nào, chỉ còn nước đọng.
+Hiện tại: Rong tuột dần khỏi nôi. Bên trong trống trơn.
+
+ha_b12 | ha_b12_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Báu vật ta xin lấy. Chiếc nôi này cứ để lại bên bà.
+Hiện tại: Ta mang báu vật đi… còn nôi cứ để lại.
+
+gap_b13 | gap_b13_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ánh ngọc trong lăng hắt lên vách đá, xanh như nước sâu. Giữa những vệt sáng ấy, Ngọc Sư đã chặn ngang đường.
+Hiện tại: Ngọc Lăng hắt ra trăm vệt xanh từ một bóng Ngọc Sư.
+
+gap_b13 | gap_b13_o2 | TÌNH TIẾT — Đổi hỏi mục đích thành chê thép.
+Bản em: Ngọc trong lăng có chủ. Khách đến đây tìm vật gì?
+Hiện tại: Thép ấy chỉ xứng mài ngọc cho ta!
+
+gap_b13 | gap_b13_o3 | TÌNH TIẾT — Thêm chiến thuật Độc.
+Bản em: Lớp ngọc có những đường vân chạy khắp thân. Có lẽ vẫn còn chỗ để ra tay.
+Hiện tại: Độc thấm được theo vân ngọc chăng?
+
+ha_b13 | ha_b13_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ngọc Sư đổ nghiêng, ánh xanh trên vách cũng tản đi. Thủ Chung Nhân hạ binh khí giữa tiếng ngọc rơi lách tách.
+Hiện tại: Ngọc Sư đổ nghiêng. Muôn vệt xanh vỡ vụn.
+
+ha_b13 | ha_b13_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ngọc vụn phủ kín nền lăng. Trong kẽ đá vẫn còn vài hạt sáng, nhỏ đến nỗi suýt lẫn vào bụi.
+Hiện tại: Ngọc vỡ mịn như cát. Trong kẽ đá, vài hạt còn lấp lánh.
+
+ha_b13 | ha_b13_o3 | TÌNH TIẾT — Bỏ quyết định chỉ lấy phần cần dùng.
+Bản em: Ta lấy phần ngọc cần dùng thôi. Những thứ còn lại cứ để yên trong lăng.
+Hiện tại: Gói kỹ vật này mới ra khỏi lăng được.
+
+chon_q24_0 | chon_q24_0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Độ Phu bám lấy cọc gãy giữa dòng nước. Chỉ còn mấy ngón tay nhô lên trên mặt nước đục.
+Hiện tại: Độ Phu còn bấu được mấy đầu ngón vào cọc gãy.
+
+chon_q24_0 | chon_q24_0_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Dùng bạc thuê đò đi! Lão còn sống, cứu được lão thì dân làng cũng có thêm người đưa qua đê.
+Hiện tại: Cầm bạc đi thuê đò! Cứu được lão còn có người chèo giúp dân.
+
+chon_q24_0 | chon_q24_0_o3 | TÌNH TIẾT — Đổi ghi khoản bạc thành ghi tên chuyến về.
+Bản em: Ta ghi khoản bạc này vào sổ. Mong còn kịp đưa lão về.
+Hiện tại: Ta ghi tên lão vào chuyến về.
+
+chon_q24_1 | chon_q24_1_o1 | TÌNH TIẾT — Đổi nước tới cằm thành qua cằm.
+Bản em: Nước đã ngập đến cằm Độ Phu. Trên bờ, phần bạc cứu tế vẫn còn nguyên, mà chẳng ai biết có bao nhiêu người đang cần đến nó.
+Hiện tại: Nước qua cằm Độ Phu, tay lão vẫn ghì mảnh cọc.
+
+chon_q24_1 | chon_q24_1_o2 | TÌNH TIẾT — Đổi mong lão đủ sức thành yêu cầu tự bơi.
+Bản em: Giữ bạc lại cho dân chạy nạn. Ta chỉ mong lão còn đủ sức vào bờ.
+Hiện tại: Bạc ta giữ lại. Lão đành tự bơi vào vậy.
+
+chon_q24_1 | chon_q24_1_o3 | TÌNH TIẾT — Đổi chưa gạch tên thành để trống tên.
+Bản em: Ta sẽ giữ bạc. Còn tên lão, khoan gạch đi đã.
+Hiện tại: Trong sổ còn bạc. Chỗ tên lão… ta để trống.
+
+ham_d0 | ham_d0_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Giữa lau Lô Hoa Lâm có một khe đá vừa khít răng chìa. Sau lớp cỏ ướt, lối xuống Hải Tảo Cung vẫn còn nguyên.
+Hiện tại: Giữa lau Lô Hoa Lâm, răng chìa lọt vừa khe đá.
+
+ham_d0 | ham_d0_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Có dấu kéo lê qua bụi lau. Thứ gì đó đã đi qua đây trước ta.
+Hiện tại: Hải Tảo Cung… có thứ gì bị kéo lê qua bụi này.
+
+ham_d0 | ham_d0_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Tiếng khóa chuyển vọng sâu vào hành lang. Cuối hầm, đám rong đang nằm im chợt nhấc lên.
+Hiện tại: Cuối hành lang, một mớ rong trỗi dậy theo tiếng động.
+
+ham_d1 | ham_d1_o1 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Đá ở Triều Khẩu đã mòn vì nước, riêng khe tra chìa vẫn còn sắc cạnh. Cánh cửa Ngọc Lăng nằm khuất sau đó.
+Hiện tại: Đá Triều Khẩu mòn nhẵn, chỉ khe tra chìa còn sắc cạnh.
+
+ham_d1 | ham_d1_o2 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Bụi trước cửa có vệt dài còn mới. Trong lăng e rằng có vật đang cử động.
+Hiện tại: Ngọc Lăng ở sau cửa. Vệt dài trên bụi còn mới.
+
+ham_d1 | ham_d1_o3 | CHỮ — diễn đạt/rút gọn, cần duyệt sắc thái
+Bản em: Ổ khóa vừa chuyển, phía cuối hầm đã ánh lên màu ngọc. Ngọc Sư trở mình trong khoảng tối.
+Hiện tại: Nghe ổ khóa chuyển, Ngọc Sư trở mình trong bóng ngọc.

@@ -1,0 +1,390 @@
+[
+  {
+    "id": "hoi0_truoc",
+    "title": "Trước mùa nước",
+    "act": 0,
+    "place": "Trái Đất",
+    "lines": [
+      {
+        "id": "hoi0_truoc_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Thuở ấy, trên Trái Đất, tuyết còn đọng nơi đầu nguồn những con sông lớn, nước từ miền núi xa xôi xuôi về đồng bằng, qua bao làng mạc rồi mới ra biển."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_truoc_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ở một xóm ven sông, người ta đã gặt xong lúa vụ thu; những bó rơm còn phơi ngoài sân, trẻ nhỏ đợi cha về ăn bữa tối."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_truoc_o3",
+        "dialogue": [
+          {
+            "speakerId": "nan_dan",
+            "type": "thoại",
+            "text": "Con vào nhà đi, cơm sắp nguội rồi."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_truoc_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Đêm xuống, người mẹ ra giếng múc nước. Gà trong xóm đã ngủ từ lâu mà dây gàu cứ chùng mãi trong tay bà."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_truoc_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Nước giếng đang dâng lên. Trên mặt nước có một lớp muối mỏng."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi0_bien",
+    "title": "Biển trời",
+    "act": 0,
+    "place": "Trái Đất",
+    "lines": [
+      {
+        "id": "hoi0_bien_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngoài khơi, nước biển dựng lên quá ngọn núi xa nhất; đến khi bóng nước phủ kín đồng bằng, mặt trời vẫn chưa lặn."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_bien_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Những con sông mất dòng, nước từ cửa biển tràn ngược vào đất liền. Người trên núi nhìn xuống, không còn phân biệt được đâu là đường về làng."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_bien_o3",
+        "dialogue": [
+          {
+            "speakerId": "nan_dan",
+            "type": "thoại",
+            "text": "Mẹ ơi, nắm tay con!"
+          }
+        ]
+      },
+      {
+        "id": "hoi0_bien_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một cánh cửa trôi qua ngọn cây, trên then gỗ còn buộc sợi dây phơi áo. Xa hơn, mái nhà cuối xóm chìm xuống."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_bien_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Biển phủ lấy đất, rồi treo cả một vòm nước trên trời. Dưới vòm ấy, dân bốn làng còn tìm nhau giữa những khoảng đá chưa chìm hẳn."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi0_chuong",
+    "title": "Bốn quả chuông",
+    "act": 0,
+    "place": "Bốn làng",
+    "lines": [
+      {
+        "id": "hoi0_chuong_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Dân bốn làng gom đồng còn sót lại, đắp lò trên những mỏm đá giữa nước. Mỗi làng đúc một quả chuông."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_chuong_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Khi đồng nguội, người ta khắc tên mình vào lòng chuông. Có người không biết chữ, phải nhờ bàn tay bên cạnh."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_chuong_o3",
+        "dialogue": [
+          {
+            "speakerId": "nan_dan",
+            "type": "thoại",
+            "text": "Khắc giúp tên con tôi. Nó còn ở dưới kia."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_chuong_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tiếng chuông đầu tiên ngân dưới vòm biển. Một khoảnh đất nhô lên khỏi nước, vừa đủ đặt bàn chân."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_chuong_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Bốn chuông lần lượt cất tiếng, mỗi cái tên khắc vào đồng giữ nổi một tấc đất. Dân làng lại có chỗ dựng nhà."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_chuong_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Năm tháng qua đi, người ta vẫn khắc thêm tên vào chuông. Trên cao, biển chưa rời khỏi trời."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi0_thuc",
+    "title": "Tiếng chèo",
+    "act": 0,
+    "place": "Vô Ảnh Tân",
+    "lines": [
+      {
+        "id": "hoi0_thuc_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Qua bao mùa nước kể từ buổi đúc chuông, sương muối vẫn phủ trắng những bến đò mỗi khi trời gần sáng."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_thuc_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Bên một cọc gỗ ướt, Thủ Chung Nhân tỉnh dậy, bàn tay còn đặt trên ván lạnh."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_thuc_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "thoại",
+            "text": "Có thuyền ở gần đây sao?"
+          }
+        ]
+      },
+      {
+        "id": "hoi0_thuc_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tiếng mái chèo khua nhẹ phía ngoài sương. Một chiếc đò đang tiến về bến."
+          }
+        ]
+      },
+      {
+        "id": "hoi0_thuc_o5",
+        "dialogue": [
+          {
+            "speakerId": "n0",
+            "type": "thoại",
+            "text": "Ta là Ôn Lam. Các hạ đứng vững chứ?"
+          }
+        ]
+      },
+      {
+        "id": "hoi0_thuc_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Thủ Chung Nhân vịn mạn đò; Ôn Lam đưa thuyền dọc theo hàng cọc, về phía dãy chợ còn khuất trong sương."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noi_hoi4_ket",
+    "title": "Sau tiếng chuông ngược",
+    "act": 3,
+    "place": "Chung Lâu",
+    "lines": [
+      {
+        "id": "noi_hoi4_ket_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Dùi chuông nằm trên nền Chung Lâu, nước chảy qua cán gỗ. Ôn Trầm không đưa tay nhặt nữa."
+          }
+        ]
+      },
+      {
+        "id": "noi_hoi4_ket_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tiếng gọi cha đã dứt. Ôn Lam đứng bên chuông, bàn tay đặt lên đồng lạnh hồi lâu mới rời ra."
+          }
+        ]
+      },
+      {
+        "id": "noi_hoi4_ket_o3",
+        "dialogue": [
+          {
+            "speakerId": "n0",
+            "type": "thoại",
+            "text": "Chị… em nghe rồi."
+          }
+        ]
+      },
+      {
+        "id": "noi_hoi4_ket_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Thủ Chung Nhân lùi khỏi chuông, nhường chỗ cho nàng. Ngoài đê, nước bắt đầu rời những bậc đá."
+          }
+        ]
+      },
+      {
+        "id": "noi_hoi4_ket_o5",
+        "dialogue": [
+          {
+            "speakerId": "n24",
+            "type": "thoại",
+            "text": "Bà con còn ở dưới đê. Ta nghe họ gọi nhau."
+          }
+        ]
+      },
+      {
+        "id": "noi_hoi4_ket_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Từ phía những làng xa, tiếng chuông thuận chiều lần lượt vọng về."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_giai_phong",
+    "title": "Đất trở về",
+    "act": 3,
+    "place": "Trái Đất",
+    "lines": [
+      {
+        "id": "ket_giai_phong_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Vòm biển trên trời tan dần, nước trở về lòng biển cũ. Những dãy núi lâu nay khuất dưới nước lại đón mây từ phương xa."
+          }
+        ]
+      },
+      {
+        "id": "ket_giai_phong_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ở Mạt Thế Đê, người ta bước xuống bậc đá cuối cùng mà gấu áo vẫn khô. Có người cúi nhặt một nắm đất, đem về cho con."
+          }
+        ]
+      },
+      {
+        "id": "ket_giai_phong_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tên người hiện lại trên đồng; bốn làng không còn phải giữ đất trước con nước ngược. Từ nay đất dưới chân người không còn chìm theo tiếng chuông."
+          }
+        ]
+      },
+      {
+        "id": "ket_giai_phong_o4",
+        "dialogue": [
+          {
+            "speakerId": "n0",
+            "type": "thoại",
+            "text": "Các hạ về bến nghỉ chân đi. Ta còn một chuyến đò."
+          }
+        ]
+      },
+      {
+        "id": "ket_giai_phong_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Thủ Chung Nhân đứng trên bờ, nhìn chiếc đò đi xa. Nắng chiều trải xuống đất, bóng người kéo dài bên cọc gỗ."
+          }
+        ]
+      },
+      {
+        "id": "ket_giai_phong_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngoài vòm trời vừa quang ấy, còn có những miền chưa từng in dấu chân người."
+          }
+        ]
+      }
+    ]
+  }
+]

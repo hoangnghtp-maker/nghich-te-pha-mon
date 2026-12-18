@@ -1,0 +1,55 @@
+require('./load')
+assert(achievements.length>=40)
+assert.equal(new Set(achievements.map(x=>x.id)).size,achievements.length)
+assert(comics.length>=60)
+assert.equal(comics.length,Object.keys(comicById).length)
+const actors=new Set([heroId,narr,...npcs.map(x=>x.id),...bosses.map(x=>x.id)])
+const expected=new Set()
+for(let page of comics){
+ assert(page.panels.length>=3&&page.panels.length<=5)
+ for(let o of page.panels){
+  assert(artIndex[o.imageId]?.type==='comics')
+  assert(!expected.has(o.id));expected.add(o.id)
+  assert(o.layout.w&&o.layout.h&&o.camera&&o.sfx)
+  for(let d of o.dialogue){
+   assert(actors.has(d.speakerId)&&d.position&&d.type&&d.text&&!/undefined|NaN/.test(d.text),page.id)
+  }
+ }
+}
+const opened=new Set()
+function drain(){
+ for(const id of p.queue){assert(p.pages.includes(id));opened.add(id);addOnce(p.seen,id)}
+ p.queue=[]
+}
+for(let i=0;i<5;i++){
+ create(i,'An',[0,4,6])
+ assert.deepEqual(p.queue,['nghe_c'+i,'hoi_a0']);drain()
+ trigger('nghe','c'+(i+1)%5);assert.equal(p.queue.length,0)
+}
+for(let diff=0;diff<3;diff++){
+ if(diff)restart(diff)
+ for(let q of quests){
+  travel(q.a*5);quest(q.i)
+  assert(p.queue.includes('nhan_'+q.id))
+  travel(q.m);mark(q.task);portal();quest(q.i,diff%2)
+  assert(p.queue.includes('tra_'+q.id))
+  if(q.i===23)assert(p.queue.includes('ket_q23_'+diff))
+  if(q.side&&q.i%4===0)assert(p.queue.includes('chon_'+q.id+'_'+diff%2))
+  drain()
+ }
+}
+for(let d of dungeons){enterDen(d);assert(p.queue.includes('ham_'+d.id));drain()}
+for(let b of bosses){
+ let n=+b.id.slice(1)
+ if(n>=18){p.floor=(n-17)*10-1;tower()}
+ else start([b.id],'trùm')
+ assert(p.queue.includes('gap_'+b.id));drain()
+ victory();assert(p.queue.includes('ha_'+b.id));drain()
+}
+assert.equal(opened.size,comics.length)
+updateHistory()
+const before=p.tp
+updateHistory();assert.equal(p.tp,before)
+assert(p.badges.length>=10&&p.known.includes('b27'))
+assert.deepEqual(decodeSave(JSON.stringify({version:1,p,stash})).p,p)
+console.log(opened.size,'trang đã kích hoạt,',expected.size,'ô,',achievements.length,'thành tựu.')
