@@ -75,5 +75,8 @@ function decodeSave(raw){
  for(const k of ['pages','seen','queue','known','badges','slain','dens','acts'])requireValid(Array.isArray(v[k]))
  for(const id of [...v.pages,...v.seen,...v.queue])requireValid(Object.hasOwn(dialogueById,id))
  v.known=v.known.filter(id=>!String(id).startsWith('nghe_')||artIndex[id]);requireValid(v.known.every(id=>Object.hasOwn(artIndex,id))&&count(v.found)&&count(v.seconds))
+ // Tên và màu theo dữ liệu hiện tại.
+ for(const list of [v.bag,v.box,v.shop,d.stash,Object.values(v.eq),Object.values(v.merc?.eq||{}),Object.values(v.nt?.partner?.eq||{}),...(v.corpses||[]).map(c=>c.items)])list.forEach(renameItem)
+ for(const a of v.log){const i=oldColors.indexOf(a[1].toLowerCase());if(i>=0)a[1]=colors[i]}
  return d
 }

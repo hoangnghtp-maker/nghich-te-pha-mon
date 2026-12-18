@@ -216,7 +216,7 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 | i226 | Phàm Huyết Ngoa | Giày | Thường | 1 | Hút máu % +1 • Năng lượng tối đa % -8 |
 | i227 | Phàm Trấn Ngoa | Giày | Thường | 11 | Máu tối đa % +6 • Chí mạng % -2 |
 | i228 | Phàm Sát Hộ Thủ | Găng | Thường | 1 | Sát thương % +3 • Máu tối đa % -4 |
-| i229 | Phàm Hộ Hộ Thủ | Găng | Thường | 11 | Kháng tứ hệ +4 • Sát thương % -3 |
+| i229 | Phàm Hộ Thủ Sáo | Găng | Thường | 11 | Kháng tứ hệ +4 • Sát thương % -3 |
 | i230 | Phàm Linh Giới Chỉ | Nhẫn | Thường | 1 | Năng lượng tối đa % +10 • Sát thương % -3 |
 | i231 | Phàm Tật Giới Chỉ | Nhẫn | Thường | 11 | Chí mạng % +2 • Tốc đánh % +2 • Máu tối đa % -3 |
 | i232 | Phàm Trấn Hạng Liên | Dây chuyền | Thường | 1 | Máu tối đa % +6 • Chí mạng % -2 |
@@ -250,7 +250,7 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 | i260 | Tinh Huyết Ngoa | Giày | Tinh | 21 | Hút máu % +2 • Năng lượng tối đa % -12 |
 | i261 | Tinh Trấn Ngoa | Giày | Tinh | 31 | Máu tối đa % +10 • Chí mạng % -3 |
 | i262 | Tinh Sát Hộ Thủ | Găng | Tinh | 21 | Sát thương % +5 • Máu tối đa % -6 |
-| i263 | Tinh Hộ Hộ Thủ | Găng | Tinh | 31 | Kháng tứ hệ +8 • Sát thương % -5 |
+| i263 | Tinh Hộ Thủ Sáo | Găng | Tinh | 31 | Kháng tứ hệ +8 • Sát thương % -5 |
 | i264 | Tinh Linh Giới Chỉ | Nhẫn | Tinh | 21 | Năng lượng tối đa % +18 • Sát thương % -5 |
 | i265 | Tinh Tật Giới Chỉ | Nhẫn | Tinh | 31 | Chí mạng % +4 • Tốc đánh % +4 • Máu tối đa % -5 |
 | i266 | Tinh Trấn Hạng Liên | Dây chuyền | Tinh | 21 | Máu tối đa % +10 • Chí mạng % -3 |
@@ -284,7 +284,7 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 | i294 | Thượng Huyết Ngoa | Giày | Thượng | 41 | Hút máu % +3 • Năng lượng tối đa % -16 |
 | i295 | Thượng Trấn Ngoa | Giày | Thượng | 51 | Máu tối đa % +14 • Chí mạng % -4 |
 | i296 | Thượng Sát Hộ Thủ | Găng | Thượng | 41 | Sát thương % +7 • Máu tối đa % -8 |
-| i297 | Thượng Hộ Hộ Thủ | Găng | Thượng | 51 | Kháng tứ hệ +12 • Sát thương % -7 |
+| i297 | Thượng Hộ Thủ Sáo | Găng | Thượng | 51 | Kháng tứ hệ +12 • Sát thương % -7 |
 | i298 | Thượng Linh Giới Chỉ | Nhẫn | Thượng | 41 | Năng lượng tối đa % +26 • Sát thương % -7 |
 | i299 | Thượng Tật Giới Chỉ | Nhẫn | Thượng | 51 | Chí mạng % +6 • Tốc đánh % +6 • Máu tối đa % -7 |
 | i300 | Thượng Trấn Hạng Liên | Dây chuyền | Thượng | 41 | Máu tối đa % +14 • Chí mạng % -4 |
@@ -333,49 +333,49 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 
 | ID | Tên | Nền | Luật | Lời |
 |---|---|---|---|---|
-| u66 | Dị Quân Trảm Ấn | Tinh Sát Kiếm | Sát thương % +25 • Máu tối đa % −15 • Mở combo Dị Quân Tam Trảm | [CHỜ CHATGPT] |
-| u67 | Tam Tài Pháp Luân | Tinh Tật Pháp Trượng | Năng lượng tối đa % +30 • Giáp % −25 • Mở combo Tam Tài Quy Nhất | [CHỜ CHATGPT] |
-| u68 | Vong Linh Triệu Thiếp | Tinh Trấn Đoản Trượng | Sát thương combo % +30 • Kháng tứ hệ −12 • Mở combo Vạn Linh Triều Bái | [CHỜ CHATGPT] |
-| u69 | Thánh Dụ Tàn Quyển | Tinh Tật Thuẫn | Máu tối đa % +25 • Sát thương % −15 • Mở combo Thánh Dụ Trấn Thế | [CHỜ CHATGPT] |
-| u70 | Truy Hồn Tiễn Phổ | Tinh Sát Cung | Chí mạng % +12 • Năng lượng tối đa % −25 • Mở combo Truy Hồn Đoạt Phách | [CHỜ CHATGPT] |
-| u71 | Đoạn Mạch Thủ Sáo | Tinh Sát Hộ Thủ | Giảm tiêu hao % +20 • Máu tối đa % −15 • Mở combo Đoạn Mạch Tuyệt Khí | [CHỜ CHATGPT] |
-| u72 | Huyết Giáp Tâm Kính | Tinh Trấn Giáp | Máu tối đa % +30 • Năng lượng tối đa % −25 • Mở combo Huyết Giáp Bất Diệt | [CHỜ CHATGPT] |
-| u73 | Dẫn Linh Cốt Địch | Tinh Trấn Hạng Liên | Năng lượng tối đa % +30 • Giáp % −25 • Mở combo Dẫn Linh Vạn Hồn | [CHỜ CHATGPT] |
-| u74 | Chiết Quang Lăng Kính | Tinh Linh Giới Chỉ | Chí mạng % +12 • Máu tối đa % −15 • Mở combo Chiết Quang Thiên Ảnh | [CHỜ CHATGPT] |
-| u75 | Cuồng Hồn Huyết Thệ | Thượng Linh Phủ | Hút máu % +4 • Kháng tứ hệ −15 • Phá Giáp Đoạn Hồn → Hồi 18% máu | [CHỜ CHATGPT] |
-| u76 | Băng Hỏa Đồng Lô | Thượng Linh Pháp Trượng | Sát thương combo % +35 • Giảm tiêu hao % −15 • Băng Hỏa Tương Kích → Phá khiên | [CHỜ CHATGPT] |
-| u77 | U Minh Trái Khoán | Thượng Hộ Đoản Đao | Sát thương % +20 • Máu tối đa % −20 • Trớ Chú Cốt Thích → Hồi 30% năng lượng | [CHỜ CHATGPT] |
-| u78 | Thánh Ấn Phản Chiếu | Thượng Linh Thuẫn | Giáp % +40 • Chí mạng % −8 • Thánh Quang Phán Quyết → Cấm hồi 4 lượt | [CHỜ CHATGPT] |
-| u79 | Ưng Nhãn Tuyệt Tức | Thượng Hộ Cung | Chí mạng % +14 • Giáp % −30 • Truy Phong Xuyên Giáp → Kết liễu theo trạng thái hại | [CHỜ CHATGPT] |
-| u80 | Đoạn Mạch Dư Chấn | Thượng Huyết Ngoa | Sát thương combo % +35 • Năng lượng tối đa % −20 • Đoạn Mạch Phong Ấn → Giảm kháng 3 lượt | [CHỜ CHATGPT] |
-| u81 | Huyết Giáp Phản Phệ | Thượng Hộ Khôi | Sát thương % +22 • Máu tối đa % −20 • Huyết Giáp Phản Thệ → Kết liễu theo trạng thái hại | [CHỜ CHATGPT] |
-| u82 | Dẫn Linh Tế Đàn | Thượng Tật Đai | Hồi năng lượng % +3 • Sát thương % −15 • Dẫn Linh Bạo Hồn → Hồi 30% năng lượng | [CHỜ CHATGPT] |
-| u83 | Chiết Quang Song Ảnh | Thượng Tật Giới Chỉ | Tốc đánh % +15 • Máu tối đa % −20 • Chiết Quang Tán Xạ → Cấm hồi 4 lượt | [CHỜ CHATGPT] |
-| u84 | Ngoại Lực Phá Giới | Thượng Trấn Chùy | Sát thương % +45 • Kháng tứ hệ −25 • Máu tối đa % −15 | [CHỜ CHATGPT] |
-| u85 | Thức Tỉnh Linh Hải | Thượng Huyết Hạng Liên | Năng lượng tối đa % +60 • Hồi năng lượng % +3 • Sát thương % −20 | [CHỜ CHATGPT] |
-| u86 | Bất Diệt Thạch Tâm | Thượng Huyết Giáp | Máu tối đa % +40 • Giáp % +30 • Tốc đánh % −10 • Chí mạng % −10 | [CHỜ CHATGPT] |
-| u87 | Tứ Tượng Trấn Phù | Thượng Hộ Linh Phù | Kháng tứ hệ +30 • Sát thương % −18 | [CHỜ CHATGPT] |
-| u88 | Tật Ảnh Vô Tung | Thượng Trấn Ngoa | Tốc đánh % +18 • Chí mạng % +10 • Máu tối đa % −25 | [CHỜ CHATGPT] |
-| u89 | Huyết Thực Ma Nha | Thượng Sát Đoản Đao | Hút máu % +6 • Hồi máu +20 • Năng lượng tối đa % −30 | [CHỜ CHATGPT] |
+| u66 | Ba Nhát Cẩm Lĩnh | Tinh Sát Kiếm | Sát thương % +25 • Máu tối đa % −15 • Mở combo Dị Quân Tam Trảm | Thanh kiếm rèn lại từ lưỡi đao của chỉ huy Dị Quân bị hạ tại Cẩm Lĩnh, cán quấn dây da bò thô. |
+| u67 | Tam Lõi Thái Dương | Tinh Tật Pháp Trượng | Năng lượng tối đa % +30 • Giáp % −25 • Mở combo Tam Tài Quy Nhất | Cây trượng gắn vòng đồng ba nhánh do một Pháp Sư Thái Dương Thị ghép từ lõi của ba trạm dẫn lực. |
+| u68 | Thẻ Tre Huyền Mặc | Tinh Trấn Đoản Trượng | Sát thương combo % +30 • Kháng tứ hệ −12 • Mở combo Vạn Linh Triều Bái | Đoản trượng buộc tập thẻ tre viết mật chú gọi năng lượng còn sót, Huyền Mặc tìm dưới nền kho cũ Vô Ảnh Tân. |
+| u69 | Sổ Giáp Giữ Bến | Tinh Tật Thuẫn | Máu tối đa % +25 • Sát thương % −15 • Mở combo Thánh Dụ Trấn Thế | Tấm khiên thép kẹp phần còn lại của cuốn sổ dạy tạo giáp bảo hộ của các Hiệp Sĩ Thánh đời đầu giữ bến. |
+| u70 | Phổ Tiễn Gác Đèo | Tinh Sát Cung | Chí mạng % +12 • Năng lượng tối đa % −25 • Mở combo Truy Hồn Đoạt Phách | Cây cung dài đi kèm quyển phổ dẫn lực vào đầu mũi tên, từng truyền tay giữa các xạ thủ gác đèo Cẩm Lĩnh. |
+| u71 | Vấu Cắt Mạch | Tinh Sát Hộ Thủ | Giảm tiêu hao % +20 • Máu tối đa % −15 • Mở combo Đoạn Mạch Tuyệt Khí | Đôi găng da lót lá đồng của thợ săn nhánh Đoạn Mạch, lòng bàn tay gắn vấu sắt chuyên khóa đòn. |
+| u72 | Gương Máu Trấn Đê | Tinh Trấn Giáp | Máu tối đa % +30 • Năng lượng tối đa % −25 • Mở combo Huyết Giáp Bất Diệt | Bộ giáp ngực đúc tấm gương dày của chiến binh Huyết Giáp, mặt trong còn vết máu khô từ trận giữ đê. |
+| u73 | Sáo Xương Không Tiếng | Tinh Trấn Hạng Liên | Năng lượng tối đa % +30 • Giáp % −25 • Mở combo Dẫn Linh Vạn Hồn | Dây chuyền treo ống sáo xương ba lỗ hơi của nhánh Dẫn Linh, thổi không ra tiếng nhưng gọi được linh thể nhỏ. |
+| u74 | Lăng Kính Bẻ Đòn | Tinh Linh Giới Chỉ | Chí mạng % +12 • Máu tối đa % −15 • Mở combo Chiết Quang Thiên Ảnh | Chiếc nhẫn gắn mảnh thủy tinh cắt góc của nhánh Chiết Quang, dùng bẻ hướng đòn đánh ở cự ly gần. |
+| u75 | Lưỡi Khát Đỉnh Vũ | Thượng Linh Phủ | Hút máu % +4 • Kháng tứ hệ −15 • Phá Giáp Đoạn Hồn → Hồi 18% máu | Cây rìu nặng từng qua tay Đỉnh Vũ sửa lại lưỡi ở Vân Lô, cán sắt còn hằn dấu tay của người chủ cũ. |
+| u76 | Hai Ngăn Băng Hỏa | Thượng Linh Pháp Trượng | Sát thương combo % +35 • Giảm tiêu hao % −15 • Băng Hỏa Tương Kích → Phá khiên | Cây trượng gắn lò đồng hai ngăn chế tại Thiên Công Phường, dẫn song song cả khí lạnh lẫn hơi lửa. |
+| u77 | Sổ Nợ Tang Trạch | Thượng Hộ Đoản Đao | Sát thương % +20 • Máu tối đa % −20 • Trớ Chú Cốt Thích → Hồi 30% năng lượng | Con dao ngắn khắc dấu nợ sinh lực dọc sống lưỡi, thu được từ một Tử Linh Sư đơn độc ở Tang Trạch. |
+| u78 | Gương Bạc Phán Tội | Thượng Linh Thuẫn | Giáp % +40 • Chí mạng % −8 • Thánh Quang Phán Quyết → Cấm hồi 4 lượt | Tấm khiên bạc đánh bóng gương của đội bảo vệ Thái Dương Thị, từng đỡ trọn một đòn từ Hoàng Sa Điện. |
+| u79 | Cánh Gió Xuyên Tim | Thượng Hộ Cung | Chí mạng % +14 • Giáp % −30 • Truy Phong Xuyên Giáp → Kết liễu theo trạng thái hại | Cây cung dài uốn từ gỗ cứng miền núi, dây bện gân thú giúp mũi tên bay thẳng trong gió cát. |
+| u80 | Cú Giậm Vỡ Ống | Thượng Huyết Ngoa | Sát thương combo % +35 • Năng lượng tối đa % −20 • Đoạn Mạch Phong Ấn → Giảm kháng 3 lượt | Đôi giày đế sắt của kẻ chuyên phá trạm truyền lực, giậm mạnh một nhịp đủ làm nứt ống dẫn dưới đất. |
+| u81 | Hai Vạch Chịu Lửa | Thượng Hộ Khôi | Sát thương % +22 • Máu tối đa % −20 • Huyết Giáp Phản Thệ → Kết liễu theo trạng thái hại | Chiếc mũ sắt mặt hở sơn hai vạch đỏ trên trán, từng thuộc về đội trưởng hộ tống dân qua Hỏa Uyên. |
+| u82 | Ba Ống Tro Sạch | Thượng Tật Đai | Hồi năng lượng % +3 • Sát thương % −15 • Dẫn Linh Bạo Hồn → Hồi 30% năng lượng | Chiếc đai lưng treo ba ống đồng nhỏ đựng tro sạch, giúp người gọi hồn gom dấu năng lượng chưa nhiễm độc. |
+| u83 | Song Bóng Ngọc Lăng | Thượng Tật Giới Chỉ | Tốc đánh % +15 • Máu tối đa % −20 • Chiết Quang Tán Xạ → Cấm hồi 4 lượt | Cặp nhẫn mài từ cùng một khối thạch anh Ngọc Lăng, phản chiếu hai bóng mờ mỗi khi người đeo vung tay. |
+| u84 | Đầu Móp Phá Lõi | Thượng Trấn Chùy | Sát thương % +45 • Kháng tứ hệ −25 • Máu tối đa % −15 | Cây chùy sắt đúc đặc của thợ phá lõi ở Vân Lô, mặt chùy đã móp vì đập qua nhiều bệ đá tháp. |
+| u85 | Chuỗi Bích Nạp Khí | Thượng Huyết Hạng Liên | Năng lượng tối đa % +60 • Hồi năng lượng % +3 • Sát thương % −20 | Chuỗi hạt ngọc xanh mài tại Ngọc Lăng, các thức tỉnh giả đeo để giữ thêm ngoại lực cho trận đánh dài. |
+| u86 | Tảng Đá Tàn Hôi | Thượng Huyết Giáp | Máu tối đa % +40 • Giáp % +30 • Tốc đánh % −10 • Chí mạng % −10 | Bộ giáp nặng ghép từ phiến đá xám của Tàn Hôi Quật, bước chậm nhưng chịu được cả đòn công thành. |
+| u87 | Bốn Góc Chắn Lực | Thượng Hộ Linh Phù | Kháng tứ hệ +30 • Sát thương % −18 | Lá bùa đồng khắc bốn góc lửa, băng, sét, độc, phát cho các đội trinh sát đi qua vùng nhiễm lực nặng. |
+| u88 | Bước Câm Mê Cung | Thượng Trấn Ngoa | Tốc đánh % +18 • Chí mạng % +10 • Máu tối đa % −25 | Đôi giày da nhẹ khâu đế mỏng của người chuyên truy bắt ma vật trong mê cung, bước trên sỏi không kêu. |
+| u89 | Nanh Khát Hỏa Uyên | Thượng Sát Đoản Đao | Hút máu % +6 • Hồi máu +20 • Năng lượng tối đa % −30 | Lưỡi dao cong mài từ chiếc nanh dài nhất của Tam Ngạc Khuyển, vẫn còn giữ mùi khét của xỉ nóng Hỏa Uyên. |
 
 ## Bộ đồ (16)
 
 | ID | Tên | Món | Thưởng 2 / 3 / đủ |
 |---|---|---|---|
-| s0 | Triều Dực | Thanh Đồng Kiếm, Thanh Đồng Giáp, Thanh Đồng Khôi, Thanh Đồng Ngoa | 2: Cường hoá +8 / 3: Máu tối đa % +10 / 4: Cường hoá +27 |
-| s1 | Hồng Thủy Chi Tử | Thú Giác Phủ, Thú Giác Giáp, Thú Giác Khôi, Thú Giác Ngoa | 2: Cường hoá +8 / 3: Năng lượng tối đa % +10 / 4: Cường hoá +27 |
-| s2 | Sa Vương | San Hô Chùy, San Hô Giáp, San Hô Khôi, San Hô Ngoa | 2: Cường hoá +8 / 3: Kháng tứ hệ +10 / 4: Cường hoá +27 |
-| s3 | Xích Dạ | Thanh Cương Đoản Đao, Thanh Cương Giáp, Thanh Cương Khôi, Thanh Cương Ngoa | 2: Cường hoá +8 / 3: Sát thương % +10 / 4: Cường hoá +27 |
-| s4 | Đồng Thiên | Hắc Thạch Pháp Trượng, Hắc Thạch Giáp, Hắc Thạch Khôi, Hắc Thạch Ngoa | 2: Cường hoá +8 / 3: Chí mạng % +10 / 4: Cường hoá +27 |
-| s5 | Kình Ca | Bạch Ngân Đoản Trượng, Bạch Ngân Giáp, Bạch Ngân Khôi, Bạch Ngân Ngoa | 2: Cường hoá +8 / 3: Giáp % +10 / 4: Cường hoá +27 |
-| s6 | Tàn Âm | Long Lân Cung, Long Lân Giáp, Long Lân Khôi, Long Lân Ngoa | 2: Cường hoá +8 / 3: Máu tối đa % +10 / 4: Cường hoá +27 |
-| s7 | Lạc Tinh | Hồng Ngọc Thương, Hồng Ngọc Giáp, Hồng Ngọc Khôi, Hồng Ngọc Ngoa | 2: Cường hoá +8 / 3: Năng lượng tối đa % +10 / 4: Cường hoá +27 |
+| s0 | Triều Dực | Thanh Đồng Kiếm, Thanh Đồng Giáp, Thanh Đồng Khôi, Thanh Đồng Ngoa | 2: Thể +6 / 3: Máu tối đa % +10 / 4: Sức +6 • Nhanh +6 • Năng +6 |
+| s1 | Hồng Thủy Chi Tử | Thú Giác Phủ, Thú Giác Giáp, Thú Giác Khôi, Thú Giác Ngoa | 2: Hút năng lượng % +2 / 3: Năng lượng tối đa % +10 / 4: Cấp kỹ năng +1 |
+| s2 | Sa Vương | San Hô Chùy, San Hô Giáp, San Hô Khôi, San Hô Ngoa | 2: Kháng lửa +15 • Kháng độc +15 / 3: Kháng tứ hệ +10 / 4: Giáp % +15 • Kháng tứ hệ +8 |
+| s3 | Xích Dạ | Thanh Cương Đoản Đao, Thanh Cương Giáp, Thanh Cương Khôi, Thanh Cương Ngoa | 2: Công vật lý % +10 / 3: Sát thương % +10 / 4: Xuyên kháng % +10 • Sát thương % +12 |
+| s4 | Đồng Thiên | Hắc Thạch Pháp Trượng, Hắc Thạch Giáp, Hắc Thạch Khôi, Hắc Thạch Ngoa | 2: Xuyên kháng % +8 / 3: Chí mạng % +10 / 4: Sát thương combo % +20 • Chí mạng % +4 |
+| s5 | Kình Ca | Bạch Ngân Đoản Trượng, Bạch Ngân Giáp, Bạch Ngân Khôi, Bạch Ngân Ngoa | 2: Giáp +10 / 3: Giáp % +10 / 4: Chặn % +8 • Hồi máu +8 |
+| s6 | Tàn Âm | Long Lân Cung, Long Lân Giáp, Long Lân Khôi, Long Lân Ngoa | 2: Nhanh +8 / 3: Máu tối đa % +10 / 4: Sát thương % +14 • Máu tối đa % +6 |
+| s7 | Lạc Tinh | Hồng Ngọc Thương, Hồng Ngọc Giáp, Hồng Ngọc Khôi, Hồng Ngọc Ngoa | 2: Giảm tiêu hao % +8 / 3: Năng lượng tối đa % +10 / 4: Giảm hồi chiêu +1 • Hồi năng lượng % +2 |
 | s8 | Phá Môn Sát Trận | Phàm Sát Kiếm, Phàm Sát Hộ Thủ, Phàm Hộ Khôi, Phàm Tật Đai | 2: Sát thương % +12 / 3: Công vật lý % +15 • Sát thương lửa % +15 / 4: Sát thương % +25 • Sát thương combo % +25 |
 | s9 | Linh Hải Triều Sinh | Tinh Linh Pháp Trượng, Tinh Huyết Hạng Liên, Tinh Tật Giới Chỉ | 2: Năng lượng tối đa % +25 / 3: Hồi năng lượng % +3 • Giảm tiêu hao % +15 |
 | s10 | Thiết Bích Trấn Quan | Thượng Trấn Giáp, Thượng Hộ Khôi, Thượng Tật Thuẫn, Thượng Huyết Ngoa, Thượng Tật Đai | 2: Máu tối đa % +12 / 3: Giáp % +25 / 5: Máu tối đa % +25 • Chặn % +15 |
 | s11 | Tứ Tượng Hộ Giới | Phàm Huyết Giáp, Phàm Sát Khôi, Phàm Tật Giới Chỉ, Phàm Huyết Hạng Liên | 2: Kháng tứ hệ +10 / 3: Kháng tứ hệ +12 / 4: Kháng tứ hệ +18 • Máu tối đa % +10 |
 | s12 | Tật Phong Truy Ảnh | Tinh Sát Cung, Tinh Sát Hộ Thủ, Tinh Huyết Ngoa | 2: Chí mạng % +6 / 3: Tốc đánh % +12 • Chí mạng % +8 |
-| s13 | Huyết Thệ Tà Dương | Thượng Tật Phủ, Thượng Hộ Hộ Thủ, Thượng Tật Giới Chỉ, Thượng Linh Đai | 2: Hút máu % +3 / 3: Hồi máu +15 / 4: Hút máu % +5 • Hồi máu khi kết combo % +4 |
+| s13 | Huyết Thệ Tà Dương | Thượng Tật Phủ, Thượng Hộ Thủ Sáo, Thượng Tật Giới Chỉ, Thượng Linh Đai | 2: Hút máu % +3 / 3: Hồi máu +15 / 4: Hút máu % +5 • Hồi máu khi kết combo % +4 |
 | s14 | Liên Hoàn Thức Tỉnh | Tinh Huyết Đoản Trượng, Tinh Hộ Khôi, Tinh Sát Hộ Thủ, Tinh Trấn Hạng Liên, Tinh Tật Đai | 2: Sát thương combo % +15 / 3: Giảm phí combo % +20 / 5: Sát thương combo % +40 • Lượt giữ combo +1 |
 | s15 | Dị Quân Di Giáp | Thượng Huyết Giáp, Thượng Linh Thuẫn, Thượng Trấn Ngoa | 2: Giáp % +20 / 3: Máu tối đa % +15 • Kháng tứ hệ +10 |
 
@@ -383,20 +383,20 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 
 | ID | Tên | Ô | Phù văn | Thưởng |
 |---|---|---|---|---|
-| w0 | Thần Sương | Kiếm | Ấn An + Ấn Bình | Cường hoá +12 • Kháng tứ hệ +18 |
-| w1 | Tân Nguyệt | Rìu | Ấn Bình + Ấn Chi + Ấn Dạ | Cường hoá +13 • Kháng tứ hệ +18 |
-| w2 | Phong Ba | Chùy | Ấn Chi + Ấn Dạ | Cường hoá +14 • Kháng tứ hệ +18 |
-| w3 | Xích Triều | Dao | Ấn Dạ + Ấn Tĩnh + Ấn Giao | Cường hoá +15 • Kháng tứ hệ +18 |
-| w4 | Thạch Tâm | Trượng | Ấn Tĩnh + Ấn Giao | Cường hoá +16 • Kháng tứ hệ +18 |
-| w5 | Ám Lưu | Đũa | Ấn Giao + Ấn Hư + Ấn Ích | Cường hoá +17 • Kháng tứ hệ +18 |
-| w6 | Dạ Liệp | Cung | Ấn Hư + Ấn Ích | Cường hoá +18 • Kháng tứ hệ +18 |
-| w7 | Vũ Điệu | Giáo | Ấn Ích + Ấn Kỳ + Ấn Lôi | Cường hoá +19 • Kháng tứ hệ +18 |
-| w8 | Thành Trì | Giáp | Ấn Kỳ + Ấn Lôi | Cường hoá +20 • Kháng tứ hệ +18 |
-| w9 | Minh Triết | Mũ | Ấn Lôi + Ấn Mộc + Ấn Nhật | Cường hoá +21 • Kháng tứ hệ +18 |
-| w10 | Thiên Thuẫn | Khiên | Ấn Mộc + Ấn Nhật | Cường hoá +22 • Kháng tứ hệ +18 |
-| w11 | Vạn Lý | Giày | Ấn Nhật + Ấn Ô + Ấn Phong | Cường hoá +23 • Kháng tứ hệ +18 |
-| w12 | Thần Thủ | Găng | Ấn Ô + Ấn Phong | Cường hoá +24 • Kháng tứ hệ +18 |
-| w13 | Mạt Thế | Kiếm | Ấn Phong + Ấn Quang + Ấn Sơn | Cường hoá +25 • Kháng tứ hệ +18 |
+| w0 | Thần Sương | Kiếm | Ấn An + Ấn Bình | Cường hoá +12 • Kháng băng +20 • Công vật lý % +8 |
+| w1 | Tân Nguyệt | Rìu | Ấn Bình + Ấn Chi + Ấn Dạ | Cường hoá +13 • Phá thế % +12 • Tốc đánh % +8 |
+| w2 | Phong Ba | Chùy | Ấn Chi + Ấn Dạ | Cường hoá +14 • Choáng % +8 • Máu tối đa % +8 |
+| w3 | Xích Triều | Dao | Ấn Dạ + Ấn Tĩnh + Ấn Giao | Cường hoá +15 • Chí mạng % +6 • Cấm hồi % +15 |
+| w4 | Thạch Tâm | Trượng | Ấn Tĩnh + Ấn Giao | Cường hoá +16 • Kháng độc +25 • Giảm tiêu hao % +8 |
+| w5 | Ám Lưu | Đũa | Ấn Giao + Ấn Hư + Ấn Ích | Cường hoá +17 • Cấp Tử Linh Sư +1 • Hút năng lượng % +2 |
+| w6 | Dạ Liệp | Cung | Ấn Hư + Ấn Ích | Cường hoá +18 • Tốc đánh % +10 • Nhanh +6 |
+| w7 | Vũ Điệu | Giáo | Ấn Ích + Ấn Kỳ + Ấn Lôi | Cường hoá +19 • Phản đòn % +10 • Sát thương combo % +12 |
+| w8 | Thành Trì | Giáp | Ấn Kỳ + Ấn Lôi | Cường hoá +20 • Giáp % +18 • Kháng lửa +15 |
+| w9 | Minh Triết | Mũ | Ấn Lôi + Ấn Mộc + Ấn Nhật | Cường hoá +21 • Năng +8 • Năng lượng tối đa % +12 |
+| w10 | Thiên Thuẫn | Khiên | Ấn Mộc + Ấn Nhật | Cường hoá +22 • Chặn % +8 • Hồi máu +8 |
+| w11 | Vạn Lý | Giày | Ấn Nhật + Ấn Ô + Ấn Phong | Cường hoá +23 • Thể +8 • Tìm đồ % +4 |
+| w12 | Thần Thủ | Găng | Ấn Ô + Ấn Phong | Cường hoá +24 • Sức +8 • Chí mạng % +5 |
+| w13 | Mạt Thế | Kiếm | Ấn Phong + Ấn Quang + Ấn Sơn | Cường hoá +25 • Sát thương % +18 • Giáp % -12 |
 | w14 | Phá Môn | Kiếm | Ấn Yên + Ấn Dạ | Cường hoá +10 • Sát thương % +18 • Xuyên kháng % +10 |
 | w15 | Nghịch Tế | Rìu | Ấn Vũ + Ấn Mộc + Ấn Hư | Cường hoá +11 • Sát thương combo % +25 • Giảm phí combo % +15 |
 | w16 | Thức Tỉnh | Chùy | Ấn Uy + Ấn Uy | Cường hoá +12 • Năng lượng tối đa % +30 • Hồi năng lượng % +2 |
@@ -409,7 +409,7 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 | w23 | Liên Hoàn | Mũ | Ấn Mộc + Ấn Hư + Ấn Hư | Cường hoá +13 • Sát thương combo % +20 • Lượt giữ combo +1 |
 | w24 | Tứ Tượng | Khiên | Ấn Lôi + Ấn Phong | Cường hoá +14 • Kháng lửa +25 • Kháng sét +25 |
 | w25 | Bất Diệt | Giày | Ấn Kỳ + Ấn An + Ấn Thủy | Cường hoá +15 • Máu tối đa % +22 • Hồi máu +10 |
-| w26 | Vô Tận | Găng | Ấn Ích + Ấn Ích | Cường hoá +10 • Hồi năng lượng % +3 • Năng lượng tối đa % +15 |
+| w26 | Vô Tận | Găng | Ấn Ích + Ấn Ích | Cường hoá +10 • Hồi năng lượng % +3 • Hút năng lượng % +2 |
 | w27 | Thiên Khải | Kiếm | Ấn Hư + Ấn Quang + Ấn Hư | Cường hoá +11 • Sát thương % +12 • Năng lượng tối đa % +15 |
 | w28 | U Tịch | Rìu | Ấn Giao + Ấn Bình | Cường hoá +12 • Kháng băng +25 • Kháng độc +25 |
 | w29 | Hồng Hoang | Chùy | Ấn Tĩnh + Ấn Kỳ + Ấn Thủy | Cường hoá +13 • Sát thương lửa % +20 • Sát thương sét % +20 |
@@ -447,15 +447,15 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 | cb_an3_0 | Chiết Quang Tán Xạ | Chiết Quang | Xuyên Quang Thứ → Kính Hoa Loạn | Phá khiên | — | [CHỜ CHATGPT] |
 | cb_an3_1 | Huyễn Ảnh Truy Quang | Chiết Quang | Mê Tung Đạo → Xuyên Quang Thứ → Kính Hoa Loạn | Ngắt và khóa 1 lượt | — | [CHỜ CHATGPT] |
 | cb_an3_2 | Kính Tượng Vô Tung | Chiết Quang | Huyễn Bộ → Mê Tung Đạo → Hồi Chiếu Thuẫn | Hồi 30% năng lượng | — | [CHỜ CHATGPT] |
-| cb_u66 | Dị Quân Tam Trảm | Cuồng Chiến | Liên Hoàn Trảm → Toái Giáp → Hoành Tảo | Kết liễu theo trạng thái hại | Dị Quân Trảm Ấn | [CHỜ CHATGPT] |
-| cb_u67 | Tam Tài Quy Nhất | Pháp Sư | Sương Nhận → Hỏa Trụ → Lôi Luân | Giảm kháng 3 lượt | Tam Tài Pháp Luân | [CHỜ CHATGPT] |
-| cb_u68 | Vạn Linh Triều Bái | Tử Linh Sư | Hắc Nha → Cốt Bích → Đoạt Phách Chú | Cấm hồi 4 lượt | Vong Linh Triệu Thiếp | [CHỜ CHATGPT] |
-| cb_u69 | Thánh Dụ Trấn Thế | Hiệp Sĩ Thánh | Hộ Mệnh Quang → Thánh Thuẫn → Thánh Lệnh | Hộ thân 2 lượt | Thánh Dụ Tàn Quyển | [CHỜ CHATGPT] |
-| cb_u70 | Truy Hồn Đoạt Phách | Xạ Thủ | Quang Tiễn → Phi Mâu → Tiễn Vũ | Ngắt và khóa 1 lượt | Truy Hồn Tiễn Phổ | [CHỜ CHATGPT] |
-| cb_u71 | Đoạn Mạch Tuyệt Khí | Đoạn Mạch | Phong Khiếu Chỉ → Khô Nguyên Ba | Cấm hồi 4 lượt | Đoạn Mạch Thủ Sáo | [CHỜ CHATGPT] |
-| cb_u72 | Huyết Giáp Bất Diệt | Huyết Giáp | Hiến Khu Giáp → Thị Huyết Kích → Xích Lãng Tảo | Hộ thân 2 lượt | Huyết Giáp Tâm Kính | [CHỜ CHATGPT] |
-| cb_u73 | Dẫn Linh Vạn Hồn | Dẫn Linh | Triệu Hồn Tín → U Minh Chú → Bạo Linh Khúc | Kết liễu theo trạng thái hại | Dẫn Linh Cốt Địch | [CHỜ CHATGPT] |
-| cb_u74 | Chiết Quang Thiên Ảnh | Chiết Quang | Mê Tung Đạo → Kính Hoa Loạn | Giảm kháng 3 lượt | Chiết Quang Lăng Kính | [CHỜ CHATGPT] |
+| cb_u66 | Dị Quân Tam Trảm | Cuồng Chiến | Liên Hoàn Trảm → Toái Giáp → Hoành Tảo | Kết liễu theo trạng thái hại | Ba Nhát Cẩm Lĩnh | [CHỜ CHATGPT] |
+| cb_u67 | Tam Tài Quy Nhất | Pháp Sư | Sương Nhận → Hỏa Trụ → Lôi Luân | Giảm kháng 3 lượt | Tam Lõi Thái Dương | [CHỜ CHATGPT] |
+| cb_u68 | Vạn Linh Triều Bái | Tử Linh Sư | Hắc Nha → Cốt Bích → Đoạt Phách Chú | Cấm hồi 4 lượt | Thẻ Tre Huyền Mặc | [CHỜ CHATGPT] |
+| cb_u69 | Thánh Dụ Trấn Thế | Hiệp Sĩ Thánh | Hộ Mệnh Quang → Thánh Thuẫn → Thánh Lệnh | Hộ thân 2 lượt | Sổ Giáp Giữ Bến | [CHỜ CHATGPT] |
+| cb_u70 | Truy Hồn Đoạt Phách | Xạ Thủ | Quang Tiễn → Phi Mâu → Tiễn Vũ | Ngắt và khóa 1 lượt | Phổ Tiễn Gác Đèo | [CHỜ CHATGPT] |
+| cb_u71 | Đoạn Mạch Tuyệt Khí | Đoạn Mạch | Phong Khiếu Chỉ → Khô Nguyên Ba | Cấm hồi 4 lượt | Vấu Cắt Mạch | [CHỜ CHATGPT] |
+| cb_u72 | Huyết Giáp Bất Diệt | Huyết Giáp | Hiến Khu Giáp → Thị Huyết Kích → Xích Lãng Tảo | Hộ thân 2 lượt | Gương Máu Trấn Đê | [CHỜ CHATGPT] |
+| cb_u73 | Dẫn Linh Vạn Hồn | Dẫn Linh | Triệu Hồn Tín → U Minh Chú → Bạo Linh Khúc | Kết liễu theo trạng thái hại | Sáo Xương Không Tiếng | [CHỜ CHATGPT] |
+| cb_u74 | Chiết Quang Thiên Ảnh | Chiết Quang | Mê Tung Đạo → Kính Hoa Loạn | Giảm kháng 3 lượt | Lăng Kính Bẻ Đòn | [CHỜ CHATGPT] |
 
 ## Tinh thể chế đồ (6)
 

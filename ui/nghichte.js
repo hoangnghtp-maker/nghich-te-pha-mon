@@ -23,7 +23,7 @@ function ntPanel(){
  html+=B(a.rest?'Đồng hành':'Một mình',()=>a.rest=!a.rest)
  if(atBell())html+=(a.wound?B('Bị thương • Hồi phục',treat):'')+(!a.rest?B('q50 • Điều đi • '+ntTasks[10].name,dispatch):'')
  html+=ntBranch(a.record,true)
- return html+H('Trang bị')+join(seq(8,i=>a.eq[i]),(x,i)=>x?B((i+1)+' • '+title(x),()=>swapAlly(-1,i)):line((i+1)+' • —'))+H('Túi')+join(p.bag,(x,i)=>isGear(x)&&x.known&&baseOf(x).slot<8&&baseOf(x).lv<=a.lv?B(title(x),()=>swapAlly(i)):'')
+ return html+H('Trang bị')+join(seq(8,i=>a.eq[i]),(x,i)=>x?B((i+1)+' • '+esc(title(x)),()=>swapAlly(-1,i),'','color:'+itemColor(x)):line((i+1)+' • —'))+H('Túi')+join(p.bag,(x,i)=>isGear(x)&&x.known&&baseOf(x).slot<8&&baseOf(x).lv<=a.lv?B(esc(title(x)),()=>swapAlly(i),'','color:'+itemColor(x)):'')
 }
 function ntJournal(){
  const r=p.nt.record

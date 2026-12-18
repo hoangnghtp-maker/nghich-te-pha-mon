@@ -23,8 +23,13 @@ function dimensions(b){
  }
  throw Error('Không đọc được định dạng')
 }
+// Ảnh hiệu ứng combat không nằm trong manifest (game tự rơi về ảnh dự phòng/khối màu khi thiếu):
+// assets/fx/<ID kỹ năng chủ động | an_he_0..3 | _lua,_bang,_set,_doc,_vatly,_hoi>.png và assets/status/<ID trạng thái>.png.
+// Tệp đúng ID thì hợp lệ (chỉ cần là PNG đọc được); sai ID vẫn tính là tệp thừa.
+const optional=new Set([...skills.filter(k=>!k.passive).map(k=>'fx/'+k.id),...[0,1,2,3].map(i=>'fx/an_he_'+i),
+ ...['lua','bang','set','doc','vatly','hoi'].map(n=>'fx/_'+n),...statuses.map(v=>'status/'+v.id)])
 function check(root='assets'){
- const errors={missing:[],invalid:[],wrongSize:[],extra:[],duplicates:[]}
+ const errors={missing:[],invalid:[],wrongSize:[],extra:[],duplicates:[],effects:[],effectsMissing:[]}
  const expected=new Map(rows.map(r=>[r.type+'/'+r.id,r])),found=new Map()
  function visit(dir){
   for(const f of fs.readdirSync(dir,{withFileTypes:true})){
@@ -33,6 +38,10 @@ function check(root='assets'){
    if(f.name==='.gitkeep')continue
    const rel=path.relative(root,file).split(path.sep).join('/'),ext=path.extname(rel)
    const key=rel.slice(0,rel.length-ext.length),r=expected.get(key)
+   if(!r&&optional.has(key)){
+    try{if(ext!=='.png'||dimensions(fs.readFileSync(file)).type!=='png')throw Error();errors.effects.push(key)}catch{errors.invalid.push(file)}
+    continue
+   }
    if(!r){errors.extra.push(file);continue}
    try{
     if(!formats.includes(ext.slice(1)))throw Error()
@@ -46,12 +55,15 @@ function check(root='assets'){
  }
  visit(root)
  for(const [key,r] of expected)if(!found.has(key))errors.missing.push(r.path)
+ for(const key of optional)if(!errors.effects.includes(key))errors.effectsMissing.push('assets/'+key+'.png')
  return errors
 }
 if(require.main===module){
  const result=check()
  const labels={missing:'Chưa có tệp hợp lệ',invalid:'Sai định dạng hoặc không đọc được',wrongSize:'Sai kích thước',extra:'Tệp thừa',duplicates:'Nhiều tệp cho cùng ID'}
- for(let k in result)console.log('\n'+labels[k]+' ('+result[k].length+')\n'+result[k].join('\n'))
- if(result.invalid.length||result.wrongSize.length||result.extra.length||result.duplicates.length)process.exitCode=1
+ for(let k in labels)console.log('\n'+labels[k]+' ('+result[k].length+')\n'+result[k].join('\n'))
+ console.log('\nẢnh hiệu ứng/trạng thái (ngoài manifest, có dự phòng): '+result.effects.length+'/'+optional.size+' • chưa có ('+result.effectsMissing.length+')\n'+result.effectsMissing.join('\n'))
+ console.log('\nẢnh còn thiếu: '+(result.missing.length+result.effectsMissing.length))
+ if(result.missing.length||result.effectsMissing.length||result.invalid.length||result.wrongSize.length||result.extra.length||result.duplicates.length)process.exitCode=1
 }
 module.exports={check,dimensions}

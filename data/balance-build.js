@@ -240,6 +240,8 @@ for(const g of [0,1,2])for(let t=0;t<17;t++)for(const v of [0,1]){
  bases.push({...old,id:'i'+bases.length,name:['Phàm','Tinh','Thượng'][g]+' '+baseWords[group]+' '+gearNames[t],t,tier,grade:g,lv:1+tier*5,req:7+tier*3,
   build:group,imp:baseLines[group].map(([stat,a,b])=>[stat,a+b*g])})
 }
+// Tên đã duyệt (data/text-items.js). Giữ tên cũ để đổi tên đồ trong save cũ.
+for(const b of bases)if(itemText.names[b.id]){b.oldName=b.name;b.name=itemText.names[b.id]}
 const basesByTier=seq(12,t=>bases.filter(b=>b.tier===t&&b.imp))
 // --- Điểm trừ cho 66 độc bản cũ: mỗi món trừ một nhóm khác với phần thưởng của nó ---
 const taxStats=[34,35,12,41,32,42]
@@ -287,10 +289,32 @@ for(const [n,[name,base,plus,minus,hook]] of relicData.entries()){
  u.rule=text(plus)+' • '+text(minus)+(u.open?' • Mở combo '+combos.find(c=>c.id===u.open).name:'')+(u.alter?' • '+combos.find(c=>c.id===u.alter[0]).name+' → '+comboEffects[u.alter[1]]:'')
  uniques.push(u)
 }
+// Tên và câu flavor đã duyệt. ID giữ nguyên; tên cũ giữ ở oldName.
+for(const u of uniques){if(itemText.names[u.id]){u.oldName=u.name;u.name=itemText.names[u.id]}u.flavor=itemText.flavor[u.id]??pendingText}
 const comboById=Object.fromEntries(combos.map(c=>[c.id,c]))
 // --- Bộ đồ: 8 bộ cũ thêm mốc 3 món; 8 bộ mới 3–5 món, thưởng 2/3/đủ ---
 // Thưởng: [chỉ số, giá trị]…; power cộng công và máu như bản cũ.
-for(const [i,s] of sets.entries())s.bonus={2:{power:8},3:{mods:[[taxStats[i%6],10]]},4:{power:27}}
+// 8 bộ cũ: mỗi bộ một bảng thưởng riêng, viết theo câu "lối build" và lai lịch đã duyệt của chính bộ đó.
+// Mốc 3 món giữ nguyên giá trị bản trước (câu lối build được viết dựa trên nó); mốc 2 và mốc đủ bộ thay cho "cường hoá" dùng chung.
+const oldSetBonus=[
+ // s0 Triều Dực – đồ thanh đồng của đội tuần sông, cho người mới: Thể trước, rồi máu, đủ bộ thì nâng đều ba chỉ số còn lại.
+ {2:[[2,6]],3:[[34,10]],4:[[0,6],[1,6],[3,6]]},
+ // s1 Hồng Thủy Chi Tử – đồ thợ săn Lô Hoa Lâm, dùng kỹ năng sớm: lấy lại lực từ con mồi, bể năng lượng, đủ bộ +1 cấp kỹ năng.
+ {2:[[5,2]],3:[[35,10]],4:[[16,1]]},
+ // s2 Sa Vương – san hô cứng chịu gió nóng và độc đầm: kháng lửa + độc trước, rồi tứ hệ, đủ bộ thêm lớp vỏ cứng.
+ {2:[[8,15],[11,15]],3:[[12,10]],4:[[42,15],[12,8]]},
+ // s3 Xích Dạ – trinh sát phục kích, hạ nhanh từng mục tiêu: công vật lý, sát thương, đủ bộ xuyên kháng.
+ {2:[[31,10]],3:[[41,10]],4:[[14,10],[41,12]]},
+ // s4 Đồng Thiên – dồn ngoại lực vào một đòn kết liễu: xuyên kháng, chí mạng, đủ bộ tăng đòn kết combo.
+ {2:[[14,8]],3:[[32,10]],4:[[38,20],[32,4]]},
+ // s5 Kình Ca – đội hộ tống xe thuốc đứng tuyến đầu: giáp phẳng, giáp %, đủ bộ chặn đòn và tự hồi.
+ {2:[[7,10]],3:[[42,10]],4:[[23,8],[33,8]]},
+ // s6 Tàn Âm – xạ thủ giữ đê vỡ, vừa bắn vừa trụ: nhanh nhẹn, máu, đủ bộ sát thương kèm thêm máu.
+ {2:[[1,8]],3:[[34,10]],4:[[41,14],[34,6]]},
+ // s7 Lạc Tinh – thưởng Tháp thử luyện, xoay vòng kỹ năng: giảm tiêu hao, bể năng lượng, đủ bộ rút hồi chiêu và hồi lực.
+ {2:[[37,8]],3:[[35,10]],4:[[13,1],[36,2]]}
+]
+for(const [i,s] of sets.entries()){s.bonus={};for(const [k,mods] of Object.entries(oldSetBonus[i]))s.bonus[k]={mods}}
 const setData=[
  ['Phá Môn Sát Trận',[0,12,9,16],0,{2:[[41,12]],3:[[31,15],[27,15]],4:[[41,25],[38,25]]}],
  ['Linh Hải Triều Sinh',[4,14,13],1,{2:[[35,25]],3:[[36,3],[37,15]]}],
@@ -309,16 +333,36 @@ for(const [n,[name,ts,g,bonus]] of setData.entries()){
  shelves[1][1].push(...s.parts.map(id=>({id:s.id+'_'+id,name:s.name+' • '+bases[+id.slice(1)].name})))
 }
 const setById=Object.fromEntries(sets.map(s=>[s.id,s]))
-// --- Kết ngữ: 14 cũ giữ kháng tứ hệ; 18 mới có dòng riêng ---
-for(const w of words)w.mods=[[12,BT.wordRes]]
+// --- Kết ngữ: 14 cũ và 18 mới đều có dòng riêng ---
+// 14 kết ngữ cũ trước đây cùng một dòng "Kháng tứ hệ +18" (BT.wordRes, nay không dùng). Mỗi cái nay có hai dòng viết theo
+// loại đồ và câu lai lịch đã duyệt của nó. Điểm cường hoá (w.power) giữ nguyên vì đã lưu trên từng món trong save.
+const oldWordMods=[
+ [[9,20],[31,8]],   // w0 Thần Sương (kiếm) – giữ tay vững trong sương lạnh: kháng băng, nhát chém đều tay.
+ [[15,12],[22,8]],  // w1 Tân Nguyệt (rìu) – mở đường qua bãi lau: phá thế, vung nhanh.
+ [[26,8],[34,8]],   // w2 Phong Ba (chùy) – chịu va đập giữa nước xiết: cú va làm choáng, thân bền.
+ [[32,6],[25,15]],  // w3 Xích Triều (đoản đao) – trinh sát bám đuôi: đâm hiểm, vết đâm khó lành.
+ [[11,25],[37,8]],  // w4 Thạch Tâm (trượng) – giữ luồng lực ổn định giữa đất nhiễm độc: kháng độc, đỡ hao lực.
+ [[19,1],[5,2]],    // w5 Ám Lưu (đũa) – Tử Linh Sư Tang Trạch dẫn lực êm: +1 cấp Tử Linh Sư, hút năng lượng.
+ [[22,10],[1,6]],   // w6 Dạ Liệp (cung) – gọn, không vướng dây: tốc đánh, nhanh nhẹn.
+ [[24,10],[38,12]], // w7 Vũ Điệu (giáo) – giữ đà khi xoay giữa vòng vây: phản đòn, sát thương combo.
+ [[42,18],[8,15]],  // w8 Thành Trì (giáp) – đứng vững trước gió cát nóng: giáp %, kháng lửa.
+ [[3,8],[35,12]],   // w9 Minh Triết (mũ) – giữ đầu tỉnh táo khi ngoại lực dâng: Năng, bể năng lượng.
+ [[23,8],[33,8]],   // w10 Thiên Thuẫn (khiên) – theo Thanh Liên hộ tống xe thuốc: chặn đòn, hồi máu.
+ [[2,8],[6,4]],     // w11 Vạn Lý (giày) – đội đưa tin chạy ba miền: dai sức, đi nhiều nhặt được nhiều.
+ [[0,8],[32,5]],    // w12 Thần Thủ (găng) – giữ chặt cán vũ khí: Sức, đánh trúng chỗ hiểm.
+ [[41,18],[42,-12]] // w13 Mạt Thế (kiếm) – khắc vội trong đêm nước tràn: đánh rất mạnh, không kịp khắc phần hộ thân.
+]
+for(const [i,w] of words.entries())w.mods=oldWordMods[i]
 const wordData=[['Phá Môn',[[41,18],[14,10]]],['Nghịch Tế',[[38,25],[39,15]]],['Thức Tỉnh',[[35,30],[36,2]]],['Dị Quân',[[34,18],[42,20]]],['Ngoại Lực',[[31,20],[32,6]]],
  ['Linh Triều',[[37,18],[5,3]]],['Huyết Thệ',[[4,4],[33,12]]],['Trấn Giới',[[12,15],[34,8]]],['Tật Ảnh',[[22,12],[32,8]]],['Liên Hoàn',[[38,20],[40,1]]],
- ['Tứ Tượng',[[8,25],[10,25]]],['Bất Diệt',[[34,22],[33,10]]],['Vô Tận',[[36,3],[35,15]]],['Thiên Khải',[[41,12],[35,15]]],['U Tịch',[[9,25],[11,25]]],
+ ['Tứ Tượng',[[8,25],[10,25]]],['Bất Diệt',[[34,22],[33,10]]],['Vô Tận',[[36,3],[5,2]]]/* trước là hồi + bể năng lượng, trùng cặp chỉ số với Thức Tỉnh; đổi bể thành hút năng lượng cho trận kéo dài */,['Thiên Khải',[[41,12],[35,15]]],['U Tịch',[[9,25],[11,25]]],
  ['Hồng Hoang',[[27,20],[29,20]]],['Quy Nguyên',[[43,4],[37,10]]],['Tịch Diệt',[[28,20],[30,20]]]]
 for(const [n,[name,mods]] of wordData.entries()){
  const rs=[19-n,(n*7+3)%20];if(n%2)rs.push((n*5+1)%20)
  words.push({id:'w'+words.length,name,t:n%13,runes:rs.map(r=>'r'+r),power:10+n%6,mods})
 }
+for(const x of [...sets,...words])x.flavor=itemText.flavor[x.id]??pendingText
+for(const x of sets)x.build=itemText.build[x.id]??pendingText
 // --- Tinh hồn: nguyên liệu của trùm tự do, dùng để chế đồ theo hướng build ---
 const essences=buildNames.map((name,i)=>({id:'tinh_'+i,name:baseWords[i]+' Hồn Tinh',build:i,cost:400,use:'Ghép với một trang bị Ma thuật/Hiếm: đổi một dòng thành dòng nhóm '+name,motif:'Tinh thể Dị Quân • '+name}))
 for(const x of essences){materials[x.id]=x;specialItems.push(x)}

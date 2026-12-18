@@ -1,10 +1,46 @@
 let p,stash=[]
-const baseOf=x=>bases[+x.id.slice(1)],isGear=x=>x&&x.id[0]==='i',title=x=>x.name||materials[x.id].name
+const baseOf=x=>bases[+x.id.slice(1)],isGear=x=>x&&x.id[0]==='i'
+// Mục đặc biệt gắn với món đồ: độc bản, kết ngữ hoặc bộ. Tên luôn lấy từ dữ liệu hiện tại, không lấy tên lưu trong save.
+const specialOf=x=>x.unique?uniques[+x.unique.slice(1)]:x.word?words[+x.word.slice(1)]:x.set?setById[x.set]:null
+const itemName=x=>!isGear(x)?materials[x.id].name:specialOf(x)?.name??(x.r?x.name:baseOf(x).name)
+const title=x=>isGear(x)&&specialOf(x)?specialOf(x).name+' • '+baseOf(x).name:itemName(x)
+// Phẩm hiển thị: white, grey (thường có lỗ), magic, rare, set, unique, craft, word.
+const toneOf=x=>!isGear(x)?'white':x.word?'word':x.r?['','magic','rare','set','unique','craft'][x.r]:x.sockets?.length?'grey':'white'
+const itemColor=x=>itemTones[toneOf(x)]
+// Giá trị hiển thị của một dòng: Tìm đồ nhân 5, Giáp nhân 2 đúng như calc() dùng.
+const modText=(stat,v)=>{const n=v*(stat===6?5:stat===7?2:1);return modNames[stat]+' '+(n<0?'−':'+')+Math.abs(n)}
+// Tổng mọi dòng của riêng một món, gộp theo chỉ số, đúng bằng phần calc() cộng cho món đó:
+// dòng sẵn của đồ nền + dòng thuộc tính (dòng hút đã chặn trần BB.leechItem) + dòng cộng/trừ của độc bản + dòng kết ngữ + ngọc và ấn đã khảm.
+// Ngọc hệ trên vũ khí = Sát thương hệ %, trên giáp = Kháng hệ; ngọc giáp = Giáp. Không gồm thưởng bộ (tuỳ số món đang mặc) và điểm cường hoá.
+function itemMods(x){
+ const b=baseOf(x),total=new Map,add=(stat,v)=>{if(v)total.set(stat,(total.get(stat)||0)+v)}
+ for(const [stat,v] of b.imp||[])add(stat,v)
+ x.mods.forEach((v,i)=>{if(v)add(affixes[i].stat,affixes[i].flat?Math.min(v,BB.leechItem):v)})
+ if(x.unique){const u=uniques[+x.unique.slice(1)];for(const [stat,v] of [...u.plus||[],...u.minus||[]])add(stat,v)}
+ if(x.word)for(const [stat,v] of words[+x.word.slice(1)].mods)add(stat,v)
+ for(const id of x.sockets||[])if(id){
+  const n=+id.slice(1),k=1+n%5,j=Math.floor(n/5)
+  if(id[0]==='g')j<4?b.slot===0?add(27+j,BB.gemDamage*k):add(8+j,5*k):add(7,2*k)
+  else add(n%8,2+Math.floor(n/4))
+ }
+ return [...total].filter(([,v])=>v)
+}
+// Các dòng luật của độc bản không phải dòng chỉ số (điều kiện → kết quả, chuyển hệ, mở/đổi combo).
+const modLineRe=/^(.+) ([+−])(\d+)$/
+function uniqueSpecial(u){return u.rule.split(' • ').filter(t=>{const m=modLineRe.exec(t);return !(m&&modNames.includes(m[1]))})}
+// Save cũ: tên lưu trên món đồ đổi theo tên mới (độc bản, bộ, kết ngữ, đồ nền đổi tên).
+function renameItem(x){
+ if(!isGear(x))return
+ const b=baseOf(x)
+ if(specialOf(x))x.name=title(x)
+ else if(!x.r)x.name=b.name
+ else if(b.oldName&&x.name.includes(b.oldName))x.name=x.name.replace(b.oldName,b.name)
+}
 function make(b,r=0,special=null){
 let [a,z]=modPools[b.grade].map(pool=>pick(pool)),mods=seq(affixes.length,()=>0)
 if(r)for(let q of [a,z])mods[q.i]=modMin(q,b,r)+roll(q.max-q.min+1)
 let name=special?special.name+' • '+b.name:r?a.name+' '+b.name+' '+z.name:b.name
-if(name.length>30)name=special?special.name:b.name
+if(name.length>30&&!special)name=b.name
 return {id:b.id,r,name,mods,dur:40,sockets:[],known:r===0||r===5,set:r===3?special.id:null,unique:r===4?special.id:null,power:r===4?special.bonus||0:0}
 }
 function unique(u){return make(bases[+u.base.slice(1)],4,u)}
@@ -25,7 +61,7 @@ if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots.push({k,w,h}
 return spots
 }
 function give(x){catalogItem(x);if(layout([...p.bag,x]).some(s=>Math.floor(s.k/10)+s.h>6)){p.box.push(x);log('Túi đầy, gửi về rương riêng.')}else p.bag.push(x)
-log('Nhận '+title(x),colors[x.r||0])}
+log('Nhận '+title(x),itemColor(x))}
 function setBonus(s,n){
  const out=[]
  for(const [k,v] of Object.entries(s.bonus))if(n>=+k)out.push(v)

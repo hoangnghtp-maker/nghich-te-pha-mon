@@ -1,0 +1,271 @@
+KẾT QUẢ TEST Ban-Choi-v3 • sha:'7061d0f' • Node 22.24.0 và 24.22.3
+
+v22.24.0 tests/assets.js exit 0
+v22.24.0 tests/balance-nt.js exit 0
+v22.24.0 tests/dialogue.js exit 0
+v22.24.0 tests/difficulty.js exit 0
+v22.24.0 tests/fx.js exit 0
+v22.24.0 tests/items.js exit 0
+v22.24.0 tests/layout.js exit 0
+v22.24.0 tests/nghichte.js exit 0
+v22.24.0 tests/old-save.js exit 0
+v22.24.0 tests/pending.js exit 0
+v22.24.0 tests/playcheck.js exit 0
+v22.24.0 tests/respond.js exit 0
+v22.24.0 tests/season.js exit 0
+v22.24.0 tests/simulate.js exit 0
+v22.24.0 tests/story-flow.js exit 0
+v22.24.0 tests/strategy.js exit 0
+v22.24.0 tests/tactics.js exit 0
+v22.24.0 tests/text-source.js exit 0
+v22.24.0 tests/validate.js exit 0
+v22.24.0 tests/voice-lint.js exit 0
+v22.24.0 voice-lint --release exit 0
+v22.24.0 dialogue --release exit 0
+v22.24.0 check-assets exit 0
+Khớp • SHA file chạy game 7061d0f
+v22.24.0 version exit 0
+v24.22.3 tests/assets.js exit 0
+v24.22.3 tests/balance-nt.js exit 0
+v24.22.3 tests/dialogue.js exit 0
+v24.22.3 tests/difficulty.js exit 0
+v24.22.3 tests/fx.js exit 0
+v24.22.3 tests/items.js exit 0
+v24.22.3 tests/layout.js exit 0
+v24.22.3 tests/nghichte.js exit 0
+v24.22.3 tests/old-save.js exit 0
+v24.22.3 tests/pending.js exit 0
+v24.22.3 tests/playcheck.js exit 0
+v24.22.3 tests/respond.js exit 0
+v24.22.3 tests/season.js exit 0
+v24.22.3 tests/simulate.js exit 0
+v24.22.3 tests/story-flow.js exit 0
+v24.22.3 tests/strategy.js exit 0
+v24.22.3 tests/tactics.js exit 0
+v24.22.3 tests/text-source.js exit 0
+v24.22.3 tests/validate.js exit 0
+v24.22.3 tests/voice-lint.js exit 0
+v24.22.3 voice-lint --release exit 0
+v24.22.3 dialogue --release exit 0
+v24.22.3 check-assets exit 0
+Khớp • SHA file chạy game 7061d0f
+v24.22.3 version exit 0
+ALLDONE
+
+=== KIỂM LINK CÔNG KHAI (tools/check-web.js) ===
+Địa chỉ: https://hoangnghtp-maker.github.io/nghich-te-pha-mon/
+Ảnh chụp: /tmp/v3pub
+390px • màn hình chính hiện số bản + SHA                         | ĐẠT • Bản Chơi v3 • 7061d0f
+390px • tạo nhân vật                                             | ĐẠT • Pháp Sư • ô 1
+390px • mở đầu: đang đọc truyện, ảnh hiện                        | ĐẠT • 4 trang chờ • 1/1 ảnh
+390px • đọc hết mở đầu, về trấn                                  | ĐẠT
+390px • trận: thấy ảnh hiệu ứng kỹ năng + biểu tượng trạng thái  | ĐẠT • Ấn Lửa lượt 1 • assets/fx/an_he_0.png • 2 biểu tượng (vet_thuong)
+390px • chạm biểu tượng hiện tên trạng thái                      | ĐẠT • Vết thươngKhông hồi máu được.
+390px • túi đồ: ô nào cũng có ảnh đồ                             | ĐẠT • 9/9 ô có ảnh
+390px • bấm Điểm lưu                                             | ĐẠT • Đã lưu vào ô 1
+390px • tải lại trang: khoá vongtrieu.1.chuong còn               | ĐẠT • 7371 ký tự
+390px • Tiếp Tục: nhân vật và túi đồ còn nguyên                  | ĐẠT • {"ten":"Lữ khách","lv":1,"tui":9,"vang":180}
+390px • sau tải lại: ảnh hiện, không ảnh hỏng                    | ĐẠT • 10/10 ảnh
+390px • không tràn ngang                                         | ĐẠT
+390px • không file nào tải lỗi (HTTP ≥ 400)                      | ĐẠT
+390px • console không lỗi                                        | ĐẠT
+1366px • màn hình chính hiện số bản + SHA                        | ĐẠT • Bản Chơi v3 • 7061d0f
+1366px • tạo nhân vật                                            | ĐẠT • Pháp Sư • ô 1
+1366px • mở đầu: đang đọc truyện, ảnh hiện                       | ĐẠT • 4 trang chờ • 1/1 ảnh
+1366px • đọc hết mở đầu, về trấn                                 | ĐẠT
+1366px • trận: thấy ảnh hiệu ứng kỹ năng + biểu tượng trạng thái | ĐẠT • Ấn Lửa lượt 1 • assets/fx/an_he_0.png • 3 biểu tượng (vet_thuong)
+1366px • chạm biểu tượng hiện tên trạng thái                     | ĐẠT • Vết thươngKhông hồi máu được.
+1366px • túi đồ: ô nào cũng có ảnh đồ                            | ĐẠT • 9/9 ô có ảnh
+1366px • bấm Điểm lưu                                            | ĐẠT • Đã lưu vào ô 1
+1366px • tải lại trang: khoá vongtrieu.1.chuong còn              | ĐẠT • 7388 ký tự
+1366px • Tiếp Tục: nhân vật và túi đồ còn nguyên                 | ĐẠT • {"ten":"Lữ khách","lv":1,"tui":9,"vang":180}
+1366px • sau tải lại: ảnh hiện, không ảnh hỏng                   | ĐẠT • 10/10 ảnh
+1366px • không tràn ngang                                        | ĐẠT
+1366px • không file nào tải lỗi (HTTP ≥ 400)                     | ĐẠT
+1366px • console không lỗi                                       | ĐẠT
+
+ĐẠT: 28 mục.
+
+=== tools/check-assets.js — phần cuối ===
+Ảnh hiệu ứng/trạng thái (ngoài manifest, có dự phòng): 199/199 • chưa có (0)
+
+
+Ảnh còn thiếu: 0
+
+=== tests/layout.js (Node 22) — phần cuối ===
+390px • kho đồ (nút Lấy): 3 nút nhìn thấy, không bị che                   | ĐẠT
+390px • kho đồ (nút Lấy): không tràn ngang                                | ĐẠT • trang 0 • bảng 0
+390px • tiệm buôn (nút Mua): 27 nút nhìn thấy, không bị che               | ĐẠT
+390px • tiệm buôn (nút Mua): không tràn ngang                             | ĐẠT • trang 0 • bảng 0
+390px • thợ rèn (nút Rèn): 7 nút nhìn thấy, không bị che                  | ĐẠT
+390px • thợ rèn (nút Rèn): không tràn ngang                               | ĐẠT • trang 0 • bảng 0
+390px • lò chế tác: 8 nút nhìn thấy, không bị che                         | ĐẠT
+390px • lò chế tác: không tràn ngang                                      | ĐẠT • trang 0 • bảng 0
+390px • thanh dưới: 10 nút không bị khung cắt ngang                       | ĐẠT
+390px • bấm thật "Trang bị" có tác dụng                                   | ĐẠT • true
+390px • bấm thật "Gửi kho chung" có tác dụng                              | ĐẠT • true
+390px • bấm thật "Bán" có tác dụng                                        | ĐẠT • true
+390px • bấm thật "Cất rương riêng" có tác dụng                            | ĐẠT • true
+390px • bấm thật "Nhận diện" có tác dụng                                  | ĐẠT • true
+390px • console không lỗi                                                 | ĐẠT
+1366px • nhân vật đứng trong trấn                                         | ĐẠT
+1366px • túi • độc bản: 8 nút nhìn thấy, không bị che                     | ĐẠT
+1366px • túi • độc bản: không tràn ngang                                  | ĐẠT • trang 0 • bảng 0
+1366px • túi • món của bộ: 8 nút nhìn thấy, không bị che                  | ĐẠT
+1366px • túi • món của bộ: không tràn ngang                               | ĐẠT • trang 0 • bảng 0
+1366px • túi • kết ngữ: 8 nút nhìn thấy, không bị che                     | ĐẠT
+1366px • túi • kết ngữ: không tràn ngang                                  | ĐẠT • trang 0 • bảng 0
+1366px • túi • hiếm có lỗ (thêm nút khảm): 10 nút nhìn thấy, không bị che | ĐẠT
+1366px • túi • hiếm có lỗ (thêm nút khảm): không tràn ngang               | ĐẠT • trang 0 • bảng 0
+1366px • túi • chưa nhận diện: 8 nút nhìn thấy, không bị che              | ĐẠT
+1366px • túi • chưa nhận diện: không tràn ngang                           | ĐẠT • trang 0 • bảng 0
+1366px • túi • đang mặc (nút Tháo): 4 nút nhìn thấy, không bị che         | ĐẠT
+1366px • túi • đang mặc (nút Tháo): không tràn ngang                      | ĐẠT • trang 0 • bảng 0
+1366px • kho đồ (nút Lấy): 3 nút nhìn thấy, không bị che                  | ĐẠT
+1366px • kho đồ (nút Lấy): không tràn ngang                               | ĐẠT • trang 0 • bảng 0
+1366px • tiệm buôn (nút Mua): 27 nút nhìn thấy, không bị che              | ĐẠT
+1366px • tiệm buôn (nút Mua): không tràn ngang                            | ĐẠT • trang 0 • bảng 0
+1366px • thợ rèn (nút Rèn): 7 nút nhìn thấy, không bị che                 | ĐẠT
+1366px • thợ rèn (nút Rèn): không tràn ngang                              | ĐẠT • trang 0 • bảng 0
+1366px • lò chế tác: 8 nút nhìn thấy, không bị che                        | ĐẠT
+1366px • lò chế tác: không tràn ngang                                     | ĐẠT • trang 0 • bảng 0
+1366px • thanh dưới: 10 nút không bị khung cắt ngang                      | ĐẠT
+1366px • bấm thật "Trang bị" có tác dụng                                  | ĐẠT • true
+1366px • bấm thật "Gửi kho chung" có tác dụng                             | ĐẠT • true
+1366px • bấm thật "Bán" có tác dụng                                       | ĐẠT • true
+1366px • bấm thật "Cất rương riêng" có tác dụng                           | ĐẠT • true
+1366px • bấm thật "Nhận diện" có tác dụng                                 | ĐẠT • true
+1366px • console không lỗi                                                | ĐẠT
+
+ĐẠT: 56 mục • nút hành động của mọi màn có bảng chi tiết đồ đều thấy và bấm được ở 390px và 1366px.
+
+=== tests/items.js (Node 22) — phần cuối ===
+Ngọc khảm hệ Độc                             | ≥1       |       5 | ĐẠT
+Công thức chế theo hướng (hồn tinh)          | ≥6       |       6 | ĐẠT
+  hồn tinh chỉ rơi từ trùm tự do             | có       |      có | ĐẠT
+Trùm có bảng rơi riêng                       | ≥28      |      28 | ĐẠT
+Combo gốc • Cuồng Chiến                      | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Pháp Sư                          | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Tử Linh Sư                       | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Hiệp Sĩ Thánh                    | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Xạ Thủ                           | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Đoạn Mạch                        | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Huyết Giáp                       | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Dẫn Linh                         | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Chiết Quang                      | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo dài 2–4 bước                           | có       |      có | ĐẠT
+Bước sau tốn thêm 40–80% năng lượng          | có       |      có | ĐẠT
+Tên ≤30 ký tự                                | có       |      có | ĐẠT
+ID không trùng                               | có       |      có | ĐẠT
+16 bộ: bảng thưởng khác nhau từng đôi        | có       |      có | ĐẠT
+  16 bộ: tổ hợp chỉ số được thưởng khác nhau từng đôi | có       |      có | ĐẠT
+  16 bộ: thưởng đủ bộ khác nhau từng đôi     | có       |      có | ĐẠT
+  thưởng bộ chỉ gồm dòng thật (không còn cường hoá dùng chung) | có       |      có | ĐẠT
+32 kết ngữ: hiệu ứng khác nhau từng đôi      | có       |      có | ĐẠT
+  32 kết ngữ: cặp chỉ số khác nhau từng đôi  | có       |      có | ĐẠT
+  kết ngữ nào cũng có dòng thật              | có       |      có | ĐẠT
+  bộ và kết ngữ đổi chỉ số thật trong calc() | có       |      có | ĐẠT • 0 kết ngữ không đổi
+90 độc bản mang đúng tên bản v2              | có       |      có | ĐẠT
+  i229/i263/i297 mang đúng tên bản v2        | có       |      có | ĐẠT
+  không còn tên cũ nào                       | có       |      có | ĐẠT
+90 độc bản có flavor đúng nguyên văn đã duyệt | có       |      có | ĐẠT
+16 bộ có flavor đúng nguyên văn đã duyệt     | có       |      có | ĐẠT
+32 kết ngữ có flavor đúng nguyên văn đã duyệt | có       |      có | ĐẠT
+Màu 7 phẩm đúng bảng (độc bản #c7b377, thủ công cam) | có       |      có | ĐẠT
+  mỗi món nhận đúng phẩm hiển thị            | có       |      có | ĐẠT • white,grey,magic,rare,set,unique,craft,word
+  kết ngữ: tên vàng đồng, đồ nền xám         | có       |      có | ĐẠT
+  tương phản màu chữ trên nền tối ≥4,5       | có       |      có | ĐẠT • thấp nhất 4.7
+  giao diện không còn dòng chung của bộ/kết ngữ | có       |      có | ĐẠT
+  không còn màu phẩm cũ trong mã             | có       |      có | ĐẠT
+Không món nào có 2 dòng cùng chỉ số (dữ liệu gộp) | có       |      có | ĐẠT • 963 món
+  bảng chi tiết: không 2 dòng cùng chỉ số    | có       |      có | ĐẠT • 963 món
+  tổng hiển thị = tổng calc() cộng           | có       |      có | ĐẠT • 963 món
+  độc bản: dòng chỉ số trong luật khớp plus/minus | có       |      có | ĐẠT
+  thưởng bộ: mỗi mốc không lặp chỉ số        | có       |      có | ĐẠT
+  Bách Khoa: độc bản/kết ngữ không 2 dòng cùng chỉ số | có       |      có | ĐẠT
+
+ĐẠT: đồ nền 306, dòng 116, độc bản 90, bộ 16, kết ngữ 32, combo 36.
+
+=== tests/fx.js (Node 22) — phần cuối ===
+KIỂM TRA                                                       | KẾT QUẢ
+Có hàm fxFlash                                                 | ĐẠT
+Có hàm fxKnock                                                 | ĐẠT
+Có hàm fxNumber                                                | ĐẠT
+Có hàm fxShake                                                 | ĐẠT
+Có hàm fxText                                                  | ĐẠT
+Có hàm fxSkill                                                 | ĐẠT
+Có hàm fxSources                                               | ĐẠT
+Có hàm fxFlush                                                 | ĐẠT
+Có hàm statusRow                                               | ĐẠT
+Có hàm statusIcon                                              | ĐẠT
+Có hàm statusTip                                               | ĐẠT
+Có CSS .fxNum                                                  | ĐẠT
+Có CSS .fxNum.crit                                             | ĐẠT
+Có CSS .fxSkill                                                | ĐẠT
+Có CSS .st                                                     | ĐẠT
+Có CSS #fxLayer                                                | ĐẠT
+Có CSS .sts                                                    | ĐẠT
+Chớp ~120ms, đẩy lùi 6–10px, về chỗ ~200ms, ảnh kỹ năng ~500ms | ĐẠT
+Cài đặt có tắt rung màn và giảm chớp                           | ĐẠT
+Mọi kỹ năng có ảnh hoặc rơi về dự phòng (163 ID)               | ĐẠT • ảnh riêng 159 • ảnh hệ 4 • khối màu 0
+Hệ dự phòng: _lua _bang _set _doc _vatly _hoi                  | ĐẠT
+Mọi trạng thái có biểu tượng + chữ tắt + mô tả (34)            | ĐẠT
+Trạng thái engine sinh ra đều có biểu tượng                    | ĐẠT • gặp 12 khóa hiệu ứng • vẽ 20 loại biểu tượng
+Trúng đòn có chớp                                              | ĐẠT • 430 lần
+Trúng đòn có đẩy lùi rồi về chỗ                                | ĐẠT • 430 lần
+Số sát thương bật lên, chí mạng to hơn                         | ĐẠT • 738 số • 120 chí mạng
+Chí mạng rung màn; tắt được                                    | ĐẠT • 120 lần
+Giảm chớp: không đổi độ sáng                                   | ĐẠT
+Số theo màu hệ                                                 | ĐẠT • #e9e2ff #8dffb0 #6fdc4a #ffffff #ffe14a #ff7a3a #7fd4ff
+Có "Né" / "Chặn"                                               | ĐẠT
+Ảnh kỹ năng đè lên mục tiêu khi tung chiêu                     | ĐẠT • 115 lần tung chiêu
+Mở 27 trận, console không lỗi                                  | ĐẠT
+
+ĐẠT: 32 mục • 430 đòn trúng (120 chí mạng) • 115 chiêu • 34 trạng thái • 163 ID hiệu ứng.
+
+=== tests/difficulty.js (Node 22) — phần cuối ===
+Trùm chiến dịch & hầm • KHÔN                 | 75–90%    |  87.4% | ĐẠT
+Trùm mạnh • NGU                              | ≤1%       |   0.3% | ĐẠT
+Trùm mạnh • NGU +10                          | ≤5%       |   0.5% | ĐẠT
+Trùm mạnh • KHÔN                             | 60–80%    |  77.6% | ĐẠT
+
+Theo độ khó (thông tin thêm, cùng ngưỡng):
+  Thường   Quái thường             NGU  40.4%  NGU +10  43.2%  KHÔN  97.2%
+  Thường   Tinh anh                NGU  20.2%  NGU +10  13.6%  KHÔN  94.4%
+  Thường   Trùm chiến dịch & hầm   NGU   0.0%  NGU +10   0.1%  KHÔN  86.8%
+  Thường   Trùm mạnh               NGU   0.1%  NGU +10   0.0%  KHÔN  73.5%
+  Ác Mộng  Quái thường             NGU  56.1%  NGU +10  55.1%  KHÔN  97.6%
+  Ác Mộng  Tinh anh                NGU  23.6%  NGU +10  24.2%  KHÔN  94.7%
+  Ác Mộng  Trùm chiến dịch & hầm   NGU   0.3%  NGU +10   0.4%  KHÔN  88.1%
+  Ác Mộng  Trùm mạnh               NGU   0.1%  NGU +10   0.7%  KHÔN  78.1%
+  Địa Ngục Quái thường             NGU  56.9%  NGU +10  60.1%  KHÔN  98.4%
+  Địa Ngục Tinh anh                NGU  28.6%  NGU +10  27.5%  KHÔN  89.7%
+  Địa Ngục Trùm chiến dịch & hầm   NGU   0.2%  NGU +10   0.3%  KHÔN  87.5%
+  Địa Ngục Trùm mạnh               NGU   0.6%  NGU +10   0.6%  KHÔN  81.1%
+
+KHÔN mặc SAI build • Trùm mạnh               | ≤30%      |  18.2% | ĐẠT
+
+KHÔN theo lớp (trung bình mọi nội dung  84.9%):
+  Cuồng Chiến lệch trung bình                | ≤10 điểm  |  87.5% (+2.6) | ĐẠT
+  Pháp Sư lệch trung bình                    | ≤10 điểm  |  79.9% (-5.0) | ĐẠT
+  Tử Linh Sư lệch trung bình                 | ≤10 điểm  |  78.6% (-6.3) | ĐẠT
+  Hiệp Sĩ Thánh lệch trung bình              | ≤10 điểm  |  88.6% (+3.8) | ĐẠT
+  Xạ Thủ lệch trung bình                     | ≤10 điểm  |  83.5% (-1.3) | ĐẠT
+  Đoạn Mạch lệch trung bình                  | ≤10 điểm  |  86.5% (+1.6) | ĐẠT
+  Huyết Giáp lệch trung bình                 | ≤10 điểm  |  88.7% (+3.9) | ĐẠT
+  Dẫn Linh lệch trung bình                   | ≤10 điểm  |  83.9% (-0.9) | ĐẠT
+  Chiết Quang lệch trung bình                | ≤10 điểm  |  86.6% (+1.7) | ĐẠT
+
+Đồng hành đi cùng NGU (không được vượt trần của NGU quá 5 điểm):
+  Quái thường • NGU + đồng hành              | ≤65%      |  37.6% | ĐẠT
+  Tinh anh • NGU + đồng hành                 | ≤45%      |  16.3% | ĐẠT
+  Trùm chiến dịch & hầm • NGU + đồng hành    | ≤10%      |   0.0% | ĐẠT
+  Trùm mạnh • NGU + đồng hành                | ≤6%       |   0.4% | ĐẠT
+
+Số lượt trung bình mỗi trận thắng của KHÔN:
+  Quái thường             7.0 lượt
+  Tinh anh                9.6 lượt
+  Trùm chiến dịch & hầm   15.2 lượt
+  Trùm mạnh               20.7 lượt
+
+ĐẠT TẤT CẢ NGƯỠNG • 54 giây

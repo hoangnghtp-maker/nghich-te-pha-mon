@@ -22,6 +22,6 @@ for(const [i,b] of bosses.entries()){
  if(j>=0)b.drop={min:j<6?0:j<9?1:2,unique:uniques.slice(j*6,j*6+6).map(x=>x.id),set:sets[j%sets.length].id,runes:runes.slice(j,j+10).map(x=>x.id),gems:gems.slice(j*2,j*2+6).map(x=>x.id),map:1+j,seal:j%2===0?seals[j/2].id:null}
 }
 const shelves=[
- ['Duy Nhất',uniques,'+10% tìm đồ'],['Bộ',sets.flatMap(s=>s.parts.map(id=>({id:s.id+'_'+id,name:s.name+' • '+bases[+id.slice(1)].name}))),'+12 ô kho chung'],
+ ['Độc Bản',uniques,'+10% tìm đồ'],['Bộ',sets.flatMap(s=>s.parts.map(id=>({id:s.id+'_'+id,name:s.name+' • '+bases[+id.slice(1)].name}))),'+12 ô kho chung'],
  ['Ấn ngữ',words,'+150 vàng khi bắt đầu vòng'],['Ấn',runes,'+8% tìm đồ'],['Ngọc',gems,'+8 ô kho chung'],['Ngọc chế',jewels,'+80 vàng khi bắt đầu vòng']
 ]

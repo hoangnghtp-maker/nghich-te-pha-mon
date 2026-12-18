@@ -24,4 +24,30 @@ for(const [i,raw] of rows.entries()){
  }
  assert(save());resume(i,read(i));assert.equal(p.name,prev.p.name);assert.deepEqual(p.queue,[])
 }
+// Bản v2: đồ trong save cũ mang tên cũ và màu nhật ký cũ phải hiện tên mới, màu mới; ID và chỉ số giữ nguyên.
+{
+ const srcNames=JSON.parse(fs.readFileSync('design/chu/TEN_DO_DOC_BAN_v2.json','utf8'))
+ create(0,'Cũ',[4,5]);while(p.queue.length)endReading(p)
+ const old=(x,name)=>{x.name=name;x.known=true;return x}
+ const u=uniques[0],ub=bases[+u.base.slice(1)],S=sets[2],sb=baseOf({id:S.parts[0]}),W=words[3],wb=bases.find(b=>b.t===W.t)
+ const glove=old(make(bases[229],2),'Mãnh '+srcNames.i229.cu+' Hổ')
+ const word=old(make(wb),W.name+' • '+wb.name);word.word=W.id;word.r=5;word.power=W.power
+ p.bag=[old(unique(u),srcNames.u0.cu+' • '+ub.name),old(make(sb,3,S),S.name+' • '+sb.name),word,glove,old(make(bases[263]),srcNames.i263.cu),old(make(bases[15],5),bases[15].name)]
+ p.eq={0:old(unique(uniques[66]),srcNames.u66.cu)}   // tên cũ dạng rút gọn (không kèm đồ nền)
+ p.log=oldColors.map((c,i)=>['Nhận đồ phẩm '+i,c])
+ const mods=JSON.stringify(p.bag.map(x=>[x.id,x.mods,x.r,x.unique,x.set,x.word]))
+ const d=decodeSave(JSON.stringify({version:1,p,stash:[old(unique(uniques[89]),srcNames.u89.cu+' • '+bases[+uniques[89].base.slice(1)].name)]}))
+ const q=d.p
+ assert.equal(q.bag[0].name,srcNames.u0.moi+' • '+ub.name);assert.equal(itemName(q.bag[0]),srcNames.u0.moi)
+ assert.equal(q.bag[1].name,S.name+' • '+sb.name)
+ assert.equal(q.bag[2].name,W.name+' • '+wb.name);assert.equal(toneOf(q.bag[2]),'word')
+ assert.equal(q.bag[3].name,'Mãnh '+srcNames.i229.moi+' Hổ');assert.equal(q.bag[4].name,srcNames.i263.moi)
+ assert.equal(toneOf(q.bag[5]),'craft');assert.equal(itemColor(q.bag[5]),'#ffa800')
+ assert.equal(itemName(q.eq[0]),srcNames.u66.moi);assert.equal(itemColor(q.eq[0]),'#c7b377')
+ assert.equal(itemName(d.stash[0]),srcNames.u89.moi)
+ assert.deepEqual(q.log.map(a=>a[1]),colors)
+ assert.equal(JSON.stringify(q.bag.map(x=>[x.id,x.mods,x.r,x.unique,x.set,x.word])),mods)
+ const all=JSON.stringify(d);for(const [id,v] of Object.entries(srcNames))if(v.cu!==v.moi&&!Object.values(srcNames).some(o=>o.moi.includes(v.cu)))assert(!all.includes(v.cu),id+' còn tên cũ')
+ console.log('Đạt: đồ trong save cũ hiện tên v2 và màu phẩm mới; ID, dòng thuộc tính giữ nguyên.')
+}
 console.log('Đạt: 3 bản lưu của bản Build nạp được, lưu lại và nạp lại khớp.')

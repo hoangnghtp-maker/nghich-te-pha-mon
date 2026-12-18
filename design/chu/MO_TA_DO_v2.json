@@ -1,0 +1,432 @@
+{
+  "u0": {
+    "flavor": "Thanh kiếm đồng ngắn Ôn Miên để lại bên bếp lửa Vô Ảnh Tân, mũi kiếm vẫn giữ hơi ấm sau đêm khe nứt mở."
+  },
+  "u1": {
+    "flavor": "Cây rìu đốn củi của nhà họ Ôn ở Vô Ảnh Tân, lưỡi thép rèn lại bằng sương lạnh ven đê để chống ma vật."
+  },
+  "u2": {
+    "flavor": "Cây chùy đóng cọc bến đò Ôn Trầm từng cầm trước khi rời nhà, tay cầm bọc dây chàm do Ôn Miên tết."
+  },
+  "u3": {
+    "flavor": "Con dao gọt thuốc của Ôn Miên giấu dưới ván sàn Hỏa Uyên, sống đao khắc lời khuyên cha dừng thí nghiệm."
+  },
+  "u4": {
+    "flavor": "Cây pháp trượng tiện từ gốc liễu Liễu Bi, trên thân còn vết đục thử nghiệm dẫn ngoại lực đầu tiên của Ôn Miên."
+  },
+  "u5": {
+    "flavor": "Đoản trượng khảm vỏ trai tìm thấy dưới nền nhà cũ nhà họ Ôn sau đợt dân chạy nạn khỏi Vô Ảnh Tân."
+  },
+  "u6": {
+    "flavor": "Cây cung uốn từ tre già ven bến, Ôn Miên làm cho em gái tập bắn trước khi Ôn Lam theo đội canh."
+  },
+  "u7": {
+    "flavor": "Ngọn giáo quấn dải chỉ chàm của Ôn Lam, đầu thương gắn một mảnh đá dẫn lực lấy từ bãi Liễu Bi."
+  },
+  "u8": {
+    "flavor": "Chiếc áo giáp vải lót lá thuốc phơi khô Ôn Miên khâu cho người gác bến chống hơi độc từ rừng lau."
+  },
+  "u9": {
+    "flavor": "Chiếc mũ sắt mặt trong ám muội đen, từng úp lên đống sổ thí nghiệm Ôn Miên tự tay đốt bỏ ở Vân Lô."
+  },
+  "u10": {
+    "flavor": "Tấm khiên đồng nhỏ tìm thấy trong Miên Các, mặt khiên mài mờ chỉ còn giữ chút ánh sáng của ký ức cũ."
+  },
+  "u11": {
+    "flavor": "Đôi giày khâu từ lớp da cổ Á Kình, đi trên đá ướt cửa sông Triều Khẩu vẫn bám chắc không trượt."
+  },
+  "u12": {
+    "flavor": "Đôi găng bọc khúc xương sườn Á Kình vớt lên ở Ngư Cốt, bề mặt hằn nhiều rãnh nước bào mòn."
+  },
+  "u13": {
+    "flavor": "Chiếc nhẫn mài từ mảnh vảy ngực dày nhất của Á Kình, từng làm gãy mũi giáo đội canh Vô Ảnh Tân."
+  },
+  "u14": {
+    "flavor": "Chuỗi răng nhỏ tách từ hàm dưới Á Kình khi xác nó dạt vào bãi đá Triều Khẩu, mùi bùn sông vẫn còn."
+  },
+  "u15": {
+    "flavor": "Miếng vảy lưng nứt của Á Kình bọc dây đồng làm bùa, thấm đặc ngoại lực từ khe nứt cửa sông."
+  },
+  "u16": {
+    "flavor": "Thanh kiếm lớn mài thẳng từ xương vây Á Kình cắm sâu vào trụ cầu đổ, Đỉnh Vũ phải dùng hai búa mới bẩy ra."
+  },
+  "u17": {
+    "flavor": "Lưỡi phủ nặng rèn kèm xương mang Á Kình, mỗi lần vung mạnh lại kéo theo tiếng gió rít trầm đục."
+  },
+  "u18": {
+    "flavor": "Cây chùy gắn hạt kết tinh đỏ sẫm lấy từ tim Á Kình sau trận phá Tháp 3 ở Triều Khẩu."
+  },
+  "u19": {
+    "flavor": "Lưỡi đoản đao tôi bằng nước đầm Tang Trạch và mật Á Kình, chuyên dùng cắt lưới và giáp mềm."
+  },
+  "u20": {
+    "flavor": "Pháp trượng nạm mảnh vảy cháy sém trên lưng Á Kình, dấu tích lần đầu nó chạm trán nhóm thức tỉnh giả."
+  },
+  "u21": {
+    "flavor": "Đoản trượng gắn viên sỏi tròn lấy trong dạ dày Á Kình, mặt đá còn in dấu cọc bến đò cũ."
+  },
+  "u22": {
+    "flavor": "Cây cung nạm giọt hổ phách đặc rơi xuống bậc ngai Hoàng Sa Điện khi lõi Tháp 6 vỡ tung."
+  },
+  "u23": {
+    "flavor": "Ngọn thương thân rỗng bằng đồng vàng của lính áp tải Hoàng Sa Điện, gió cát thổi qua phát tiếng hú."
+  },
+  "u24": {
+    "flavor": "Bộ giáp đồng dát dấu lệnh của Hoàng Sa Nữ Đế, mặc vào từng được đi thẳng qua cả Khô Tỉnh lẫn Cẩm Lĩnh."
+  },
+  "u25": {
+    "flavor": "Chiếc mũ sắt lót mảnh lụa vàng xé từ tay áo Hoàng Sa Nữ Đế, bên trong từng giấu tuyến ống lên Vân Lô."
+  },
+  "u26": {
+    "flavor": "Tấm khiên vuông khảm mảnh ấn ngọc vỡ góc bên tay vịn ngai cát, chịu lực ép rất tốt."
+  },
+  "u27": {
+    "flavor": "Đôi giày đế dày ghép từ phiến đá nhẹ nền Thạch Tọa, bước trên cát nóng Thái Dương Thị không lún."
+  },
+  "u28": {
+    "flavor": "Đôi găng dệt xen dây đồng xoắn của nữ quan Hoàng Sa Điện, rung nhẹ mỗi khi luồng ngoại lực đổi hướng."
+  },
+  "u29": {
+    "flavor": "Chiếc nhẫn gắn hạt cát kết tinh đỏ rực gom dưới chân ngai cát, lúc nào cũng ấm nóng đầu ngón tay."
+  },
+  "u30": {
+    "flavor": "Mặt dây chuyền rỗng hình bình hương nhỏ, từng đựng bột đá đen giữ ổn định dòng lực quanh lõi Tháp 6."
+  },
+  "u31": {
+    "flavor": "Lá bùa khâu từ mẩu vải thêu chỉ vàng cháy xém nhặt dưới đáy Hoàng Sa Điện sau khi tuyến lên núi bị cắt."
+  },
+  "u32": {
+    "flavor": "Thanh kiếm mỏng đánh bóng mặt gương từ Hoàng Sa Điện, ánh nắng hắt qua lưỡi dễ làm chói mắt đối thủ."
+  },
+  "u33": {
+    "flavor": "Cây rìu đúc từ dòng đồng tràn khỏi khuôn chính Thiên Công Phường đúng lúc Lô Giám ngã xuống sàn."
+  },
+  "u34": {
+    "flavor": "Cây chùy sắt Lô Giám dùng gõ nhịp ép đám thợ rèn làm ngày đêm trong xưởng, mặt chùy bóng lỳ."
+  },
+  "u35": {
+    "flavor": "Lưỡi đoản đao rèn từ tấm lá đồng ghi bản giao ước giữa Lô Giám và Ôn Trầm về hạn giao ống dẫn."
+  },
+  "u36": {
+    "flavor": "Cây trượng sắt kẹp ống đựng mảnh sổ xưởng cháy sém, ghi đủ số mẻ ống đồng đã gửi xuống Mạt Thế Đê."
+  },
+  "u37": {
+    "flavor": "Đoản trượng đầu gắn khuôn thép nhỏ từng dùng đóng dấu kiểm định lên từng khớp nối ở Thiên Công Phường."
+  },
+  "u38": {
+    "flavor": "Cây cung nặng uốn từ xỉ đồng rắn đào dưới chân bệ đúc Liệt Mô, khó kéo nhưng bắn xuyên giáp dày."
+  },
+  "u39": {
+    "flavor": "Ngọn giáo ghép từ đoạn ống dẫn thử nghiệm bằng gang pha đồng do Lô Giám chế cho lõi Tháp 7."
+  },
+  "u40": {
+    "flavor": "Bộ giáp bện dây đồng dày từng nối bệ lõi Thiên Công Phường xuống hố than, mặc vào vẫn thấy hơi ấm."
+  },
+  "u41": {
+    "flavor": "Chiếc mũ sắt lót da trâu đen bóng khói than Vân Lô, chuyên bảo vệ thợ chính trước tia xỉ nóng."
+  },
+  "u42": {
+    "flavor": "Tấm khiên tròn đúc lại từ nắm mạt thép và bụi đá đen quét trên mặt đe cuối cùng của Lô Giám."
+  },
+  "u43": {
+    "flavor": "Đôi giày đế cách nhiệt của thợ đứng lò Thiên Công Phường, bước thẳng qua nền xỉ đỏ mà không bỏng chân."
+  },
+  "u44": {
+    "flavor": "Đôi găng tráng lớp nhựa đen gom từ mũi giáo bản sao Đê Thần ở tầng chín mươi Tháp thử luyện."
+  },
+  "u45": {
+    "flavor": "Chiếc nhẫn tiện từ đầu tù và sừng từng dùng gọi dân gia cố Mạt Thế Đê, ngoài bọc vòng sắt mỏng."
+  },
+  "u46": {
+    "flavor": "Sợi dây chuyền treo tấm thẻ sắt của đội giữ đê đời trước, mặt sau ghi rõ ba đoạn bờ từng vá trong đêm bão."
+  },
+  "u47": {
+    "flavor": "Miếng bùa gọt từ cọc gỗ lim nhổ dưới chân Mạt Thế Đê, trên thớ gỗ còn nét dao dặn giữ cửa nước."
+  },
+  "u48": {
+    "flavor": "Thanh kiếm rèn lại từ thanh khóa đồng vuông của cửa phụ đê đá, nặng tay và khó mẻ lưỡi."
+  },
+  "u49": {
+    "flavor": "Cây phủ ghép lưỡi đá xanh vớt dưới đáy Thủy Táng Địa Cung, sống rìu còn vết móng cào của ma vật."
+  },
+  "u50": {
+    "flavor": "Cây chùy nối dây xích sắt từng neo phao đo nước trên Diêm Kiều, vung lên tạo lực quét rất rộng."
+  },
+  "u51": {
+    "flavor": "Con đoản đao có chuôi làm từ lõi cột tiêu ở Tinh Sa Than, ngâm nước nhiều năm mà gỗ vẫn cứng."
+  },
+  "u52": {
+    "flavor": "Pháp trượng gỗ quét dầu chống thấm của đội tuần đê, mùi nhựa thông át cả mùi bùn tanh ngoài bãi."
+  },
+  "u53": {
+    "flavor": "Đoản trượng bọc mảnh giáp vai sứt mẻ thu từ bản sao Đê Thần, mép thép vẫn giữ vết chém cũ."
+  },
+  "u54": {
+    "flavor": "Cây cung gỗ nhẹ giấu trong hộc đá cạnh cửa hầm Mạt Thế Đê cùng bức vẽ con đê lúc nước cạn."
+  },
+  "u55": {
+    "flavor": "Ngọn thương gắn hạt sương kết tinh rơi từ mép khe nứt Khai Môn Đài đúng lúc lõi Tháp 9 vỡ tung."
+  },
+  "u56": {
+    "flavor": "Bộ giáp vảy ghép từ những mảnh đồng mỏng cong hình lá liễu nhặt quanh bậc đá Khai Môn Đài."
+  },
+  "u57": {
+    "flavor": "Chiếc mũ sắt khắc dấu hội phá tháp đầu tiên lập tại Vô Ảnh Tân, từng qua tay ba đời đội trưởng."
+  },
+  "u58": {
+    "flavor": "Tấm khiên nhẹ của một trinh sát gửi về từ đỉnh Khai Môn Đài trước khi mất tích gần ranh giới khe nứt."
+  },
+  "u59": {
+    "flavor": "Đôi giày nạm mảnh đá lạ không có ở Trái Đất, rớt xuống nền khi bàn tay bên kia rút khỏi khe nứt."
+  },
+  "u60": {
+    "flavor": "Đôi găng ốp mảnh cột đá đen gãy phẳng lì trên Khai Môn Đài, giữ chắc cổ tay khi đỡ đòn nặng."
+  },
+  "u61": {
+    "flavor": "Chiếc nhẫn uốn từ vòng thép mảnh của khung giữ lõi cuối cùng, đeo vào vẫn thấy rung nhẹ theo nhịp thở."
+  },
+  "u62": {
+    "flavor": "Dây chuyền tết quanh sợi gân đá trong suốt tách dưới nền Khai Môn Đài, giữ ngoại lực rất lâu."
+  },
+  "u63": {
+    "flavor": "Túi bùa đựng bụi trắng mịn quét trên mặt Khai Môn Đài sau khi khe nứt khép kín, gió mạnh cũng khó thổi bay."
+  },
+  "u64": {
+    "flavor": "Thanh kiếm bọc chuôi bằng mảnh vải đen cháy rụi một nửa của Sứ giả Dị Quân bên vết móng cày trên đá."
+  },
+  "u65": {
+    "flavor": "Cây phủ khảm viên ngọc dò nứt đôi do đo lượng Huyết Tế cực đại ở Tháp 9, tâm ngọc vẫn còn vệt sáng mờ."
+  },
+  "u66": {
+    "flavor": "Thanh kiếm rèn lại từ lưỡi đao của chỉ huy Dị Quân bị hạ tại Cẩm Lĩnh, cán quấn dây da bò thô."
+  },
+  "u67": {
+    "flavor": "Cây trượng gắn vòng đồng ba nhánh do một Pháp Sư Thái Dương Thị ghép từ lõi của ba trạm dẫn lực."
+  },
+  "u68": {
+    "flavor": "Đoản trượng buộc tập thẻ tre viết mật chú gọi năng lượng còn sót, Huyền Mặc tìm dưới nền kho cũ Vô Ảnh Tân."
+  },
+  "u69": {
+    "flavor": "Tấm khiên thép kẹp phần còn lại của cuốn sổ dạy tạo giáp bảo hộ của các Hiệp Sĩ Thánh đời đầu giữ bến."
+  },
+  "u70": {
+    "flavor": "Cây cung dài đi kèm quyển phổ dẫn lực vào đầu mũi tên, từng truyền tay giữa các xạ thủ gác đèo Cẩm Lĩnh."
+  },
+  "u71": {
+    "flavor": "Đôi găng da lót lá đồng của thợ săn nhánh Đoạn Mạch, lòng bàn tay gắn vấu sắt chuyên khóa đòn."
+  },
+  "u72": {
+    "flavor": "Bộ giáp ngực đúc tấm gương dày của chiến binh Huyết Giáp, mặt trong còn vết máu khô từ trận giữ đê."
+  },
+  "u73": {
+    "flavor": "Dây chuyền treo ống sáo xương ba lỗ hơi của nhánh Dẫn Linh, thổi không ra tiếng nhưng gọi được linh thể nhỏ."
+  },
+  "u74": {
+    "flavor": "Chiếc nhẫn gắn mảnh thủy tinh cắt góc của nhánh Chiết Quang, dùng bẻ hướng đòn đánh ở cự ly gần."
+  },
+  "u75": {
+    "flavor": "Cây rìu nặng từng qua tay Đỉnh Vũ sửa lại lưỡi ở Vân Lô, cán sắt còn hằn dấu tay của người chủ cũ."
+  },
+  "u76": {
+    "flavor": "Cây trượng gắn lò đồng hai ngăn chế tại Thiên Công Phường, dẫn song song cả khí lạnh lẫn hơi lửa."
+  },
+  "u77": {
+    "flavor": "Con dao ngắn khắc dấu nợ sinh lực dọc sống lưỡi, thu được từ một Tử Linh Sư đơn độc ở Tang Trạch."
+  },
+  "u78": {
+    "flavor": "Tấm khiên bạc đánh bóng gương của đội bảo vệ Thái Dương Thị, từng đỡ trọn một đòn từ Hoàng Sa Điện."
+  },
+  "u79": {
+    "flavor": "Cây cung dài uốn từ gỗ cứng miền núi, dây bện gân thú giúp mũi tên bay thẳng trong gió cát."
+  },
+  "u80": {
+    "flavor": "Đôi giày đế sắt của kẻ chuyên phá trạm truyền lực, giậm mạnh một nhịp đủ làm nứt ống dẫn dưới đất."
+  },
+  "u81": {
+    "flavor": "Chiếc mũ sắt mặt hở sơn hai vạch đỏ trên trán, từng thuộc về đội trưởng hộ tống dân qua Hỏa Uyên."
+  },
+  "u82": {
+    "flavor": "Chiếc đai lưng treo ba ống đồng nhỏ đựng tro sạch, giúp người gọi hồn gom dấu năng lượng chưa nhiễm độc."
+  },
+  "u83": {
+    "flavor": "Cặp nhẫn mài từ cùng một khối thạch anh Ngọc Lăng, phản chiếu hai bóng mờ mỗi khi người đeo vung tay."
+  },
+  "u84": {
+    "flavor": "Cây chùy sắt đúc đặc của thợ phá lõi ở Vân Lô, mặt chùy đã móp vì đập qua nhiều bệ đá tháp."
+  },
+  "u85": {
+    "flavor": "Chuỗi hạt ngọc xanh mài tại Ngọc Lăng, các thức tỉnh giả đeo để giữ thêm ngoại lực cho trận đánh dài."
+  },
+  "u86": {
+    "flavor": "Bộ giáp nặng ghép từ phiến đá xám của Tàn Hôi Quật, bước chậm nhưng chịu được cả đòn công thành."
+  },
+  "u87": {
+    "flavor": "Lá bùa đồng khắc bốn góc lửa, băng, sét, độc, phát cho các đội trinh sát đi qua vùng nhiễm lực nặng."
+  },
+  "u88": {
+    "flavor": "Đôi giày da nhẹ khâu đế mỏng của người chuyên truy bắt ma vật trong mê cung, bước trên sỏi không kêu."
+  },
+  "u89": {
+    "flavor": "Lưỡi dao cong mài từ chiếc nanh dài nhất của Tam Ngạc Khuyển, vẫn còn giữ mùi khét của xỉ nóng Hỏa Uyên."
+  },
+  "s0": {
+    "flavor": "Bộ trang bị thanh đồng tiêu chuẩn của đội tuần sông Vô Ảnh Tân, từng dùng để giữ bến trong những tuần đầu khe nứt xuất hiện.",
+    "build": "Hợp người mới thức tỉnh cần thêm máu và nền chỉ số đều để đi hết Vùng I."
+  },
+  "s1": {
+    "flavor": "Đồ ghép từ sừng và da thú săn ngoài Lô Hoa Lâm, do nhóm thợ săn tự lập chế ra khi xưởng rèn trong trấn còn thiếu thép.",
+    "build": "Phù hợp lối đánh dùng nhiều kỹ năng sớm nhờ lượng năng lượng cộng thêm."
+  },
+  "s2": {
+    "flavor": "Giáp và chùy nạm san hô cứng của đoàn thương buôn vượt cửa sông sang Thái Dương Thị, chế ra để chịu gió nóng và độc đầm.",
+    "build": "Dành cho người cần kháng bốn hệ chắc tay khi tiến vào miền cát."
+  },
+  "s3": {
+    "flavor": "Bộ đồ thép xanh đen của toán trinh sát đi đêm dọc đèo Cẩm Lĩnh, chuyên phục kích các đoàn áp tải của Dị Quân.",
+    "build": "Hợp lối đánh gọn, đẩy sát thương trực tiếp để hạ nhanh từng mục tiêu."
+  },
+  "s4": {
+    "flavor": "Trang bị mài từ đá đen Hắc Thán Quật, do các Pháp Sư đầu tiên lên Vân Lô đặt rèn để dồn ngoại lực vào một đòn kết liễu.",
+    "build": "Thiên về chí mạng và đòn dứt điểm mạnh khi săn trùm tầm trung."
+  },
+  "s5": {
+    "flavor": "Bộ giáp pha bạc của đội hộ tống xe thuốc do Thanh Liên kêu gọi lập ra, giữ vững đội hình qua nhiều đợt phục kích.",
+    "build": "Tăng giáp bền bỉ, hợp người đứng tuyến đầu chịu đòn lâu dài."
+  },
+  "s6": {
+    "flavor": "Cung và giáp nạm vảy rồng sông thu từ Diêm Kiều, từng theo chân các xạ thủ giữ đoạn đê vỡ suốt mùa nước lớn.",
+    "build": "Cân bằng giữa sát thương tầm xa và lượng máu đủ trụ trước trùm tự do."
+  },
+  "s7": {
+    "flavor": "Bộ thương và giáp gắn hồng ngọc mài từ Ngọc Lăng, phần thưởng dành cho những người vượt mốc cao của Tháp thử luyện.",
+    "build": "Hợp lối chơi xoay vòng kỹ năng liên tục với bể năng lượng dồi dào."
+  },
+  "s8": {
+    "flavor": "Trang bị của mũi xung kích đầu tiên tràn lên Khai Môn Đài, chấp nhận bỏ bớt lớp lót dày để đánh phủ đầu phá cửa.",
+    "build": "Dồn mạnh sát thương vật lý, lửa và chuỗi combo để ép chết địch nhanh."
+  },
+  "s9": {
+    "flavor": "Ba món dẫn lực ghép từ ngọc và đồng tinh luyện ở Thiên Công Phường, chế riêng cho người điều khiển ngoại lực liên tục.",
+    "build": "Tối ưu năng lượng, giảm tiêu hao và hồi lực đều để tung chiêu không nghỉ."
+  },
+  "s10": {
+    "flavor": "Bộ giáp nặng năm món của đội chốt cửa Mạt Thế Đê, rèn dày gấp rưỡi giáp thường để chặn những cú húc mạnh nhất của ma vật.",
+    "build": "Chuyên thủ cứng với lượng máu lớn, giáp cao và tỷ lệ chặn đòn dày."
+  },
+  "s11": {
+    "flavor": "Trang bị bọc lá đồng bốn hệ của nhóm trinh sát chuyên đi vào giếng cạn và hầm nhiễm lực nặng mà không cần y sư đi kèm.",
+    "build": "Đẩy kháng tứ hệ lên mức an toàn khi gặp trùm phun hơi thở nguyên tố."
+  },
+  "s12": {
+    "flavor": "Bộ đồ nhẹ ba món của thợ săn cơ động quanh Hổ Phách Khâu, cắt gọn mọi phần thừa để ra tay trước khi địch kịp báo đòn.",
+    "build": "Ưu tiên tốc đánh và chí mạng để xóa tầng cuồng nộ và dồn đòn nhanh."
+  },
+  "s13": {
+    "flavor": "Bộ đồ thấm màu đỏ sẫm của những chiến binh sống sót sau trận tử thủ Hỏa Uyên, càng bị dồn ép càng đánh rát để giành lại hơi thở.",
+    "build": "Lối đánh đổi máu rồi hút máu và hồi phục liên tục khi kết thúc combo."
+  },
+  "s14": {
+    "flavor": "Trang bị năm món của nhóm thức tỉnh giả nghiên cứu cách nối nhiều kỹ năng liền mạch mà không bị ngắt nhịp giữa trận.",
+    "build": "Xoay quanh chuỗi combo dài, giảm phí nối chiêu và giữ nhịp sang lượt sau."
+  },
+  "s15": {
+    "flavor": "Ba mảnh giáp rèn lại từ chiến lợi phẩm thu được trên xác chỉ huy Dị Quân, đã gọt bỏ phần lõi hút sinh lực trước khi mặc.",
+    "build": "Gọn ba món nhưng cho giáp, máu và kháng tứ hệ rất chắc cho giai đoạn cuối."
+  },
+  "w0": {
+    "flavor": "Hai ấn An và Bình khắc dọc sống kiếm giúp thợ gác bến Vô Ảnh Tân giữ tay vững trong sương lạnh."
+  },
+  "w1": {
+    "flavor": "Thợ rèn Lô Hoa Lâm hay ghép ba ấn này lên lưỡi rìu đi đêm để mở đường qua bãi lau ẩm."
+  },
+  "w2": {
+    "flavor": "Kết ngữ cũ của đội thuyền chài cửa sông, giúp thân chùy chịu được sức va đập mạnh giữa dòng nước xiết."
+  },
+  "w3": {
+    "flavor": "Ba ấn khắc mảnh trên đoản đao của nhóm trinh sát từng bám theo đoàn áp tải qua bãi sắt đỏ."
+  },
+  "w4": {
+    "flavor": "Khắc trên đầu trượng đá, giữ luồng ngoại lực ổn định khi chủ nhân đứng giữa vùng đất bị nhiễm độc."
+  },
+  "w5": {
+    "flavor": "Các Tử Linh Sư ở Tang Trạch chuộng bộ ba ấn này vì dẫn lực êm qua đũa ngắn mà không làm lộ vị trí."
+  },
+  "w6": {
+    "flavor": "Dấu khắc quen thuộc trên cánh cung của đội tuần đêm ngoài Liễu Bi, gọn và không vướng dây cung."
+  },
+  "w7": {
+    "flavor": "Ba ấn nối theo vòng xoắn quanh cán giáo, giúp mũi đâm giữ đà khi xoay người giữa vòng vây ma vật."
+  },
+  "w8": {
+    "flavor": "Thợ giáp Thái Dương Thị hay đóng đôi ấn này lên tấm ngực để đội gác cổng đứng vững trước gió cát."
+  },
+  "w9": {
+    "flavor": "Ba ấn khắc trong vành mũ sắt, giúp thức tỉnh giả giữ đầu tỉnh táo khi ngoại lực quanh tháp dâng cao."
+  },
+  "w10": {
+    "flavor": "Mặt khiên khắc đôi ấn Mộc và Nhật từng theo Thanh Liên qua nhiều chuyến hộ tống xe thuốc."
+  },
+  "w11": {
+    "flavor": "Đội đưa tin chạy giữa ba miền thường khắc bộ ấn này dưới đế giày để bớt mỏi trên đường dài."
+  },
+  "w12": {
+    "flavor": "Đôi ấn nhỏ đặt ở khớp ngón găng tay, giữ chặt cán vũ khí ngay cả khi tay đẫm mồ hôi và bùn."
+  },
+  "w13": {
+    "flavor": "Ba ấn ghép trên thanh kiếm giữ Mạt Thế Đê, khắc vội trong đêm nước tràn sát bậc đá cuối cùng."
+  },
+  "w14": {
+    "flavor": "Kết ngữ ra đời ở Vân Lô dành riêng cho những lưỡi kiếm chuyên chém vỡ lớp vỏ ngoài của lõi tháp."
+  },
+  "w15": {
+    "flavor": "Đặt tên theo chiến dịch phá chín tháp, giúp các đòn rìu nối tiếp nhau mà ít hụt hơi hơn."
+  },
+  "w16": {
+    "flavor": "Hai ấn Uy đặt đối nhau trên đầu chùy, khuếch đại dòng ngoại lực của người vừa qua ngưỡng thức tỉnh."
+  },
+  "w17": {
+    "flavor": "Chế lại từ ký hiệu tìm thấy trên giáp Dị Quân, đảo ngược chiều dẫn để giữ thân cho người mặc."
+  },
+  "w18": {
+    "flavor": "Gồm hai ấn Sơn và Nhật, tập trung ngoại lực thô thành đòn đánh nặng thay vì tán ra thành phép."
+  },
+  "w19": {
+    "flavor": "Thợ ngọc Ngọc Lăng ghép bộ ấn này lên đũa phép để rút ngược phần lực dư mỗi khi tung chiêu."
+  },
+  "w20": {
+    "flavor": "Xạ thủ đi sâu vào Hỏa Uyên hay khắc đôi ấn này lên cung để tự giữ nhịp thở khi thiếu y sư."
+  },
+  "w21": {
+    "flavor": "Ba ấn đóng dọc cổ giáo của đội giữ ranh giới, giúp người cầm chịu tốt các luồng nguyên tố lạ."
+  },
+  "w22": {
+    "flavor": "Khắc trên lớp giáp da mỏng, giảm sức cản khi chuyển thế để tung đòn chí mạng chớp nhoáng."
+  },
+  "w23": {
+    "flavor": "Bộ ấn trên mũ giúp người đánh giữ mạch suy tính liền lạc qua nhiều lượt nối chiêu liên tiếp."
+  },
+  "w24": {
+    "flavor": "Đôi ấn Lôi và Phong đặt chéo mặt khiên, chuyên gạt những đợt lửa và sét mạnh từ trùm cấp cao."
+  },
+  "w25": {
+    "flavor": "Đóng dưới gót giày của nhóm chiến binh trụ lâu ở Tháp thử luyện, giữ sức qua hàng chục tầng liên tục."
+  },
+  "w26": {
+    "flavor": "Hai ấn Ích ghép đôi trên mu găng, mở rộng dòng hồi năng lượng cho những trận săn trùm kéo dài."
+  },
+  "w27": {
+    "flavor": "Ba ấn khắc mảnh gần chuôi kiếm, cân bằng giữa sức chém trực tiếp và nguồn lực nuôi kỹ năng."
+  },
+  "w28": {
+    "flavor": "Đôi ấn lạnh khắc trên rìu của đội khảo sát Khô Tỉnh và Tang Trạch để chống băng giá lẫn nọc độc."
+  },
+  "w29": {
+    "flavor": "Ba ấn nặng tay đóng trên mặt chùy, dồn nhiệt lửa và tia sét vào từng cú đập phá giáp."
+  },
+  "w30": {
+    "flavor": "Khắc trên dao ngắn của nhóm đánh chuỗi, thu hồi phần sinh lực nhỏ mỗi khi khép trọn một vòng đòn."
+  },
+  "w31": {
+    "flavor": "Bộ ba ấn ghép cho trượng băng độc, mượn hơi lạnh đầm sâu để làm chậm và bào mòn kẻ địch."
+  }
+}

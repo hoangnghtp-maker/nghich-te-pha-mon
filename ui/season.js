@@ -30,14 +30,16 @@ function runsView(){
  return H('Chạy Boss')+line('Đủ năm vật báu khác nhau, chọn cả năm trong lò chế tác ở trấn để gặp Sứ giả Dị Quân tối thượng.')+join(runners,b=>{
  let d=b.drop
  return row(art(b.id,'face')+b.name+' • '+modes[d.min]+(d.seal?line(art(d.seal)+materials[d.seal].name+' • 22%'):'')+
- line('Bộ '+artIndex[d.set].x.name+' • bản đồ đến bậc '+d.map)+line(d.unique.map(id=>artIndex[id].x.name).join(' · '))+
+ line('<span style="color:'+itemTones.set+'">Bộ '+esc(setById[d.set].name)+'</span> • bản đồ đến bậc '+d.map)+line('<span style="color:'+itemTones.unique+'">'+d.unique.map(id=>esc(uniques[+id.slice(1)].name)).join(' · ')+'</span>')+
  (p.diff>=d.min?B('Thách đấu',()=>{runBoss(b);panel=''}):'Chưa mở'))
  })
 }
+// Màu phẩm của ba kệ đầu: độc bản, bộ, kết ngữ.
+const shelfTones=[itemTones.unique,itemTones.set,itemTones.word]
 function treasury(){
  return H('Thư Viện Báu Vật')+(p.crown?line('Bậc thầy thử luyện • +15% tìm đồ'):'')+join(shelves,([name,xs,reward],i)=>{
  const n=xs.filter(x=>p.book.includes(x.id)).length
- return '<details><summary>'+name+' • '+n+'/'+xs.length+' • '+Math.floor(n*100/xs.length)+'% • '+(complete(i)?'Đã nhận ':'')+reward+'</summary>'+join(xs,x=>line((p.book.includes(x.id)?'◆ ':'◇ ')+x.name))+'</details>'
+ return '<details><summary>'+name+' • '+n+'/'+xs.length+' • '+Math.floor(n*100/xs.length)+'% • '+(complete(i)?'Đã nhận ':'')+reward+'</summary>'+join(xs,x=>'<p style="color:'+(shelfTones[i]||'inherit')+(p.book.includes(x.id)?'':';opacity:.6')+'">'+(p.book.includes(x.id)?'◆ ':'◇ ')+esc(x.name)+'</p>')+'</details>'
  })
 }
 function craftExtras(){

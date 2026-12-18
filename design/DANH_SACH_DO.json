@@ -3,12 +3,12 @@
   "Sinh bởi tools/export-items.js từ dữ liệu game; số là số thật trong trận.",
   "Trường \"loi_build\" suy tự động từ nhóm chỉ số dương và hiệu ứng (nhóm mạnh nhất đứng đầu); \"danh_doi\" là nhóm chỉ số bị trừ.",
   "\"Cường hoá +N\": mỗi điểm cho +1 công, +2 máu gốc và +1 kháng mỗi hệ cho mỗi 3 điểm (engine/items.js).",
-  "Trường \"luat\" là dòng luật game tự hiện, không cần viết lại. Ô cần viết: \"mo_ta\" (đang là [CHỜ CHATGPT])."
+  "Trường \"luat\" là dòng luật game tự hiện, không cần viết lại. \"mo_ta\" là câu flavor đã duyệt (MO_TA_DO_v2.json)."
  ],
  "doc_ban": [
   {
    "id": "u0",
-   "ten": "Ôn Miên Lệ",
+   "ten": "Tàn Lửa Bến Cũ",
    "loai": "Độc bản • Kiếm",
    "nen": {
     "id": "i0",
@@ -50,11 +50,11 @@
      "ten": "Đồng Ngưu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thanh kiếm đồng ngắn Ôn Miên để lại bên bếp lửa Vô Ảnh Tân, mũi kiếm vẫn giữ hơi ấm sau đêm khe nứt mở."
   },
   {
    "id": "u1",
-   "ten": "Ôn Miên Dao Khúc",
+   "ten": "Sương Giá Nhà Ôn",
    "loai": "Độc bản • Rìu",
    "nen": {
     "id": "i17",
@@ -96,11 +96,11 @@
      "ten": "Đồng Ngưu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây rìu đốn củi của nhà họ Ôn ở Vô Ảnh Tân, lưỡi thép rèn lại bằng sương lạnh ven đê để chống ma vật."
   },
   {
    "id": "u2",
-   "ten": "Ôn Miên Thệ Ước",
+   "ten": "Nhát Cọc Ôn Trầm",
    "loai": "Độc bản • Chùy",
    "nen": {
     "id": "i34",
@@ -142,11 +142,11 @@
      "ten": "Đồng Ngưu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây chùy đóng cọc bến đò Ôn Trầm từng cầm trước khi rời nhà, tay cầm bọc dây chàm do Ôn Miên tết."
   },
   {
    "id": "u3",
-   "ten": "Ôn Miên Di Ngôn",
+   "ten": "Di Thư Hỏa Uyên",
    "loai": "Độc bản • Dao",
    "nen": {
     "id": "i51",
@@ -188,11 +188,11 @@
      "ten": "Đồng Ngưu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Con dao gọt thuốc của Ôn Miên giấu dưới ván sàn Hỏa Uyên, sống đao khắc lời khuyên cha dừng thí nghiệm."
   },
   {
    "id": "u4",
-   "ten": "Ôn Miên Bí Ấn",
+   "ten": "Sét Đánh Liễu Bi",
    "loai": "Độc bản • Trượng",
    "nen": {
     "id": "i68",
@@ -234,11 +234,11 @@
      "ten": "Đồng Ngưu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây pháp trượng tiện từ gốc liễu Liễu Bi, trên thân còn vết đục thử nghiệm dẫn ngoại lực đầu tiên của Ôn Miên."
   },
   {
    "id": "u5",
-   "ten": "Ôn Miên Di Tích",
+   "ten": "Nền Đổ Quật Khởi",
    "loai": "Độc bản • Đũa",
    "nen": {
     "id": "i85",
@@ -280,11 +280,11 @@
      "ten": "Đồng Ngưu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đoản trượng khảm vỏ trai tìm thấy dưới nền nhà cũ nhà họ Ôn sau đợt dân chạy nạn khỏi Vô Ảnh Tân."
   },
   {
    "id": "u6",
-   "ten": "Ôn Miên Linh Âm",
+   "ten": "Mũi Tên Chị Gửi",
    "loai": "Độc bản • Cung",
    "nen": {
     "id": "i102",
@@ -326,11 +326,11 @@
      "ten": "Hư Linh Ngư Lão"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây cung uốn từ tre già ven bến, Ôn Miên làm cho em gái tập bắn trước khi Ôn Lam theo đội canh."
   },
   {
    "id": "u7",
-   "ten": "Ôn Miên Tâm Mạch",
+   "ten": "Nút Chỉ Chàm",
    "loai": "Độc bản • Giáo",
    "nen": {
     "id": "i119",
@@ -372,11 +372,11 @@
      "ten": "Hư Linh Ngư Lão"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ngọn giáo quấn dải chỉ chàm của Ôn Lam, đầu thương gắn một mảnh đá dẫn lực lấy từ bãi Liễu Bi."
   },
   {
    "id": "u8",
-   "ten": "Ôn Miên Khí Tức",
+   "ten": "Vạt Thuốc Rừng Lau",
    "loai": "Độc bản • Giáp",
    "nen": {
     "id": "i136",
@@ -418,11 +418,11 @@
      "ten": "Hư Linh Ngư Lão"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc áo giáp vải lót lá thuốc phơi khô Ôn Miên khâu cho người gác bến chống hơi độc từ rừng lau."
   },
   {
    "id": "u9",
-   "ten": "Ôn Miên Tàn Hôi",
+   "ten": "Tro Độc Vân Lô",
    "loai": "Độc bản • Mũ",
    "nen": {
     "id": "i153",
@@ -464,11 +464,11 @@
      "ten": "Hư Linh Ngư Lão"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc mũ sắt mặt trong ám muội đen, từng úp lên đống sổ thí nghiệm Ôn Miên tự tay đốt bỏ ở Vân Lô."
   },
   {
    "id": "u10",
-   "ten": "Ôn Miên Mộng",
+   "ten": "Nhịp Ba Miên Các",
    "loai": "Độc bản • Khiên",
    "nen": {
     "id": "i170",
@@ -510,11 +510,11 @@
      "ten": "Hư Linh Ngư Lão"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Tấm khiên đồng nhỏ tìm thấy trong Miên Các, mặt khiên mài mờ chỉ còn giữ chút ánh sáng của ký ức cũ."
   },
   {
    "id": "u11",
-   "ten": "Á Kình Lệ",
+   "ten": "Bước Máu Triều Khẩu",
    "loai": "Độc bản • Giày",
    "nen": {
     "id": "i187",
@@ -556,11 +556,11 @@
      "ten": "Hư Linh Ngư Lão"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi giày khâu từ lớp da cổ Á Kình, đi trên đá ướt cửa sông Triều Khẩu vẫn bám chắc không trượt."
   },
   {
    "id": "u12",
-   "ten": "Á Kình Dao Khúc",
+   "ten": "Nắm Xương Ngư Cốt",
    "loai": "Độc bản • Găng",
    "nen": {
     "id": "i12",
@@ -602,11 +602,11 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi găng bọc khúc xương sườn Á Kình vớt lên ở Ngư Cốt, bề mặt hằn nhiều rãnh nước bào mòn."
   },
   {
    "id": "u13",
-   "ten": "Á Kình Thệ Ước",
+   "ten": "Vảy Uống Mũi Giáo",
    "loai": "Độc bản • Nhẫn",
    "nen": {
     "id": "i29",
@@ -648,11 +648,11 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc nhẫn mài từ mảnh vảy ngực dày nhất của Á Kình, từng làm gãy mũi giáo đội canh Vô Ảnh Tân."
   },
   {
    "id": "u14",
-   "ten": "Á Kình Di Ngôn",
+   "ten": "Hàm Đói Cửa Sông",
    "loai": "Độc bản • Dây chuyền",
    "nen": {
     "id": "i46",
@@ -694,11 +694,11 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chuỗi răng nhỏ tách từ hàm dưới Á Kình khi xác nó dạt vào bãi đá Triều Khẩu, mùi bùn sông vẫn còn."
   },
   {
    "id": "u15",
-   "ten": "Á Kình Bí Ấn",
+   "ten": "Mạch Rỉ Khe Sông",
    "loai": "Độc bản • Bùa",
    "nen": {
     "id": "i63",
@@ -740,11 +740,11 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Miếng vảy lưng nứt của Á Kình bọc dây đồng làm bùa, thấm đặc ngoại lực từ khe nứt cửa sông."
   },
   {
    "id": "u16",
-   "ten": "Á Kình Di Tích",
+   "ten": "Kình Cốt Triều Khẩu",
    "loai": "Độc bản • Kiếm",
    "nen": {
     "id": "i80",
@@ -786,11 +786,11 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thanh kiếm lớn mài thẳng từ xương vây Á Kình cắm sâu vào trụ cầu đổ, Đỉnh Vũ phải dùng hai búa mới bẩy ra."
   },
   {
    "id": "u17",
-   "ten": "Á Kình Linh Âm",
+   "ten": "Mang Khát Bến Sâu",
    "loai": "Độc bản • Rìu",
    "nen": {
     "id": "i97",
@@ -832,11 +832,11 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Lưỡi phủ nặng rèn kèm xương mang Á Kình, mỗi lần vung mạnh lại kéo theo tiếng gió rít trầm đục."
   },
   {
    "id": "u18",
-   "ten": "Á Kình Tâm Mạch",
+   "ten": "Tim Đỏ Á Kình",
    "loai": "Độc bản • Chùy",
    "nen": {
     "id": "i114",
@@ -878,11 +878,11 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây chùy gắn hạt kết tinh đỏ sẫm lấy từ tim Á Kình sau trận phá Tháp 3 ở Triều Khẩu."
   },
   {
    "id": "u19",
-   "ten": "Á Kình Khí Tức",
+   "ten": "Mật Đắng Tang Trạch",
    "loai": "Độc bản • Dao",
    "nen": {
     "id": "i131",
@@ -924,11 +924,11 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Lưỡi đoản đao tôi bằng nước đầm Tang Trạch và mật Á Kình, chuyên dùng cắt lưới và giáp mềm."
   },
   {
    "id": "u20",
-   "ten": "Á Kình Tàn Hôi",
+   "ten": "Vết Cháy Lưng Kình",
    "loai": "Độc bản • Trượng",
    "nen": {
     "id": "i148",
@@ -970,11 +970,11 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Pháp trượng nạm mảnh vảy cháy sém trên lưng Á Kình, dấu tích lần đầu nó chạm trán nhóm thức tỉnh giả."
   },
   {
    "id": "u21",
-   "ten": "Á Kình Mộng",
+   "ten": "Sỏi Bụng Thủy Quái",
    "loai": "Độc bản • Đũa",
    "nen": {
     "id": "i165",
@@ -1016,11 +1016,11 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đoản trượng gắn viên sỏi tròn lấy trong dạ dày Á Kình, mặt đá còn in dấu cọc bến đò cũ."
   },
   {
    "id": "u22",
-   "ten": "Sa Hậu Lệ",
+   "ten": "Hổ Phách Ngai Cát",
    "loai": "Độc bản • Cung",
    "nen": {
     "id": "i182",
@@ -1062,11 +1062,11 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây cung nạm giọt hổ phách đặc rơi xuống bậc ngai Hoàng Sa Điện khi lõi Tháp 6 vỡ tung."
   },
   {
    "id": "u23",
-   "ten": "Sa Hậu Dao Khúc",
+   "ten": "Gió Ống Hoàng Sa",
    "loai": "Độc bản • Giáo",
    "nen": {
     "id": "i7",
@@ -1108,11 +1108,11 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ngọn thương thân rỗng bằng đồng vàng của lính áp tải Hoàng Sa Điện, gió cát thổi qua phát tiếng hú."
   },
   {
    "id": "u24",
-   "ten": "Sa Hậu Thệ Ước",
+   "ten": "Lệnh Thông Miền Cát",
    "loai": "Độc bản • Giáp",
    "nen": {
     "id": "i24",
@@ -1154,11 +1154,11 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp đồng dát dấu lệnh của Hoàng Sa Nữ Đế, mặc vào từng được đi thẳng qua cả Khô Tỉnh lẫn Cẩm Lĩnh."
   },
   {
    "id": "u25",
-   "ten": "Sa Hậu Di Ngôn",
+   "ten": "Tay Áo Nữ Đế",
    "loai": "Độc bản • Mũ",
    "nen": {
     "id": "i41",
@@ -1200,11 +1200,11 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc mũ sắt lót mảnh lụa vàng xé từ tay áo Hoàng Sa Nữ Đế, bên trong từng giấu tuyến ống lên Vân Lô."
   },
   {
    "id": "u26",
-   "ten": "Sa Hậu Bí Ấn",
+   "ten": "Ấn Vỡ Ngai Vàng",
    "loai": "Độc bản • Khiên",
    "nen": {
     "id": "i58",
@@ -1246,11 +1246,11 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Tấm khiên vuông khảm mảnh ấn ngọc vỡ góc bên tay vịn ngai cát, chịu lực ép rất tốt."
   },
   {
    "id": "u27",
-   "ten": "Sa Hậu Di Tích",
+   "ten": "Rãnh Lực Thạch Tọa",
    "loai": "Độc bản • Giày",
    "nen": {
     "id": "i75",
@@ -1292,11 +1292,11 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi giày đế dày ghép từ phiến đá nhẹ nền Thạch Tọa, bước trên cát nóng Thái Dương Thị không lún."
   },
   {
    "id": "u28",
-   "ten": "Sa Hậu Linh Âm",
+   "ten": "Dây Đồng Hút Hơi",
    "loai": "Độc bản • Găng",
    "nen": {
     "id": "i92",
@@ -1338,11 +1338,11 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi găng dệt xen dây đồng xoắn của nữ quan Hoàng Sa Điện, rung nhẹ mỗi khi luồng ngoại lực đổi hướng."
   },
   {
    "id": "u29",
-   "ten": "Sa Hậu Tâm Mạch",
+   "ten": "Cát Đỏ Tụ Lực",
    "loai": "Độc bản • Nhẫn",
    "nen": {
     "id": "i109",
@@ -1384,11 +1384,11 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc nhẫn gắn hạt cát kết tinh đỏ rực gom dưới chân ngai cát, lúc nào cũng ấm nóng đầu ngón tay."
   },
   {
    "id": "u30",
-   "ten": "Sa Hậu Khí Tức",
+   "ten": "Khói Đá Tháp Sáu",
    "loai": "Độc bản • Dây chuyền",
    "nen": {
     "id": "i126",
@@ -1430,11 +1430,11 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Mặt dây chuyền rỗng hình bình hương nhỏ, từng đựng bột đá đen giữ ổn định dòng lực quanh lõi Tháp 6."
   },
   {
    "id": "u31",
-   "ten": "Sa Hậu Tàn Hôi",
+   "ten": "Chỉ Vàng Đáy Điện",
    "loai": "Độc bản • Bùa",
    "nen": {
     "id": "i143",
@@ -1476,11 +1476,11 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Lá bùa khâu từ mẩu vải thêu chỉ vàng cháy xém nhặt dưới đáy Hoàng Sa Điện sau khi tuyến lên núi bị cắt."
   },
   {
    "id": "u32",
-   "ten": "Sa Hậu Mộng",
+   "ten": "Bóng Cát Đoàn Xe",
    "loai": "Độc bản • Kiếm",
    "nen": {
     "id": "i160",
@@ -1522,11 +1522,11 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thanh kiếm mỏng đánh bóng mặt gương từ Hoàng Sa Điện, ánh nắng hắt qua lưỡi dễ làm chói mắt đối thủ."
   },
   {
    "id": "u33",
-   "ten": "Lô Giám Lệ",
+   "ten": "Giọt Đồng Cuối",
    "loai": "Độc bản • Rìu",
    "nen": {
     "id": "i177",
@@ -1568,11 +1568,11 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây rìu đúc từ dòng đồng tràn khỏi khuôn chính Thiên Công Phường đúng lúc Lô Giám ngã xuống sàn."
   },
   {
    "id": "u34",
-   "ten": "Lô Giám Dao Khúc",
+   "ten": "Nhịp Búa Lô Giám",
    "loai": "Độc bản • Chùy",
    "nen": {
     "id": "i2",
@@ -1614,11 +1614,11 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây chùy sắt Lô Giám dùng gõ nhịp ép đám thợ rèn làm ngày đêm trong xưởng, mặt chùy bóng lỳ."
   },
   {
    "id": "u35",
-   "ten": "Lô Giám Thệ Ước",
+   "ten": "Khế Ước Lò Đúc",
    "loai": "Độc bản • Dao",
    "nen": {
     "id": "i19",
@@ -1660,11 +1660,11 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Lưỡi đoản đao rèn từ tấm lá đồng ghi bản giao ước giữa Lô Giám và Ôn Trầm về hạn giao ống dẫn."
   },
   {
    "id": "u36",
-   "ten": "Lô Giám Di Ngôn",
+   "ten": "Trang Cháy Xưởng Đồng",
    "loai": "Độc bản • Trượng",
    "nen": {
     "id": "i36",
@@ -1706,11 +1706,11 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây trượng sắt kẹp ống đựng mảnh sổ xưởng cháy sém, ghi đủ số mẻ ống đồng đã gửi xuống Mạt Thế Đê."
   },
   {
    "id": "u37",
-   "ten": "Lô Giám Bí Ấn",
+   "ten": "Dấu Khuôn Đỡ Đòn",
    "loai": "Độc bản • Đũa",
    "nen": {
     "id": "i53",
@@ -1752,11 +1752,11 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đoản trượng đầu gắn khuôn thép nhỏ từng dùng đóng dấu kiểm định lên từng khớp nối ở Thiên Công Phường."
   },
   {
    "id": "u38",
-   "ten": "Lô Giám Di Tích",
+   "ten": "Xỉ Đen Liệt Mô",
    "loai": "Độc bản • Cung",
    "nen": {
     "id": "i70",
@@ -1798,11 +1798,11 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây cung nặng uốn từ xỉ đồng rắn đào dưới chân bệ đúc Liệt Mô, khó kéo nhưng bắn xuyên giáp dày."
   },
   {
    "id": "u39",
-   "ten": "Lô Giám Linh Âm",
+   "ten": "Ống Chịu Áp Tháp Bảy",
    "loai": "Độc bản • Giáo",
    "nen": {
     "id": "i87",
@@ -1844,11 +1844,11 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ngọn giáo ghép từ đoạn ống dẫn thử nghiệm bằng gang pha đồng do Lô Giám chế cho lõi Tháp 7."
   },
   {
    "id": "u40",
-   "ten": "Lô Giám Tâm Mạch",
+   "ten": "Vách Đồng Hố Than",
    "loai": "Độc bản • Giáp",
    "nen": {
     "id": "i104",
@@ -1890,11 +1890,11 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp bện dây đồng dày từng nối bệ lõi Thiên Công Phường xuống hố than, mặc vào vẫn thấy hơi ấm."
   },
   {
    "id": "u41",
-   "ten": "Lô Giám Khí Tức",
+   "ten": "Mặt Da Chắn Xỉ",
    "loai": "Độc bản • Mũ",
    "nen": {
     "id": "i121",
@@ -1936,11 +1936,11 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc mũ sắt lót da trâu đen bóng khói than Vân Lô, chuyên bảo vệ thợ chính trước tia xỉ nóng."
   },
   {
    "id": "u42",
-   "ten": "Lô Giám Tàn Hôi",
+   "ten": "Mặt Đe Tắt Lửa",
    "loai": "Độc bản • Khiên",
    "nen": {
     "id": "i138",
@@ -1982,11 +1982,11 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Tấm khiên tròn đúc lại từ nắm mạt thép và bụi đá đen quét trên mặt đe cuối cùng của Lô Giám."
   },
   {
    "id": "u43",
-   "ten": "Lô Giám Mộng",
+   "ten": "Đế Lạnh Giữa Lò",
    "loai": "Độc bản • Giày",
    "nen": {
     "id": "i155",
@@ -2028,11 +2028,11 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi giày đế cách nhiệt của thợ đứng lò Thiên Công Phường, bước thẳng qua nền xỉ đỏ mà không bỏng chân."
   },
   {
    "id": "u44",
-   "ten": "Đê Thần Lệ",
+   "ten": "Nhựa Đen Khóa Máu",
    "loai": "Độc bản • Găng",
    "nen": {
     "id": "i172",
@@ -2074,11 +2074,11 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi găng tráng lớp nhựa đen gom từ mũi giáo bản sao Đê Thần ở tầng chín mươi Tháp thử luyện."
   },
   {
    "id": "u45",
-   "ten": "Đê Thần Dao Khúc",
+   "ten": "Sừng Gọi Đêm Bão",
    "loai": "Độc bản • Nhẫn",
    "nen": {
     "id": "i189",
@@ -2120,11 +2120,11 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc nhẫn tiện từ đầu tù và sừng từng dùng gọi dân gia cố Mạt Thế Đê, ngoài bọc vòng sắt mỏng."
   },
   {
    "id": "u46",
-   "ten": "Đê Thần Thệ Ước",
+   "ten": "Thẻ Sắt Ba Bờ",
    "loai": "Độc bản • Dây chuyền",
    "nen": {
     "id": "i14",
@@ -2166,11 +2166,11 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Sợi dây chuyền treo tấm thẻ sắt của đội giữ đê đời trước, mặt sau ghi rõ ba đoạn bờ từng vá trong đêm bão."
   },
   {
    "id": "u47",
-   "ten": "Đê Thần Di Ngôn",
+   "ten": "Cọc Lim Giữ Cống",
    "loai": "Độc bản • Bùa",
    "nen": {
     "id": "i31",
@@ -2212,11 +2212,11 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Miếng bùa gọt từ cọc gỗ lim nhổ dưới chân Mạt Thế Đê, trên thớ gỗ còn nét dao dặn giữ cửa nước."
   },
   {
    "id": "u48",
-   "ten": "Đê Thần Bí Ấn",
+   "ten": "Then Khóa Cửa Đê",
    "loai": "Độc bản • Kiếm",
    "nen": {
     "id": "i48",
@@ -2258,11 +2258,11 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thanh kiếm rèn lại từ thanh khóa đồng vuông của cửa phụ đê đá, nặng tay và khó mẻ lưỡi."
   },
   {
    "id": "u49",
-   "ten": "Đê Thần Di Tích",
+   "ten": "Bùn Son Địa Cung",
    "loai": "Độc bản • Rìu",
    "nen": {
     "id": "i65",
@@ -2304,11 +2304,11 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây phủ ghép lưỡi đá xanh vớt dưới đáy Thủy Táng Địa Cung, sống rìu còn vết móng cào của ma vật."
   },
   {
    "id": "u50",
-   "ten": "Đê Thần Linh Âm",
+   "ten": "Xích Neo Diêm Kiều",
    "loai": "Độc bản • Chùy",
    "nen": {
     "id": "i82",
@@ -2350,11 +2350,11 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây chùy nối dây xích sắt từng neo phao đo nước trên Diêm Kiều, vung lên tạo lực quét rất rộng."
   },
   {
    "id": "u51",
-   "ten": "Đê Thần Tâm Mạch",
+   "ten": "Cột Tiêu Tinh Sa",
    "loai": "Độc bản • Dao",
    "nen": {
     "id": "i99",
@@ -2396,11 +2396,11 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Con đoản đao có chuôi làm từ lõi cột tiêu ở Tinh Sa Than, ngâm nước nhiều năm mà gỗ vẫn cứng."
   },
   {
    "id": "u52",
-   "ten": "Đê Thần Khí Tức",
+   "ten": "Nhựa Thông Bít Vết",
    "loai": "Độc bản • Trượng",
    "nen": {
     "id": "i116",
@@ -2442,11 +2442,11 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Pháp trượng gỗ quét dầu chống thấm của đội tuần đê, mùi nhựa thông át cả mùi bùn tanh ngoài bãi."
   },
   {
    "id": "u53",
-   "ten": "Đê Thần Tàn Hôi",
+   "ten": "Vai Sứt Tầng Chín",
    "loai": "Độc bản • Đũa",
    "nen": {
     "id": "i133",
@@ -2488,11 +2488,11 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đoản trượng bọc mảnh giáp vai sứt mẻ thu từ bản sao Đê Thần, mép thép vẫn giữ vết chém cũ."
   },
   {
    "id": "u54",
-   "ten": "Đê Thần Mộng",
+   "ten": "Nước Rút Khô Mạch",
    "loai": "Độc bản • Cung",
    "nen": {
     "id": "i150",
@@ -2534,11 +2534,11 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây cung gỗ nhẹ giấu trong hộc đá cạnh cửa hầm Mạt Thế Đê cùng bức vẽ con đê lúc nước cạn."
   },
   {
    "id": "u55",
-   "ten": "Thiên Hải Lệ",
+   "ten": "Sương Mép Khe Nứt",
    "loai": "Độc bản • Giáo",
    "nen": {
     "id": "i167",
@@ -2580,11 +2580,11 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ngọn thương gắn hạt sương kết tinh rơi từ mép khe nứt Khai Môn Đài đúng lúc lõi Tháp 9 vỡ tung."
   },
   {
    "id": "u56",
-   "ten": "Thiên Hải Dao Khúc",
+   "ten": "Lá Đồng Khai Môn",
    "loai": "Độc bản • Giáp",
    "nen": {
     "id": "i184",
@@ -2626,11 +2626,11 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp vảy ghép từ những mảnh đồng mỏng cong hình lá liễu nhặt quanh bậc đá Khai Môn Đài."
   },
   {
    "id": "u57",
-   "ten": "Thiên Hải Thệ Ước",
+   "ten": "Dấu Hội Phá Tháp",
    "loai": "Độc bản • Mũ",
    "nen": {
     "id": "i9",
@@ -2672,11 +2672,11 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc mũ sắt khắc dấu hội phá tháp đầu tiên lập tại Vô Ảnh Tân, từng qua tay ba đời đội trưởng."
   },
   {
    "id": "u58",
-   "ten": "Thiên Hải Di Ngôn",
+   "ten": "Lời Cuối Trinh Sát",
    "loai": "Độc bản • Khiên",
    "nen": {
     "id": "i26",
@@ -2718,11 +2718,11 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Tấm khiên nhẹ của một trinh sát gửi về từ đỉnh Khai Môn Đài trước khi mất tích gần ranh giới khe nứt."
   },
   {
    "id": "u59",
-   "ten": "Thiên Hải Bí Ấn",
+   "ten": "Viên Đá Bên Kia",
    "loai": "Độc bản • Giày",
    "nen": {
     "id": "i43",
@@ -2764,11 +2764,11 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi giày nạm mảnh đá lạ không có ở Trái Đất, rớt xuống nền khi bàn tay bên kia rút khỏi khe nứt."
   },
   {
    "id": "u60",
-   "ten": "Thiên Hải Di Tích",
+   "ten": "Cột Đen Đứt Đôi",
    "loai": "Độc bản • Găng",
    "nen": {
     "id": "i60",
@@ -2805,11 +2805,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi găng ốp mảnh cột đá đen gãy phẳng lì trên Khai Môn Đài, giữ chắc cổ tay khi đỡ đòn nặng."
   },
   {
    "id": "u61",
-   "ten": "Thiên Hải Linh Âm",
+   "ten": "Vòng Lõi Cuối Cùng",
    "loai": "Độc bản • Nhẫn",
    "nen": {
     "id": "i77",
@@ -2846,11 +2846,11 @@
     "Năng lượng (mana)"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc nhẫn uốn từ vòng thép mảnh của khung giữ lõi cuối cùng, đeo vào vẫn thấy rung nhẹ theo nhịp thở."
   },
   {
    "id": "u62",
-   "ten": "Thiên Hải Tâm Mạch",
+   "ten": "Gân Đá Dẫn Nhịp",
    "loai": "Độc bản • Dây chuyền",
    "nen": {
     "id": "i94",
@@ -2887,11 +2887,11 @@
     "Kháng hệ"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Dây chuyền tết quanh sợi gân đá trong suốt tách dưới nền Khai Môn Đài, giữ ngoại lực rất lâu."
   },
   {
    "id": "u63",
-   "ten": "Thiên Hải Khí Tức",
+   "ten": "Bụi Trắng Khép Cổng",
    "loai": "Độc bản • Bùa",
    "nen": {
     "id": "i111",
@@ -2928,11 +2928,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Túi bùa đựng bụi trắng mịn quét trên mặt Khai Môn Đài sau khi khe nứt khép kín, gió mạnh cũng khó thổi bay."
   },
   {
    "id": "u64",
-   "ten": "Thiên Hải Tàn Hôi",
+   "ten": "Vạt Đen Sứ Giả",
    "loai": "Độc bản • Kiếm",
    "nen": {
     "id": "i128",
@@ -2969,11 +2969,11 @@
     "Tốc đánh và chí mạng"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thanh kiếm bọc chuôi bằng mảnh vải đen cháy rụi một nửa của Sứ giả Dị Quân bên vết móng cày trên đá."
   },
   {
    "id": "u65",
-   "ten": "Thiên Hải Mộng",
+   "ten": "Ngọc Dò Nứt Đôi",
    "loai": "Độc bản • Rìu",
    "nen": {
     "id": "i145",
@@ -3010,11 +3010,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây phủ khảm viên ngọc dò nứt đôi do đo lượng Huyết Tế cực đại ở Tháp 9, tâm ngọc vẫn còn vệt sáng mờ."
   },
   {
    "id": "u66",
-   "ten": "Dị Quân Trảm Ấn",
+   "ten": "Ba Nhát Cẩm Lĩnh",
    "loai": "Độc bản • Kiếm",
    "nen": {
     "id": "i238",
@@ -3073,11 +3073,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thanh kiếm rèn lại từ lưỡi đao của chỉ huy Dị Quân bị hạ tại Cẩm Lĩnh, cán quấn dây da bò thô."
   },
   {
    "id": "u67",
-   "ten": "Tam Tài Pháp Luân",
+   "ten": "Tam Lõi Thái Dương",
    "loai": "Độc bản • Trượng",
    "nen": {
     "id": "i246",
@@ -3142,11 +3142,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây trượng gắn vòng đồng ba nhánh do một Pháp Sư Thái Dương Thị ghép từ lõi của ba trạm dẫn lực."
   },
   {
    "id": "u68",
-   "ten": "Vong Linh Triệu Thiếp",
+   "ten": "Thẻ Tre Huyền Mặc",
    "loai": "Độc bản • Đũa",
    "nen": {
     "id": "i249",
@@ -3206,11 +3206,11 @@
     "Tốc đánh và chí mạng"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đoản trượng buộc tập thẻ tre viết mật chú gọi năng lượng còn sót, Huyền Mặc tìm dưới nền kho cũ Vô Ảnh Tân."
   },
   {
    "id": "u69",
-   "ten": "Thánh Dụ Tàn Quyển",
+   "ten": "Sổ Giáp Giữ Bến",
    "loai": "Độc bản • Khiên",
    "nen": {
     "id": "i258",
@@ -3276,11 +3276,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Tấm khiên thép kẹp phần còn lại của cuốn sổ dạy tạo giáp bảo hộ của các Hiệp Sĩ Thánh đời đầu giữ bến."
   },
   {
    "id": "u70",
-   "ten": "Truy Hồn Tiễn Phổ",
+   "ten": "Phổ Tiễn Gác Đèo",
    "loai": "Độc bản • Cung",
    "nen": {
     "id": "i250",
@@ -3341,11 +3341,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây cung dài đi kèm quyển phổ dẫn lực vào đầu mũi tên, từng truyền tay giữa các xạ thủ gác đèo Cẩm Lĩnh."
   },
   {
    "id": "u71",
-   "ten": "Đoạn Mạch Thủ Sáo",
+   "ten": "Vấu Cắt Mạch",
    "loai": "Độc bản • Găng",
    "nen": {
     "id": "i262",
@@ -3404,11 +3404,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi găng da lót lá đồng của thợ săn nhánh Đoạn Mạch, lòng bàn tay gắn vấu sắt chuyên khóa đòn."
   },
   {
    "id": "u72",
-   "ten": "Huyết Giáp Tâm Kính",
+   "ten": "Gương Máu Trấn Đê",
    "loai": "Độc bản • Giáp",
    "nen": {
     "id": "i254",
@@ -3468,11 +3468,11 @@
     "Tốc đánh và chí mạng"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp ngực đúc tấm gương dày của chiến binh Huyết Giáp, mặt trong còn vết máu khô từ trận giữ đê."
   },
   {
    "id": "u73",
-   "ten": "Dẫn Linh Cốt Địch",
+   "ten": "Sáo Xương Không Tiếng",
    "loai": "Độc bản • Dây chuyền",
    "nen": {
     "id": "i266",
@@ -3533,11 +3533,11 @@
     "Tốc đánh và chí mạng"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Dây chuyền treo ống sáo xương ba lỗ hơi của nhánh Dẫn Linh, thổi không ra tiếng nhưng gọi được linh thể nhỏ."
   },
   {
    "id": "u74",
-   "ten": "Chiết Quang Lăng Kính",
+   "ten": "Lăng Kính Bẻ Đòn",
    "loai": "Độc bản • Nhẫn",
    "nen": {
     "id": "i264",
@@ -3597,11 +3597,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc nhẫn gắn mảnh thủy tinh cắt góc của nhánh Chiết Quang, dùng bẻ hướng đòn đánh ở cự ly gần."
   },
   {
    "id": "u75",
-   "ten": "Cuồng Hồn Huyết Thệ",
+   "ten": "Lưỡi Khát Đỉnh Vũ",
    "loai": "Độc bản • Rìu",
    "nen": {
     "id": "i274",
@@ -3656,11 +3656,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây rìu nặng từng qua tay Đỉnh Vũ sửa lại lưỡi ở Vân Lô, cán sắt còn hằn dấu tay của người chủ cũ."
   },
   {
    "id": "u76",
-   "ten": "Băng Hỏa Đồng Lô",
+   "ten": "Hai Ngăn Băng Hỏa",
    "loai": "Độc bản • Trượng",
    "nen": {
     "id": "i281",
@@ -3714,11 +3714,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây trượng gắn lò đồng hai ngăn chế tại Thiên Công Phường, dẫn song song cả khí lạnh lẫn hơi lửa."
   },
   {
    "id": "u77",
-   "ten": "U Minh Trái Khoán",
+   "ten": "Sổ Nợ Tang Trạch",
    "loai": "Độc bản • Dao",
    "nen": {
     "id": "i278",
@@ -3773,11 +3773,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Con dao ngắn khắc dấu nợ sinh lực dọc sống lưỡi, thu được từ một Tử Linh Sư đơn độc ở Tang Trạch."
   },
   {
    "id": "u78",
-   "ten": "Thánh Ấn Phản Chiếu",
+   "ten": "Gương Bạc Phán Tội",
    "loai": "Độc bản • Khiên",
    "nen": {
     "id": "i293",
@@ -3832,11 +3832,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Tấm khiên bạc đánh bóng gương của đội bảo vệ Thái Dương Thị, từng đỡ trọn một đòn từ Hoàng Sa Điện."
   },
   {
    "id": "u79",
-   "ten": "Ưng Nhãn Tuyệt Tức",
+   "ten": "Cánh Gió Xuyên Tim",
    "loai": "Độc bản • Cung",
    "nen": {
     "id": "i285",
@@ -3891,11 +3891,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây cung dài uốn từ gỗ cứng miền núi, dây bện gân thú giúp mũi tên bay thẳng trong gió cát."
   },
   {
    "id": "u80",
-   "ten": "Đoạn Mạch Dư Chấn",
+   "ten": "Cú Giậm Vỡ Ống",
    "loai": "Độc bản • Giày",
    "nen": {
     "id": "i294",
@@ -3948,11 +3948,11 @@
     "Năng lượng (mana)"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi giày đế sắt của kẻ chuyên phá trạm truyền lực, giậm mạnh một nhịp đủ làm nứt ống dẫn dưới đất."
   },
   {
    "id": "u81",
-   "ten": "Huyết Giáp Phản Phệ",
+   "ten": "Hai Vạch Chịu Lửa",
    "loai": "Độc bản • Mũ",
    "nen": {
     "id": "i290",
@@ -4007,11 +4007,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc mũ sắt mặt hở sơn hai vạch đỏ trên trán, từng thuộc về đội trưởng hộ tống dân qua Hỏa Uyên."
   },
   {
    "id": "u82",
-   "ten": "Dẫn Linh Tế Đàn",
+   "ten": "Ba Ống Tro Sạch",
    "loai": "Độc bản • Đai",
    "nen": {
     "id": "i304",
@@ -4071,11 +4071,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chiếc đai lưng treo ba ống đồng nhỏ đựng tro sạch, giúp người gọi hồn gom dấu năng lượng chưa nhiễm độc."
   },
   {
    "id": "u83",
-   "ten": "Chiết Quang Song Ảnh",
+   "ten": "Song Bóng Ngọc Lăng",
    "loai": "Độc bản • Nhẫn",
    "nen": {
     "id": "i299",
@@ -4133,11 +4133,11 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cặp nhẫn mài từ cùng một khối thạch anh Ngọc Lăng, phản chiếu hai bóng mờ mỗi khi người đeo vung tay."
   },
   {
    "id": "u84",
-   "ten": "Ngoại Lực Phá Giới",
+   "ten": "Đầu Móp Phá Lõi",
    "loai": "Độc bản • Chùy",
    "nen": {
     "id": "i276",
@@ -4193,11 +4193,11 @@
     "Tốc đánh và chí mạng"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cây chùy sắt đúc đặc của thợ phá lõi ở Vân Lô, mặt chùy đã móp vì đập qua nhiều bệ đá tháp."
   },
   {
    "id": "u85",
-   "ten": "Thức Tỉnh Linh Hải",
+   "ten": "Chuỗi Bích Nạp Khí",
    "loai": "Độc bản • Dây chuyền",
    "nen": {
     "id": "i301",
@@ -4252,11 +4252,11 @@
     "Năng lượng (mana)"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chuỗi hạt ngọc xanh mài tại Ngọc Lăng, các thức tỉnh giả đeo để giữ thêm ngoại lực cho trận đánh dài."
   },
   {
    "id": "u86",
-   "ten": "Bất Diệt Thạch Tâm",
+   "ten": "Tảng Đá Tàn Hôi",
    "loai": "Độc bản • Giáp",
    "nen": {
     "id": "i289",
@@ -4316,11 +4316,11 @@
     "Năng lượng (mana)"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp nặng ghép từ phiến đá xám của Tàn Hôi Quật, bước chậm nhưng chịu được cả đòn công thành."
   },
   {
    "id": "u87",
-   "ten": "Tứ Tượng Trấn Phù",
+   "ten": "Bốn Góc Chắn Lực",
    "loai": "Độc bản • Bùa",
    "nen": {
     "id": "i302",
@@ -4368,11 +4368,11 @@
     "Dồn sát thương"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Lá bùa đồng khắc bốn góc lửa, băng, sét, độc, phát cho các đội trinh sát đi qua vùng nhiễm lực nặng."
   },
   {
    "id": "u88",
-   "ten": "Tật Ảnh Vô Tung",
+   "ten": "Bước Câm Mê Cung",
    "loai": "Độc bản • Giày",
    "nen": {
     "id": "i295",
@@ -4427,11 +4427,11 @@
     "Tốc đánh và chí mạng"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi giày da nhẹ khâu đế mỏng của người chuyên truy bắt ma vật trong mê cung, bước trên sỏi không kêu."
   },
   {
    "id": "u89",
-   "ten": "Huyết Thực Ma Nha",
+   "ten": "Nanh Khát Hỏa Uyên",
    "loai": "Độc bản • Dao",
    "nen": {
     "id": "i279",
@@ -4486,7 +4486,7 @@
     "Máu và giáp"
    ],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Lưỡi dao cong mài từ chiếc nanh dài nhất của Tam Ngạc Khuyển, vẫn còn giữ mùi khét của xỉ nóng Hỏa Uyên."
   }
  ],
  "bo_do": [
@@ -4527,8 +4527,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Thể",
+       "gia_tri": 6,
+       "chu": "Thể +6"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4543,12 +4549,31 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sức",
+       "gia_tri": 6,
+       "chu": "Sức +6"
+      },
+      {
+       "chi_so": "Nhanh",
+       "gia_tri": 6,
+       "chu": "Nhanh +6"
+      },
+      {
+       "chi_so": "Năng",
+       "gia_tri": 6,
+       "chu": "Năng +6"
+      }
+     ]
     }
    ],
    "loi_build": [
-    "Máu và giáp"
+    "Máu và giáp",
+    "Dồn sát thương",
+    "Tốc đánh và chí mạng",
+    "Năng lượng (mana)"
    ],
    "danh_doi": [],
    "roi_tu": [
@@ -4561,7 +4586,8 @@
      "ten": "Tảo Bà"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ trang bị thanh đồng tiêu chuẩn của đội tuần sông Vô Ảnh Tân, từng dùng để giữ bến trong những tuần đầu khe nứt xuất hiện.",
+   "loi_build_da_duyet": "Hợp người mới thức tỉnh cần thêm máu và nền chỉ số đều để đi hết Vùng I."
   },
   {
    "id": "s1",
@@ -4600,8 +4626,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Hút năng lượng %",
+       "gia_tri": 2,
+       "chu": "Hút năng lượng % +2"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4616,12 +4648,19 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Cấp kỹ năng",
+       "gia_tri": 1,
+       "chu": "Cấp kỹ năng +1"
+      }
+     ]
     }
    ],
    "loi_build": [
-    "Năng lượng (mana)"
+    "Năng lượng (mana)",
+    "Dồn sát thương"
    ],
    "danh_doi": [],
    "roi_tu": [
@@ -4634,7 +4673,8 @@
      "ten": "Ngọc Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đồ ghép từ sừng và da thú săn ngoài Lô Hoa Lâm, do nhóm thợ săn tự lập chế ra khi xưởng rèn trong trấn còn thiếu thép.",
+   "loi_build_da_duyet": "Phù hợp lối đánh dùng nhiều kỹ năng sớm nhờ lượng năng lượng cộng thêm."
   },
   {
    "id": "s2",
@@ -4673,8 +4713,19 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Kháng lửa",
+       "gia_tri": 15,
+       "chu": "Kháng lửa +15"
+      },
+      {
+       "chi_so": "Kháng độc",
+       "gia_tri": 15,
+       "chu": "Kháng độc +15"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4689,12 +4740,24 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giáp %",
+       "gia_tri": 15,
+       "chu": "Giáp % +15"
+      },
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 8,
+       "chu": "Kháng tứ hệ +8"
+      }
+     ]
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Kháng hệ",
+    "Máu và giáp"
    ],
    "danh_doi": [],
    "roi_tu": [
@@ -4703,7 +4766,8 @@
      "ten": "Trùng Hậu"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Giáp và chùy nạm san hô cứng của đoàn thương buôn vượt cửa sông sang Thái Dương Thị, chế ra để chịu gió nóng và độc đầm.",
+   "loi_build_da_duyet": "Dành cho người cần kháng bốn hệ chắc tay khi tiến vào miền cát."
   },
   {
    "id": "s3",
@@ -4742,8 +4806,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Công vật lý %",
+       "gia_tri": 10,
+       "chu": "Công vật lý % +10"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4758,8 +4828,19 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Xuyên kháng %",
+       "gia_tri": 10,
+       "chu": "Xuyên kháng % +10"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 12,
+       "chu": "Sát thương % +12"
+      }
+     ]
     }
    ],
    "loi_build": [
@@ -4772,7 +4853,8 @@
      "ten": "Manh Kỵ Sĩ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ đồ thép xanh đen của toán trinh sát đi đêm dọc đèo Cẩm Lĩnh, chuyên phục kích các đoàn áp tải của Dị Quân.",
+   "loi_build_da_duyet": "Hợp lối đánh gọn, đẩy sát thương trực tiếp để hạ nhanh từng mục tiêu."
   },
   {
    "id": "s4",
@@ -4811,8 +4893,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Xuyên kháng %",
+       "gia_tri": 8,
+       "chu": "Xuyên kháng % +8"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4827,12 +4915,25 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương combo %",
+       "gia_tri": 20,
+       "chu": "Sát thương combo % +20"
+      },
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 4,
+       "chu": "Chí mạng % +4"
+      }
+     ]
     }
    ],
    "loi_build": [
-    "Tốc đánh và chí mạng"
+    "Combo",
+    "Tốc đánh và chí mạng",
+    "Dồn sát thương"
    ],
    "danh_doi": [],
    "roi_tu": [
@@ -4841,7 +4942,8 @@
      "ten": "Xích Chú Sư"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Trang bị mài từ đá đen Hắc Thán Quật, do các Pháp Sư đầu tiên lên Vân Lô đặt rèn để dồn ngoại lực vào một đòn kết liễu.",
+   "loi_build_da_duyet": "Thiên về chí mạng và đòn dứt điểm mạnh khi săn trùm tầm trung."
   },
   {
    "id": "s5",
@@ -4880,8 +4982,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giáp",
+       "gia_tri": 10,
+       "chu": "Giáp +10"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4896,12 +5004,24 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Chặn %",
+       "gia_tri": 8,
+       "chu": "Chặn % +8"
+      },
+      {
+       "chi_so": "Hồi máu",
+       "gia_tri": 8,
+       "chu": "Hồi máu +8"
+      }
+     ]
     }
    ],
    "loi_build": [
-    "Máu và giáp"
+    "Máu và giáp",
+    "Hút máu và hồi phục"
    ],
    "danh_doi": [],
    "roi_tu": [
@@ -4910,7 +5030,8 @@
      "ten": "Tam Ngạc Khuyển"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp pha bạc của đội hộ tống xe thuốc do Thanh Liên kêu gọi lập ra, giữ vững đội hình qua nhiều đợt phục kích.",
+   "loi_build_da_duyet": "Tăng giáp bền bỉ, hợp người đứng tuyến đầu chịu đòn lâu dài."
   },
   {
    "id": "s6",
@@ -4949,8 +5070,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Nhanh",
+       "gia_tri": 8,
+       "chu": "Nhanh +8"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -4965,12 +5092,25 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 14,
+       "chu": "Sát thương % +14"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 6,
+       "chu": "Máu tối đa % +6"
+      }
+     ]
     }
    ],
    "loi_build": [
-    "Máu và giáp"
+    "Máu và giáp",
+    "Dồn sát thương",
+    "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
    "roi_tu": [
@@ -4979,7 +5119,8 @@
      "ten": "Trấn Đê Long"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Cung và giáp nạm vảy rồng sông thu từ Diêm Kiều, từng theo chân các xạ thủ giữ đoạn đê vỡ suốt mùa nước lớn.",
+   "loi_build_da_duyet": "Cân bằng giữa sát thương tầm xa và lượng máu đủ trụ trước trùm tự do."
   },
   {
    "id": "s7",
@@ -5018,8 +5159,14 @@
    "thuong": [
     {
      "so_mon": 2,
-     "cuong_hoa": 8,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giảm tiêu hao %",
+       "gia_tri": 8,
+       "chu": "Giảm tiêu hao % +8"
+      }
+     ]
     },
     {
      "so_mon": 3,
@@ -5034,8 +5181,19 @@
     },
     {
      "so_mon": 4,
-     "cuong_hoa": 27,
-     "chi_so": []
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giảm hồi chiêu",
+       "gia_tri": 1,
+       "chu": "Giảm hồi chiêu +1"
+      },
+      {
+       "chi_so": "Hồi năng lượng %",
+       "gia_tri": 2,
+       "chu": "Hồi năng lượng % +2"
+      }
+     ]
     }
    ],
    "loi_build": [
@@ -5048,7 +5206,8 @@
      "ten": "Điểm Thi Sứ"
     }
    ],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ thương và giáp gắn hồng ngọc mài từ Ngọc Lăng, phần thưởng dành cho những người vượt mốc cao của Tháp thử luyện.",
+   "loi_build_da_duyet": "Hợp lối chơi xoay vòng kỹ năng liên tục với bể năng lượng dồi dào."
   },
   {
    "id": "s8",
@@ -5186,7 +5345,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Trang bị của mũi xung kích đầu tiên tràn lên Khai Môn Đài, chấp nhận bỏ bớt lớp lót dày để đánh phủ đầu phá cửa.",
+   "loi_build_da_duyet": "Dồn mạnh sát thương vật lý, lửa và chuỗi combo để ép chết địch nhanh."
   },
   {
    "id": "s9",
@@ -5289,7 +5449,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba món dẫn lực ghép từ ngọc và đồng tinh luyện ở Thiên Công Phường, chế riêng cho người điều khiển ngoại lực liên tục.",
+   "loi_build_da_duyet": "Tối ưu năng lượng, giảm tiêu hao và hồi lực đều để tung chiêu không nghỉ."
   },
   {
    "id": "s10",
@@ -5445,7 +5606,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ giáp nặng năm món của đội chốt cửa Mạt Thế Đê, rèn dày gấp rưỡi giáp thường để chặn những cú húc mạnh nhất của ma vật.",
+   "loi_build_da_duyet": "Chuyên thủ cứng với lượng máu lớn, giáp cao và tỷ lệ chặn đòn dày."
   },
   {
    "id": "s11",
@@ -5579,7 +5741,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Trang bị bọc lá đồng bốn hệ của nhóm trinh sát chuyên đi vào giếng cạn và hầm nhiễm lực nặng mà không cần y sư đi kèm.",
+   "loi_build_da_duyet": "Đẩy kháng tứ hệ lên mức an toàn khi gặp trùm phun hơi thở nguyên tố."
   },
   {
    "id": "s12",
@@ -5677,7 +5840,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ đồ nhẹ ba món của thợ săn cơ động quanh Hổ Phách Khâu, cắt gọn mọi phần thừa để ra tay trước khi địch kịp báo đòn.",
+   "loi_build_da_duyet": "Ưu tiên tốc đánh và chí mạng để xóa tầng cuồng nộ và dồn đòn nhanh."
   },
   {
    "id": "s13",
@@ -5709,7 +5873,7 @@
     },
     {
      "id": "i297",
-     "ten": "Thượng Hộ Hộ Thủ",
+     "ten": "Thượng Hộ Thủ Sáo",
      "loai": "Găng",
      "cap": 51,
      "dong_an": [
@@ -5816,7 +5980,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ đồ thấm màu đỏ sẫm của những chiến binh sống sót sau trận tử thủ Hỏa Uyên, càng bị dồn ép càng đánh rát để giành lại hơi thở.",
+   "loi_build_da_duyet": "Lối đánh đổi máu rồi hút máu và hồi phục liên tục khi kết thúc combo."
   },
   {
    "id": "s14",
@@ -5969,7 +6134,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Trang bị năm món của nhóm thức tỉnh giả nghiên cứu cách nối nhiều kỹ năng liền mạch mà không bị ngắt nhịp giữa trận.",
+   "loi_build_da_duyet": "Xoay quanh chuỗi combo dài, giảm phí nối chiêu và giữ nhịp sang lượt sau."
   },
   {
    "id": "s15",
@@ -6068,7 +6234,8 @@
    ],
    "danh_doi": [],
    "roi_tu": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba mảnh giáp rèn lại từ chiến lợi phẩm thu được trên xác chỉ huy Dị Quân, đã gọt bỏ phần lõi hút sinh lực trước khi mặc.",
+   "loi_build_da_duyet": "Gọn ba món nhưng cho giáp, máu và kháng tứ hệ rất chắc cho giai đoạn cuối."
   }
  ],
  "ket_ngu": [
@@ -6093,16 +6260,22 @@
      "chu": "Cường hoá +12"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Kháng băng",
+     "gia_tri": 20,
+     "chu": "Kháng băng +20"
+    },
+    {
+     "chi_so": "Công vật lý %",
+     "gia_tri": 8,
+     "chu": "Công vật lý % +8"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Kháng hệ",
+    "Dồn sát thương"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Hai ấn An và Bình khắc dọc sống kiếm giúp thợ gác bến Vô Ảnh Tân giữ tay vững trong sương lạnh."
   },
   {
    "id": "w1",
@@ -6129,16 +6302,22 @@
      "chu": "Cường hoá +13"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Phá thế %",
+     "gia_tri": 12,
+     "chu": "Phá thế % +12"
+    },
+    {
+     "chi_so": "Tốc đánh %",
+     "gia_tri": 8,
+     "chu": "Tốc đánh % +8"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Dồn sát thương",
+    "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thợ rèn Lô Hoa Lâm hay ghép ba ấn này lên lưỡi rìu đi đêm để mở đường qua bãi lau ẩm."
   },
   {
    "id": "w2",
@@ -6161,16 +6340,22 @@
      "chu": "Cường hoá +14"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Choáng %",
+     "gia_tri": 8,
+     "chu": "Choáng % +8"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 8,
+     "chu": "Máu tối đa % +8"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Tốc đánh và chí mạng",
+    "Máu và giáp"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Kết ngữ cũ của đội thuyền chài cửa sông, giúp thân chùy chịu được sức va đập mạnh giữa dòng nước xiết."
   },
   {
    "id": "w3",
@@ -6197,16 +6382,22 @@
      "chu": "Cường hoá +15"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Chí mạng %",
+     "gia_tri": 6,
+     "chu": "Chí mạng % +6"
+    },
+    {
+     "chi_so": "Cấm hồi %",
+     "gia_tri": 15,
+     "chu": "Cấm hồi % +15"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Hút máu và hồi phục",
+    "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba ấn khắc mảnh trên đoản đao của nhóm trinh sát từng bám theo đoàn áp tải qua bãi sắt đỏ."
   },
   {
    "id": "w4",
@@ -6229,16 +6420,22 @@
      "chu": "Cường hoá +16"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Kháng độc",
+     "gia_tri": 25,
+     "chu": "Kháng độc +25"
+    },
+    {
+     "chi_so": "Giảm tiêu hao %",
+     "gia_tri": 8,
+     "chu": "Giảm tiêu hao % +8"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Kháng hệ",
+    "Năng lượng (mana)"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Khắc trên đầu trượng đá, giữ luồng ngoại lực ổn định khi chủ nhân đứng giữa vùng đất bị nhiễm độc."
   },
   {
    "id": "w5",
@@ -6265,16 +6462,22 @@
      "chu": "Cường hoá +17"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Cấp Tử Linh Sư",
+     "gia_tri": 1,
+     "chu": "Cấp Tử Linh Sư +1"
+    },
+    {
+     "chi_so": "Hút năng lượng %",
+     "gia_tri": 2,
+     "chu": "Hút năng lượng % +2"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Năng lượng (mana)",
+    "Dồn sát thương"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Các Tử Linh Sư ở Tang Trạch chuộng bộ ba ấn này vì dẫn lực êm qua đũa ngắn mà không làm lộ vị trí."
   },
   {
    "id": "w6",
@@ -6297,16 +6500,21 @@
      "chu": "Cường hoá +18"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Tốc đánh %",
+     "gia_tri": 10,
+     "chu": "Tốc đánh % +10"
+    },
+    {
+     "chi_so": "Nhanh",
+     "gia_tri": 6,
+     "chu": "Nhanh +6"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Dấu khắc quen thuộc trên cánh cung của đội tuần đêm ngoài Liễu Bi, gọn và không vướng dây cung."
   },
   {
    "id": "w7",
@@ -6333,16 +6541,22 @@
      "chu": "Cường hoá +19"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Phản đòn %",
+     "gia_tri": 10,
+     "chu": "Phản đòn % +10"
+    },
+    {
+     "chi_so": "Sát thương combo %",
+     "gia_tri": 12,
+     "chu": "Sát thương combo % +12"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Combo",
+    "Máu và giáp"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba ấn nối theo vòng xoắn quanh cán giáo, giúp mũi đâm giữ đà khi xoay người giữa vòng vây ma vật."
   },
   {
    "id": "w8",
@@ -6365,16 +6579,22 @@
      "chu": "Cường hoá +20"
     },
     {
-     "chi_so": "Kháng tứ hệ",
+     "chi_so": "Giáp %",
      "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chu": "Giáp % +18"
+    },
+    {
+     "chi_so": "Kháng lửa",
+     "gia_tri": 15,
+     "chu": "Kháng lửa +15"
     }
    ],
    "loi_build": [
+    "Máu và giáp",
     "Kháng hệ"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thợ giáp Thái Dương Thị hay đóng đôi ấn này lên tấm ngực để đội gác cổng đứng vững trước gió cát."
   },
   {
    "id": "w9",
@@ -6401,16 +6621,21 @@
      "chu": "Cường hoá +21"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Năng",
+     "gia_tri": 8,
+     "chu": "Năng +8"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 12,
+     "chu": "Năng lượng tối đa % +12"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Năng lượng (mana)"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba ấn khắc trong vành mũ sắt, giúp thức tỉnh giả giữ đầu tỉnh táo khi ngoại lực quanh tháp dâng cao."
   },
   {
    "id": "w10",
@@ -6433,16 +6658,22 @@
      "chu": "Cường hoá +22"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Chặn %",
+     "gia_tri": 8,
+     "chu": "Chặn % +8"
+    },
+    {
+     "chi_so": "Hồi máu",
+     "gia_tri": 8,
+     "chu": "Hồi máu +8"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Máu và giáp",
+    "Hút máu và hồi phục"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Mặt khiên khắc đôi ấn Mộc và Nhật từng theo Thanh Liên qua nhiều chuyến hộ tống xe thuốc."
   },
   {
    "id": "w11",
@@ -6469,16 +6700,21 @@
      "chu": "Cường hoá +23"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Thể",
+     "gia_tri": 8,
+     "chu": "Thể +8"
+    },
+    {
+     "chi_so": "Tìm đồ %",
+     "gia_tri": 4,
+     "chu": "Tìm đồ % +4"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Máu và giáp"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đội đưa tin chạy giữa ba miền thường khắc bộ ấn này dưới đế giày để bớt mỏi trên đường dài."
   },
   {
    "id": "w12",
@@ -6501,16 +6737,22 @@
      "chu": "Cường hoá +24"
     },
     {
-     "chi_so": "Kháng tứ hệ",
-     "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chi_so": "Sức",
+     "gia_tri": 8,
+     "chu": "Sức +8"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 5,
+     "chu": "Chí mạng % +5"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Dồn sát thương",
+    "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi ấn nhỏ đặt ở khớp ngón găng tay, giữ chặt cán vũ khí ngay cả khi tay đẫm mồ hôi và bùn."
   },
   {
    "id": "w13",
@@ -6537,16 +6779,23 @@
      "chu": "Cường hoá +25"
     },
     {
-     "chi_so": "Kháng tứ hệ",
+     "chi_so": "Sát thương %",
      "gia_tri": 18,
-     "chu": "Kháng tứ hệ +18"
+     "chu": "Sát thương % +18"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -12,
+     "chu": "Giáp % −12"
     }
    ],
    "loi_build": [
-    "Kháng hệ"
+    "Dồn sát thương"
    ],
-   "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "mo_ta": "Ba ấn ghép trên thanh kiếm giữ Mạt Thế Đê, khắc vội trong đêm nước tràn sát bậc đá cuối cùng."
   },
   {
    "id": "w14",
@@ -6583,7 +6832,7 @@
     "Dồn sát thương"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Kết ngữ ra đời ở Vân Lô dành riêng cho những lưỡi kiếm chuyên chém vỡ lớp vỏ ngoài của lõi tháp."
   },
   {
    "id": "w15",
@@ -6624,7 +6873,7 @@
     "Combo"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đặt tên theo chiến dịch phá chín tháp, giúp các đòn rìu nối tiếp nhau mà ít hụt hơi hơn."
   },
   {
    "id": "w16",
@@ -6661,7 +6910,7 @@
     "Năng lượng (mana)"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Hai ấn Uy đặt đối nhau trên đầu chùy, khuếch đại dòng ngoại lực của người vừa qua ngưỡng thức tỉnh."
   },
   {
    "id": "w17",
@@ -6702,7 +6951,7 @@
     "Máu và giáp"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Chế lại từ ký hiệu tìm thấy trên giáp Dị Quân, đảo ngược chiều dẫn để giữ thân cho người mặc."
   },
   {
    "id": "w18",
@@ -6740,7 +6989,7 @@
     "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Gồm hai ấn Sơn và Nhật, tập trung ngoại lực thô thành đòn đánh nặng thay vì tán ra thành phép."
   },
   {
    "id": "w19",
@@ -6781,7 +7030,7 @@
     "Năng lượng (mana)"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Thợ ngọc Ngọc Lăng ghép bộ ấn này lên đũa phép để rút ngược phần lực dư mỗi khi tung chiêu."
   },
   {
    "id": "w20",
@@ -6818,7 +7067,7 @@
     "Hút máu và hồi phục"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Xạ thủ đi sâu vào Hỏa Uyên hay khắc đôi ấn này lên cung để tự giữ nhịp thở khi thiếu y sư."
   },
   {
    "id": "w21",
@@ -6860,7 +7109,7 @@
     "Máu và giáp"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba ấn đóng dọc cổ giáo của đội giữ ranh giới, giúp người cầm chịu tốt các luồng nguyên tố lạ."
   },
   {
    "id": "w22",
@@ -6897,7 +7146,7 @@
     "Tốc đánh và chí mạng"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Khắc trên lớp giáp da mỏng, giảm sức cản khi chuyển thế để tung đòn chí mạng chớp nhoáng."
   },
   {
    "id": "w23",
@@ -6938,7 +7187,7 @@
     "Combo"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ ấn trên mũ giúp người đánh giữ mạch suy tính liền lạc qua nhiều lượt nối chiêu liên tiếp."
   },
   {
    "id": "w24",
@@ -6975,7 +7224,7 @@
     "Kháng hệ"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi ấn Lôi và Phong đặt chéo mặt khiên, chuyên gạt những đợt lửa và sét mạnh từ trùm cấp cao."
   },
   {
    "id": "w25",
@@ -7017,7 +7266,7 @@
     "Hút máu và hồi phục"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đóng dưới gót giày của nhóm chiến binh trụ lâu ở Tháp thử luyện, giữ sức qua hàng chục tầng liên tục."
   },
   {
    "id": "w26",
@@ -7045,16 +7294,16 @@
      "chu": "Hồi năng lượng % +3"
     },
     {
-     "chi_so": "Năng lượng tối đa %",
-     "gia_tri": 15,
-     "chu": "Năng lượng tối đa % +15"
+     "chi_so": "Hút năng lượng %",
+     "gia_tri": 2,
+     "chu": "Hút năng lượng % +2"
     }
    ],
    "loi_build": [
     "Năng lượng (mana)"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Hai ấn Ích ghép đôi trên mu găng, mở rộng dòng hồi năng lượng cho những trận săn trùm kéo dài."
   },
   {
    "id": "w27",
@@ -7096,7 +7345,7 @@
     "Dồn sát thương"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba ấn khắc mảnh gần chuôi kiếm, cân bằng giữa sức chém trực tiếp và nguồn lực nuôi kỹ năng."
   },
   {
    "id": "w28",
@@ -7133,7 +7382,7 @@
     "Kháng hệ"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Đôi ấn lạnh khắc trên rìu của đội khảo sát Khô Tỉnh và Tang Trạch để chống băng giá lẫn nọc độc."
   },
   {
    "id": "w29",
@@ -7174,7 +7423,7 @@
     "Dồn sát thương"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Ba ấn nặng tay đóng trên mặt chùy, dồn nhiệt lửa và tia sét vào từng cú đập phá giáp."
   },
   {
    "id": "w30",
@@ -7212,7 +7461,7 @@
     "Combo"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Khắc trên dao ngắn của nhóm đánh chuỗi, thu hồi phần sinh lực nhỏ mỗi khi khép trọn một vòng đòn."
   },
   {
    "id": "w31",
@@ -7253,7 +7502,7 @@
     "Dồn sát thương"
    ],
    "danh_doi": [],
-   "mo_ta": "[CHỜ CHATGPT]"
+   "mo_ta": "Bộ ba ấn ghép cho trượng băng độc, mượn hơi lạnh đầm sâu để làm chậm và bào mòn kẻ địch."
   }
  ],
  "tong": {

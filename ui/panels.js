@@ -5,24 +5,70 @@ function detail(x){
 if(x.id==='ban_do')return title(x)+' • Bậc '+x.tier+' • '+maps[generateRealm(x).map].name
 if(materials[x.id]?.motif)return title(x)+' • '+(materials[x.id].use|| (x.id==='hoi_chuong'?'Về Chuông đã lưu từ ngoài trấn':'Ghép đủ năm vật báu tại lò'))
 if(!isGear(x))return title(x)+' • '+(x.id[0]==='g'?([...elements.map(a=>'Kháng '+a),'Giáp'][Math.floor(+x.id.slice(1)/5)])+' +'+((+x.id.slice(1)%5+1)*(+x.id.slice(1)<20?5:4)):[...stats,'Hút máu','Hút năng lượng','May mắn','Bọc giáp'][+x.id.slice(1)%8]+' +'+(2+Math.floor(+x.id.slice(1)/4)))
-let b=baseOf(x)
-return (x.lock!=null?'Khóa dòng '+(x.lock+1)+' • ':'')+(x.quality?'Tinh luyện +'+x.quality+' • ':'')+(x.known?x.name:b.name+' • Chưa nhận diện')+'<br>'+types[b.t]+' '+grades[b.grade]+' • '+rarity[x.r]+' • Cấp '+b.lv+' • '+stats[b.stat]+' gốc '+b.req+' • Bền '+x.dur+'/40'+(x.known?'<br>'+(b.t<8?'Công +'+(5+b.tier*5):b.t<13||b.t===16?'Giáp +'+(5+b.tier*3):b.t===15?'Có tác dụng trong túi':'')+join(x.mods,(m,i)=>m?' • '+(i<8?'':affixes[i].name+' • ')+modNames[affixes[i].stat]+' +'+m*(i===6?5:i===7?2:1):'')+(x.power?' • Công +'+x.power+' • Máu +'+x.power*2:'')+(x.unique?'<br>'+uniques[+x.unique.slice(1)].rule:'')+(x.word?' • Kháng tứ hệ +'+BT.wordRes:'')+(x.set?' • Bộ 2/4 món cộng 8/35 công và gấp đôi số đó vào máu':'')+join(x.sockets,id=>'<br>◇ '+(id?detail({id}):'Lỗ trống')):'')
+return itemCard(x)
 }
-function item(x){return art(x.unique||x.word||x.id,'icon')+'<span style="color:'+colors[x.r||0]+'">'+detail(x)+'</span>'}
+// Bảng chi tiết kiểu Diablo 2. Thứ tự: tên → tên đồ nền → công/giáp gốc → yêu cầu → độ bền → dòng thuộc tính →
+// dòng riêng của độc bản/kết ngữ → thưởng bộ → lỗ khảm → flavor.
+const cardLine=(text,color,cl='')=>'<span class="'+cl+'"'+(color?' style="color:'+color+'"':'')+'>'+text+'</span>'
+const modLine=(stat,v)=>cardLine(modText(stat,v),v<0?cardTones.bad:cardTones.mod)
+// Số món của một bộ đang mặc và danh sách món đã có.
+function setWorn(id){return Object.values(p?.eq||{}).filter(x=>x.set===id&&x.dur).map(x=>x.id)}
+function setLines(s,worn){
+ return join(Object.entries(s.bonus),([k,v])=>cardLine('('+k+' món) '+[v.power?'Cường hoá +'+v.power:'',...(v.mods||[]).map(([a,n])=>modText(a,n))].filter(Boolean).join(' • '),worn.length>=+k?cardTones.setOn:cardTones.setOff,worn.length>=+k?'on':'off'))
+}
+// Gộp các dòng cùng chỉ số thành một dòng (cộng dồn), giữ thứ tự xuất hiện đầu tiên.
+function mergeMods(list){const t=new Map;for(const [a,n] of list||[])t.set(a,(t.get(a)||0)+n);return [...t].filter(([,n])=>n)}
+function wordLines(w){return join(mergeMods(w.mods),([a,n])=>modLine(a,n))}
+// Bách Khoa: dòng chỉ số của độc bản đã gộp, rồi tới dòng riêng (điều kiện, chuyển hệ, combo) màu độc bản.
+function uniqueLines(u){return join(mergeMods([...u.plus||[],...u.minus||[]]),([a,n])=>modLine(a,n))+join(uniqueSpecial(u),t=>cardLine(t,itemTones.unique))}
+function itemCard(x){
+ const b=baseOf(x),tone=toneOf(x),color=itemTones[tone],special=x.known?specialOf(x):null,out=[]
+ out.push(cardLine(esc(x.known?itemName(x):b.name),color,'nm'))
+ if(special)out.push(cardLine(esc(b.name),tone==='word'?itemTones.grey:color,'bs'))
+ out.push(cardLine(types[b.t]+' '+grades[b.grade]+' • '+toneNames[tone],'','ty'))
+ // Công/giáp gốc. Kiểu Diablo 2: dòng "Giáp +" của giáp nhập thẳng vào số giáp gốc (đổi sang màu dòng thuộc tính), không in thành dòng thứ hai.
+ const merged=x.known?itemMods(x):[],armor=b.slot!==0&&(b.t<13||b.t===16),extra=armor?2*(merged.find(m=>m[0]===7)?.[1]||0):0
+ const core=b.slot===0?'Công: '+(5+b.tier*5):armor?'Giáp: '+(5+b.tier*3+extra):b.t===15?'Có tác dụng khi nằm trong túi':''
+ if(core)out.push(cardLine(core,extra>0?cardTones.mod:extra<0?cardTones.bad:itemTones.white,'co'))
+ const lowLv=p&&p.lv<b.lv,lowStat=p&&p.stats[b.stat]<b.req
+ out.push(cardLine('Yêu cầu cấp '+b.lv,lowLv?cardTones.bad:'',lowLv?'no':''))
+ out.push(cardLine('Yêu cầu '+stats[b.stat]+' gốc '+b.req,lowStat?cardTones.bad:'',lowStat?'no':''))
+ out.push(cardLine('Độ bền '+x.dur+'/40',x.dur?'':cardTones.bad))
+ if(!x.known)return '<span class="card">'+out.join('')+cardLine('Chưa nhận diện',cardTones.bad)+'</span>'
+ // Mỗi chỉ số một dòng: đồ nền + dòng thuộc tính + độc bản + kết ngữ + ngọc/ấn khảm đã cộng dồn (itemMods).
+ const locked=x.lock!=null&&x.mods[x.lock]?affixes[x.lock].stat:-1
+ for(const [a,n] of merged)if(!(armor&&a===7))out.push(cardLine(modText(a,n)+(a===locked?' (đã khóa)':''),n<0?cardTones.bad:cardTones.mod))
+ if(x.quality)out.push(cardLine('Tinh luyện +'+x.quality,cardTones.mod))
+ if(x.power)out.push(cardLine('Cường hoá +'+x.power+' (Công +'+x.power+' • Máu +'+x.power*2+' • mỗi 3 điểm: Kháng tứ hệ +1)',cardTones.mod))
+ if(x.unique)out.push(join(uniqueSpecial(special),t=>cardLine(t,itemTones.unique)))
+ if(x.set){
+  const worn=setWorn(x.set)
+  out.push(cardLine(esc(special.name)+' • đang mặc '+worn.length+'/'+special.parts.length,cardTones.setOn,'sh'))
+  out.push(setLines(special,worn))
+  out.push(join(special.parts,id=>cardLine(esc(baseOf({id}).name),worn.includes(id)?cardTones.setOn:cardTones.setOff,worn.includes(id)?'on':'off')))
+ }
+ // Lỗ khảm chỉ ghi tên viên đã khảm; chỉ số của nó đã nằm trong các dòng gộp ở trên.
+ for(const id of x.sockets)out.push(cardLine(id?'◆ '+esc(materials[id].name):'◇ Lỗ trống',id?itemTones.white:itemTones.grey,'sk'))
+ if(special?.flavor&&special.flavor!==pendingText)out.push(cardLine(esc(special.flavor),cardTones.flavor,'fl'))
+ return '<span class="card">'+out.join('')+'</span>'
+}
+// Ô biểu tượng có viền và ánh theo màu phẩm.
+function itemIcon(x,cl='icon'){return '<span class="qi" style="--q:'+itemColor(x)+'">'+art(x.unique||x.word||x.id,cl)+'</span>'}
+function item(x){return itemIcon(x)+(isGear(x)?itemCard(x):'<span style="color:'+itemColor(x)+'">'+detail(x)+'</span>')}
 function bag(){
 let x=p.bag[sel],spots=layout(p.bag),town=inTown()
-return H('Túi đồ • '+p.gold+' vàng')+'<div class="bag">'+join(p.bag,(a,i)=>{let {k,w,h}=spots[i];return B(art(a.unique||a.word||a.id,'')+'<small>'+detail(a)+'</small>',()=>sel=i,i===sel?'active':'','grid-area:'+ (1+Math.floor(k/10))+'/'+(1+k%10)+'/span '+h+'/span '+w+';color:'+colors[a.r||0])})+'</div>'+
-(x?row(item(x)+(x.id==='ban_do'?realmLabel(x):''))+(p.fight?line('Kết thúc trận để thay đồ.'):(!isGear(x)?'':!x.known?B('Nhận diện • '+p.scroll+' cuộn',()=>{if(p.scroll){p.scroll--;x.known=true}}):baseOf(x).t===15?'':B('Trang bị',()=>{equip(sel);sel=-1})+(p.merc?B('Giao lính',()=>{equip(sel,true);sel=-1}):'')+(x.sockets.includes(null)?H('Khảm vĩnh viễn')+join(p.bag,(y,j)=>!/^([gr])\d+$/.test(y.id)?'':B(title(y),()=>{socket(sel,j);sel=-1})):''))+(town?B('Bán • '+Math.floor(price(x)/3),()=>{p.gold+=Math.floor(price(x)/3);p.bag.splice(sel,1);sel=-1})+B('Gửi kho chung',()=>{if(stash.length>=capacity())return log('Kho chung đầy.');stash.push(...p.bag.splice(sel,1));sel=-1}):'')+B('Cất rương riêng',()=>{p.box.push(...p.bag.splice(sel,1));sel=-1})):'')+
+return H('Túi đồ • '+p.gold+' vàng')+'<div class="bag">'+join(p.bag,(a,i)=>{let {k,w,h}=spots[i];return B(art(a.unique||a.word||a.id,'')+'<small>'+detail(a)+'</small>',()=>sel=i,(i===sel?'active ':'')+'q-'+toneOf(a),'grid-area:'+ (1+Math.floor(k/10))+'/'+(1+k%10)+'/span '+h+'/span '+w+';--q:'+itemColor(a))})+'</div>'+
+(x?'<div class="acts">'+(p.fight?line('Kết thúc trận để thay đồ.'):(!isGear(x)?'':!x.known?B('Nhận diện • '+p.scroll+' cuộn',()=>{if(p.scroll){p.scroll--;x.known=true}}):baseOf(x).t===15?'':B('Trang bị',()=>{equip(sel);sel=-1})+(p.merc?B('Giao lính',()=>{equip(sel,true);sel=-1}):'')+(x.sockets.includes(null)?H('Khảm vĩnh viễn')+join(p.bag,(y,j)=>!/^([gr])\d+$/.test(y.id)?'':B(title(y),()=>{socket(sel,j);sel=-1})):''))+(town?B('Bán • '+Math.floor(price(x)/3),()=>{p.gold+=Math.floor(price(x)/3);p.bag.splice(sel,1);sel=-1})+B('Gửi kho chung',()=>{if(stash.length>=capacity())return log('Kho chung đầy.');stash.push(...p.bag.splice(sel,1));sel=-1}):'')+B('Cất rương riêng',()=>{p.box.push(...p.bag.splice(sel,1));sel=-1}))+'</div>'+row(item(x)+(x.id==='ban_do'?realmLabel(x):'')):'')+
 H('Đang mặc')+gearList(p.eq)+(p.merc?H('Dong Binh')+gearList(p.merc.eq):'')+(town?B('Chế tác',()=>openPanel('Chế tác'))+B('Kho đồ',()=>openPanel('Kho đồ')):'')
 }
 function gearList(eq){return join(Object.entries(eq),([i,x])=>row(item(x)+(p.fight?'':B('Tháo',()=>{delete eq[i];give(x)}))))}
 function craft(){
-return H('Lò khảm • '+formula(mix,false,lockedLine))+craftExtras()+join(mix,i=>B(title(p.bag[i])+' ×',()=>mix=mix.filter(j=>j!==i)))+B('Ghép',()=>{formula(mix,true,lockedLine);mix=[];lockedLine=-1;if(p.fight)panel=''})+line('Ba viên giống nhau nâng một phẩm. Ba ấn giống nhau nâng một bậc. Ba viên ngọc khác công thức nâng phẩm tạo bùa. Đồ đã nhận diện ghép với một ấn để đục lỗ, một ngọc để phù phép đồ thường hoặc tái tạo đồ hiếm hay thủ công chưa đục lỗ, hai ngọc để nâng ma thuật lên hiếm.')+join(p.bag,(x,i)=>mix.includes(i)?'':B(item(x),()=>{if(mix.length<5)mix.push(i)}))+H('Ngọc chế • chọn ngọc và một trang bị')+line('Năm vật báu khác nhau mở Sứ giả Dị Quân tối thượng.')+H('Ấn ngữ • nền thường đúng số lỗ, khảm theo thứ tự')+join(words,w=>row(w.name+' • '+types[w.t]+' • '+w.runes.map(id=>materials[id].name).join(' → ')+' • Công +'+w.power))
+return H('Lò khảm • '+formula(mix,false,lockedLine))+craftExtras()+join(mix,i=>B(esc(title(p.bag[i]))+' ×',()=>mix=mix.filter(j=>j!==i),'','color:'+itemColor(p.bag[i])))+B('Ghép',()=>{formula(mix,true,lockedLine);mix=[];lockedLine=-1;if(p.fight)panel=''})+line('Ba viên giống nhau nâng một phẩm. Ba ấn giống nhau nâng một bậc. Ba viên ngọc khác công thức nâng phẩm tạo bùa. Đồ đã nhận diện ghép với một ấn để đục lỗ, một ngọc để phù phép đồ thường hoặc tái tạo đồ hiếm hay thủ công chưa đục lỗ, hai ngọc để nâng ma thuật lên hiếm.')+join(p.bag,(x,i)=>mix.includes(i)?'':B(item(x),()=>{if(mix.length<5)mix.push(i)}))+H('Ngọc chế • chọn ngọc và một trang bị')+line('Năm vật báu khác nhau mở Sứ giả Dị Quân tối thượng.')+H('Ấn ngữ • nền thường đúng số lỗ, khảm theo thứ tự')+join(words,w=>row('<span class="card">'+cardLine(esc(w.name),itemTones.word,'nm')+cardLine(types[w.t]+' • '+w.runes.map(id=>materials[id].name).join(' → '),itemTones.grey,'bs')+cardLine('Cường hoá +'+w.power,cardTones.mod)+wordLines(w)+'</span>'))
 }
 function traitText(t){return t.name+' • '+stats[t.up]+' +'+t.amount+' / '+stats[t.down]+' −2'}
 function character(){
 let s=calc()
-return H(art(classes[p.c].id,'face')+esc(p.name)+' • '+(p.activeClass||classes[p.c].name)+' • Cấp '+p.lv)+line('Kinh nghiệm '+p.xp+'/'+needed()+' • '+p.ap+' điểm tự do')+join(stats,(n,i)=>row(n+' '+s.a[i]+' (gốc '+p.stats[i]+') '+(p.ap?B('+',()=>{p.ap--;p.stats[i]++}):'')))+line('Công '+s.atk+' • Giáp '+s.def+' • Chính xác '+s.ar+' • Chặn '+s.block+'% • Chí mạng '+Math.floor(s.crit)+'%')+line('Hồi máu '+s.regen+' • Hút máu '+s.life+'% • Hút năng lượng '+s.mana+'% • Tìm đồ '+s.mf+'%')+line(join(elements,(v,i)=>v+' '+s.res[i]+'%　'))+join(Object.entries(s.groups),([id,n])=>line(art(id)+sets[+id.slice(1)].name+' '+n+'/4'))+H('Đặc tính • '+p.tp+' điểm')+join(p.traits,i=>line(traitText(traits[i])))+join(traits.slice(16),t=>p.traits.includes(traits.indexOf(t))?'':row(art(t.id,'icon')+traitText(t)+line(t.req+' nhiệm vụ hoặc '+(traits.indexOf(t)-12)+' thành tựu'+(t.parent?' • Cần '+traits[t.parent].name:''))+B('Học',()=>train(traits.indexOf(t)))))
+return H(art(classes[p.c].id,'face')+esc(p.name)+' • '+(p.activeClass||classes[p.c].name)+' • Cấp '+p.lv)+line('Kinh nghiệm '+p.xp+'/'+needed()+' • '+p.ap+' điểm tự do')+join(stats,(n,i)=>row(n+' '+s.a[i]+' (gốc '+p.stats[i]+') '+(p.ap?B('+',()=>{p.ap--;p.stats[i]++}):'')))+line('Công '+s.atk+' • Giáp '+s.def+' • Chính xác '+s.ar+' • Chặn '+s.block+'% • Chí mạng '+Math.floor(s.crit)+'%')+line('Hồi máu '+s.regen+' • Hút máu '+s.life+'% • Hút năng lượng '+s.mana+'% • Tìm đồ '+s.mf+'%')+line(join(elements,(v,i)=>v+' '+s.res[i]+'%　'))+join(Object.entries(s.groups),([id,n])=>row('<span class="qi" style="--q:'+itemTones.set+'">'+art(id)+'</span><span class="card">'+cardLine(esc(setById[id].name)+' • '+n+'/'+setById[id].parts.length,cardTones.setOn,'sh')+setLines(setById[id],setWorn(id))+'</span>'))+H('Đặc tính • '+p.tp+' điểm')+join(p.traits,i=>line(traitText(traits[i])))+join(traits.slice(16),t=>p.traits.includes(traits.indexOf(t))?'':row(art(t.id,'icon')+traitText(t)+line(t.req+' nhiệm vụ hoặc '+(traits.indexOf(t)-12)+' thành tựu'+(t.parent?' • Cần '+traits[t.parent].name:''))+B('Học',()=>train(traits.indexOf(t)))))
 }
 function skillPanel(){
 const sheet=calc()

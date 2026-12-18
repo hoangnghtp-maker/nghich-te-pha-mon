@@ -269,7 +269,7 @@ if(f.flask)f.flask--
 if(f.heroArc)arcEnd(p,f)
 if(f.allyArc&&activePartner())arcEnd(activePartner(),f)
 for(const x of E)if(x.shield&&x.wasShield&&x.before>0)x.hp=Math.max(x.hp,x.before)
-for(let x of Object.values(p.eq))if(x.dur&&roll(5)===0&&!--x.dur)log(x.name+' đã hỏng!')
+for(let x of Object.values(p.eq))if(x.dur&&roll(5)===0&&!--x.dur)log(title(x)+' đã hỏng!',itemColor(x))
 p.mp=clamp(p.mp,0,s.mp)
 if(p.hp<=0)return die()
 if(!E.some(x=>x.hp>0))return victory()

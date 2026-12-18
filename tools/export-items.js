@@ -28,7 +28,7 @@ const out={
  ghi_chu:['Sinh bởi tools/export-items.js từ dữ liệu game; số là số thật trong trận.',
   'Trường "loi_build" suy tự động từ nhóm chỉ số dương và hiệu ứng (nhóm mạnh nhất đứng đầu); "danh_doi" là nhóm chỉ số bị trừ.',
   '"Cường hoá +N": mỗi điểm cho +1 công, +2 máu gốc và +1 kháng mỗi hệ cho mỗi 3 điểm (engine/items.js).',
-  'Trường "luat" là dòng luật game tự hiện, không cần viết lại. Ô cần viết: "mo_ta" (đang là '+pendingText+').'],
+  'Trường "luat" là dòng luật game tự hiện, không cần viết lại. "mo_ta" là câu flavor đã duyệt (MO_TA_DO_v2.json).'],
  doc_ban:uniques.map(u=>{
   const b=bases[+u.base.slice(1)],plus=u.plus||[],minus=u.minus||[],combo=u.open&&combos.find(c=>c.id===u.open)
   const extra=[...(u.reward>=0?[rewardBuild[u.reward]]:[]),...(combo||u.alter?['Combo']:[])]
@@ -47,11 +47,11 @@ const out={
    thuong:s.bonus?Object.entries(s.bonus).map(([n,v])=>({so_mon:+n,cuong_hoa:v.power||0,chi_so:(v.mods||[]).map(stat)}))
     :[[2,8],[3,16],[s.parts.length,27]].map(([n,v])=>({so_mon:n,suc_manh_phan_tram:v,chi_so:[]})),
    loi_build:builds([...all,...s.parts.flatMap(id=>bases[+id.slice(1)].imp||[])],all.length?[]:['Dồn sát thương']),danh_doi:tradeoff(all),
-   roi_tu:dropBy('set')(s.id),mo_ta:pendingText}
+   roi_tu:dropBy('set')(s.id),mo_ta:s.flavor,loi_build_da_duyet:s.build}
  }),
  ket_ngu:words.map(w=>({id:w.id,ten:w.name,loai:'Kết ngữ • '+types[w.t],phu_van:w.runes.map(id=>({id,ten:materials[id].name})),
   chi_so:[{chi_so:'Cường hoá',gia_tri:w.power,chu:'Cường hoá +'+w.power},...(w.mods||[]).map(stat)],
-  loi_build:builds(w.mods||[],w.mods?.length?[]:['Dồn sát thương']),danh_doi:tradeoff(w.mods||[]),mo_ta:pendingText}))
+  loi_build:builds(w.mods||[],w.mods?.length?[]:['Dồn sát thương']),danh_doi:tradeoff(w.mods||[]),mo_ta:w.flavor}))
 }
 out.tong={doc_ban:out.doc_ban.length,bo_do:out.bo_do.length,ket_ngu:out.ket_ngu.length}
 fs.writeFileSync('design/DANH_SACH_DO.json',JSON.stringify(out,null,1)+'\n')

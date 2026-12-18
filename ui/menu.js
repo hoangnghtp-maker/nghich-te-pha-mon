@@ -31,7 +31,7 @@ function rootMenu(){
  const recent=latest()
  return '<section class="intro front"><div class="brand">MÙA 1</div><h1>Nghịch Tế Phá Môn</h1>'+line('Mỗi tên người giữ một tấc đất khỏi chìm.')+
  '<nav>'+B('Game Mới',()=>navigate('Game Mới'),'main')+B('Tiếp Tục',()=>recent?loadGame(recent.i,recent.v):notice='Chưa có nhân vật đang chơi.')+
- join(['Tải Game','Cài Đặt','Thành Tựu','Thư Viện Hội Thoại','Bách Khoa','Hướng Dẫn','Giới Thiệu'],s=>B(s,()=>navigate(s)))+'</nav>'+line(notice)+'</section>'
+ join(['Tải Game','Cài Đặt','Thành Tựu','Thư Viện Hội Thoại','Bách Khoa','Hướng Dẫn','Giới Thiệu'],s=>B(s,()=>navigate(s)))+'</nav>'+line(notice)+'<p class="ver">'+esc(buildInfo.name)+' • '+buildInfo.sha+'</p></section>'
 }
 function slotList(fresh=false){
  return join(slots(),({i,v})=>{
@@ -82,19 +82,22 @@ function pauseMenu(){
   panel='';navigate('')
  })+B('Về Màn Hình Chính',()=>{if(confirm('Bỏ tiến độ sau Điểm lưu gần nhất?'))home()})
 }
+const bookCard=parts=>'<span class="card">'+parts.join('')+'</span>',bookFlavor=x=>x.flavor&&x.flavor!==pendingText?cardLine(esc(x.flavor),cardTones.flavor,'fl'):''
 function collection(v){
  if(screen==='Thống Kê')return statsView(v)
  if(screen==='Thành Tựu')return line(v.badges.length+' / '+achievements.length+' • Mỗi thành tựu thưởng một điểm đặc tính. Từ mốc 4 đến 19, mỗi thành tựu mở sớm một đặc tính phụ. Vẫn cần học nhánh trước.')+join(achievements,a=>row((v.badges.includes(a.id)?'◆ Đã nhận　':'◇　')+a.name))
  if(screen==='Thư Viện Hội Thoại')return line(v.pages.filter(id=>!dialogueById[id]?.disabled).length+' đoạn đã mở')+join(v.pages.filter(id=>dialogueById[id]&&!dialogueById[id].disabled),id=>{const a=dialogueById[id];return row(B(libraryAct(a)+' • '+pageTitle(a),()=>{openReplay(v,id)}))})
- const groups=[['Quái và trùm',[...monsters,...bosses]],['Đồ',[...bases,...gems,...runes,...specialItems]],['Duy nhất',uniques],['Bộ',sets],['Ấn ngữ',words],['Nhân vật',npcs]]
+ const groups=[['Quái và trùm',[...monsters,...bosses]],['Đồ',[...bases,...gems,...runes,...specialItems]],['Độc bản',uniques],['Bộ',sets],['Ấn ngữ',words],['Nhân vật',npcs]]
  const list=groups[filterBook][1].filter(x=>v.known.includes(x.id))
  return join(groups,([label],i)=>B(label,()=>filterBook=i,i===filterBook?'active':''))+line('Đã gặp '+list.length)+join(list,x=>{
   let info=x.brain!=null?families[x.f]+' • '+ai[x.brain]+' • '+resistanceInfo(x):
     x.job?x.job+' • '+maps[x.act*5].name+' • '+x.look:
-    x.parts?'Bốn món • Thưởng 8/35 công khi mặc 2/4 món':
-    x.runes?types[x.t]+' • '+x.runes.map(id=>materials[id].name).join(' → ')+' • Kháng tứ hệ +'+BT.wordRes:
-    x.base?baseOf({id:x.base}).name+' • Công +'+x.bonus+' • '+x.rule:x.lv?'Cấp '+x.lv+' • '+stats[x.stat]+' '+x.req:x.motif?(x.use||x.name):detail(x)
-  return row(art(x.id,'face')+x.name+line(info))
+    x.parts?bookCard([cardLine(x.parts.length+' món: '+x.parts.map(id=>baseOf({id}).name).join(' · '),itemTones.grey),setLines(x,setWorn(x.id)),cardLine(esc(x.build),''),bookFlavor(x)]):
+    x.runes?bookCard([cardLine(types[x.t]+' • '+x.runes.map(id=>materials[id].name).join(' → '),itemTones.grey,'bs'),cardLine('Cường hoá +'+x.power,cardTones.mod),wordLines(x),bookFlavor(x)]):
+    x.base?bookCard([cardLine(esc(baseOf({id:x.base}).name),itemTones.unique,'bs'),x.bonus?cardLine('Cường hoá +'+x.bonus,cardTones.mod):'',uniqueLines(x),bookFlavor(x)]):x.lv?'Cấp '+x.lv+' • '+stats[x.stat]+' '+x.req:x.motif?(x.use||x.name):detail(x)
+  // Tên theo màu phẩm: độc bản và kết ngữ vàng đồng, bộ xanh lá, đồ nền trắng.
+  const color=x.parts?itemTones.set:x.runes?itemTones.word:x.base?itemTones.unique:x.lv?itemTones.white:''
+  return row((color?'<span class="qi" style="--q:'+color+'">'+art(x.id,'face')+'</span><b style="color:'+color+'">'+esc(x.name)+'</b>':art(x.id,'face')+x.name)+line(info))
  })
 }
 function screenContent(){

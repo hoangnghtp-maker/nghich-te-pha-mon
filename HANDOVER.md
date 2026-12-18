@@ -122,3 +122,22 @@ Chữ: bỏ file mới vào `design/chu/` rồi chạy `node tools/import-text.j
 - Ô đã duyệt nhưng chạm luật giọng văn được miễn đích danh ở `design/chu/NGOAI_LE_GIONG_VAN.json` (khớp nguyên văn).
 - Test mới: `tests/story-flow.js` (5 mạch truyện), `tests/text-source.js` (so từng ô với file DOT), `tests/old-save.js` (3 bản lưu tạo bằng mã bản Build).
 - `node tools/export-items.js` xuất `design/DANH_SACH_DO.json` (độc bản, bộ đồ, kết ngữ) cho phiên chữ.
+
+## Đồ đạc chuẩn Diablo 2 (Ban-Choi-v2)
+
+- **Màu phẩm** nằm ở `data/items.js`: `itemTones` (8 khoá: white, grey, magic, rare, set, unique, craft, word), `colors[r]` theo chỉ số phẩm lưu trong save, `cardTones` cho chữ trong bảng chi tiết. Phẩm hiển thị suy ra bằng `toneOf(x)` trong `engine/items.js`: đồ thường có lỗ → xám; món có `x.word` → kết ngữ (tên vàng đồng, tên đồ nền xám) dù `x.r` vẫn là 5 như save cũ; `x.r===5` không có `word` → thủ công (cam).
+- **Bảng chi tiết** là `itemCard(x)` trong `ui/panels.js`; mọi nơi hiện đồ đi qua `item(x)`, `itemIcon(x)`, `itemColor(x)` hoặc `title(x)`. Thưởng bộ in bằng `setLines`, kết ngữ bằng `wordLines`, độc bản bằng `uniqueLines`, đều đọc thẳng từ dữ liệu mà `calc()` dùng.
+- **Thưởng bộ và kết ngữ** ở `data/balance-build.js`: `oldSetBonus` (s0–s7), `setData` (s8–s15), `oldWordMods` (w0–w13), `wordData` (w14–w31). Mỗi mục có chú thích lý do riêng. `BT.wordRes` không còn dùng.
+- **Tên và flavor**: nguồn đã duyệt lưu ở `design/chu/TEN_DO_DOC_BAN_v2.json` và `design/chu/MO_TA_DO_v2.json`. Nạp lại bằng `node tools/import-item-text.js` (sinh `data/text-items.js`, ghi lỗi vào `design/NAP_TEN_DO_LOI.md`), rồi chạy `node tools/manifest.js && node tools/export-design.js && node tools/export-items.js`.
+- **Save cũ**: `renameItem` (gọi trong `decodeSave`) đổi tên lưu trên món đồ theo dữ liệu hiện tại; màu nhật ký cũ đổi qua `oldColors`. ID, dòng thuộc tính, điểm cường hoá giữ nguyên.
+
+## Bản web và Ban-Choi-v3
+
+- **Link chơi**: https://hoangnghtp-maker.github.io/nghich-te-pha-mon/ • repo `hoangnghtp-maker/nghich-te-pha-mon`, GitHub Pages từ nhánh `main` (thư mục gốc).
+- **Đăng lại bản mới (1 lệnh)**: `node tools/deploy-web.js "Bản Chơi v4"`. Lệnh này dừng nếu `check-assets` còn thiếu ảnh, ghi `data/version.js`, chép đúng file chạy game (`index.html`, `data/`, `engine/`, `ui/`, `art/loader.js`, `assets/`, thêm `.nojekyll`) đè toàn bộ nội dung cũ của repo web rồi push `main`. Không đưa `tests/`, `tools/`, `archive/`, `design/`, `art_pixel/`, `voice/`, file `.md`.
+- **Kiểm bản công khai**: `node tools/check-web.js https://hoangnghtp-maker.github.io/nghich-te-pha-mon/` (Chrome headless 390px + 1366px: tạo nhân vật, mở đầu, trận có ảnh hiệu ứng + biểu tượng trạng thái, túi đồ, Điểm lưu → tải lại → Tiếp Tục; chụp 6 ảnh vào `design/ban-choi-v3/`). Không có URL thì kiểm bản trong máy.
+- **Số bản + SHA** ở màn hình chính đọc từ `data/version.js` (`buildInfo`), do `tools/build-version.js` sinh: SHA = 7 ký tự đầu SHA-256 của mọi file chạy game. `node tools/build-version.js --check` báo lệch khi file chạy game đã đổi mà chưa ghi lại. Bản lưu nằm ở localStorage của trình duyệt theo từng địa chỉ web; đăng bản mới không xoá bản lưu.
+- **Một chỉ số một dòng**: `itemMods(x)` trong `engine/items.js` gộp dòng đồ nền + dòng thuộc tính + độc bản + kết ngữ + ngọc/ấn khảm theo chỉ số, đúng bằng phần `calc()` cộng cho món đó; `itemCard` chỉ in từ đây. Dòng "Giáp +" của giáp nhập vào số "Giáp:" gốc. Dòng riêng của độc bản (điều kiện → kết quả, chuyển hệ, combo) lấy bằng `uniqueSpecial(u)`. Thưởng bộ vẫn in theo từng mốc (2/3/đủ) vì phụ thuộc số món đang mặc.
+- **Bố cục bảng chi tiết**: nút hành động của món đang chọn nằm trong `.acts`, ngay dưới lưới túi và trên bảng chi tiết. Khung `khung_bang.png` và `khung_thanh.png` vẽ bằng `border-image` (chỉ viền), không còn là ảnh phủ lên nội dung.
+- **Test mới**: `tests/items.js` thêm 6 mục (không món nào 2 dòng cùng chỉ số, tổng hiển thị = tổng `calc()`); `tests/layout.js` (Chrome headless, cần Chrome; đặt `CHROME=<đường dẫn>` nếu không tự dò được) kiểm nút nhìn thấy, không bị che và bấm thật có tác dụng ở mọi màn có bảng chi tiết đồ; `tests/browser.js` là thư viện phụ.
+- **Ảnh**: đã nạp Lo6, Lo7, Lo8; `tools/check-assets.js` báo 0 ảnh thiếu.

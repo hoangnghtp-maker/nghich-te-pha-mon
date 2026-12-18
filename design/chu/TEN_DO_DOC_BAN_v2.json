@@ -1,0 +1,467 @@
+{
+  "u0": {
+    "cu": "Ôn Miên Lệ",
+    "moi": "Tàn Lửa Bến Cũ",
+    "ly_do": "Gắn thanh kiếm Ôn Miên để bên bếp Vô Ảnh Tân; gợi đòn thường chuyển Lửa bùng công."
+  },
+  "u1": {
+    "cu": "Ôn Miên Dao Khúc",
+    "moi": "Sương Giá Nhà Ôn",
+    "ly_do": "Gắn cây rìu nhà họ Ôn tôi sương ven đê; gợi kỹ năng chuyển Băng tăng mạnh sát thương."
+  },
+  "u2": {
+    "cu": "Ôn Miên Thệ Ước",
+    "moi": "Nhát Cọc Ôn Trầm",
+    "ly_do": "Gắn chùy đóng cọc bến của Ôn Trầm bọc chỉ Ôn Miên; gợi cú giáng trúng điểm yếu."
+  },
+  "u3": {
+    "cu": "Ôn Miên Di Ngôn",
+    "moi": "Di Thư Hỏa Uyên",
+    "ly_do": "Gắn dao gọt thuốc khắc lời khuyên cuối của Ôn Miên; gợi đòn đáp trả lúc địch báo chiêu."
+  },
+  "u4": {
+    "cu": "Ôn Miên Bí Ấn",
+    "moi": "Sét Đánh Liễu Bi",
+    "ly_do": "Gắn trượng gốc liễu Liễu Bi Ôn Miên thử dẫn lực; gợi chuyển Sét bùng lên sau thủ thế."
+  },
+  "u5": {
+    "cu": "Ôn Miên Di Tích",
+    "moi": "Nền Đổ Quật Khởi",
+    "ly_do": "Gắn đồ khảm vỏ trai dưới nền nhà đổ nhà họ Ôn; gợi bùng công khi máu dưới 50%."
+  },
+  "u6": {
+    "cu": "Ôn Miên Linh Âm",
+    "moi": "Mũi Tên Chị Gửi",
+    "ly_do": "Gắn cung tre Ôn Miên làm cho Ôn Lam; gợi mũi bắn dứt điểm khi địch dưới nửa máu."
+  },
+  "u7": {
+    "cu": "Ôn Miên Tâm Mạch",
+    "moi": "Nút Chỉ Chàm",
+    "ly_do": "Gắn giáo quấn dải chỉ chàm Ôn Lam; gợi tăng công mạnh lên kẻ đang bị nguyền."
+  },
+  "u8": {
+    "cu": "Ôn Miên Khí Tức",
+    "moi": "Vạt Thuốc Rừng Lau",
+    "ly_do": "Gắn áo lót lá thuốc Ôn Miên khâu cho người gác bến; gợi bật công ngay sau đòn chí mạng."
+  },
+  "u9": {
+    "cu": "Ôn Miên Tàn Hôi",
+    "moi": "Tro Độc Vân Lô",
+    "ly_do": "Gắn mũ ám tro sổ thí nghiệm Ôn Miên đốt ở Vân Lô; gợi chuyển Độc tăng công sau dùng thuốc."
+  },
+  "u10": {
+    "cu": "Ôn Miên Mộng",
+    "moi": "Nhịp Ba Miên Các",
+    "ly_do": "Gắn khiên gương mờ trong Miên Các; gợi đúng nhịp bùng công mỗi lượt thứ ba."
+  },
+  "u11": {
+    "cu": "Á Kình Lệ",
+    "moi": "Bước Máu Triều Khẩu",
+    "ly_do": "Gắn giày da cổ Á Kình bám đá ướt cửa sông; gợi đòn thường hút lại sinh lực."
+  },
+  "u12": {
+    "cu": "Á Kình Dao Khúc",
+    "moi": "Nắm Xương Ngư Cốt",
+    "ly_do": "Gắn găng xương sườn Á Kình vớt ở Ngư Cốt; gợi tung kỹ năng rút máu đối thủ."
+  },
+  "u13": {
+    "cu": "Á Kình Thệ Ước",
+    "moi": "Vảy Uống Mũi Giáo",
+    "ly_do": "Gắn nhẫn vảy ngực Á Kình từng làm gãy giáo đội canh; gợi trúng điểm yếu hồi máu."
+  },
+  "u14": {
+    "cu": "Á Kình Di Ngôn",
+    "moi": "Hàm Đói Cửa Sông",
+    "ly_do": "Gắn chuỗi răng hàm dưới Á Kình ở Triều Khẩu; gợi phản cắn hồi máu khi địch báo đòn."
+  },
+  "u15": {
+    "cu": "Á Kình Bí Ấn",
+    "moi": "Mạch Rỉ Khe Sông",
+    "ly_do": "Gắn bùa vảy lưng nứt thấm ngoại lực cửa sông; gợi hồi máu sau khi dựng thủ thế."
+  },
+  "u16": {
+    "cu": "Á Kình Di Tích",
+    "moi": "Kình Cốt Triều Khẩu",
+    "ly_do": "Gắn kiếm xương vây Á Kình Đỉnh Vũ bẩy từ trụ cầu đổ; gợi hồi máu giữ mạng dưới 50%."
+  },
+  "u17": {
+    "cu": "Á Kình Linh Âm",
+    "moi": "Mang Khát Bến Sâu",
+    "ly_do": "Gắn phủ xương mang Á Kình; gợi khát máu, hồi sinh lực khi đánh địch dưới nửa máu."
+  },
+  "u18": {
+    "cu": "Á Kình Tâm Mạch",
+    "moi": "Tim Đỏ Á Kình",
+    "ly_do": "Gắn chùy gắn kết tinh đỏ từ tim Á Kình; gợi rút máu kẻ đang mang lời nguyền."
+  },
+  "u19": {
+    "cu": "Á Kình Khí Tức",
+    "moi": "Mật Đắng Tang Trạch",
+    "ly_do": "Gắn đoản đao tôi bằng nước đầm và mật Á Kình; gợi đòn chí mạng hồi lại sinh lực."
+  },
+  "u20": {
+    "cu": "Á Kình Tàn Hôi",
+    "moi": "Vết Cháy Lưng Kình",
+    "ly_do": "Gắn trượng nạm vảy cháy lưng Á Kình; gợi bồi thêm hồi máu ngay sau khi dùng thuốc."
+  },
+  "u21": {
+    "cu": "Á Kình Mộng",
+    "moi": "Sỏi Bụng Thủy Quái",
+    "ly_do": "Gắn đoản trượng gắn sỏi trong dạ dày Á Kình; gợi nhịp hồi máu đều mỗi lượt thứ ba."
+  },
+  "u22": {
+    "cu": "Sa Hậu Lệ",
+    "moi": "Hổ Phách Ngai Cát",
+    "ly_do": "Gắn cung nạm giọt hổ phách rơi bậc ngai Hoàng Sa Điện; gợi đòn thường tụ lại năng lượng."
+  },
+  "u23": {
+    "cu": "Sa Hậu Dao Khúc",
+    "moi": "Gió Ống Hoàng Sa",
+    "ly_do": "Gắn thương thân rỗng của lính áp tải miền cát; gợi kỹ năng kéo lại luồng năng lượng."
+  },
+  "u24": {
+    "cu": "Sa Hậu Thệ Ước",
+    "moi": "Lệnh Thông Miền Cát",
+    "ly_do": "Gắn giáp dát dấu lệnh Hoàng Sa Nữ Đế qua Khô Tỉnh và Cẩm Lĩnh; gợi trúng điểm yếu hồi lực."
+  },
+  "u25": {
+    "cu": "Sa Hậu Di Ngôn",
+    "moi": "Tay Áo Nữ Đế",
+    "ly_do": "Gắn mũ lót lụa vàng tay áo Hoàng Sa Nữ Đế; gợi thu năng lượng mỗi khi địch báo đòn."
+  },
+  "u26": {
+    "cu": "Sa Hậu Bí Ấn",
+    "moi": "Ấn Vỡ Ngai Vàng",
+    "ly_do": "Gắn khiên khảm ấn ngọc vỡ góc bên ngai cát; gợi thủ thế xong hồi ngay năng lượng."
+  },
+  "u27": {
+    "cu": "Sa Hậu Di Tích",
+    "moi": "Rãnh Lực Thạch Tọa",
+    "ly_do": "Gắn giày đá nền Thạch Tọa có rãnh lắp ống dẫn; gợi nạp lực mạnh khi máu dưới 50%."
+  },
+  "u28": {
+    "cu": "Sa Hậu Linh Âm",
+    "moi": "Dây Đồng Hút Hơi",
+    "ly_do": "Gắn găng dây đồng xoắn nữ quan Hoàng Sa; gợi rút năng lượng từ địch dưới nửa máu."
+  },
+  "u29": {
+    "cu": "Sa Hậu Tâm Mạch",
+    "moi": "Cát Đỏ Tụ Lực",
+    "ly_do": "Gắn nhẫn hạt cát đỏ dưới chân ngai; gợi tụ năng lượng khi đánh mục tiêu bị nguyền."
+  },
+  "u30": {
+    "cu": "Sa Hậu Khí Tức",
+    "moi": "Khói Đá Tháp Sáu",
+    "ly_do": "Gắn dây chuyền bình hương đốt bột đá đen ở Tháp 6; gợi đòn chí mạng hồi năng lượng."
+  },
+  "u31": {
+    "cu": "Sa Hậu Tàn Hôi",
+    "moi": "Chỉ Vàng Đáy Điện",
+    "ly_do": "Gắn bùa vải thêu chỉ vàng cháy xém đáy Hoàng Sa Điện; gợi hồi lực sau khi dùng thuốc."
+  },
+  "u32": {
+    "cu": "Sa Hậu Mộng",
+    "moi": "Bóng Cát Đoàn Xe",
+    "ly_do": "Gắn kiếm mặt gương cát Hoàng Sa; gợi chu kỳ hồi năng lượng đều mỗi lượt thứ ba."
+  },
+  "u33": {
+    "cu": "Lô Giám Lệ",
+    "moi": "Giọt Đồng Cuối",
+    "ly_do": "Gắn rìu đúc từ dòng đồng tràn khuôn lúc Lô Giám ngã; gợi lớp đồng dày giảm đòn đánh tới."
+  },
+  "u34": {
+    "cu": "Lô Giám Dao Khúc",
+    "moi": "Nhịp Búa Lô Giám",
+    "ly_do": "Gắn chùy sắt Lô Giám gõ nhịp ép thợ xưởng; gợi tung kỹ năng xong làm dịu đòn phản công."
+  },
+  "u35": {
+    "cu": "Lô Giám Thệ Ước",
+    "moi": "Khế Ước Lò Đúc",
+    "ly_do": "Gắn đoản đao rèn từ lá đồng giao ước Lô Giám–Ôn Trầm; gợi đánh trúng điểm yếu giảm đòn địch."
+  },
+  "u36": {
+    "cu": "Lô Giám Di Ngôn",
+    "moi": "Trang Cháy Xưởng Đồng",
+    "ly_do": "Gắn trượng kẹp mảnh sổ xưởng cháy sém; gợi giảm sát thương khi chặn đúng lúc địch báo đòn."
+  },
+  "u37": {
+    "cu": "Lô Giám Bí Ấn",
+    "moi": "Dấu Khuôn Đỡ Đòn",
+    "ly_do": "Gắn đoản trượng gắn khuôn thép kiểm định Thiên Công Phường; gợi thủ thế giảm sâu đòn tới."
+  },
+  "u38": {
+    "cu": "Lô Giám Di Tích",
+    "moi": "Xỉ Đen Liệt Mô",
+    "ly_do": "Gắn cung xỉ đồng nặng dưới bệ đúc Liệt Mô; gợi độ cứng chắn bớt đòn khi máu dưới 50%."
+  },
+  "u39": {
+    "cu": "Lô Giám Linh Âm",
+    "moi": "Ống Chịu Áp Tháp Bảy",
+    "ly_do": "Gắn giáo từ ống dẫn thử nghiệm của Lô Giám; gợi chịu áp giảm đòn trước địch sắp gục."
+  },
+  "u40": {
+    "cu": "Lô Giám Tâm Mạch",
+    "moi": "Vách Đồng Hố Than",
+    "ly_do": "Gắn giáp bện dây đồng nối lõi xuống hố than; gợi che chắn giảm đòn từ kẻ bị nguyền."
+  },
+  "u41": {
+    "cu": "Lô Giám Khí Tức",
+    "moi": "Mặt Da Chắn Xỉ",
+    "ly_do": "Gắn mũ lót da trâu đen khói than Vân Lô; gợi chắn lực phản chấn sau đòn chí mạng."
+  },
+  "u42": {
+    "cu": "Lô Giám Tàn Hôi",
+    "moi": "Mặt Đe Tắt Lửa",
+    "ly_do": "Gắn khiên đúc từ mạt thép mặt đe cuối Lô Giám; gợi giảm đòn tới sau khi dùng thuốc."
+  },
+  "u43": {
+    "cu": "Lô Giám Mộng",
+    "moi": "Đế Lạnh Giữa Lò",
+    "ly_do": "Gắn giày đế cách nhiệt của thợ đứng lò; gợi giữ vững phòng ngự giảm đòn mỗi lượt thứ ba."
+  },
+  "u44": {
+    "cu": "Đê Thần Lệ",
+    "moi": "Nhựa Đen Khóa Máu",
+    "ly_do": "Gắn găng tráng nhựa đen mũi giáo Đê Thần tầng 90; gợi đòn thường khóa hồi máu 3 lượt."
+  },
+  "u45": {
+    "cu": "Đê Thần Dao Khúc",
+    "moi": "Sừng Gọi Đêm Bão",
+    "ly_do": "Gắn nhẫn tiện từ tù và sừng gia cố Mạt Thế Đê; gợi kỹ năng cắt đứt hồi phục địch."
+  },
+  "u46": {
+    "cu": "Đê Thần Thệ Ước",
+    "moi": "Thẻ Sắt Ba Bờ",
+    "ly_do": "Gắn dây chuyền thẻ sắt đội giữ đê vá ba đoạn bờ; gợi đánh trúng điểm yếu cấm hồi."
+  },
+  "u47": {
+    "cu": "Đê Thần Di Ngôn",
+    "moi": "Cọc Lim Giữ Cống",
+    "ly_do": "Gắn bùa gỗ lim chân đê khắc lời giữ cửa nước; gợi chặn đứng hồi máu khi địch báo đòn."
+  },
+  "u48": {
+    "cu": "Đê Thần Bí Ấn",
+    "moi": "Then Khóa Cửa Đê",
+    "ly_do": "Gắn kiếm rèn từ khóa đồng cửa phụ đê đá; gợi đóng chặt đường hồi máu sau khi thủ thế."
+  },
+  "u49": {
+    "cu": "Đê Thần Di Tích",
+    "moi": "Bùn Son Địa Cung",
+    "ly_do": "Gắn phủ đá xanh đáy Thủy Táng Địa Cung; gợi vết chém cấm hồi khi máu xuống dưới nửa."
+  },
+  "u50": {
+    "cu": "Đê Thần Linh Âm",
+    "moi": "Xích Neo Diêm Kiều",
+    "ly_do": "Gắn chùy nối xích neo phao Diêm Kiều; gợi ghìm địch dưới 50% máu không thể hồi lại."
+  },
+  "u51": {
+    "cu": "Đê Thần Tâm Mạch",
+    "moi": "Cột Tiêu Tinh Sa",
+    "ly_do": "Gắn đoản đao chuôi gỗ cột tiêu Tinh Sa Than; gợi khóa hồi phục kẻ đang mang nguyền."
+  },
+  "u52": {
+    "cu": "Đê Thần Khí Tức",
+    "moi": "Nhựa Thông Bít Vết",
+    "ly_do": "Gắn trượng quét dầu nhựa thông đội tuần đê; gợi đòn chí mạng bít kín đường hồi máu."
+  },
+  "u53": {
+    "cu": "Đê Thần Tàn Hôi",
+    "moi": "Vai Sứt Tầng Chín",
+    "ly_do": "Gắn đoản trượng bọc giáp vai sứt của Đê Thần; gợi khóa hồi máu sau khi dùng thuốc."
+  },
+  "u54": {
+    "cu": "Đê Thần Mộng",
+    "moi": "Nước Rút Khô Mạch",
+    "ly_do": "Gắn cung giấu cùng bức vẽ đê cạn ở Mạt Thế Đê; gợi cạn nguồn hồi máu mỗi lượt thứ ba."
+  },
+  "u55": {
+    "cu": "Thiên Hải Lệ",
+    "moi": "Sương Mép Khe Nứt",
+    "ly_do": "Gắn thương gắn sương kết tinh từ mép khe Tháp 9; gợi đòn thường xoay nhanh hồi chiêu."
+  },
+  "u56": {
+    "cu": "Thiên Hải Dao Khúc",
+    "moi": "Lá Đồng Khai Môn",
+    "ly_do": "Gắn giáp vảy mảnh đồng lá liễu trên Khai Môn Đài; gợi tung kỹ năng giảm ngay hồi chiêu."
+  },
+  "u57": {
+    "cu": "Thiên Hải Thệ Ước",
+    "moi": "Dấu Hội Phá Tháp",
+    "ly_do": "Gắn mũ sắt khắc dấu hội phá tháp Vô Ảnh Tân; gợi đánh trúng điểm yếu rút ngắn hồi chiêu."
+  },
+  "u58": {
+    "cu": "Thiên Hải Di Ngôn",
+    "moi": "Lời Cuối Trinh Sát",
+    "ly_do": "Gắn khiên nhẹ trinh sát mất tích trên đỉnh đài; gợi kịp xoay chiêu mới khi địch báo đòn."
+  },
+  "u59": {
+    "cu": "Thiên Hải Bí Ấn",
+    "moi": "Viên Đá Bên Kia",
+    "ly_do": "Gắn giày nạm đá lạ rơi khi bàn tay bên kia rút đi; gợi thủ thế xong rút ngắn hồi chiêu."
+  },
+  "u60": {
+    "cu": "Thiên Hải Di Tích",
+    "moi": "Cột Đen Đứt Đôi",
+    "ly_do": "Gắn găng ốp mảnh cột đá đen gãy trên Khai Môn Đài; gợi tăng nhịp tung chiêu khi máu dưới nửa."
+  },
+  "u61": {
+    "cu": "Thiên Hải Linh Âm",
+    "moi": "Vòng Lõi Cuối Cùng",
+    "ly_do": "Gắn nhẫn uốn từ khung thép giữ lõi Tháp 9; gợi rút hồi chiêu để dứt điểm địch dưới 50% máu."
+  },
+  "u62": {
+    "cu": "Thiên Hải Tâm Mạch",
+    "moi": "Gân Đá Dẫn Nhịp",
+    "ly_do": "Gắn dây chuyền sợi gân đá dưới nền Khai Môn Đài; gợi giữ nhịp giảm hồi chiêu lên kẻ bị nguyền."
+  },
+  "u63": {
+    "cu": "Thiên Hải Khí Tức",
+    "moi": "Bụi Trắng Khép Cổng",
+    "ly_do": "Gắn túi bùa bụi trắng quét sau khi đóng khe nứt; gợi đòn chí mạng rút ngay hồi chiêu."
+  },
+  "u64": {
+    "cu": "Thiên Hải Tàn Hôi",
+    "moi": "Vạt Đen Sứ Giả",
+    "ly_do": "Gắn kiếm bọc vải đen cháy của Sứ giả Dị Quân; gợi uống thuốc xong xoay chiêu nhanh hơn."
+  },
+  "u65": {
+    "cu": "Thiên Hải Mộng",
+    "moi": "Ngọc Dò Nứt Đôi",
+    "ly_do": "Gắn phủ khảm viên ngọc dò nứt vì Huyết Tế Tháp 9; gợi giảm hồi chiêu đều mỗi lượt thứ ba."
+  },
+  "u66": {
+    "cu": "Dị Quân Trảm Ấn",
+    "moi": "Ba Nhát Cẩm Lĩnh",
+    "ly_do": "Gắn kiếm rèn từ đao chỉ huy Dị Quân ở Cẩm Lĩnh; gợi combo Dị Quân Tam Trảm dồn sát thương cao."
+  },
+  "u67": {
+    "cu": "Tam Tài Pháp Luân",
+    "moi": "Tam Lõi Thái Dương",
+    "ly_do": "Gắn trượng ghép 3 lõi đồng trạm dẫn lực ở Thái Dương Thị; gợi bể năng lượng lớn và combo 3 hệ."
+  },
+  "u68": {
+    "cu": "Vong Linh Triệu Thiếp",
+    "moi": "Thẻ Tre Huyền Mặc",
+    "ly_do": "Gắn đoản trượng buộc thẻ tre mật chú Huyền Mặc tìm ở kho Vô Ảnh Tân; gợi gọi linh thể nối combo."
+  },
+  "u69": {
+    "cu": "Thánh Dụ Tàn Quyển",
+    "moi": "Sổ Giáp Giữ Bến",
+    "ly_do": "Gắn khiên kẹp sổ tạo giáp của Hiệp Sĩ Thánh đời đầu giữ bến; gợi tăng máu dày và bảo hộ (bỏ 'Thánh Dụ')."
+  },
+  "u70": {
+    "cu": "Truy Hồn Tiễn Phổ",
+    "moi": "Phổ Tiễn Gác Đèo",
+    "ly_do": "Gắn cung kèm phổ bắn tỉa của xạ thủ gác đèo Cẩm Lĩnh; gợi chí mạng cao và chuỗi bắn dồn."
+  },
+  "u71": {
+    "cu": "Đoạn Mạch Thủ Sáo",
+    "moi": "Vấu Cắt Mạch",
+    "ly_do": "Gắn găng vấu sắt nhánh Đoạn Mạch; gợi cắt đứt ngoại lực, giảm tiêu hao và mở combo khóa chiêu."
+  },
+  "u72": {
+    "cu": "Huyết Giáp Tâm Kính",
+    "moi": "Gương Máu Trấn Đê",
+    "ly_do": "Gắn giáp gương ngực dính máu trận giữ đê nhánh Huyết Giáp; gợi máu cực dày và phản đòn bất khuất."
+  },
+  "u73": {
+    "cu": "Dẫn Linh Cốt Địch",
+    "moi": "Sáo Xương Không Tiếng",
+    "ly_do": "Gắn dây chuyền ống sáo xương 3 lỗ nhánh Dẫn Linh; gợi tăng năng lượng để gọi nhiều linh thể."
+  },
+  "u74": {
+    "cu": "Chiết Quang Lăng Kính",
+    "moi": "Lăng Kính Bẻ Đòn",
+    "ly_do": "Gắn nhẫn thủy tinh cắt góc nhánh Chiết Quang; gợi bẻ hướng đánh và tăng chí mạng sau né."
+  },
+  "u75": {
+    "cu": "Cuồng Hồn Huyết Thệ",
+    "moi": "Lưỡi Khát Đỉnh Vũ",
+    "ly_do": "Gắn rìu Đỉnh Vũ tự sửa lưỡi ở Vân Lô; gợi hút máu trực tiếp và hồi 18% máu khi nối combo."
+  },
+  "u76": {
+    "cu": "Băng Hỏa Đồng Lô",
+    "moi": "Hai Ngăn Băng Hỏa",
+    "ly_do": "Gắn trượng lò đồng hai ngăn Thiên Công Phường; gợi combo Băng Hỏa Tương Kích phá tan khiên địch."
+  },
+  "u77": {
+    "cu": "U Minh Trái Khoán",
+    "moi": "Sổ Nợ Tang Trạch",
+    "ly_do": "Gắn đoản đao khắc dấu nợ sinh lực ở Tang Trạch; gợi đánh mạnh và thu hồi 30% năng lượng."
+  },
+  "u78": {
+    "cu": "Thánh Ấn Phản Chiếu",
+    "moi": "Gương Bạc Phán Tội",
+    "ly_do": "Gắn khiên bạc đánh bóng gương của đội bảo vệ Thái Dương Thị; gợi giáp rất dày và cấm hồi 4 lượt."
+  },
+  "u79": {
+    "cu": "Ưng Nhãn Tuyệt Tức",
+    "moi": "Cánh Gió Xuyên Tim",
+    "ly_do": "Gắn cung gỗ gân thú bắn xuyên gió cát; gợi chí mạng cao và kết liễu mục tiêu trúng trạng thái hại."
+  },
+  "u80": {
+    "cu": "Đoạn Mạch Dư Chấn",
+    "moi": "Cú Giậm Vỡ Ống",
+    "ly_do": "Gắn giày đế sắt chuyên phá trạm truyền lực; gợi tăng sát thương combo và phá kháng địch 3 lượt."
+  },
+  "u81": {
+    "cu": "Huyết Giáp Phản Phệ",
+    "moi": "Hai Vạch Chịu Lửa",
+    "ly_do": "Gắn mũ hai vạch đỏ của đội trưởng hộ tống dân qua Hỏa Uyên; gợi đánh rát và kết liễu theo trạng thái hại."
+  },
+  "u82": {
+    "cu": "Dẫn Linh Tế Đàn",
+    "moi": "Ba Ống Tro Sạch",
+    "ly_do": "Gắn đai treo 3 ống tro chưa nhiễm độc; gợi hồi năng lượng liên tục khi kích nổ linh thể."
+  },
+  "u83": {
+    "cu": "Chiết Quang Song Ảnh",
+    "moi": "Song Bóng Ngọc Lăng",
+    "ly_do": "Gắn cặp nhẫn thạch anh Ngọc Lăng phản hai bóng mờ; gợi tăng tốc đánh và cấm hồi 4 lượt."
+  },
+  "u84": {
+    "cu": "Ngoại Lực Phá Giới",
+    "moi": "Đầu Móp Phá Lõi",
+    "ly_do": "Gắn chùy đúc đặc móp mặt vì đập bệ đá tháp Vân Lô; gợi đánh đổi phòng thủ lấy sát thương cực lớn."
+  },
+  "u85": {
+    "cu": "Thức Tỉnh Linh Hải",
+    "moi": "Chuỗi Bích Nạp Khí",
+    "ly_do": "Gắn chuỗi hạt ngọc xanh Ngọc Lăng; gợi mở rộng bể năng lượng tối đa và hồi lực đều."
+  },
+  "u86": {
+    "cu": "Bất Diệt Thạch Tâm",
+    "moi": "Tảng Đá Tàn Hôi",
+    "ly_do": "Gắn giáp đá xám Tàn Hôi Quật; gợi đánh đổi tốc độ lấy lượng máu và giáp nặng như tường thành."
+  },
+  "u87": {
+    "cu": "Tứ Tượng Trấn Phù",
+    "moi": "Bốn Góc Chắn Lực",
+    "ly_do": "Gắn bùa đồng 4 góc lửa–băng–sét–độc của đội trinh sát; gợi đẩy kháng tứ hệ lên rất cao."
+  },
+  "u88": {
+    "cu": "Tật Ảnh Vô Tung",
+    "moi": "Bước Câm Mê Cung",
+    "ly_do": "Gắn giày đế mỏng truy bắt ma vật trong mê cung; gợi tốc đánh nhanh và chí mạng cao."
+  },
+  "u89": {
+    "cu": "Huyết Thực Ma Nha",
+    "moi": "Nanh Khát Hỏa Uyên",
+    "ly_do": "Gắn đoản đao mài từ nanh dài nhất của Tam Ngạc Khuyển; gợi hút máu và hồi máu cực mạnh."
+  },
+  "i229": {
+    "cu": "Phàm Hộ Hộ Thủ",
+    "moi": "Phàm Hộ Thủ Sáo",
+    "ly_do": "Bỏ lặp chữ 'Hộ Hộ', thống nhất gọi 'Thủ Sáo'."
+  },
+  "i263": {
+    "cu": "Tinh Hộ Hộ Thủ",
+    "moi": "Tinh Hộ Thủ Sáo",
+    "ly_do": "Bỏ lặp chữ 'Hộ Hộ', thống nhất gọi 'Thủ Sáo'."
+  },
+  "i297": {
+    "cu": "Thượng Hộ Hộ Thủ",
+    "moi": "Thượng Hộ Thủ Sáo",
+    "ly_do": "Bỏ lặp chữ 'Hộ Hộ', thống nhất gọi 'Thủ Sáo'."
+  }
+}

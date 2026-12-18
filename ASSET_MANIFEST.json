@@ -6246,7 +6246,7 @@
   {
     "type": "items",
     "id": "i229",
-    "name": "Phàm Hộ Hộ Thủ",
+    "name": "Phàm Hộ Thủ Sáo",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -6255,7 +6255,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Phàm Hộ Hộ Thủ, Găng, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Phàm Hộ Thủ Sáo, Găng, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
@@ -6722,7 +6722,7 @@
   {
     "type": "items",
     "id": "i263",
-    "name": "Tinh Hộ Hộ Thủ",
+    "name": "Tinh Hộ Thủ Sáo",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -6731,7 +6731,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Tinh Hộ Hộ Thủ, Găng, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tinh Hộ Thủ Sáo, Găng, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
@@ -7198,7 +7198,7 @@
   {
     "type": "items",
     "id": "i297",
-    "name": "Thượng Hộ Hộ Thủ",
+    "name": "Thượng Hộ Thủ Sáo",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7207,7 +7207,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thượng Hộ Hộ Thủ, Găng, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Thượng Hộ Thủ Sáo, Găng, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
@@ -7324,7 +7324,7 @@
   {
     "type": "items",
     "id": "u0",
-    "name": "Ôn Miên Lệ",
+    "name": "Tàn Lửa Bến Cũ",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7333,12 +7333,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Lệ, Kiếm, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tàn Lửa Bến Cũ, Kiếm, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u1",
-    "name": "Ôn Miên Dao Khúc",
+    "name": "Sương Giá Nhà Ôn",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7347,12 +7347,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Dao Khúc, Rìu, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sương Giá Nhà Ôn, Rìu, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u2",
-    "name": "Ôn Miên Thệ Ước",
+    "name": "Nhát Cọc Ôn Trầm",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7361,12 +7361,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Thệ Ước, Chùy, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nhát Cọc Ôn Trầm, Chùy, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u3",
-    "name": "Ôn Miên Di Ngôn",
+    "name": "Di Thư Hỏa Uyên",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7375,12 +7375,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Di Ngôn, Dao, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Di Thư Hỏa Uyên, Dao, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u4",
-    "name": "Ôn Miên Bí Ấn",
+    "name": "Sét Đánh Liễu Bi",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7389,12 +7389,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Bí Ấn, Trượng, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sét Đánh Liễu Bi, Trượng, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u5",
-    "name": "Ôn Miên Di Tích",
+    "name": "Nền Đổ Quật Khởi",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7403,12 +7403,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Di Tích, Đũa, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nền Đổ Quật Khởi, Đũa, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u6",
-    "name": "Ôn Miên Linh Âm",
+    "name": "Mũi Tên Chị Gửi",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7417,12 +7417,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Linh Âm, Cung, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Mũi Tên Chị Gửi, Cung, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u7",
-    "name": "Ôn Miên Tâm Mạch",
+    "name": "Nút Chỉ Chàm",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7431,12 +7431,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Tâm Mạch, Giáo, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nút Chỉ Chàm, Giáo, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u8",
-    "name": "Ôn Miên Khí Tức",
+    "name": "Vạt Thuốc Rừng Lau",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7445,12 +7445,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Khí Tức, Giáp, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vạt Thuốc Rừng Lau, Giáp, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u9",
-    "name": "Ôn Miên Tàn Hôi",
+    "name": "Tro Độc Vân Lô",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7459,12 +7459,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Tàn Hôi, Mũ, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tro Độc Vân Lô, Mũ, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u10",
-    "name": "Ôn Miên Mộng",
+    "name": "Nhịp Ba Miên Các",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7473,12 +7473,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ôn Miên Mộng, Khiên, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nhịp Ba Miên Các, Khiên, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u11",
-    "name": "Á Kình Lệ",
+    "name": "Bước Máu Triều Khẩu",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7487,12 +7487,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Lệ, Giày, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Bước Máu Triều Khẩu, Giày, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u12",
-    "name": "Á Kình Dao Khúc",
+    "name": "Nắm Xương Ngư Cốt",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7501,12 +7501,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Dao Khúc, Găng, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nắm Xương Ngư Cốt, Găng, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u13",
-    "name": "Á Kình Thệ Ước",
+    "name": "Vảy Uống Mũi Giáo",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7515,12 +7515,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Thệ Ước, Nhẫn, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vảy Uống Mũi Giáo, Nhẫn, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u14",
-    "name": "Á Kình Di Ngôn",
+    "name": "Hàm Đói Cửa Sông",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7529,12 +7529,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Di Ngôn, Dây chuyền, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Hàm Đói Cửa Sông, Dây chuyền, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u15",
-    "name": "Á Kình Bí Ấn",
+    "name": "Mạch Rỉ Khe Sông",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7543,12 +7543,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Bí Ấn, Bùa, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Mạch Rỉ Khe Sông, Bùa, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u16",
-    "name": "Á Kình Di Tích",
+    "name": "Kình Cốt Triều Khẩu",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7557,12 +7557,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Di Tích, Kiếm, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Kình Cốt Triều Khẩu, Kiếm, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u17",
-    "name": "Á Kình Linh Âm",
+    "name": "Mang Khát Bến Sâu",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7571,12 +7571,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Linh Âm, Rìu, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Mang Khát Bến Sâu, Rìu, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u18",
-    "name": "Á Kình Tâm Mạch",
+    "name": "Tim Đỏ Á Kình",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7585,12 +7585,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Tâm Mạch, Chùy, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tim Đỏ Á Kình, Chùy, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u19",
-    "name": "Á Kình Khí Tức",
+    "name": "Mật Đắng Tang Trạch",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7599,12 +7599,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Khí Tức, Dao, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Mật Đắng Tang Trạch, Dao, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u20",
-    "name": "Á Kình Tàn Hôi",
+    "name": "Vết Cháy Lưng Kình",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7613,12 +7613,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Tàn Hôi, Trượng, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vết Cháy Lưng Kình, Trượng, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u21",
-    "name": "Á Kình Mộng",
+    "name": "Sỏi Bụng Thủy Quái",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7627,12 +7627,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Á Kình Mộng, Đũa, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sỏi Bụng Thủy Quái, Đũa, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u22",
-    "name": "Sa Hậu Lệ",
+    "name": "Hổ Phách Ngai Cát",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7641,12 +7641,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Lệ, Cung, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Hổ Phách Ngai Cát, Cung, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u23",
-    "name": "Sa Hậu Dao Khúc",
+    "name": "Gió Ống Hoàng Sa",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7655,12 +7655,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Dao Khúc, Giáo, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Gió Ống Hoàng Sa, Giáo, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u24",
-    "name": "Sa Hậu Thệ Ước",
+    "name": "Lệnh Thông Miền Cát",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7669,12 +7669,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Thệ Ước, Giáp, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Lệnh Thông Miền Cát, Giáp, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u25",
-    "name": "Sa Hậu Di Ngôn",
+    "name": "Tay Áo Nữ Đế",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7683,12 +7683,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Di Ngôn, Mũ, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tay Áo Nữ Đế, Mũ, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u26",
-    "name": "Sa Hậu Bí Ấn",
+    "name": "Ấn Vỡ Ngai Vàng",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7697,12 +7697,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Bí Ấn, Khiên, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Ấn Vỡ Ngai Vàng, Khiên, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u27",
-    "name": "Sa Hậu Di Tích",
+    "name": "Rãnh Lực Thạch Tọa",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7711,12 +7711,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Di Tích, Giày, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Rãnh Lực Thạch Tọa, Giày, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u28",
-    "name": "Sa Hậu Linh Âm",
+    "name": "Dây Đồng Hút Hơi",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7725,12 +7725,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Linh Âm, Găng, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Dây Đồng Hút Hơi, Găng, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u29",
-    "name": "Sa Hậu Tâm Mạch",
+    "name": "Cát Đỏ Tụ Lực",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7739,12 +7739,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Tâm Mạch, Nhẫn, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Cát Đỏ Tụ Lực, Nhẫn, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u30",
-    "name": "Sa Hậu Khí Tức",
+    "name": "Khói Đá Tháp Sáu",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7753,12 +7753,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Khí Tức, Dây chuyền, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Khói Đá Tháp Sáu, Dây chuyền, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u31",
-    "name": "Sa Hậu Tàn Hôi",
+    "name": "Chỉ Vàng Đáy Điện",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7767,12 +7767,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Tàn Hôi, Bùa, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Chỉ Vàng Đáy Điện, Bùa, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u32",
-    "name": "Sa Hậu Mộng",
+    "name": "Bóng Cát Đoàn Xe",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7781,12 +7781,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Sa Hậu Mộng, Kiếm, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Bóng Cát Đoàn Xe, Kiếm, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u33",
-    "name": "Lô Giám Lệ",
+    "name": "Giọt Đồng Cuối",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7795,12 +7795,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Lệ, Rìu, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Giọt Đồng Cuối, Rìu, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u34",
-    "name": "Lô Giám Dao Khúc",
+    "name": "Nhịp Búa Lô Giám",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7809,12 +7809,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Dao Khúc, Chùy, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nhịp Búa Lô Giám, Chùy, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u35",
-    "name": "Lô Giám Thệ Ước",
+    "name": "Khế Ước Lò Đúc",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7823,12 +7823,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Thệ Ước, Dao, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Khế Ước Lò Đúc, Dao, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u36",
-    "name": "Lô Giám Di Ngôn",
+    "name": "Trang Cháy Xưởng Đồng",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7837,12 +7837,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Di Ngôn, Trượng, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Trang Cháy Xưởng Đồng, Trượng, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u37",
-    "name": "Lô Giám Bí Ấn",
+    "name": "Dấu Khuôn Đỡ Đòn",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7851,12 +7851,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Bí Ấn, Đũa, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Dấu Khuôn Đỡ Đòn, Đũa, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u38",
-    "name": "Lô Giám Di Tích",
+    "name": "Xỉ Đen Liệt Mô",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7865,12 +7865,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Di Tích, Cung, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Xỉ Đen Liệt Mô, Cung, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u39",
-    "name": "Lô Giám Linh Âm",
+    "name": "Ống Chịu Áp Tháp Bảy",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7879,12 +7879,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Linh Âm, Giáo, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Ống Chịu Áp Tháp Bảy, Giáo, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u40",
-    "name": "Lô Giám Tâm Mạch",
+    "name": "Vách Đồng Hố Than",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7893,12 +7893,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Tâm Mạch, Giáp, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vách Đồng Hố Than, Giáp, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u41",
-    "name": "Lô Giám Khí Tức",
+    "name": "Mặt Da Chắn Xỉ",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7907,12 +7907,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Khí Tức, Mũ, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Mặt Da Chắn Xỉ, Mũ, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u42",
-    "name": "Lô Giám Tàn Hôi",
+    "name": "Mặt Đe Tắt Lửa",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7921,12 +7921,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Tàn Hôi, Khiên, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Mặt Đe Tắt Lửa, Khiên, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u43",
-    "name": "Lô Giám Mộng",
+    "name": "Đế Lạnh Giữa Lò",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7935,12 +7935,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Lô Giám Mộng, Giày, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Đế Lạnh Giữa Lò, Giày, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u44",
-    "name": "Đê Thần Lệ",
+    "name": "Nhựa Đen Khóa Máu",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7949,12 +7949,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Lệ, Găng, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nhựa Đen Khóa Máu, Găng, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u45",
-    "name": "Đê Thần Dao Khúc",
+    "name": "Sừng Gọi Đêm Bão",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7963,12 +7963,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Dao Khúc, Nhẫn, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sừng Gọi Đêm Bão, Nhẫn, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u46",
-    "name": "Đê Thần Thệ Ước",
+    "name": "Thẻ Sắt Ba Bờ",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7977,12 +7977,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Thệ Ước, Dây chuyền, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Thẻ Sắt Ba Bờ, Dây chuyền, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u47",
-    "name": "Đê Thần Di Ngôn",
+    "name": "Cọc Lim Giữ Cống",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -7991,12 +7991,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Di Ngôn, Bùa, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Cọc Lim Giữ Cống, Bùa, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u48",
-    "name": "Đê Thần Bí Ấn",
+    "name": "Then Khóa Cửa Đê",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8005,12 +8005,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Bí Ấn, Kiếm, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Then Khóa Cửa Đê, Kiếm, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u49",
-    "name": "Đê Thần Di Tích",
+    "name": "Bùn Son Địa Cung",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8019,12 +8019,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Di Tích, Rìu, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Bùn Son Địa Cung, Rìu, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u50",
-    "name": "Đê Thần Linh Âm",
+    "name": "Xích Neo Diêm Kiều",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8033,12 +8033,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Linh Âm, Chùy, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Xích Neo Diêm Kiều, Chùy, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u51",
-    "name": "Đê Thần Tâm Mạch",
+    "name": "Cột Tiêu Tinh Sa",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8047,12 +8047,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Tâm Mạch, Dao, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Cột Tiêu Tinh Sa, Dao, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u52",
-    "name": "Đê Thần Khí Tức",
+    "name": "Nhựa Thông Bít Vết",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8061,12 +8061,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Khí Tức, Trượng, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nhựa Thông Bít Vết, Trượng, bậc 8, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u53",
-    "name": "Đê Thần Tàn Hôi",
+    "name": "Vai Sứt Tầng Chín",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8075,12 +8075,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Tàn Hôi, Đũa, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vai Sứt Tầng Chín, Đũa, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u54",
-    "name": "Đê Thần Mộng",
+    "name": "Nước Rút Khô Mạch",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8089,12 +8089,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đê Thần Mộng, Cung, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nước Rút Khô Mạch, Cung, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u55",
-    "name": "Thiên Hải Lệ",
+    "name": "Sương Mép Khe Nứt",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8103,12 +8103,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Lệ, Giáo, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sương Mép Khe Nứt, Giáo, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u56",
-    "name": "Thiên Hải Dao Khúc",
+    "name": "Lá Đồng Khai Môn",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8117,12 +8117,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Dao Khúc, Giáp, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Lá Đồng Khai Môn, Giáp, bậc 12, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u57",
-    "name": "Thiên Hải Thệ Ước",
+    "name": "Dấu Hội Phá Tháp",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8131,12 +8131,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Thệ Ước, Mũ, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Dấu Hội Phá Tháp, Mũ, bậc 1, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u58",
-    "name": "Thiên Hải Di Ngôn",
+    "name": "Lời Cuối Trinh Sát",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8145,12 +8145,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Di Ngôn, Khiên, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Lời Cuối Trinh Sát, Khiên, bậc 2, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u59",
-    "name": "Thiên Hải Bí Ấn",
+    "name": "Viên Đá Bên Kia",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8159,12 +8159,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Bí Ấn, Giày, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Viên Đá Bên Kia, Giày, bậc 3, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u66",
-    "name": "Dị Quân Trảm Ấn",
+    "name": "Ba Nhát Cẩm Lĩnh",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8173,12 +8173,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Dị Quân Trảm Ấn, Kiếm, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Ba Nhát Cẩm Lĩnh, Kiếm, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u67",
-    "name": "Tam Tài Pháp Luân",
+    "name": "Tam Lõi Thái Dương",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8187,12 +8187,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Tam Tài Pháp Luân, Trượng, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tam Lõi Thái Dương, Trượng, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u68",
-    "name": "Vong Linh Triệu Thiếp",
+    "name": "Thẻ Tre Huyền Mặc",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8201,12 +8201,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Vong Linh Triệu Thiếp, Đũa, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Thẻ Tre Huyền Mặc, Đũa, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u69",
-    "name": "Thánh Dụ Tàn Quyển",
+    "name": "Sổ Giáp Giữ Bến",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8215,12 +8215,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thánh Dụ Tàn Quyển, Khiên, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sổ Giáp Giữ Bến, Khiên, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u70",
-    "name": "Truy Hồn Tiễn Phổ",
+    "name": "Phổ Tiễn Gác Đèo",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8229,12 +8229,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Truy Hồn Tiễn Phổ, Cung, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Phổ Tiễn Gác Đèo, Cung, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u71",
-    "name": "Đoạn Mạch Thủ Sáo",
+    "name": "Vấu Cắt Mạch",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8243,12 +8243,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đoạn Mạch Thủ Sáo, Găng, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vấu Cắt Mạch, Găng, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u72",
-    "name": "Huyết Giáp Tâm Kính",
+    "name": "Gương Máu Trấn Đê",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8257,12 +8257,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Huyết Giáp Tâm Kính, Giáp, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Gương Máu Trấn Đê, Giáp, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u73",
-    "name": "Dẫn Linh Cốt Địch",
+    "name": "Sáo Xương Không Tiếng",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8271,12 +8271,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Dẫn Linh Cốt Địch, Dây chuyền, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sáo Xương Không Tiếng, Dây chuyền, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u74",
-    "name": "Chiết Quang Lăng Kính",
+    "name": "Lăng Kính Bẻ Đòn",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8285,12 +8285,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Chiết Quang Lăng Kính, Nhẫn, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Lăng Kính Bẻ Đòn, Nhẫn, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u75",
-    "name": "Cuồng Hồn Huyết Thệ",
+    "name": "Lưỡi Khát Đỉnh Vũ",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8299,12 +8299,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Cuồng Hồn Huyết Thệ, Rìu, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Lưỡi Khát Đỉnh Vũ, Rìu, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u76",
-    "name": "Băng Hỏa Đồng Lô",
+    "name": "Hai Ngăn Băng Hỏa",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8313,12 +8313,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Băng Hỏa Đồng Lô, Trượng, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Hai Ngăn Băng Hỏa, Trượng, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u77",
-    "name": "U Minh Trái Khoán",
+    "name": "Sổ Nợ Tang Trạch",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8327,12 +8327,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "U Minh Trái Khoán, Dao, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Sổ Nợ Tang Trạch, Dao, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u78",
-    "name": "Thánh Ấn Phản Chiếu",
+    "name": "Gương Bạc Phán Tội",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8341,12 +8341,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thánh Ấn Phản Chiếu, Khiên, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Gương Bạc Phán Tội, Khiên, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u79",
-    "name": "Ưng Nhãn Tuyệt Tức",
+    "name": "Cánh Gió Xuyên Tim",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8355,12 +8355,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ưng Nhãn Tuyệt Tức, Cung, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Cánh Gió Xuyên Tim, Cung, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u80",
-    "name": "Đoạn Mạch Dư Chấn",
+    "name": "Cú Giậm Vỡ Ống",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8369,12 +8369,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Đoạn Mạch Dư Chấn, Giày, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Cú Giậm Vỡ Ống, Giày, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u81",
-    "name": "Huyết Giáp Phản Phệ",
+    "name": "Hai Vạch Chịu Lửa",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8383,12 +8383,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Huyết Giáp Phản Phệ, Mũ, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Hai Vạch Chịu Lửa, Mũ, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u82",
-    "name": "Dẫn Linh Tế Đàn",
+    "name": "Ba Ống Tro Sạch",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8397,12 +8397,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Dẫn Linh Tế Đàn, Đai, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Ba Ống Tro Sạch, Đai, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u83",
-    "name": "Chiết Quang Song Ảnh",
+    "name": "Song Bóng Ngọc Lăng",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8411,12 +8411,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Chiết Quang Song Ảnh, Nhẫn, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Song Bóng Ngọc Lăng, Nhẫn, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u84",
-    "name": "Ngoại Lực Phá Giới",
+    "name": "Đầu Móp Phá Lõi",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8425,12 +8425,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Ngoại Lực Phá Giới, Chùy, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Đầu Móp Phá Lõi, Chùy, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u85",
-    "name": "Thức Tỉnh Linh Hải",
+    "name": "Chuỗi Bích Nạp Khí",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8439,12 +8439,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thức Tỉnh Linh Hải, Dây chuyền, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Chuỗi Bích Nạp Khí, Dây chuyền, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u86",
-    "name": "Bất Diệt Thạch Tâm",
+    "name": "Tảng Đá Tàn Hôi",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8453,12 +8453,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Bất Diệt Thạch Tâm, Giáp, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Tảng Đá Tàn Hôi, Giáp, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u87",
-    "name": "Tứ Tượng Trấn Phù",
+    "name": "Bốn Góc Chắn Lực",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8467,12 +8467,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Tứ Tượng Trấn Phù, Bùa, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Bốn Góc Chắn Lực, Bùa, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u88",
-    "name": "Tật Ảnh Vô Tung",
+    "name": "Bước Câm Mê Cung",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8481,12 +8481,12 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Tật Ảnh Vô Tung, Giày, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Bước Câm Mê Cung, Giày, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
     "id": "u89",
-    "name": "Huyết Thực Ma Nha",
+    "name": "Nanh Khát Hỏa Uyên",
     "act": null,
     "region": null,
     "group": "Dùng chung • Vật phẩm",
@@ -8495,7 +8495,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Huyết Thực Ma Nha, Dao, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Nanh Khát Hỏa Uyên, Dao, bậc 11, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Thế giới Nghịch Tế Phá Môn. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "items",
@@ -11790,7 +11790,7 @@
   {
     "type": "items",
     "id": "u60",
-    "name": "Thiên Hải Di Tích",
+    "name": "Cột Đen Đứt Đôi",
     "act": 1,
     "region": "Lô Hoa Lâm",
     "group": "Vùng I • Lô Hoa Lâm • Hải Tảo Cung",
@@ -11799,7 +11799,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Di Tích, Găng, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Lô Hoa Lâm. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Cột Đen Đứt Đôi, Găng, bậc 4, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Lô Hoa Lâm. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "backgrounds",
@@ -12238,7 +12238,7 @@
   {
     "type": "items",
     "id": "u61",
-    "name": "Thiên Hải Linh Âm",
+    "name": "Vòng Lõi Cuối Cùng",
     "act": 1,
     "region": "Triều Khẩu",
     "group": "Vùng I • Triều Khẩu • Ngọc Lăng",
@@ -12247,7 +12247,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Linh Âm, Nhẫn, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Triều Khẩu. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vòng Lõi Cuối Cùng, Nhẫn, bậc 5, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Triều Khẩu. Sơn dầu dark fantasy, màu bão hòa, xanh cổ vịt, vàng đồng và ánh trăng lạnh xuyên sương muối. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "backgrounds",
@@ -12938,7 +12938,7 @@
   {
     "type": "items",
     "id": "u62",
-    "name": "Thiên Hải Tâm Mạch",
+    "name": "Gân Đá Dẫn Nhịp",
     "act": 2,
     "region": "Khô Tỉnh",
     "group": "Vùng II • Khô Tỉnh • Mật Phong Sào",
@@ -12947,7 +12947,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Tâm Mạch, Dây chuyền, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Khô Tỉnh. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Gân Đá Dẫn Nhịp, Dây chuyền, bậc 6, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Khô Tỉnh. Sơn dầu dark fantasy, màu bão hòa, cam hổ phách, lam chàm và nắng xiên qua bụi cát. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "backgrounds",
@@ -13232,7 +13232,7 @@
   {
     "type": "items",
     "id": "u65",
-    "name": "Thiên Hải Mộng",
+    "name": "Ngọc Dò Nứt Đôi",
     "act": 3,
     "region": "Diêm Kiều",
     "group": "Vùng III • Diêm Kiều • Miên Các",
@@ -13241,7 +13241,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Mộng, Rìu, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Diêm Kiều. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Ngọc Dò Nứt Đôi, Rìu, bậc 10, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Diêm Kiều. Sơn dầu dark fantasy, màu bão hòa, tím điện, xanh thẳm và ánh sao phản chiếu trên nước lũ. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "backgrounds",
@@ -13540,7 +13540,7 @@
   {
     "type": "items",
     "id": "u64",
-    "name": "Thiên Hải Tàn Hôi",
+    "name": "Vạt Đen Sứ Giả",
     "act": 3,
     "region": "Hỏa Uyên",
     "group": "Vùng III • Hỏa Uyên • Nhật Thực Đàn",
@@ -13549,7 +13549,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Tàn Hôi, Kiếm, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Hỏa Uyên. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Vạt Đen Sứ Giả, Kiếm, bậc 9, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Hỏa Uyên. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "backgrounds",
@@ -13708,7 +13708,7 @@
   {
     "type": "items",
     "id": "u63",
-    "name": "Thiên Hải Khí Tức",
+    "name": "Bụi Trắng Khép Cổng",
     "act": 3,
     "region": "Hôi Khâu",
     "group": "Vùng III • Hôi Khâu • Tàn Hôi Quật",
@@ -13717,7 +13717,7 @@
     "height": 128,
     "ratio": "1:1",
     "transparent": true,
-    "description": "Thiên Hải Khí Tức, Bùa, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Hôi Khâu. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
+    "description": "Bụi Trắng Khép Cổng, Bùa, bậc 7, đặt chéo nhẹ, chất liệu rõ, nét viền sắc, một vật duy nhất. Bối cảnh Hôi Khâu. Sơn dầu dark fantasy, màu bão hòa, đỏ son, tím than và lửa lò hắt sáng từ dưới. Nền trong suốt, không cắt mép. Không chữ."
   },
   {
     "type": "backgrounds",

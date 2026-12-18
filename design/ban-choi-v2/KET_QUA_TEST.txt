@@ -1,0 +1,185 @@
+v22.24.0 tests/assets.js  exit 0
+v22.24.0 tests/balance-nt.js  exit 0
+v22.24.0 tests/dialogue.js --release exit 0
+v22.24.0 tests/difficulty.js  exit 0
+v22.24.0 tests/fx.js  exit 0
+v22.24.0 tests/items.js  exit 0
+v22.24.0 tests/nghichte.js  exit 0
+v22.24.0 tests/old-save.js  exit 0
+v22.24.0 tests/pending.js  exit 0
+v22.24.0 tests/playcheck.js  exit 0
+v22.24.0 tests/respond.js  exit 0
+v22.24.0 tests/season.js  exit 0
+v22.24.0 tests/simulate.js  exit 0
+v22.24.0 tests/story-flow.js  exit 0
+v22.24.0 tests/strategy.js  exit 0
+v22.24.0 tests/tactics.js  exit 0
+v22.24.0 tests/text-source.js  exit 0
+v22.24.0 tests/validate.js  exit 0
+v22.24.0 tests/voice-lint.js --release exit 0
+v24.22.3 tests/assets.js  exit 0
+v24.22.3 tests/balance-nt.js  exit 0
+v24.22.3 tests/dialogue.js --release exit 0
+v24.22.3 tests/difficulty.js  exit 0
+v24.22.3 tests/fx.js  exit 0
+v24.22.3 tests/items.js  exit 0
+v24.22.3 tests/nghichte.js  exit 0
+v24.22.3 tests/old-save.js  exit 0
+v24.22.3 tests/pending.js  exit 0
+v24.22.3 tests/playcheck.js  exit 0
+v24.22.3 tests/respond.js  exit 0
+v24.22.3 tests/season.js  exit 0
+v24.22.3 tests/simulate.js  exit 0
+v24.22.3 tests/story-flow.js  exit 0
+v24.22.3 tests/strategy.js  exit 0
+v24.22.3 tests/tactics.js  exit 0
+v24.22.3 tests/text-source.js  exit 0
+v24.22.3 tests/validate.js  exit 0
+v24.22.3 tests/voice-lint.js --release exit 0
+
+===== tests/items.js (Node 22) =====
+NỘI DUNG                                     | MỤC TIÊU | THỰC TẾ | ĐẠT/KHÔNG
+Đồ nền                                       | ≥90      |     306 | ĐẠT
+  ô 0 • bậc thường                           | ≥1       |      48 | ĐẠT
+  ô 0 • bậc tinh                             | ≥1       |      48 | ĐẠT
+  ô 0 • bậc thượng                           | ≥1       |      48 | ĐẠT
+  ô 1 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 1 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 1 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 2 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 2 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 2 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 3 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 3 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 3 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 4 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 4 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 4 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 5 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 5 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 5 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 6 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 6 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 6 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 7 • bậc thường                           | ≥1       |       6 | ĐẠT
+  ô 7 • bậc tinh                             | ≥1       |       6 | ĐẠT
+  ô 7 • bậc thượng                           | ≥1       |       6 | ĐẠT
+  ô 8 • bậc thường                           | ≥1       |      12 | ĐẠT
+  ô 8 • bậc tinh                             | ≥1       |      12 | ĐẠT
+  ô 8 • bậc thượng                           | ≥1       |      12 | ĐẠT
+Dòng thuộc tính                              | ≥80      |     116 | ĐẠT
+  dòng phục vụ combo/năng lượng              | ≥8       |      21 | ĐẠT
+Độc bản                                      | ≥40      |      90 | ĐẠT
+  độc bản mới có dòng mạnh kèm dòng trừ      | ≥24      |      24 | ĐẠT
+  độc bản đổi/mở combo                       | ≥4       |      18 | ĐẠT
+  độc bản cho Đoạn Mạch                      | ≥1       |       2 | ĐẠT
+  độc bản cho Huyết Giáp                     | ≥1       |       2 | ĐẠT
+  độc bản cho Dẫn Linh                       | ≥1       |       2 | ĐẠT
+  độc bản cho Chiết Quang                    | ≥1       |       2 | ĐẠT
+Bộ đồ                                        | ≥8       |      16 | ĐẠT
+  mỗi bộ 3–5 món, thưởng 2/3/đủ              | có       |      có | ĐẠT
+Kết ngữ                                      | ≥30      |      32 | ĐẠT
+Ngọc khảm hệ Lửa                             | ≥1       |       5 | ĐẠT
+Ngọc khảm hệ Băng                            | ≥1       |       5 | ĐẠT
+Ngọc khảm hệ Sét                             | ≥1       |       5 | ĐẠT
+Ngọc khảm hệ Độc                             | ≥1       |       5 | ĐẠT
+Công thức chế theo hướng (hồn tinh)          | ≥6       |       6 | ĐẠT
+  hồn tinh chỉ rơi từ trùm tự do             | có       |      có | ĐẠT
+Trùm có bảng rơi riêng                       | ≥28      |      28 | ĐẠT
+Combo gốc • Cuồng Chiến                      | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Pháp Sư                          | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Tử Linh Sư                       | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Hiệp Sĩ Thánh                    | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Xạ Thủ                           | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Đoạn Mạch                        | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Huyết Giáp                       | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Dẫn Linh                         | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo gốc • Chiết Quang                      | ≥2       |       3 | ĐẠT • thêm 1 combo do độc bản mở
+Combo dài 2–4 bước                           | có       |      có | ĐẠT
+Bước sau tốn thêm 40–80% năng lượng          | có       |      có | ĐẠT
+Tên ≤30 ký tự                                | có       |      có | ĐẠT
+ID không trùng                               | có       |      có | ĐẠT
+16 bộ: bảng thưởng khác nhau từng đôi        | có       |      có | ĐẠT
+  16 bộ: tổ hợp chỉ số được thưởng khác nhau từng đôi | có       |      có | ĐẠT
+  16 bộ: thưởng đủ bộ khác nhau từng đôi     | có       |      có | ĐẠT
+  thưởng bộ chỉ gồm dòng thật (không còn cường hoá dùng chung) | có       |      có | ĐẠT
+32 kết ngữ: hiệu ứng khác nhau từng đôi      | có       |      có | ĐẠT
+  32 kết ngữ: cặp chỉ số khác nhau từng đôi  | có       |      có | ĐẠT
+  kết ngữ nào cũng có dòng thật              | có       |      có | ĐẠT
+  bộ và kết ngữ đổi chỉ số thật trong calc() | có       |      có | ĐẠT • 0 kết ngữ không đổi
+90 độc bản mang đúng tên bản v2              | có       |      có | ĐẠT
+  i229/i263/i297 mang đúng tên bản v2        | có       |      có | ĐẠT
+  không còn tên cũ nào                       | có       |      có | ĐẠT
+90 độc bản có flavor đúng nguyên văn đã duyệt | có       |      có | ĐẠT
+16 bộ có flavor đúng nguyên văn đã duyệt     | có       |      có | ĐẠT
+32 kết ngữ có flavor đúng nguyên văn đã duyệt | có       |      có | ĐẠT
+Màu 7 phẩm đúng bảng (độc bản #c7b377, thủ công cam) | có       |      có | ĐẠT
+  mỗi món nhận đúng phẩm hiển thị            | có       |      có | ĐẠT • white,grey,magic,rare,set,unique,craft,word
+  kết ngữ: tên vàng đồng, đồ nền xám         | có       |      có | ĐẠT
+  tương phản màu chữ trên nền tối ≥4,5       | có       |      có | ĐẠT • thấp nhất 4.7
+  giao diện không còn dòng chung của bộ/kết ngữ | có       |      có | ĐẠT
+  không còn màu phẩm cũ trong mã             | có       |      có | ĐẠT
+
+ĐẠT: đồ nền 306, dòng 116, độc bản 90, bộ 16, kết ngữ 32, combo 36.
+
+===== tests/difficulty.js (Node 22) =====
+Lượt mỗi ô: 200 • hạt 20261218 • 1026 ô (9 lớp × 3 độ khó × 38 nội dung) • 874800 trận
+
+NỘI DUNG • BOT                               | MỤC TIÊU  | THỰC TẾ | ĐẠT/KHÔNG
+Quái thường • NGU                            | 40–60%    |  51.1% | ĐẠT
+Quái thường • NGU +10                        | ≤75%      |  52.8% | ĐẠT
+Quái thường • KHÔN                           | ≥90%      |  97.7% | ĐẠT
+Tinh anh • NGU                               | 20–40%    |  24.1% | ĐẠT
+Tinh anh • NGU +10                           | ≤55%      |  21.8% | ĐẠT
+Tinh anh • KHÔN                              | 85–95%    |  92.9% | ĐẠT
+Trùm chiến dịch & hầm • NGU                  | ≤5%       |   0.1% | ĐẠT
+Trùm chiến dịch & hầm • NGU +10              | ≤10%      |   0.3% | ĐẠT
+Trùm chiến dịch & hầm • KHÔN                 | 75–90%    |  87.4% | ĐẠT
+Trùm mạnh • NGU                              | ≤1%       |   0.3% | ĐẠT
+Trùm mạnh • NGU +10                          | ≤5%       |   0.5% | ĐẠT
+Trùm mạnh • KHÔN                             | 60–80%    |  77.6% | ĐẠT
+
+Theo độ khó (thông tin thêm, cùng ngưỡng):
+  Thường   Quái thường             NGU  40.4%  NGU +10  43.2%  KHÔN  97.2%
+  Thường   Tinh anh                NGU  20.2%  NGU +10  13.6%  KHÔN  94.4%
+  Thường   Trùm chiến dịch & hầm   NGU   0.0%  NGU +10   0.1%  KHÔN  86.8%
+  Thường   Trùm mạnh               NGU   0.1%  NGU +10   0.0%  KHÔN  73.5%
+  Ác Mộng  Quái thường             NGU  56.1%  NGU +10  55.1%  KHÔN  97.6%
+  Ác Mộng  Tinh anh                NGU  23.6%  NGU +10  24.2%  KHÔN  94.7%
+  Ác Mộng  Trùm chiến dịch & hầm   NGU   0.3%  NGU +10   0.4%  KHÔN  88.1%
+  Ác Mộng  Trùm mạnh               NGU   0.1%  NGU +10   0.7%  KHÔN  78.1%
+  Địa Ngục Quái thường             NGU  56.9%  NGU +10  60.1%  KHÔN  98.4%
+  Địa Ngục Tinh anh                NGU  28.6%  NGU +10  27.5%  KHÔN  89.7%
+  Địa Ngục Trùm chiến dịch & hầm   NGU   0.2%  NGU +10   0.3%  KHÔN  87.5%
+  Địa Ngục Trùm mạnh               NGU   0.6%  NGU +10   0.6%  KHÔN  81.1%
+
+KHÔN mặc SAI build • Trùm mạnh               | ≤30%      |  18.2% | ĐẠT
+
+KHÔN theo lớp (trung bình mọi nội dung  84.9%):
+  Cuồng Chiến lệch trung bình                | ≤10 điểm  |  87.5% (+2.6) | ĐẠT
+  Pháp Sư lệch trung bình                    | ≤10 điểm  |  79.9% (-5.0) | ĐẠT
+  Tử Linh Sư lệch trung bình                 | ≤10 điểm  |  78.6% (-6.3) | ĐẠT
+  Hiệp Sĩ Thánh lệch trung bình              | ≤10 điểm  |  88.6% (+3.8) | ĐẠT
+  Xạ Thủ lệch trung bình                     | ≤10 điểm  |  83.5% (-1.3) | ĐẠT
+  Đoạn Mạch lệch trung bình                  | ≤10 điểm  |  86.5% (+1.6) | ĐẠT
+  Huyết Giáp lệch trung bình                 | ≤10 điểm  |  88.7% (+3.9) | ĐẠT
+  Dẫn Linh lệch trung bình                   | ≤10 điểm  |  83.9% (-0.9) | ĐẠT
+  Chiết Quang lệch trung bình                | ≤10 điểm  |  86.6% (+1.7) | ĐẠT
+
+Đồng hành đi cùng NGU (không được vượt trần của NGU quá 5 điểm):
+  Quái thường • NGU + đồng hành              | ≤65%      |  37.6% | ĐẠT
+  Tinh anh • NGU + đồng hành                 | ≤45%      |  16.3% | ĐẠT
+  Trùm chiến dịch & hầm • NGU + đồng hành    | ≤10%      |   0.0% | ĐẠT
+  Trùm mạnh • NGU + đồng hành                | ≤6%       |   0.4% | ĐẠT
+
+Số lượt trung bình mỗi trận thắng của KHÔN:
+  Quái thường             7.0 lượt
+  Tinh anh                9.6 lượt
+  Trùm chiến dịch & hầm   15.2 lượt
+  Trùm mạnh               20.7 lượt
+
+ĐẠT TẤT CẢ NGƯỠNG • 52 giây
+
+===== tests/old-save.js (Node 22) =====
+Đạt: đồ trong save cũ hiện tên v2 và màu phẩm mới; ID, dòng thuộc tính giữ nguyên.
+Đạt: 3 bản lưu của bản Build nạp được, lưu lại và nạp lại khớp.

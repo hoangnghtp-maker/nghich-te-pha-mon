@@ -1,7 +1,5 @@
 # Hàng chờ biên tập
 
-> Bản Chơi: ĐÃ NẠP q40–q51 (tên + mô tả), 30 trang sự kiện và tên + mô tả 24 kỹ năng ẩn từ file đã duyệt (xem design/NAP_CHU_LOI.md). Còn chờ 160 ô mô tả, không ô nào là lời thoại: 36 mô tả combo, 90 lời đồ độc bản (u0–u89), 34 mô tả trạng thái. Nguồn số liệu cho người viết: DANH_SACH_DO.json.
-
 Nguồn trong data/balance-nghichte.js. Các ID móc sự kiện dùng nhật ký, chưa phải trang thoại. Các lần thử q52 trở đi dùng mẫu q46–q49 cùng nhánh.
 
 | ID | Chữ cần điền |
@@ -9,7 +7,7 @@ Nguồn trong data/balance-nghichte.js. Các ID móc sự kiện dùng nhật k�
 
 ## 24 kỹ năng ẩn
 
-Bảng số liệu gốc dùng khi đặt tên và viết mô tả (đã nạp từ KY_NANG_AN.json). Sát thương là phần trăm công gốc ở cấp 1 và 20, trước chí mạng và các hiệu ứng khác. Hồi chiêu tính số lượt phải đợi sau khi thi triển. Thời hạn hiệu ứng tính cả lượt dùng. Nội tại tự kích hoạt.
+Chỉ dùng để đặt tên và viết mô tả. Trong game hai trường vẫn để [CHỜ CHATGPT]. Sát thương là phần trăm công gốc ở cấp 1 và 20, trước chí mạng và các hiệu ứng khác. Hồi chiêu tính số lượt phải đợi sau khi thi triển. Thời hạn hiệu ứng tính cả lượt dùng. Nội tại tự kích hoạt.
 
 | ID | Nhánh | Vai trò | Công | Năng lượng | Hồi | Tác dụng thực tế |
 |---|---|---|---|---:|---:|---|
@@ -39,15 +37,3 @@ Bảng số liệu gốc dùng khi đặt tên và viết mô tả (đã nạp t
 | an_3_5 | Chiết Quang | Tuyệt kỹ | — | 20 | 10 | Trong 1 lượt, trả 100% mọi đòn trực tiếp nhắm vào mình cho kẻ đánh và không mất máu từ những đòn đó. Không phản độc hoặc cháy đã có. |
 
 Địch có 100 năng lượng, hồi 20 mỗi lượt. Dưới 40 thì chỉ đánh thường khi không kháng khóa. Sau khóa có 3 lượt kháng khóa. Trùm vừa bị ngắt có quyền tung chiêu báo tiếp theo mà không bị cắt mạch lần nữa. Hiệu ứng thi triển như khóa hay triệu hồi không phụ thuộc vào việc phần sát thương có đánh trúng hay không. Đồng hành dùng chung cơ chế với hệ số đòn trực tiếp riêng bằng 45% hệ số trong bảng.
-
-## Bản Build • chữ chờ viết
-
-Tên ngắn (≤30 ký tự) đã đặt, liệt kê đủ trong design/TEN_DO_MOI.md mục "Bản Build • tên mới". Các ô dưới đây đang là "[CHỜ CHATGPT]" trong data/balance-build.js; chỉ điền chữ, không đổi ID, số hay tên trường.
-
-| Nhóm | Số ô | Trường | Ghi chú |
-|---|---|---|---|
-| Combo cb_* | 36 | desc | Một câu tả chuỗi đòn. Luật (thứ tự, thưởng) game tự hiện. |
-| Độc bản u0–u89 | 90 | flavor | Một câu lời đồ. Dòng "rule" là luật, game tự sinh, không sửa. |
-| Trạng thái (design/STATUS_LIST.md) | 34 | desc | Một câu văn. Trường "hint" là luật ngắn hiện khi chạm, giữ nguyên. |
-
-Tên bộ đồ, kết ngữ, dòng thuộc tính, đồ nền, tinh thể, cơ chế địch và tính chất tinh anh không có mô tả dài; nếu muốn đổi tên thì sửa trong data/balance-build.js và chạy node tools/export-design.js.

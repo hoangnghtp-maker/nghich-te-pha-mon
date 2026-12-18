@@ -1,4 +1,12 @@
-const rarity=split('Thường|Ma thuật|Hiếm|Bộ|Duy nhất|Thủ công'),colors=['#fff3df','#699fff','#ffdf49','#6aff66','#ff993e','#ff7870']
+// Màu theo phẩm, chuẩn Diablo 2. colors[r] theo chỉ số phẩm lưu trong save (0..5); itemTones thêm hai phẩm suy ra khi hiển thị:
+// grey = đồ thường có lỗ khảm, word = kết ngữ (tên vàng đồng, tên đồ nền xám).
+const itemTones={white:'#ffffff',grey:'#a3a3a3',magic:'#6d9bff',rare:'#ffff64',set:'#1fe01f',unique:'#c7b377',craft:'#ffa800',word:'#c7b377'}
+const toneNames={white:'Thường',grey:'Thường có lỗ',magic:'Ma thuật',rare:'Hiếm',set:'Bộ',unique:'Độc bản',craft:'Thủ công',word:'Kết ngữ'}
+// Màu chữ trong bảng chi tiết: dòng thuộc tính, dòng trừ/chưa đủ yêu cầu, thưởng bộ đã đạt/chưa đạt, flavor.
+const cardTones={mod:'#6d9bff',bad:'#ff6b6b',setOn:'#1fe01f',setOff:'#5f9460',flavor:'#e6d5a0'}
+// Màu cũ của bản trước, để đổi màu các dòng nhật ký đã lưu.
+const oldColors=['#fff3df','#699fff','#ffdf49','#6aff66','#ff993e','#ff7870']
+const rarity=split('Thường|Ma thuật|Hiếm|Bộ|Độc bản|Thủ công'),colors=[itemTones.white,itemTones.magic,itemTones.rare,itemTones.set,itemTones.unique,itemTones.craft]
 const types=split('Kiếm|Rìu|Chùy|Dao|Trượng|Đũa|Cung|Giáo|Giáp|Mũ|Khiên|Giày|Găng|Nhẫn|Dây chuyền|Bùa')
 const gearNames=split('Kiếm|Phủ|Chùy|Đoản Đao|Pháp Trượng|Đoản Trượng|Cung|Thương|Giáp|Khôi|Thuẫn|Ngoa|Hộ Thủ|Giới Chỉ|Hạng Liên|Linh Phù')
 const stockNames=split('Thanh Đồng|Thú Giác|San Hô|Thanh Cương|Hắc Thạch|Bạch Ngân|Long Lân|Hồng Ngọc|Thái Dương|Tinh Tú|Thiên Thạch|Vĩnh Hằng')
