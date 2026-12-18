@@ -1,0 +1,5 @@
+const runes=split('An|Bình|Chi|Dạ|Tĩnh|Giao|Hư|Ích|Kỳ|Lôi|Mộc|Nhật|Ô|Phong|Quang|Sơn|Thủy|Uy|Vũ|Yên').map((name,i)=>({name:'Ấn '+name,id:'r'+i}))
+const words=split('Thần Sương|Tân Nguyệt|Phong Ba|Xích Triều|Thạch Tâm|Ám Lưu|Dạ Liệp|Vũ Điệu|Thành Trì|Minh Triết|Thiên Thuẫn|Vạn Lý|Thần Thủ|Mạt Thế').map((name,i)=>({id:'w'+i,name,t:i%13,runes:seq(i%2+2,j=>'r'+(i+j)),power:12+i}))
+const materials=Object.fromEntries([...gems,...runes].map(x=>[x.id,x]))
+const recipes=[...gems.filter((_,i)=>i%5!==4),...runes.slice(0,-1)].map(x=>({need:[x.id,x.id,x.id],out:x.id[0]+(+x.id.slice(1)+1)}))
+const craftNames=split('Phù phép đồ thường|Nâng ma thuật lên hiếm|Tái tạo thuộc tính|Thêm một lỗ (tối đa ba)|Chế bùa thủ công')
