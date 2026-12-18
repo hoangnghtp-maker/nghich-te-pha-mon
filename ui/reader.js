@@ -3,7 +3,7 @@ function currentPage(){return dialogueById[replay||p?.queue?.[0]]}
 function readerState(){return replay?archive:p}
 function speaker(id){return id===narr?'Lời dẫn':id===heroId?'Thức tỉnh giả':actorNames[id]}
 function openReplay(v,id){
- archive={map:v.map,pages:v.pages.filter(id=>!dialogueById[id]?.disabled),c:v.c,dialogLog:[]}
+ archive={map:v.map,pages:v.pages.filter(id=>!dialogueById[id]?.disabled),c:v.c,dialogLog:[],partner:partnerOf(v)}
  replay=id;showDialogue=false;window.scrollTo(0,0)
 }
 function closeReader(){
@@ -48,21 +48,21 @@ function dialogueHistory(v){
  (entries.length?join(entries.slice().reverse(),([id,i])=>{
    const a=dialogueById[id],o=a?.lines?.[i]
    if(!o||a.disabled)return ''
-   return row('<em>'+esc(pageTitle(a))+' • Câu '+(i+1)+'</em>'+join(o.dialogue,d=>line('<b>'+speaker(d.speakerId)+'</b>　'+esc(d.text))))
+   return row('<em>'+esc(pageTitle(a))+' • Câu '+(i+1)+'</em>'+join(spoken(o,v),d=>line('<b>'+speaker(d.speakerId)+'</b>　'+esc(d.text))))
  }):line('Chưa có câu thoại nào đã đọc.'))+'</section>'
 }
 function dialogueView(a){
  const v=readerState()
  const r=startReading(v,a.id)
  if(showDialogue)return dialogueHistory(v)
- const d=a.lines[r.at].dialogue[0],who=d.speakerId
+ const said=spoken(a.lines[r.at],v)
  const full=panoramaFor(a)
  sky(full||maps[v.map].id)
  const guest=portraitFor(a)
  const content=(full?'':'<div class="duet">'+art(classes[v.c].id+'_lung','actor')+(guest?art(guest,'actor'):'')+'</div>')+
- '<div class="present verse"><b>'+speaker(who)+(who===narr?'':' • '+d.type)+'</b><p class="speech">'+esc(d.text)+'</p></div>'
+ '<div class="present verse">'+join(said,d=>'<b>'+speaker(d.speakerId)+(d.speakerId===narr?'':' • '+d.type)+'</b><p class="speech">'+esc(d.text)+'</p>')+'</div>'
  return '<section class="reader"><header>'+B(replay?'Thư viện':'Tạm dừng',()=>replay?closeReader():navigate('Tạm dừng'))+
- '<b>'+esc(pageTitle(a))+' • '+esc(a.place)+'</b><span>'+(r.at+1)+' / '+a.lines.length+'</span></header>'+
+ '<b>'+esc(pageTitle(a))+' • '+esc(a.place??maps[v.map].name)+'</b><span>'+(r.at+1)+' / '+a.lines.length+'</span></header>'+
  '<div class="sheet" aria-label="Chạm để xem tiếp">'+content+'</div>'+
   '<div class="readerNav">'+(replay?B('← Trước',()=>advance(-1)):'')+(!replay&&openingIds.includes(a.id)?B('Bỏ qua mở đầu',()=>skipOpening(v)):B('Bỏ Qua',()=>advance()))+
   B('Tự Chạy'+(cfg.auto?' • Bật':''),()=>{cfg.auto=!cfg.auto;storeCfg()})+

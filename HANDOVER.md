@@ -107,3 +107,18 @@ Chạy mọi tệp trong tests/ bằng Node 22 hoặc 24; tất cả exit 0. nod
 
 - Phiên ẢNH: vẽ theo design/FX_LIST.md và design/STATUS_LIST.md; hiện chưa có ảnh nào nên game dùng khối màu và ô chữ tắt.
 - Phiên CHỮ: điền các ô "[CHỜ CHATGPT]" liệt kê trong design/CHO_CHATGPT.md mục "Bản Build"; tên ngắn nằm trong design/TEN_DO_MOI.md.
+
+## Nạp chữ và ảnh đã duyệt (bản Chơi)
+
+Nạp lô ảnh sau (Lo6, Lo7, Lo8) bằng 1 lệnh, lô sau đè lô trước:
+1. Để `Anh-Pixel-LoN.zip.b64.txt` (hoặc `.zip`) cạnh file `Anh-Pixel-LoN.sha256.txt` trong cùng thư mục.
+2. Chạy `node tools/import-art.js đường/dẫn/Anh-Pixel-Lo6.zip.b64.txt đường/dẫn/Anh-Pixel-Lo7.zip.b64.txt đường/dẫn/Anh-Pixel-Lo8.zip.b64.txt`.
+3. Công cụ kiểm SHA-256, chép `out/assets/*` vào `assets/`, chạy `tools/check-assets.js`, in số ảnh còn thiếu theo loại và ghi `design/ANH_CON_THIEU.md`; SHA lệch hoặc có tệp sai kích thước/thừa thì exit ≠ 0.
+
+Chữ: bỏ file mới vào `design/chu/` rồi chạy `node tools/import-text.js`. Thứ tự đè DOT1 → DOT2 → DOT3 (tên file ở đầu công cụ). Công cụ không sửa chữ; ô sai ID/vượt giới hạn giữ bản cũ và ghi vào `design/NAP_CHU_LOI.md`. Tên/mô tả q40–q51 và 24 kỹ năng ẩn nằm ở `data/text-nghichte.js` (file sinh ra, đừng sửa tay).
+
+- Người nói `dong_hanh`: `spoken()` trong `engine/reader.js` chọn biến thể theo `p.nt.partner.id` (n0/n2/n3/n5). Không có đồng hành, đồng hành trọng thương hoặc đang được điều đi thì bỏ lời đó. Thư Viện dùng đồng hành hiện tại khi xem lại.
+- 30 trang sự kiện (`trigger.type==='nt'`) phát qua `ntEvent(id)` trong `engine/nghichte.js`: lần đầu vào hàng chờ đọc, các lần sau chỉ ghi nhật ký (không phát lại khi sang độ khó mới). Tiêu đề trang do công cụ ghép, liệt kê trong `design/NAP_CHU_LOI.md`.
+- Ô đã duyệt nhưng chạm luật giọng văn được miễn đích danh ở `design/chu/NGOAI_LE_GIONG_VAN.json` (khớp nguyên văn).
+- Test mới: `tests/story-flow.js` (5 mạch truyện), `tests/text-source.js` (so từng ô với file DOT), `tests/old-save.js` (3 bản lưu tạo bằng mã bản Build).
+- `node tools/export-items.js` xuất `design/DANH_SACH_DO.json` (độc bản, bộ đồ, kết ngữ) cho phiên chữ.

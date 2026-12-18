@@ -1,0 +1,151 @@
+// Sinh bởi tools/import-text.js từ design/chu. Không sửa tay.
+const ntText={
+ "tasks": {
+  "q40": {
+   "name": "Chọn người đồng hành",
+   "desc": "Chọn một trong bốn thức tỉnh giả tại trấn."
+  },
+  "q41": {
+   "name": "Đóng cánh cổng",
+   "desc": "Phá đủ chín lõi tháp, đến điểm lưu ở vùng III và đánh bại sứ giả Dị Quân."
+  },
+  "q42": {
+   "name": "Thử sức ngắt phép",
+   "desc": "Phá ba lõi tháp, tự hạ một trùm tự do bậc 12 trở lên. Thắng thử thách trong 12 lượt để được roll."
+  },
+  "q43": {
+   "name": "Giữ người qua nạn",
+   "desc": "Sống sót sau trận trùm bậc 12 trở lên với dưới 10% máu. Thắng trong 16 lượt, thủ thế bảo vệ người được hộ tống để roll."
+  },
+  "q44": {
+   "name": "Thu hồi sức mạnh",
+   "desc": "Thắng ba trùm khác nhau. Hoàn thành thử thách trong 20 lượt để được roll."
+  },
+  "q45": {
+   "name": "Đuổi bắt ma vật",
+   "desc": "Qua tầng 50 tháp thử luyện và thắng một trùm cơ động. Thắng thử thách trong 10 lượt để roll."
+  },
+  "q46": {
+   "name": "Thử lại ngắt phép",
+   "desc": "Vượt một thử thách mới trong 12 lượt để được roll lại."
+  },
+  "q47": {
+   "name": "Thử lại hộ tống",
+   "desc": "Vượt thử thách mới trong 16 lượt, giữ người được hộ tống sống sót để roll lại."
+  },
+  "q48": {
+   "name": "Thử lại gọi hồn",
+   "desc": "Vượt một thử thách mới trong 20 lượt để được roll lại."
+  },
+  "q49": {
+   "name": "Thử lại bẻ hướng",
+   "desc": "Vượt một thử thách mới trong 10 lượt để được roll lại."
+  },
+  "q50": {
+   "name": "Việc ngoài trấn",
+   "desc": "Điều đồng hành đi làm nhiệm vụ tại điểm lưu. Chờ người ấy trở về sau các trận thắng."
+  },
+  "q51": {
+   "name": "Đưa đồng hành trở về",
+   "desc": "Thu dấu vết tại nơi đồng hành ngã xuống, kiếm ba vật liệu hiếm từ trùm tự do rồi về điểm lưu hồi sinh. Không áp dụng chế độ chết vĩnh viễn."
+  }
+ },
+ "skills": {
+  "an_0_0": {
+   "name": "Tiệt Khí Trảm",
+   "desc": "Chém 1 địch; nếu địch đang báo đòn thì hủy chiêu và choáng 1 lượt khi khóa thành công."
+  },
+  "an_0_1": {
+   "name": "Khô Nguyên Ba",
+   "desc": "Đánh cả nhóm, đốt 60–100 năng lượng mỗi địch; cạn năng lượng sẽ bị khóa 1 lượt nếu không kháng."
+  },
+  "an_0_2": {
+   "name": "Hấp Lực Bích",
+   "desc": "Rút tối đa 60 năng lượng của địch tạo lá chắn 2 lượt, đủ mức chắn 8–18% máu tối đa."
+  },
+  "an_0_3": {
+   "name": "Phong Khiếu Chỉ",
+   "desc": "Đánh 1 địch và khóa kỹ năng 2 lượt, từ cấp 12 là 3 lượt; địch vẫn đánh thường được."
+  },
+  "an_0_4": {
+   "name": "Thừa Khích",
+   "desc": "Nội tại: tăng 20–50% sát thương trực tiếp lên địch đang bị khóa, tính cả đòn vừa khóa."
+  },
+  "an_0_5": {
+   "name": "Tuyệt Mạch Trận",
+   "desc": "Đánh toàn bộ địch và cắt mạch 2 lượt, từ cấp 12 là 3 lượt; vẫn tính kháng khóa của địch."
+  },
+  "an_1_0": {
+   "name": "Thị Huyết Kích",
+   "desc": "Đánh 1 địch và hút 4–10% sát thương gây ra để hồi máu cho bản thân."
+  },
+  "an_1_1": {
+   "name": "Xích Lãng Tảo",
+   "desc": "Đánh cả nhóm; máu bản thân càng thấp sát thương càng cao, tối đa thêm 45%."
+  },
+  "an_1_2": {
+   "name": "Hiến Khu Giáp",
+   "desc": "Trả 10% máu tối đa để 3 lượt giảm 40–60% sát thương nhận vào và phản 50% lượng trước giảm."
+  },
+  "an_1_3": {
+   "name": "Liệt Thương Chùy",
+   "desc": "Đánh 1 địch, gây chảy máu 3 lượt và giảm 30% sát thương đòn đánh của nó trong 2 lượt."
+  },
+  "an_1_4": {
+   "name": "Nghịch Cốt",
+   "desc": "Nội tại: máu càng thấp công trực tiếp càng tăng, tối đa thêm 25–65% theo cấp."
+  },
+  "an_1_5": {
+   "name": "Bất Diệt Thệ",
+   "desc": "Miễn mất máu vì sát thương trong 2 lượt, từ cấp 15 là 3; hết hạn trả 100% lượng chặn cho 1 địch."
+  },
+  "an_2_0": {
+   "name": "Triệu Hồn Tín",
+   "desc": "Đánh 1 địch và gọi 1 linh thể nhỏ tồn tại 4 lượt, tối đa 3 con, mỗi con đánh 22% công/lượt."
+  },
+  "an_2_1": {
+   "name": "Bạo Linh Khúc",
+   "desc": "Đánh cả nhóm và tiêu hết linh thể nhỏ; mỗi con cộng thêm 35–65% công vào từng mục tiêu."
+  },
+  "an_2_2": {
+   "name": "Tế Phách",
+   "desc": "Hiến toàn bộ linh thể nhỏ để hồi 8–14% máu tối đa mỗi con; cần ít nhất 1 con, giữ linh thể lớn."
+  },
+  "an_2_3": {
+   "name": "U Minh Chú",
+   "desc": "Nguyền 1 địch 3 lượt theo luật nguyền; tăng 50% sát thương cho mọi linh thể trong 3 lượt."
+  },
+  "an_2_4": {
+   "name": "Thế Thân Ảnh",
+   "desc": "Nội tại: khi trúng đòn, tự tiêu 1 linh thể nhỏ để chặn 35–65% sát thương nhận vào."
+  },
+  "an_2_5": {
+   "name": "Đại Tướng Giáng",
+   "desc": "Đánh cả nhóm và gọi 1 linh thể lớn tồn tại 4 lượt, đánh 70–125% công/lượt, không bị hiến tế."
+  },
+  "an_3_0": {
+   "name": "Xuyên Quang Thứ",
+   "desc": "Đánh 1 địch và thêm một lần xét né 15% cho từng đòn nhằm vào mình trong lượt đó."
+  },
+  "an_3_1": {
+   "name": "Kính Hoa Loạn",
+   "desc": "Đánh cả nhóm; trong lượt đó phản 20–50% sát thương mỗi đòn trúng, bản thân vẫn chịu đòn."
+  },
+  "an_3_2": {
+   "name": "Huyễn Bộ",
+   "desc": "Trong 2 lượt, thêm một lần xét né 50–80% trên từng đòn; không cộng dồn với né từ đòn chính."
+  },
+  "an_3_3": {
+   "name": "Mê Tung Đạo",
+   "desc": "Đánh lạc hướng 2 lượt, trùm 1 lượt; địch đánh nhầm đồng đội hoặc tự nhận 50% đòn nếu đứng một mình."
+  },
+  "an_3_4": {
+   "name": "Phản Sát Ý",
+   "desc": "Nội tại: sau khi né thành công, đòn trúng kế tiếp chắc chắn chí mạng hệ số 1,65; không tích lũy."
+  },
+  "an_3_5": {
+   "name": "Hồi Chiếu Thuẫn",
+   "desc": "Trong 1 lượt, trả 100% mọi đòn trực tiếp cho kẻ đánh và không mất máu; không phản độc, cháy sẵn có."
+  }
+ }
+}

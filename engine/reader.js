@@ -10,6 +10,19 @@ function loadLines(a,c){
  }
  return a.lines
 }
+// Đồng hành đang đi cùng (không trọng thương, không đang được điều đi). Thư viện dùng bản chụp v.partner.
+function partnerOf(v){
+ const a=v.nt?.partner
+ return a?(!a.dead&&!a.trip?a.id:null):v.partner||null
+}
+// Lời của một ô sau khi chọn biến thể đồng hành. Không có đồng hành thì bỏ lời đó.
+function spoken(o,v){
+ return o.dialogue.flatMap(d=>{
+  if(d.speakerId!==allyId)return [d]
+  const id=partnerOf(v),text=id&&d.variants?.[id]
+  return text?[{speakerId:id,type:d.type,text}]:[]
+ })
+}
 function startReading(v,id){
  const a=dialogueById[id],panels=loadLines(a,v.c)
  if(v.reading?.id!==id||!Number.isInteger(v.reading.at)||!panels[v.reading.at])v.reading={id,at:0,done:false}
@@ -45,6 +58,6 @@ function portraitFor(a){
  if(['ha','gap'].includes(type))return id
  if(type==='ham')return dungeons.find(d=>d.id===id).boss
  if(type==='thap')return floorData(+id.slice(1),1).mobs[0]
- return a.lines.flatMap(l=>l.dialogue).find(d=>!([narr,heroId].includes(d.speakerId)))?.speakerId
+ return a.lines.flatMap(l=>l.dialogue).find(d=>!([narr,heroId,allyId].includes(d.speakerId))&&artIndex[d.speakerId])?.speakerId
 }
 function speechDelay(config){return clamp(+config.delay||3,1,10)*1000}

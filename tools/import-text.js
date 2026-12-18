@@ -101,10 +101,17 @@ fs.writeFileSync('design/NAP_CHU_LOI.md',['# Nạp chữ • ô không nạp đ�
  'Sinh bởi `node tools/import-text.js`. Nguồn: '+order.join(' → ')+', DOT1_cho.json, KY_NANG_AN.json. Công cụ không sửa chữ; ô lỗi giữ bản cũ (nếu có) và nằm trong bảng dưới.','',
  '| Nguồn | ID | Lý do |','|---|---|---|',...(issues.length?issues.map(r=>'| '+r.join(' | ')+' |'):['| — | — | Không có ô lỗi |']),'',
  '## Số liệu','',
- '- Trang trong 3 file DOT (sau khi đè): '+merged.size+' • trang mới thêm lần chạy này: '+pagesNew,
- '- Ô đã nạp: '+cells+' • ô mới so với bản trước lần chạy này: '+cellsNew+' • ô lỗi giữ chữ cũ: '+kept,
+ '- Trang trong 3 file DOT (sau khi đè): '+merged.size+' • trong đó trang sự kiện mới: '+dialogues.filter(x=>x.trigger.type==='nt').length,
+ '- Ô lấy từ DOT: '+cells+' • ô lỗi giữ chữ cũ: '+kept+' • tổng trang trong game: '+dialogues.length+' • tổng ô: '+dialogues.flatMap(x=>x.lines).length,
  '- gap_su_gia lấy từ: '+from.gap_su_gia,
  '- Nhiệm vụ q40–q51 có chữ: '+Object.keys(text.tasks).length+'/'+ntTasks.length+' • kỹ năng ẩn có chữ: '+Object.keys(text.skills).length+'/'+skills.filter(k=>k.secret!=null).length,'',
+ '## Ô đã nạp NGUYÊN VĂN nhưng chạm luật giọng văn (tests/voice-lint.js)','',
+ 'Chữ giữ đúng file DOT. Các mục dưới được miễn trong voice-lint qua design/chu/NGOAI_LE_GIONG_VAN.json (khớp nguyên văn). Nếu biên tập sửa chữ thì xoá mục tương ứng. Tạo lại danh sách: node tests/voice-lint.js --write-exceptions.','',
+ '| Ô / khoá | Chi tiết |','|---|---|',
+ ...(fs.existsSync(dir+'/NGOAI_LE_GIONG_VAN.json')?read('NGOAI_LE_GIONG_VAN.json'):[]).map(([id,...rest])=>'| '+id+' | '+(
+  rest.length===3?'câu "'+rest[2]+'" đã có ở người nói khác ('+rest[1]+' → '+rest[0]+')':
+  typeof rest[0]==='number'&&rest.length===2?'lời dẫn quá 2 câu: '+rest[1]:
+  typeof rest[0]==='number'?'cụm nối lặp '+rest[0]+' lần (trần 3)':'từ kiêng ("hãy"): '+rest[0])+' |'),'',
  '## Trang trong game không có trong file DOT (giữ chữ cũ)','',
  notInDot.map(x=>x.id+(x.disabled?' (đã tắt)':'')).join(', ')||'Không có.','',
  '## Nhãn do code ghép (không phải lời truyện, chờ duyệt nếu muốn đổi)','',

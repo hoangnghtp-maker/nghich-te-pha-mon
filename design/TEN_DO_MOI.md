@@ -435,27 +435,27 @@ Mỗi ô trang bị × 3 bậc × 2 biến thể. Mỗi món có một dòng ẩ
 | cb_4_0 | Truy Phong Xuyên Giáp | Xạ Thủ | Truy Phong Tiễn → Đột Thứ | Cấm hồi 4 lượt | — | [CHỜ CHATGPT] |
 | cb_4_1 | Liên Xạ Độc Long | Xạ Thủ | Liên Xạ → Xuyên Giáp → Hoành Thương | Kết liễu theo trạng thái hại | — | [CHỜ CHATGPT] |
 | cb_4_2 | Bách Thú Vạn Tiễn | Xạ Thủ | Thiên La → Tán Xạ → Độc Long Thương → Thiên Tiễn Trận | Hồi 30% năng lượng | — | [CHỜ CHATGPT] |
-| cb_an0_0 | Đoạn Mạch Phong Ấn | Đoạn Mạch | an_0_0 → an_0_3 | Ngắt và khóa 1 lượt | — | [CHỜ CHATGPT] |
-| cb_an0_1 | Phần Mạch Đoạn Khí | Đoạn Mạch | an_0_1 → an_0_0 → an_0_3 | Hồi 30% năng lượng | — | [CHỜ CHATGPT] |
-| cb_an0_2 | Tuyệt Mạch Tịch Âm | Đoạn Mạch | an_0_2 → an_0_3 → an_0_5 | Phá khiên | — | [CHỜ CHATGPT] |
-| cb_an1_0 | Huyết Giáp Phản Thệ | Huyết Giáp | an_1_0 → an_1_1 | Hồi 18% máu | — | [CHỜ CHATGPT] |
-| cb_an1_1 | Huyết Ngân Bạo Liệt | Huyết Giáp | an_1_3 → an_1_0 → an_1_1 | Kết liễu theo trạng thái hại | — | [CHỜ CHATGPT] |
-| cb_an1_2 | Huyết Trái Hoàn Thường | Huyết Giáp | an_1_2 → an_1_3 → an_1_5 | Hộ thân 2 lượt | — | [CHỜ CHATGPT] |
-| cb_an2_0 | Dẫn Linh Bạo Hồn | Dẫn Linh | an_2_0 → an_2_1 | Giảm kháng 3 lượt | — | [CHỜ CHATGPT] |
-| cb_an2_1 | Phược Linh Tế Hồn | Dẫn Linh | an_2_3 → an_2_0 → an_2_1 | Cấm hồi 4 lượt | — | [CHỜ CHATGPT] |
-| cb_an2_2 | Cự Linh Giáng Thế | Dẫn Linh | an_2_2 → an_2_3 → an_2_5 | Hồi 18% máu | — | [CHỜ CHATGPT] |
-| cb_an3_0 | Chiết Quang Tán Xạ | Chiết Quang | an_3_0 → an_3_1 | Phá khiên | — | [CHỜ CHATGPT] |
-| cb_an3_1 | Huyễn Ảnh Truy Quang | Chiết Quang | an_3_3 → an_3_0 → an_3_1 | Ngắt và khóa 1 lượt | — | [CHỜ CHATGPT] |
-| cb_an3_2 | Kính Tượng Vô Tung | Chiết Quang | an_3_2 → an_3_3 → an_3_5 | Hồi 30% năng lượng | — | [CHỜ CHATGPT] |
+| cb_an0_0 | Đoạn Mạch Phong Ấn | Đoạn Mạch | Tiệt Khí Trảm → Phong Khiếu Chỉ | Ngắt và khóa 1 lượt | — | [CHỜ CHATGPT] |
+| cb_an0_1 | Phần Mạch Đoạn Khí | Đoạn Mạch | Khô Nguyên Ba → Tiệt Khí Trảm → Phong Khiếu Chỉ | Hồi 30% năng lượng | — | [CHỜ CHATGPT] |
+| cb_an0_2 | Tuyệt Mạch Tịch Âm | Đoạn Mạch | Hấp Lực Bích → Phong Khiếu Chỉ → Tuyệt Mạch Trận | Phá khiên | — | [CHỜ CHATGPT] |
+| cb_an1_0 | Huyết Giáp Phản Thệ | Huyết Giáp | Thị Huyết Kích → Xích Lãng Tảo | Hồi 18% máu | — | [CHỜ CHATGPT] |
+| cb_an1_1 | Huyết Ngân Bạo Liệt | Huyết Giáp | Liệt Thương Chùy → Thị Huyết Kích → Xích Lãng Tảo | Kết liễu theo trạng thái hại | — | [CHỜ CHATGPT] |
+| cb_an1_2 | Huyết Trái Hoàn Thường | Huyết Giáp | Hiến Khu Giáp → Liệt Thương Chùy → Bất Diệt Thệ | Hộ thân 2 lượt | — | [CHỜ CHATGPT] |
+| cb_an2_0 | Dẫn Linh Bạo Hồn | Dẫn Linh | Triệu Hồn Tín → Bạo Linh Khúc | Giảm kháng 3 lượt | — | [CHỜ CHATGPT] |
+| cb_an2_1 | Phược Linh Tế Hồn | Dẫn Linh | U Minh Chú → Triệu Hồn Tín → Bạo Linh Khúc | Cấm hồi 4 lượt | — | [CHỜ CHATGPT] |
+| cb_an2_2 | Cự Linh Giáng Thế | Dẫn Linh | Tế Phách → U Minh Chú → Đại Tướng Giáng | Hồi 18% máu | — | [CHỜ CHATGPT] |
+| cb_an3_0 | Chiết Quang Tán Xạ | Chiết Quang | Xuyên Quang Thứ → Kính Hoa Loạn | Phá khiên | — | [CHỜ CHATGPT] |
+| cb_an3_1 | Huyễn Ảnh Truy Quang | Chiết Quang | Mê Tung Đạo → Xuyên Quang Thứ → Kính Hoa Loạn | Ngắt và khóa 1 lượt | — | [CHỜ CHATGPT] |
+| cb_an3_2 | Kính Tượng Vô Tung | Chiết Quang | Huyễn Bộ → Mê Tung Đạo → Hồi Chiếu Thuẫn | Hồi 30% năng lượng | — | [CHỜ CHATGPT] |
 | cb_u66 | Dị Quân Tam Trảm | Cuồng Chiến | Liên Hoàn Trảm → Toái Giáp → Hoành Tảo | Kết liễu theo trạng thái hại | Dị Quân Trảm Ấn | [CHỜ CHATGPT] |
 | cb_u67 | Tam Tài Quy Nhất | Pháp Sư | Sương Nhận → Hỏa Trụ → Lôi Luân | Giảm kháng 3 lượt | Tam Tài Pháp Luân | [CHỜ CHATGPT] |
 | cb_u68 | Vạn Linh Triều Bái | Tử Linh Sư | Hắc Nha → Cốt Bích → Đoạt Phách Chú | Cấm hồi 4 lượt | Vong Linh Triệu Thiếp | [CHỜ CHATGPT] |
 | cb_u69 | Thánh Dụ Trấn Thế | Hiệp Sĩ Thánh | Hộ Mệnh Quang → Thánh Thuẫn → Thánh Lệnh | Hộ thân 2 lượt | Thánh Dụ Tàn Quyển | [CHỜ CHATGPT] |
 | cb_u70 | Truy Hồn Đoạt Phách | Xạ Thủ | Quang Tiễn → Phi Mâu → Tiễn Vũ | Ngắt và khóa 1 lượt | Truy Hồn Tiễn Phổ | [CHỜ CHATGPT] |
-| cb_u71 | Đoạn Mạch Tuyệt Khí | Đoạn Mạch | an_0_3 → an_0_1 | Cấm hồi 4 lượt | Đoạn Mạch Thủ Sáo | [CHỜ CHATGPT] |
-| cb_u72 | Huyết Giáp Bất Diệt | Huyết Giáp | an_1_2 → an_1_0 → an_1_1 | Hộ thân 2 lượt | Huyết Giáp Tâm Kính | [CHỜ CHATGPT] |
-| cb_u73 | Dẫn Linh Vạn Hồn | Dẫn Linh | an_2_0 → an_2_3 → an_2_1 | Kết liễu theo trạng thái hại | Dẫn Linh Cốt Địch | [CHỜ CHATGPT] |
-| cb_u74 | Chiết Quang Thiên Ảnh | Chiết Quang | an_3_3 → an_3_1 | Giảm kháng 3 lượt | Chiết Quang Lăng Kính | [CHỜ CHATGPT] |
+| cb_u71 | Đoạn Mạch Tuyệt Khí | Đoạn Mạch | Phong Khiếu Chỉ → Khô Nguyên Ba | Cấm hồi 4 lượt | Đoạn Mạch Thủ Sáo | [CHỜ CHATGPT] |
+| cb_u72 | Huyết Giáp Bất Diệt | Huyết Giáp | Hiến Khu Giáp → Thị Huyết Kích → Xích Lãng Tảo | Hộ thân 2 lượt | Huyết Giáp Tâm Kính | [CHỜ CHATGPT] |
+| cb_u73 | Dẫn Linh Vạn Hồn | Dẫn Linh | Triệu Hồn Tín → U Minh Chú → Bạo Linh Khúc | Kết liễu theo trạng thái hại | Dẫn Linh Cốt Địch | [CHỜ CHATGPT] |
+| cb_u74 | Chiết Quang Thiên Ảnh | Chiết Quang | Mê Tung Đạo → Kính Hoa Loạn | Giảm kháng 3 lượt | Chiết Quang Lăng Kính | [CHỜ CHATGPT] |
 
 ## Tinh thể chế đồ (6)
 

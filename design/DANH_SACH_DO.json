@@ -1,0 +1,7264 @@
+{
+ "ghi_chu": [
+  "Sinh bởi tools/export-items.js từ dữ liệu game; số là số thật trong trận.",
+  "Trường \"loi_build\" suy tự động từ nhóm chỉ số dương và hiệu ứng (nhóm mạnh nhất đứng đầu); \"danh_doi\" là nhóm chỉ số bị trừ.",
+  "\"Cường hoá +N\": mỗi điểm cho +1 công, +2 máu gốc và +1 kháng mỗi hệ cho mỗi 3 điểm (engine/items.js).",
+  "Trường \"luat\" là dòng luật game tự hiện, không cần viết lại. Ô cần viết: \"mo_ta\" (đang là [CHỜ CHATGPT])."
+ ],
+ "doc_ban": [
+  {
+   "id": "u0",
+   "ten": "Ôn Miên Lệ",
+   "loai": "Độc bản • Kiếm",
+   "nen": {
+    "id": "i0",
+    "ten": "Thanh Đồng Kiếm",
+    "loai": "Kiếm",
+    "cap": 1,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn thường",
+    "thuong": "Công +45%",
+    "chuyen_he": "Lửa",
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn thường → Công +45% • Chuyển Lửa • Máu tối đa % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u1",
+   "ten": "Ôn Miên Dao Khúc",
+   "loai": "Độc bản • Rìu",
+   "nen": {
+    "id": "i17",
+    "ten": "Thú Giác Phủ",
+    "loai": "Rìu",
+    "cap": 6,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Kỹ năng",
+    "thuong": "Công +45%",
+    "chuyen_he": "Băng",
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kỹ năng → Công +45% • Chuyển Băng • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u2",
+   "ten": "Ôn Miên Thệ Ước",
+   "loai": "Độc bản • Chùy",
+   "nen": {
+    "id": "i34",
+    "ten": "San Hô Chùy",
+    "loai": "Chùy",
+    "cap": 11,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Trúng điểm yếu",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Trúng điểm yếu → Công +45% • Kháng tứ hệ −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u3",
+   "ten": "Ôn Miên Di Ngôn",
+   "loai": "Độc bản • Dao",
+   "nen": {
+    "id": "i51",
+    "ten": "Thanh Cương Đoản Đao",
+    "loai": "Dao",
+    "cap": 16,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch báo đòn",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch báo đòn → Công +45% • Sát thương % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u4",
+   "ten": "Ôn Miên Bí Ấn",
+   "loai": "Độc bản • Trượng",
+   "nen": {
+    "id": "i68",
+    "ten": "Hắc Thạch Pháp Trượng",
+    "loai": "Trượng",
+    "cap": 21,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau thủ thế",
+    "thuong": "Công +45%",
+    "chuyen_he": "Sét",
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau thủ thế → Công +45% • Chuyển Sét • Chí mạng % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u5",
+   "ten": "Ôn Miên Di Tích",
+   "loai": "Độc bản • Đũa",
+   "nen": {
+    "id": "i85",
+    "ten": "Bạch Ngân Đoản Trượng",
+    "loai": "Đũa",
+    "cap": 26,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Máu dưới 50%",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu dưới 50% → Công +45% • Giáp % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u6",
+   "ten": "Ôn Miên Linh Âm",
+   "loai": "Độc bản • Cung",
+   "nen": {
+    "id": "i102",
+    "ten": "Long Lân Cung",
+    "loai": "Cung",
+    "cap": 31,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch dưới 50% máu",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch dưới 50% máu → Công +45% • Máu tối đa % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u7",
+   "ten": "Ôn Miên Tâm Mạch",
+   "loai": "Độc bản • Giáo",
+   "nen": {
+    "id": "i119",
+    "ten": "Hồng Ngọc Thương",
+    "loai": "Giáo",
+    "cap": 36,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch bị nguyền",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch bị nguyền → Công +45% • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u8",
+   "ten": "Ôn Miên Khí Tức",
+   "loai": "Độc bản • Giáp",
+   "nen": {
+    "id": "i136",
+    "ten": "Thái Dương Giáp",
+    "loai": "Giáp",
+    "cap": 41,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn chí mạng",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn chí mạng → Công +45% • Kháng tứ hệ −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u9",
+   "ten": "Ôn Miên Tàn Hôi",
+   "loai": "Độc bản • Mũ",
+   "nen": {
+    "id": "i153",
+    "ten": "Tinh Tú Khôi",
+    "loai": "Mũ",
+    "cap": 46,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau dùng thuốc",
+    "thuong": "Công +45%",
+    "chuyen_he": "Độc",
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau dùng thuốc → Công +45% • Chuyển Độc • Sát thương % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u10",
+   "ten": "Ôn Miên Mộng",
+   "loai": "Độc bản • Khiên",
+   "nen": {
+    "id": "i170",
+    "ten": "Thiên Thạch Thuẫn",
+    "loai": "Khiên",
+    "cap": 51,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Mỗi lượt thứ ba",
+    "thuong": "Công +45%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Mỗi lượt thứ ba → Công +45% • Chí mạng % −8",
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u11",
+   "ten": "Á Kình Lệ",
+   "loai": "Độc bản • Giày",
+   "nen": {
+    "id": "i187",
+    "ten": "Vĩnh Hằng Ngoa",
+    "loai": "Giày",
+    "cap": 56,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn thường",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn thường → Hồi 6% máu • Giáp % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u12",
+   "ten": "Á Kình Dao Khúc",
+   "loai": "Độc bản • Găng",
+   "nen": {
+    "id": "i12",
+    "ten": "Thanh Đồng Hộ Thủ",
+    "loai": "Găng",
+    "cap": 1,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Kỹ năng",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kỹ năng → Hồi 6% máu • Máu tối đa % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u13",
+   "ten": "Á Kình Thệ Ước",
+   "loai": "Độc bản • Nhẫn",
+   "nen": {
+    "id": "i29",
+    "ten": "Thú Giác Giới Chỉ",
+    "loai": "Nhẫn",
+    "cap": 6,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Trúng điểm yếu",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Trúng điểm yếu → Hồi 6% máu • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u14",
+   "ten": "Á Kình Di Ngôn",
+   "loai": "Độc bản • Dây chuyền",
+   "nen": {
+    "id": "i46",
+    "ten": "San Hô Hạng Liên",
+    "loai": "Dây chuyền",
+    "cap": 11,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch báo đòn",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch báo đòn → Hồi 6% máu • Kháng tứ hệ −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u15",
+   "ten": "Á Kình Bí Ấn",
+   "loai": "Độc bản • Bùa",
+   "nen": {
+    "id": "i63",
+    "ten": "Thanh Cương Linh Phù",
+    "loai": "Bùa",
+    "cap": 16,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau thủ thế",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau thủ thế → Hồi 6% máu • Sát thương % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u16",
+   "ten": "Á Kình Di Tích",
+   "loai": "Độc bản • Kiếm",
+   "nen": {
+    "id": "i80",
+    "ten": "Bạch Ngân Kiếm",
+    "loai": "Kiếm",
+    "cap": 26,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Máu dưới 50%",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu dưới 50% → Hồi 6% máu • Chí mạng % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u17",
+   "ten": "Á Kình Linh Âm",
+   "loai": "Độc bản • Rìu",
+   "nen": {
+    "id": "i97",
+    "ten": "Long Lân Phủ",
+    "loai": "Rìu",
+    "cap": 31,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch dưới 50% máu",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch dưới 50% máu → Hồi 6% máu • Giáp % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u18",
+   "ten": "Á Kình Tâm Mạch",
+   "loai": "Độc bản • Chùy",
+   "nen": {
+    "id": "i114",
+    "ten": "Hồng Ngọc Chùy",
+    "loai": "Chùy",
+    "cap": 36,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch bị nguyền",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch bị nguyền → Hồi 6% máu • Máu tối đa % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u19",
+   "ten": "Á Kình Khí Tức",
+   "loai": "Độc bản • Dao",
+   "nen": {
+    "id": "i131",
+    "ten": "Thái Dương Đoản Đao",
+    "loai": "Dao",
+    "cap": 41,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn chí mạng",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn chí mạng → Hồi 6% máu • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u20",
+   "ten": "Á Kình Tàn Hôi",
+   "loai": "Độc bản • Trượng",
+   "nen": {
+    "id": "i148",
+    "ten": "Tinh Tú Pháp Trượng",
+    "loai": "Trượng",
+    "cap": 46,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau dùng thuốc",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau dùng thuốc → Hồi 6% máu • Kháng tứ hệ −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u21",
+   "ten": "Á Kình Mộng",
+   "loai": "Độc bản • Đũa",
+   "nen": {
+    "id": "i165",
+    "ten": "Thiên Thạch Đoản Trượng",
+    "loai": "Đũa",
+    "cap": 51,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Mỗi lượt thứ ba",
+    "thuong": "Hồi 6% máu",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Mỗi lượt thứ ba → Hồi 6% máu • Sát thương % −8",
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u22",
+   "ten": "Sa Hậu Lệ",
+   "loai": "Độc bản • Cung",
+   "nen": {
+    "id": "i182",
+    "ten": "Vĩnh Hằng Cung",
+    "loai": "Cung",
+    "cap": 56,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn thường",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn thường → Hồi 9 năng lượng • Chí mạng % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u23",
+   "ten": "Sa Hậu Dao Khúc",
+   "loai": "Độc bản • Giáo",
+   "nen": {
+    "id": "i7",
+    "ten": "Thanh Đồng Thương",
+    "loai": "Giáo",
+    "cap": 1,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Kỹ năng",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kỹ năng → Hồi 9 năng lượng • Giáp % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u24",
+   "ten": "Sa Hậu Thệ Ước",
+   "loai": "Độc bản • Giáp",
+   "nen": {
+    "id": "i24",
+    "ten": "Thú Giác Giáp",
+    "loai": "Giáp",
+    "cap": 6,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Trúng điểm yếu",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Trúng điểm yếu → Hồi 9 năng lượng • Máu tối đa % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u25",
+   "ten": "Sa Hậu Di Ngôn",
+   "loai": "Độc bản • Mũ",
+   "nen": {
+    "id": "i41",
+    "ten": "San Hô Khôi",
+    "loai": "Mũ",
+    "cap": 11,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch báo đòn",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch báo đòn → Hồi 9 năng lượng • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u26",
+   "ten": "Sa Hậu Bí Ấn",
+   "loai": "Độc bản • Khiên",
+   "nen": {
+    "id": "i58",
+    "ten": "Thanh Cương Thuẫn",
+    "loai": "Khiên",
+    "cap": 16,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau thủ thế",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau thủ thế → Hồi 9 năng lượng • Kháng tứ hệ −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u27",
+   "ten": "Sa Hậu Di Tích",
+   "loai": "Độc bản • Giày",
+   "nen": {
+    "id": "i75",
+    "ten": "Hắc Thạch Ngoa",
+    "loai": "Giày",
+    "cap": 21,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Máu dưới 50%",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu dưới 50% → Hồi 9 năng lượng • Sát thương % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u28",
+   "ten": "Sa Hậu Linh Âm",
+   "loai": "Độc bản • Găng",
+   "nen": {
+    "id": "i92",
+    "ten": "Bạch Ngân Hộ Thủ",
+    "loai": "Găng",
+    "cap": 26,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch dưới 50% máu",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch dưới 50% máu → Hồi 9 năng lượng • Chí mạng % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u29",
+   "ten": "Sa Hậu Tâm Mạch",
+   "loai": "Độc bản • Nhẫn",
+   "nen": {
+    "id": "i109",
+    "ten": "Long Lân Giới Chỉ",
+    "loai": "Nhẫn",
+    "cap": 31,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch bị nguyền",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch bị nguyền → Hồi 9 năng lượng • Giáp % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u30",
+   "ten": "Sa Hậu Khí Tức",
+   "loai": "Độc bản • Dây chuyền",
+   "nen": {
+    "id": "i126",
+    "ten": "Hồng Ngọc Hạng Liên",
+    "loai": "Dây chuyền",
+    "cap": 36,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn chí mạng",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn chí mạng → Hồi 9 năng lượng • Máu tối đa % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u31",
+   "ten": "Sa Hậu Tàn Hôi",
+   "loai": "Độc bản • Bùa",
+   "nen": {
+    "id": "i143",
+    "ten": "Thái Dương Linh Phù",
+    "loai": "Bùa",
+    "cap": 41,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau dùng thuốc",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau dùng thuốc → Hồi 9 năng lượng • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u32",
+   "ten": "Sa Hậu Mộng",
+   "loai": "Độc bản • Kiếm",
+   "nen": {
+    "id": "i160",
+    "ten": "Thiên Thạch Kiếm",
+    "loai": "Kiếm",
+    "cap": 51,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Mỗi lượt thứ ba",
+    "thuong": "Hồi 9 năng lượng",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Mỗi lượt thứ ba → Hồi 9 năng lượng • Kháng tứ hệ −8",
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u33",
+   "ten": "Lô Giám Lệ",
+   "loai": "Độc bản • Rìu",
+   "nen": {
+    "id": "i177",
+    "ten": "Vĩnh Hằng Phủ",
+    "loai": "Rìu",
+    "cap": 56,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn thường",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn thường → Giảm đòn tới 35% • Sát thương % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u34",
+   "ten": "Lô Giám Dao Khúc",
+   "loai": "Độc bản • Chùy",
+   "nen": {
+    "id": "i2",
+    "ten": "Thanh Đồng Chùy",
+    "loai": "Chùy",
+    "cap": 1,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Kỹ năng",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kỹ năng → Giảm đòn tới 35% • Chí mạng % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u35",
+   "ten": "Lô Giám Thệ Ước",
+   "loai": "Độc bản • Dao",
+   "nen": {
+    "id": "i19",
+    "ten": "Thú Giác Đoản Đao",
+    "loai": "Dao",
+    "cap": 6,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Trúng điểm yếu",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Trúng điểm yếu → Giảm đòn tới 35% • Giáp % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u36",
+   "ten": "Lô Giám Di Ngôn",
+   "loai": "Độc bản • Trượng",
+   "nen": {
+    "id": "i36",
+    "ten": "San Hô Pháp Trượng",
+    "loai": "Trượng",
+    "cap": 11,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch báo đòn",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch báo đòn → Giảm đòn tới 35% • Máu tối đa % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u37",
+   "ten": "Lô Giám Bí Ấn",
+   "loai": "Độc bản • Đũa",
+   "nen": {
+    "id": "i53",
+    "ten": "Thanh Cương Đoản Trượng",
+    "loai": "Đũa",
+    "cap": 16,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau thủ thế",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau thủ thế → Giảm đòn tới 35% • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u38",
+   "ten": "Lô Giám Di Tích",
+   "loai": "Độc bản • Cung",
+   "nen": {
+    "id": "i70",
+    "ten": "Hắc Thạch Cung",
+    "loai": "Cung",
+    "cap": 21,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Máu dưới 50%",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu dưới 50% → Giảm đòn tới 35% • Kháng tứ hệ −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u39",
+   "ten": "Lô Giám Linh Âm",
+   "loai": "Độc bản • Giáo",
+   "nen": {
+    "id": "i87",
+    "ten": "Bạch Ngân Thương",
+    "loai": "Giáo",
+    "cap": 26,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch dưới 50% máu",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch dưới 50% máu → Giảm đòn tới 35% • Sát thương % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u40",
+   "ten": "Lô Giám Tâm Mạch",
+   "loai": "Độc bản • Giáp",
+   "nen": {
+    "id": "i104",
+    "ten": "Long Lân Giáp",
+    "loai": "Giáp",
+    "cap": 31,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch bị nguyền",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch bị nguyền → Giảm đòn tới 35% • Chí mạng % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u41",
+   "ten": "Lô Giám Khí Tức",
+   "loai": "Độc bản • Mũ",
+   "nen": {
+    "id": "i121",
+    "ten": "Hồng Ngọc Khôi",
+    "loai": "Mũ",
+    "cap": 36,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn chí mạng",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn chí mạng → Giảm đòn tới 35% • Giáp % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u42",
+   "ten": "Lô Giám Tàn Hôi",
+   "loai": "Độc bản • Khiên",
+   "nen": {
+    "id": "i138",
+    "ten": "Thái Dương Thuẫn",
+    "loai": "Khiên",
+    "cap": 41,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau dùng thuốc",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau dùng thuốc → Giảm đòn tới 35% • Máu tối đa % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u43",
+   "ten": "Lô Giám Mộng",
+   "loai": "Độc bản • Giày",
+   "nen": {
+    "id": "i155",
+    "ten": "Tinh Tú Ngoa",
+    "loai": "Giày",
+    "cap": 46,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Mỗi lượt thứ ba",
+    "thuong": "Giảm đòn tới 35%",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Mỗi lượt thứ ba → Giảm đòn tới 35% • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u44",
+   "ten": "Đê Thần Lệ",
+   "loai": "Độc bản • Găng",
+   "nen": {
+    "id": "i172",
+    "ten": "Thiên Thạch Hộ Thủ",
+    "loai": "Găng",
+    "cap": 51,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn thường",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn thường → Cấm hồi 3 lượt • Kháng tứ hệ −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u45",
+   "ten": "Đê Thần Dao Khúc",
+   "loai": "Độc bản • Nhẫn",
+   "nen": {
+    "id": "i189",
+    "ten": "Vĩnh Hằng Giới Chỉ",
+    "loai": "Nhẫn",
+    "cap": 56,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Kỹ năng",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kỹ năng → Cấm hồi 3 lượt • Sát thương % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u46",
+   "ten": "Đê Thần Thệ Ước",
+   "loai": "Độc bản • Dây chuyền",
+   "nen": {
+    "id": "i14",
+    "ten": "Thanh Đồng Hạng Liên",
+    "loai": "Dây chuyền",
+    "cap": 1,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Trúng điểm yếu",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Trúng điểm yếu → Cấm hồi 3 lượt • Chí mạng % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u47",
+   "ten": "Đê Thần Di Ngôn",
+   "loai": "Độc bản • Bùa",
+   "nen": {
+    "id": "i31",
+    "ten": "Thú Giác Linh Phù",
+    "loai": "Bùa",
+    "cap": 6,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch báo đòn",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch báo đòn → Cấm hồi 3 lượt • Giáp % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u48",
+   "ten": "Đê Thần Bí Ấn",
+   "loai": "Độc bản • Kiếm",
+   "nen": {
+    "id": "i48",
+    "ten": "Thanh Cương Kiếm",
+    "loai": "Kiếm",
+    "cap": 16,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau thủ thế",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau thủ thế → Cấm hồi 3 lượt • Máu tối đa % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u49",
+   "ten": "Đê Thần Di Tích",
+   "loai": "Độc bản • Rìu",
+   "nen": {
+    "id": "i65",
+    "ten": "Hắc Thạch Phủ",
+    "loai": "Rìu",
+    "cap": 21,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Máu dưới 50%",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu dưới 50% → Cấm hồi 3 lượt • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u50",
+   "ten": "Đê Thần Linh Âm",
+   "loai": "Độc bản • Chùy",
+   "nen": {
+    "id": "i82",
+    "ten": "Bạch Ngân Chùy",
+    "loai": "Chùy",
+    "cap": 26,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch dưới 50% máu",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch dưới 50% máu → Cấm hồi 3 lượt • Kháng tứ hệ −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u51",
+   "ten": "Đê Thần Tâm Mạch",
+   "loai": "Độc bản • Dao",
+   "nen": {
+    "id": "i99",
+    "ten": "Long Lân Đoản Đao",
+    "loai": "Dao",
+    "cap": 31,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch bị nguyền",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch bị nguyền → Cấm hồi 3 lượt • Sát thương % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u52",
+   "ten": "Đê Thần Khí Tức",
+   "loai": "Độc bản • Trượng",
+   "nen": {
+    "id": "i116",
+    "ten": "Hồng Ngọc Pháp Trượng",
+    "loai": "Trượng",
+    "cap": 36,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn chí mạng",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn chí mạng → Cấm hồi 3 lượt • Chí mạng % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u53",
+   "ten": "Đê Thần Tàn Hôi",
+   "loai": "Độc bản • Đũa",
+   "nen": {
+    "id": "i133",
+    "ten": "Thái Dương Đoản Trượng",
+    "loai": "Đũa",
+    "cap": 41,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau dùng thuốc",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau dùng thuốc → Cấm hồi 3 lượt • Giáp % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u54",
+   "ten": "Đê Thần Mộng",
+   "loai": "Độc bản • Cung",
+   "nen": {
+    "id": "i150",
+    "ten": "Tinh Tú Cung",
+    "loai": "Cung",
+    "cap": 46,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Mỗi lượt thứ ba",
+    "thuong": "Cấm hồi 3 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Mỗi lượt thứ ba → Cấm hồi 3 lượt • Máu tối đa % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u55",
+   "ten": "Thiên Hải Lệ",
+   "loai": "Độc bản • Giáo",
+   "nen": {
+    "id": "i167",
+    "ten": "Thiên Thạch Thương",
+    "loai": "Giáo",
+    "cap": 51,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn thường",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn thường → Giảm hồi 1 lượt • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u56",
+   "ten": "Thiên Hải Dao Khúc",
+   "loai": "Độc bản • Giáp",
+   "nen": {
+    "id": "i184",
+    "ten": "Vĩnh Hằng Giáp",
+    "loai": "Giáp",
+    "cap": 56,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Kỹ năng",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kỹ năng → Giảm hồi 1 lượt • Kháng tứ hệ −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u57",
+   "ten": "Thiên Hải Thệ Ước",
+   "loai": "Độc bản • Mũ",
+   "nen": {
+    "id": "i9",
+    "ten": "Thanh Đồng Khôi",
+    "loai": "Mũ",
+    "cap": 1,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 9,
+     "chu": "Cường hoá +9"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Trúng điểm yếu",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Trúng điểm yếu → Giảm hồi 1 lượt • Sát thương % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u58",
+   "ten": "Thiên Hải Di Ngôn",
+   "loai": "Độc bản • Khiên",
+   "nen": {
+    "id": "i26",
+    "ten": "Thú Giác Thuẫn",
+    "loai": "Khiên",
+    "cap": 6,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch báo đòn",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch báo đòn → Giảm hồi 1 lượt • Chí mạng % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u59",
+   "ten": "Thiên Hải Bí Ấn",
+   "loai": "Độc bản • Giày",
+   "nen": {
+    "id": "i43",
+    "ten": "San Hô Ngoa",
+    "loai": "Giày",
+    "cap": 11,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau thủ thế",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau thủ thế → Giảm hồi 1 lượt • Giáp % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u60",
+   "ten": "Thiên Hải Di Tích",
+   "loai": "Độc bản • Găng",
+   "nen": {
+    "id": "i60",
+    "ten": "Thanh Cương Hộ Thủ",
+    "loai": "Găng",
+    "cap": 16,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -8,
+     "chu": "Máu tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Máu dưới 50%",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu dưới 50% → Giảm hồi 1 lượt • Máu tối đa % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u61",
+   "ten": "Thiên Hải Linh Âm",
+   "loai": "Độc bản • Nhẫn",
+   "nen": {
+    "id": "i77",
+    "ten": "Hắc Thạch Giới Chỉ",
+    "loai": "Nhẫn",
+    "cap": 21,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -8,
+     "chu": "Năng lượng tối đa % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch dưới 50% máu",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch dưới 50% máu → Giảm hồi 1 lượt • Năng lượng tối đa % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u62",
+   "ten": "Thiên Hải Tâm Mạch",
+   "loai": "Độc bản • Dây chuyền",
+   "nen": {
+    "id": "i94",
+    "ten": "Bạch Ngân Hạng Liên",
+    "loai": "Dây chuyền",
+    "cap": 26,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -8,
+     "chu": "Kháng tứ hệ −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Địch bị nguyền",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Địch bị nguyền → Giảm hồi 1 lượt • Kháng tứ hệ −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Kháng hệ"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u63",
+   "ten": "Thiên Hải Khí Tức",
+   "loai": "Độc bản • Bùa",
+   "nen": {
+    "id": "i111",
+    "ten": "Long Lân Linh Phù",
+    "loai": "Bùa",
+    "cap": 31,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 6,
+     "chu": "Cường hoá +6"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -8,
+     "chu": "Sát thương % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Đòn chí mạng",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Đòn chí mạng → Giảm hồi 1 lượt • Sát thương % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u64",
+   "ten": "Thiên Hải Tàn Hôi",
+   "loai": "Độc bản • Kiếm",
+   "nen": {
+    "id": "i128",
+    "ten": "Thái Dương Kiếm",
+    "loai": "Kiếm",
+    "cap": 41,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 7,
+     "chu": "Cường hoá +7"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Sau dùng thuốc",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sau dùng thuốc → Giảm hồi 1 lượt • Chí mạng % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u65",
+   "ten": "Thiên Hải Mộng",
+   "loai": "Độc bản • Rìu",
+   "nen": {
+    "id": "i145",
+    "ten": "Tinh Tú Phủ",
+    "loai": "Rìu",
+    "cap": 46,
+    "dong_an": []
+   },
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 8,
+     "chu": "Cường hoá +8"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -8,
+     "chu": "Giáp % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": "Mỗi lượt thứ ba",
+    "thuong": "Giảm hồi 1 lượt",
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Mỗi lượt thứ ba → Giảm hồi 1 lượt • Giáp % −8",
+   "loi_build": [
+    "Khoá hồi máu địch"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u66",
+   "ten": "Dị Quân Trảm Ấn",
+   "loai": "Độc bản • Kiếm",
+   "nen": {
+    "id": "i238",
+    "ten": "Tinh Sát Kiếm",
+    "loai": "Kiếm",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": 5,
+      "chu": "Sát thương % +5"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -6,
+      "chu": "Máu tối đa % −6"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": 25,
+     "chu": "Sát thương % +25"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -15,
+     "chu": "Máu tối đa % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u66",
+     "ten": "Dị Quân Tam Trảm",
+     "lop": "Cuồng Chiến",
+     "chuoi": [
+      "Liên Hoàn Trảm",
+      "Toái Giáp",
+      "Hoành Tảo"
+     ],
+     "hieu_ung": "execute"
+    },
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sát thương % +25 • Máu tối đa % −15 • Mở combo Dị Quân Tam Trảm",
+   "loi_build": [
+    "Combo",
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u67",
+   "ten": "Tam Tài Pháp Luân",
+   "loai": "Độc bản • Trượng",
+   "nen": {
+    "id": "i246",
+    "ten": "Tinh Tật Pháp Trượng",
+    "loai": "Trượng",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": 4,
+      "chu": "Chí mạng % +4"
+     },
+     {
+      "chi_so": "Tốc đánh %",
+      "gia_tri": 4,
+      "chu": "Tốc đánh % +4"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -5,
+      "chu": "Máu tối đa % −5"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 30,
+     "chu": "Năng lượng tối đa % +30"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -25,
+     "chu": "Giáp % −25"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u67",
+     "ten": "Tam Tài Quy Nhất",
+     "lop": "Pháp Sư",
+     "chuoi": [
+      "Sương Nhận",
+      "Hỏa Trụ",
+      "Lôi Luân"
+     ],
+     "hieu_ung": "shred"
+    },
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Năng lượng tối đa % +30 • Giáp % −25 • Mở combo Tam Tài Quy Nhất",
+   "loi_build": [
+    "Combo",
+    "Năng lượng (mana)",
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u68",
+   "ten": "Vong Linh Triệu Thiếp",
+   "loai": "Độc bản • Đũa",
+   "nen": {
+    "id": "i249",
+    "ten": "Tinh Trấn Đoản Trượng",
+    "loai": "Đũa",
+    "cap": 31,
+    "dong_an": [
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": 10,
+      "chu": "Máu tối đa % +10"
+     },
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": -3,
+      "chu": "Chí mạng % −3"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương combo %",
+     "gia_tri": 30,
+     "chu": "Sát thương combo % +30"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -12,
+     "chu": "Kháng tứ hệ −12"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u68",
+     "ten": "Vạn Linh Triều Bái",
+     "lop": "Tử Linh Sư",
+     "chuoi": [
+      "Hắc Nha",
+      "Cốt Bích",
+      "Đoạt Phách Chú"
+     ],
+     "hieu_ung": "wound"
+    },
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sát thương combo % +30 • Kháng tứ hệ −12 • Mở combo Vạn Linh Triều Bái",
+   "loi_build": [
+    "Combo",
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Kháng hệ",
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u69",
+   "ten": "Thánh Dụ Tàn Quyển",
+   "loai": "Độc bản • Khiên",
+   "nen": {
+    "id": "i258",
+    "ten": "Tinh Tật Thuẫn",
+    "loai": "Khiên",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": 4,
+      "chu": "Chí mạng % +4"
+     },
+     {
+      "chi_so": "Tốc đánh %",
+      "gia_tri": 4,
+      "chu": "Tốc đánh % +4"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -5,
+      "chu": "Máu tối đa % −5"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 25,
+     "chu": "Máu tối đa % +25"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -15,
+     "chu": "Sát thương % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u69",
+     "ten": "Thánh Dụ Trấn Thế",
+     "lop": "Hiệp Sĩ Thánh",
+     "chuoi": [
+      "Hộ Mệnh Quang",
+      "Thánh Thuẫn",
+      "Thánh Lệnh"
+     ],
+     "hieu_ung": "ward"
+    },
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu tối đa % +25 • Sát thương % −15 • Mở combo Thánh Dụ Trấn Thế",
+   "loi_build": [
+    "Combo",
+    "Máu và giáp",
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [
+    "Dồn sát thương",
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u70",
+   "ten": "Truy Hồn Tiễn Phổ",
+   "loai": "Độc bản • Cung",
+   "nen": {
+    "id": "i250",
+    "ten": "Tinh Sát Cung",
+    "loai": "Cung",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": 5,
+      "chu": "Sát thương % +5"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -6,
+      "chu": "Máu tối đa % −6"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 12,
+     "chu": "Chí mạng % +12"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -25,
+     "chu": "Năng lượng tối đa % −25"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u70",
+     "ten": "Truy Hồn Đoạt Phách",
+     "lop": "Xạ Thủ",
+     "chuoi": [
+      "Quang Tiễn",
+      "Phi Mâu",
+      "Tiễn Vũ"
+     ],
+     "hieu_ung": "lock"
+    },
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Chí mạng % +12 • Năng lượng tối đa % −25 • Mở combo Truy Hồn Đoạt Phách",
+   "loi_build": [
+    "Combo",
+    "Tốc đánh và chí mạng",
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)",
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u71",
+   "ten": "Đoạn Mạch Thủ Sáo",
+   "loai": "Độc bản • Găng",
+   "nen": {
+    "id": "i262",
+    "ten": "Tinh Sát Hộ Thủ",
+    "loai": "Găng",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": 5,
+      "chu": "Sát thương % +5"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -6,
+      "chu": "Máu tối đa % −6"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Giảm tiêu hao %",
+     "gia_tri": 20,
+     "chu": "Giảm tiêu hao % +20"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -15,
+     "chu": "Máu tối đa % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u71",
+     "ten": "Đoạn Mạch Tuyệt Khí",
+     "lop": "Đoạn Mạch",
+     "chuoi": [
+      "Phong Khiếu Chỉ",
+      "Khô Nguyên Ba"
+     ],
+     "hieu_ung": "wound"
+    },
+    "doi_combo": null,
+    "nhanh_an": "Đoạn Mạch"
+   },
+   "luat": "Giảm tiêu hao % +20 • Máu tối đa % −15 • Mở combo Đoạn Mạch Tuyệt Khí",
+   "loi_build": [
+    "Combo",
+    "Năng lượng (mana)",
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u72",
+   "ten": "Huyết Giáp Tâm Kính",
+   "loai": "Độc bản • Giáp",
+   "nen": {
+    "id": "i254",
+    "ten": "Tinh Trấn Giáp",
+    "loai": "Giáp",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": 10,
+      "chu": "Máu tối đa % +10"
+     },
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": -3,
+      "chu": "Chí mạng % −3"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 30,
+     "chu": "Máu tối đa % +30"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -25,
+     "chu": "Năng lượng tối đa % −25"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u72",
+     "ten": "Huyết Giáp Bất Diệt",
+     "lop": "Huyết Giáp",
+     "chuoi": [
+      "Hiến Khu Giáp",
+      "Thị Huyết Kích",
+      "Xích Lãng Tảo"
+     ],
+     "hieu_ung": "ward"
+    },
+    "doi_combo": null,
+    "nhanh_an": "Huyết Giáp"
+   },
+   "luat": "Máu tối đa % +30 • Năng lượng tối đa % −25 • Mở combo Huyết Giáp Bất Diệt",
+   "loi_build": [
+    "Combo",
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)",
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u73",
+   "ten": "Dẫn Linh Cốt Địch",
+   "loai": "Độc bản • Dây chuyền",
+   "nen": {
+    "id": "i266",
+    "ten": "Tinh Trấn Hạng Liên",
+    "loai": "Dây chuyền",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": 10,
+      "chu": "Máu tối đa % +10"
+     },
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": -3,
+      "chu": "Chí mạng % −3"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 30,
+     "chu": "Năng lượng tối đa % +30"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -25,
+     "chu": "Giáp % −25"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u73",
+     "ten": "Dẫn Linh Vạn Hồn",
+     "lop": "Dẫn Linh",
+     "chuoi": [
+      "Triệu Hồn Tín",
+      "U Minh Chú",
+      "Bạo Linh Khúc"
+     ],
+     "hieu_ung": "execute"
+    },
+    "doi_combo": null,
+    "nhanh_an": "Dẫn Linh"
+   },
+   "luat": "Năng lượng tối đa % +30 • Giáp % −25 • Mở combo Dẫn Linh Vạn Hồn",
+   "loi_build": [
+    "Combo",
+    "Năng lượng (mana)",
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Máu và giáp",
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u74",
+   "ten": "Chiết Quang Lăng Kính",
+   "loai": "Độc bản • Nhẫn",
+   "nen": {
+    "id": "i264",
+    "ten": "Tinh Linh Giới Chỉ",
+    "loai": "Nhẫn",
+    "cap": 21,
+    "dong_an": [
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": 18,
+      "chu": "Năng lượng tối đa % +18"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -5,
+      "chu": "Sát thương % −5"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 12,
+     "chu": "Chí mạng % +12"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -15,
+     "chu": "Máu tối đa % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": {
+     "id": "cb_u74",
+     "ten": "Chiết Quang Thiên Ảnh",
+     "lop": "Chiết Quang",
+     "chuoi": [
+      "Mê Tung Đạo",
+      "Kính Hoa Loạn"
+     ],
+     "hieu_ung": "shred"
+    },
+    "doi_combo": null,
+    "nhanh_an": "Chiết Quang"
+   },
+   "luat": "Chí mạng % +12 • Máu tối đa % −15 • Mở combo Chiết Quang Thiên Ảnh",
+   "loi_build": [
+    "Combo",
+    "Năng lượng (mana)",
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [
+    "Máu và giáp",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u75",
+   "ten": "Cuồng Hồn Huyết Thệ",
+   "loai": "Độc bản • Rìu",
+   "nen": {
+    "id": "i274",
+    "ten": "Thượng Linh Phủ",
+    "loai": "Rìu",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": 26,
+      "chu": "Năng lượng tối đa % +26"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Hút máu %",
+     "gia_tri": 4,
+     "chu": "Hút máu % +4"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -15,
+     "chu": "Kháng tứ hệ −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_0_0",
+     "ten": "Phá Giáp Đoạn Hồn",
+     "hieu_ung_moi": "heal"
+    },
+    "nhanh_an": null
+   },
+   "luat": "Hút máu % +4 • Kháng tứ hệ −15 • Phá Giáp Đoạn Hồn → Hồi 18% máu",
+   "loi_build": [
+    "Combo",
+    "Năng lượng (mana)",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Kháng hệ",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u76",
+   "ten": "Băng Hỏa Đồng Lô",
+   "loai": "Độc bản • Trượng",
+   "nen": {
+    "id": "i281",
+    "ten": "Thượng Linh Pháp Trượng",
+    "loai": "Trượng",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": 26,
+      "chu": "Năng lượng tối đa % +26"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương combo %",
+     "gia_tri": 35,
+     "chu": "Sát thương combo % +35"
+    },
+    {
+     "chi_so": "Giảm tiêu hao %",
+     "gia_tri": -15,
+     "chu": "Giảm tiêu hao % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_1_0",
+     "ten": "Băng Hỏa Tương Kích",
+     "hieu_ung_moi": "break"
+    },
+    "nhanh_an": null
+   },
+   "luat": "Sát thương combo % +35 • Giảm tiêu hao % −15 • Băng Hỏa Tương Kích → Phá khiên",
+   "loi_build": [
+    "Combo",
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u77",
+   "ten": "U Minh Trái Khoán",
+   "loai": "Độc bản • Dao",
+   "nen": {
+    "id": "i278",
+    "ten": "Thượng Hộ Đoản Đao",
+    "loai": "Dao",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Kháng tứ hệ",
+      "gia_tri": 12,
+      "chu": "Kháng tứ hệ +12"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": 20,
+     "chu": "Sát thương % +20"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -20,
+     "chu": "Máu tối đa % −20"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_2_0",
+     "ten": "Trớ Chú Cốt Thích",
+     "hieu_ung_moi": "mana"
+    },
+    "nhanh_an": null
+   },
+   "luat": "Sát thương % +20 • Máu tối đa % −20 • Trớ Chú Cốt Thích → Hồi 30% năng lượng",
+   "loi_build": [
+    "Combo",
+    "Dồn sát thương",
+    "Kháng hệ"
+   ],
+   "danh_doi": [
+    "Máu và giáp",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u78",
+   "ten": "Thánh Ấn Phản Chiếu",
+   "loai": "Độc bản • Khiên",
+   "nen": {
+    "id": "i293",
+    "ten": "Thượng Linh Thuẫn",
+    "loai": "Khiên",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": 26,
+      "chu": "Năng lượng tối đa % +26"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": 40,
+     "chu": "Giáp % +40"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -8,
+     "chu": "Chí mạng % −8"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_3_0",
+     "ten": "Thánh Quang Phán Quyết",
+     "hieu_ung_moi": "wound"
+    },
+    "nhanh_an": null
+   },
+   "luat": "Giáp % +40 • Chí mạng % −8 • Thánh Quang Phán Quyết → Cấm hồi 4 lượt",
+   "loi_build": [
+    "Combo",
+    "Máu và giáp",
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u79",
+   "ten": "Ưng Nhãn Tuyệt Tức",
+   "loai": "Độc bản • Cung",
+   "nen": {
+    "id": "i285",
+    "ten": "Thượng Hộ Cung",
+    "loai": "Cung",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Kháng tứ hệ",
+      "gia_tri": 12,
+      "chu": "Kháng tứ hệ +12"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 14,
+     "chu": "Chí mạng % +14"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": -30,
+     "chu": "Giáp % −30"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_4_0",
+     "ten": "Truy Phong Xuyên Giáp",
+     "hieu_ung_moi": "execute"
+    },
+    "nhanh_an": null
+   },
+   "luat": "Chí mạng % +14 • Giáp % −30 • Truy Phong Xuyên Giáp → Kết liễu theo trạng thái hại",
+   "loi_build": [
+    "Combo",
+    "Tốc đánh và chí mạng",
+    "Kháng hệ"
+   ],
+   "danh_doi": [
+    "Máu và giáp",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u80",
+   "ten": "Đoạn Mạch Dư Chấn",
+   "loai": "Độc bản • Giày",
+   "nen": {
+    "id": "i294",
+    "ten": "Thượng Huyết Ngoa",
+    "loai": "Giày",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Hút máu %",
+      "gia_tri": 3,
+      "chu": "Hút máu % +3"
+     },
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": -16,
+      "chu": "Năng lượng tối đa % −16"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương combo %",
+     "gia_tri": 35,
+     "chu": "Sát thương combo % +35"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -20,
+     "chu": "Năng lượng tối đa % −20"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_an0_0",
+     "ten": "Đoạn Mạch Phong Ấn",
+     "hieu_ung_moi": "shred"
+    },
+    "nhanh_an": "Đoạn Mạch"
+   },
+   "luat": "Sát thương combo % +35 • Năng lượng tối đa % −20 • Đoạn Mạch Phong Ấn → Giảm kháng 3 lượt",
+   "loi_build": [
+    "Combo",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u81",
+   "ten": "Huyết Giáp Phản Phệ",
+   "loai": "Độc bản • Mũ",
+   "nen": {
+    "id": "i290",
+    "ten": "Thượng Hộ Khôi",
+    "loai": "Mũ",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Kháng tứ hệ",
+      "gia_tri": 12,
+      "chu": "Kháng tứ hệ +12"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": 22,
+     "chu": "Sát thương % +22"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -20,
+     "chu": "Máu tối đa % −20"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_an1_0",
+     "ten": "Huyết Giáp Phản Thệ",
+     "hieu_ung_moi": "execute"
+    },
+    "nhanh_an": "Huyết Giáp"
+   },
+   "luat": "Sát thương % +22 • Máu tối đa % −20 • Huyết Giáp Phản Thệ → Kết liễu theo trạng thái hại",
+   "loi_build": [
+    "Combo",
+    "Dồn sát thương",
+    "Kháng hệ"
+   ],
+   "danh_doi": [
+    "Máu và giáp",
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u82",
+   "ten": "Dẫn Linh Tế Đàn",
+   "loai": "Độc bản • Đai",
+   "nen": {
+    "id": "i304",
+    "ten": "Thượng Tật Đai",
+    "loai": "Đai",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": 6,
+      "chu": "Chí mạng % +6"
+     },
+     {
+      "chi_so": "Tốc đánh %",
+      "gia_tri": 6,
+      "chu": "Tốc đánh % +6"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -7,
+      "chu": "Máu tối đa % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Hồi năng lượng %",
+     "gia_tri": 3,
+     "chu": "Hồi năng lượng % +3"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -15,
+     "chu": "Sát thương % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_an2_0",
+     "ten": "Dẫn Linh Bạo Hồn",
+     "hieu_ung_moi": "mana"
+    },
+    "nhanh_an": "Dẫn Linh"
+   },
+   "luat": "Hồi năng lượng % +3 • Sát thương % −15 • Dẫn Linh Bạo Hồn → Hồi 30% năng lượng",
+   "loi_build": [
+    "Combo",
+    "Tốc đánh và chí mạng",
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [
+    "Dồn sát thương",
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u83",
+   "ten": "Chiết Quang Song Ảnh",
+   "loai": "Độc bản • Nhẫn",
+   "nen": {
+    "id": "i299",
+    "ten": "Thượng Tật Giới Chỉ",
+    "loai": "Nhẫn",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": 6,
+      "chu": "Chí mạng % +6"
+     },
+     {
+      "chi_so": "Tốc đánh %",
+      "gia_tri": 6,
+      "chu": "Tốc đánh % +6"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -7,
+      "chu": "Máu tối đa % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Tốc đánh %",
+     "gia_tri": 15,
+     "chu": "Tốc đánh % +15"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -20,
+     "chu": "Máu tối đa % −20"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": {
+     "combo": "cb_an3_0",
+     "ten": "Chiết Quang Tán Xạ",
+     "hieu_ung_moi": "wound"
+    },
+    "nhanh_an": "Chiết Quang"
+   },
+   "luat": "Tốc đánh % +15 • Máu tối đa % −20 • Chiết Quang Tán Xạ → Cấm hồi 4 lượt",
+   "loi_build": [
+    "Combo",
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u84",
+   "ten": "Ngoại Lực Phá Giới",
+   "loai": "Độc bản • Chùy",
+   "nen": {
+    "id": "i276",
+    "ten": "Thượng Trấn Chùy",
+    "loai": "Chùy",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": 14,
+      "chu": "Máu tối đa % +14"
+     },
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": -4,
+      "chu": "Chí mạng % −4"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": 45,
+     "chu": "Sát thương % +45"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": -25,
+     "chu": "Kháng tứ hệ −25"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -15,
+     "chu": "Máu tối đa % −15"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Sát thương % +45 • Kháng tứ hệ −25 • Máu tối đa % −15",
+   "loi_build": [
+    "Dồn sát thương",
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Kháng hệ",
+    "Máu và giáp",
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u85",
+   "ten": "Thức Tỉnh Linh Hải",
+   "loai": "Độc bản • Dây chuyền",
+   "nen": {
+    "id": "i301",
+    "ten": "Thượng Huyết Hạng Liên",
+    "loai": "Dây chuyền",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Hút máu %",
+      "gia_tri": 3,
+      "chu": "Hút máu % +3"
+     },
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": -16,
+      "chu": "Năng lượng tối đa % −16"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 60,
+     "chu": "Năng lượng tối đa % +60"
+    },
+    {
+     "chi_so": "Hồi năng lượng %",
+     "gia_tri": 3,
+     "chu": "Hồi năng lượng % +3"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -20,
+     "chu": "Sát thương % −20"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Năng lượng tối đa % +60 • Hồi năng lượng % +3 • Sát thương % −20",
+   "loi_build": [
+    "Năng lượng (mana)",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Dồn sát thương",
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u86",
+   "ten": "Bất Diệt Thạch Tâm",
+   "loai": "Độc bản • Giáp",
+   "nen": {
+    "id": "i289",
+    "ten": "Thượng Huyết Giáp",
+    "loai": "Giáp",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Hút máu %",
+      "gia_tri": 3,
+      "chu": "Hút máu % +3"
+     },
+     {
+      "chi_so": "Năng lượng tối đa %",
+      "gia_tri": -16,
+      "chu": "Năng lượng tối đa % −16"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 40,
+     "chu": "Máu tối đa % +40"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": 30,
+     "chu": "Giáp % +30"
+    },
+    {
+     "chi_so": "Tốc đánh %",
+     "gia_tri": -10,
+     "chu": "Tốc đánh % −10"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": -10,
+     "chu": "Chí mạng % −10"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Máu tối đa % +40 • Giáp % +30 • Tốc đánh % −10 • Chí mạng % −10",
+   "loi_build": [
+    "Máu và giáp",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [
+    "Tốc đánh và chí mạng",
+    "Năng lượng (mana)"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u87",
+   "ten": "Tứ Tượng Trấn Phù",
+   "loai": "Độc bản • Bùa",
+   "nen": {
+    "id": "i302",
+    "ten": "Thượng Hộ Linh Phù",
+    "loai": "Bùa",
+    "cap": 41,
+    "dong_an": [
+     {
+      "chi_so": "Kháng tứ hệ",
+      "gia_tri": 12,
+      "chu": "Kháng tứ hệ +12"
+     },
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": -7,
+      "chu": "Sát thương % −7"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 30,
+     "chu": "Kháng tứ hệ +30"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": -18,
+     "chu": "Sát thương % −18"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Kháng tứ hệ +30 • Sát thương % −18",
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [
+    "Dồn sát thương"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u88",
+   "ten": "Tật Ảnh Vô Tung",
+   "loai": "Độc bản • Giày",
+   "nen": {
+    "id": "i295",
+    "ten": "Thượng Trấn Ngoa",
+    "loai": "Giày",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": 14,
+      "chu": "Máu tối đa % +14"
+     },
+     {
+      "chi_so": "Chí mạng %",
+      "gia_tri": -4,
+      "chu": "Chí mạng % −4"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Tốc đánh %",
+     "gia_tri": 18,
+     "chu": "Tốc đánh % +18"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 10,
+     "chu": "Chí mạng % +10"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": -25,
+     "chu": "Máu tối đa % −25"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Tốc đánh % +18 • Chí mạng % +10 • Máu tối đa % −25",
+   "loi_build": [
+    "Tốc đánh và chí mạng",
+    "Máu và giáp"
+   ],
+   "danh_doi": [
+    "Máu và giáp",
+    "Tốc đánh và chí mạng"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "u89",
+   "ten": "Huyết Thực Ma Nha",
+   "loai": "Độc bản • Dao",
+   "nen": {
+    "id": "i279",
+    "ten": "Thượng Sát Đoản Đao",
+    "loai": "Dao",
+    "cap": 51,
+    "dong_an": [
+     {
+      "chi_so": "Sát thương %",
+      "gia_tri": 7,
+      "chu": "Sát thương % +7"
+     },
+     {
+      "chi_so": "Máu tối đa %",
+      "gia_tri": -8,
+      "chu": "Máu tối đa % −8"
+     }
+    ]
+   },
+   "chi_so": [
+    {
+     "chi_so": "Hút máu %",
+     "gia_tri": 6,
+     "chu": "Hút máu % +6"
+    },
+    {
+     "chi_so": "Hồi máu",
+     "gia_tri": 20,
+     "chu": "Hồi máu +20"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": -30,
+     "chu": "Năng lượng tối đa % −30"
+    }
+   ],
+   "hieu_ung": {
+    "dieu_kien": null,
+    "thuong": null,
+    "chuyen_he": null,
+    "mo_combo": null,
+    "doi_combo": null,
+    "nhanh_an": null
+   },
+   "luat": "Hút máu % +6 • Hồi máu +20 • Năng lượng tối đa % −30",
+   "loi_build": [
+    "Hút máu và hồi phục",
+    "Dồn sát thương"
+   ],
+   "danh_doi": [
+    "Năng lượng (mana)",
+    "Máu và giáp"
+   ],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  }
+ ],
+ "bo_do": [
+  {
+   "id": "s0",
+   "ten": "Triều Dực",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i0",
+     "ten": "Thanh Đồng Kiếm",
+     "loai": "Kiếm",
+     "cap": 1,
+     "dong_an": []
+    },
+    {
+     "id": "i8",
+     "ten": "Thanh Đồng Giáp",
+     "loai": "Giáp",
+     "cap": 1,
+     "dong_an": []
+    },
+    {
+     "id": "i9",
+     "ten": "Thanh Đồng Khôi",
+     "loai": "Mũ",
+     "cap": 1,
+     "dong_an": []
+    },
+    {
+     "id": "i11",
+     "ten": "Thanh Đồng Ngoa",
+     "loai": "Giày",
+     "cap": 1,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 10,
+       "chu": "Máu tối đa % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b0",
+     "ten": "Đồng Ngưu"
+    },
+    {
+     "id": "b12",
+     "ten": "Tảo Bà"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s1",
+   "ten": "Hồng Thủy Chi Tử",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i17",
+     "ten": "Thú Giác Phủ",
+     "loai": "Rìu",
+     "cap": 6,
+     "dong_an": []
+    },
+    {
+     "id": "i24",
+     "ten": "Thú Giác Giáp",
+     "loai": "Giáp",
+     "cap": 6,
+     "dong_an": []
+    },
+    {
+     "id": "i25",
+     "ten": "Thú Giác Khôi",
+     "loai": "Mũ",
+     "cap": 6,
+     "dong_an": []
+    },
+    {
+     "id": "i27",
+     "ten": "Thú Giác Ngoa",
+     "loai": "Giày",
+     "cap": 6,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": 10,
+       "chu": "Năng lượng tối đa % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b1",
+     "ten": "Hư Linh Ngư Lão"
+    },
+    {
+     "id": "b13",
+     "ten": "Ngọc Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s2",
+   "ten": "Sa Vương",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i34",
+     "ten": "San Hô Chùy",
+     "loai": "Chùy",
+     "cap": 11,
+     "dong_an": []
+    },
+    {
+     "id": "i40",
+     "ten": "San Hô Giáp",
+     "loai": "Giáp",
+     "cap": 11,
+     "dong_an": []
+    },
+    {
+     "id": "i41",
+     "ten": "San Hô Khôi",
+     "loai": "Mũ",
+     "cap": 11,
+     "dong_an": []
+    },
+    {
+     "id": "i43",
+     "ten": "San Hô Ngoa",
+     "loai": "Giày",
+     "cap": 11,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 10,
+       "chu": "Kháng tứ hệ +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b3",
+     "ten": "Trùng Hậu"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s3",
+   "ten": "Xích Dạ",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i51",
+     "ten": "Thanh Cương Đoản Đao",
+     "loai": "Dao",
+     "cap": 16,
+     "dong_an": []
+    },
+    {
+     "id": "i56",
+     "ten": "Thanh Cương Giáp",
+     "loai": "Giáp",
+     "cap": 16,
+     "dong_an": []
+    },
+    {
+     "id": "i57",
+     "ten": "Thanh Cương Khôi",
+     "loai": "Mũ",
+     "cap": 16,
+     "dong_an": []
+    },
+    {
+     "id": "i59",
+     "ten": "Thanh Cương Ngoa",
+     "loai": "Giày",
+     "cap": 16,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 10,
+       "chu": "Sát thương % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b4",
+     "ten": "Manh Kỵ Sĩ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s4",
+   "ten": "Đồng Thiên",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i68",
+     "ten": "Hắc Thạch Pháp Trượng",
+     "loai": "Trượng",
+     "cap": 21,
+     "dong_an": []
+    },
+    {
+     "id": "i72",
+     "ten": "Hắc Thạch Giáp",
+     "loai": "Giáp",
+     "cap": 21,
+     "dong_an": []
+    },
+    {
+     "id": "i73",
+     "ten": "Hắc Thạch Khôi",
+     "loai": "Mũ",
+     "cap": 21,
+     "dong_an": []
+    },
+    {
+     "id": "i75",
+     "ten": "Hắc Thạch Ngoa",
+     "loai": "Giày",
+     "cap": 21,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 10,
+       "chu": "Chí mạng % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b6",
+     "ten": "Xích Chú Sư"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s5",
+   "ten": "Kình Ca",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i85",
+     "ten": "Bạch Ngân Đoản Trượng",
+     "loai": "Đũa",
+     "cap": 26,
+     "dong_an": []
+    },
+    {
+     "id": "i88",
+     "ten": "Bạch Ngân Giáp",
+     "loai": "Giáp",
+     "cap": 26,
+     "dong_an": []
+    },
+    {
+     "id": "i89",
+     "ten": "Bạch Ngân Khôi",
+     "loai": "Mũ",
+     "cap": 26,
+     "dong_an": []
+    },
+    {
+     "id": "i91",
+     "ten": "Bạch Ngân Ngoa",
+     "loai": "Giày",
+     "cap": 26,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giáp %",
+       "gia_tri": 10,
+       "chu": "Giáp % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b7",
+     "ten": "Tam Ngạc Khuyển"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s6",
+   "ten": "Tàn Âm",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i102",
+     "ten": "Long Lân Cung",
+     "loai": "Cung",
+     "cap": 31,
+     "dong_an": []
+    },
+    {
+     "id": "i104",
+     "ten": "Long Lân Giáp",
+     "loai": "Giáp",
+     "cap": 31,
+     "dong_an": []
+    },
+    {
+     "id": "i105",
+     "ten": "Long Lân Khôi",
+     "loai": "Mũ",
+     "cap": 31,
+     "dong_an": []
+    },
+    {
+     "id": "i107",
+     "ten": "Long Lân Ngoa",
+     "loai": "Giày",
+     "cap": 31,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 10,
+       "chu": "Máu tối đa % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b9",
+     "ten": "Trấn Đê Long"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s7",
+   "ten": "Lạc Tinh",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i119",
+     "ten": "Hồng Ngọc Thương",
+     "loai": "Giáo",
+     "cap": 36,
+     "dong_an": []
+    },
+    {
+     "id": "i120",
+     "ten": "Hồng Ngọc Giáp",
+     "loai": "Giáp",
+     "cap": 36,
+     "dong_an": []
+    },
+    {
+     "id": "i121",
+     "ten": "Hồng Ngọc Khôi",
+     "loai": "Mũ",
+     "cap": 36,
+     "dong_an": []
+    },
+    {
+     "id": "i123",
+     "ten": "Hồng Ngọc Ngoa",
+     "loai": "Giày",
+     "cap": 36,
+     "dong_an": []
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 8,
+     "chi_so": []
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": 10,
+       "chu": "Năng lượng tối đa % +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 27,
+     "chi_so": []
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [],
+   "roi_tu": [
+    {
+     "id": "b10",
+     "ten": "Điểm Thi Sứ"
+    }
+   ],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s8",
+   "ten": "Phá Môn Sát Trận",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i204",
+     "ten": "Phàm Sát Kiếm",
+     "loai": "Kiếm",
+     "cap": 1,
+     "dong_an": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 3,
+       "chu": "Sát thương % +3"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -4,
+       "chu": "Máu tối đa % −4"
+      }
+     ]
+    },
+    {
+     "id": "i228",
+     "ten": "Phàm Sát Hộ Thủ",
+     "loai": "Găng",
+     "cap": 1,
+     "dong_an": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 3,
+       "chu": "Sát thương % +3"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -4,
+       "chu": "Máu tối đa % −4"
+      }
+     ]
+    },
+    {
+     "id": "i222",
+     "ten": "Phàm Hộ Khôi",
+     "loai": "Mũ",
+     "cap": 1,
+     "dong_an": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 4,
+       "chu": "Kháng tứ hệ +4"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -3,
+       "chu": "Sát thương % −3"
+      }
+     ]
+    },
+    {
+     "id": "i236",
+     "ten": "Phàm Tật Đai",
+     "loai": "Đai",
+     "cap": 1,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 2,
+       "chu": "Chí mạng % +2"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 2,
+       "chu": "Tốc đánh % +2"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -3,
+       "chu": "Máu tối đa % −3"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 12,
+       "chu": "Sát thương % +12"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Công vật lý %",
+       "gia_tri": 15,
+       "chu": "Công vật lý % +15"
+      },
+      {
+       "chi_so": "Sát thương lửa %",
+       "gia_tri": 15,
+       "chu": "Sát thương lửa % +15"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 25,
+       "chu": "Sát thương % +25"
+      },
+      {
+       "chi_so": "Sát thương combo %",
+       "gia_tri": 25,
+       "chu": "Sát thương combo % +25"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Dồn sát thương",
+    "Combo",
+    "Kháng hệ",
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s9",
+   "ten": "Linh Hải Triều Sinh",
+   "loai": "Bộ đồ • 3 món",
+   "mon": [
+    {
+     "id": "i247",
+     "ten": "Tinh Linh Pháp Trượng",
+     "loai": "Trượng",
+     "cap": 31,
+     "dong_an": [
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": 18,
+       "chu": "Năng lượng tối đa % +18"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -5,
+       "chu": "Sát thương % −5"
+      }
+     ]
+    },
+    {
+     "id": "i267",
+     "ten": "Tinh Huyết Hạng Liên",
+     "loai": "Dây chuyền",
+     "cap": 31,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 2,
+       "chu": "Hút máu % +2"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -12,
+       "chu": "Năng lượng tối đa % −12"
+      }
+     ]
+    },
+    {
+     "id": "i265",
+     "ten": "Tinh Tật Giới Chỉ",
+     "loai": "Nhẫn",
+     "cap": 31,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 4,
+       "chu": "Chí mạng % +4"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 4,
+       "chu": "Tốc đánh % +4"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -5,
+       "chu": "Máu tối đa % −5"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": 25,
+       "chu": "Năng lượng tối đa % +25"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Hồi năng lượng %",
+       "gia_tri": 3,
+       "chu": "Hồi năng lượng % +3"
+      },
+      {
+       "chi_so": "Giảm tiêu hao %",
+       "gia_tri": 15,
+       "chu": "Giảm tiêu hao % +15"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)",
+    "Tốc đánh và chí mạng",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s10",
+   "ten": "Thiết Bích Trấn Quan",
+   "loai": "Bộ đồ • 5 món",
+   "mon": [
+    {
+     "id": "i288",
+     "ten": "Thượng Trấn Giáp",
+     "loai": "Giáp",
+     "cap": 41,
+     "dong_an": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 14,
+       "chu": "Máu tối đa % +14"
+      },
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": -4,
+       "chu": "Chí mạng % −4"
+      }
+     ]
+    },
+    {
+     "id": "i290",
+     "ten": "Thượng Hộ Khôi",
+     "loai": "Mũ",
+     "cap": 41,
+     "dong_an": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 12,
+       "chu": "Kháng tứ hệ +12"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -7,
+       "chu": "Sát thương % −7"
+      }
+     ]
+    },
+    {
+     "id": "i292",
+     "ten": "Thượng Tật Thuẫn",
+     "loai": "Khiên",
+     "cap": 41,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 6,
+       "chu": "Chí mạng % +6"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 6,
+       "chu": "Tốc đánh % +6"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -7,
+       "chu": "Máu tối đa % −7"
+      }
+     ]
+    },
+    {
+     "id": "i294",
+     "ten": "Thượng Huyết Ngoa",
+     "loai": "Giày",
+     "cap": 41,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 3,
+       "chu": "Hút máu % +3"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -16,
+       "chu": "Năng lượng tối đa % −16"
+      }
+     ]
+    },
+    {
+     "id": "i304",
+     "ten": "Thượng Tật Đai",
+     "loai": "Đai",
+     "cap": 41,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 6,
+       "chu": "Chí mạng % +6"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 6,
+       "chu": "Tốc đánh % +6"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -7,
+       "chu": "Máu tối đa % −7"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 12,
+       "chu": "Máu tối đa % +12"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giáp %",
+       "gia_tri": 25,
+       "chu": "Giáp % +25"
+      }
+     ]
+    },
+    {
+     "so_mon": 5,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 25,
+       "chu": "Máu tối đa % +25"
+      },
+      {
+       "chi_so": "Chặn %",
+       "gia_tri": 15,
+       "chu": "Chặn % +15"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp",
+    "Tốc đánh và chí mạng",
+    "Kháng hệ",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s11",
+   "ten": "Tứ Tượng Hộ Giới",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i221",
+     "ten": "Phàm Huyết Giáp",
+     "loai": "Giáp",
+     "cap": 11,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 1,
+       "chu": "Hút máu % +1"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -8,
+       "chu": "Năng lượng tối đa % −8"
+      }
+     ]
+    },
+    {
+     "id": "i223",
+     "ten": "Phàm Sát Khôi",
+     "loai": "Mũ",
+     "cap": 11,
+     "dong_an": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 3,
+       "chu": "Sát thương % +3"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -4,
+       "chu": "Máu tối đa % −4"
+      }
+     ]
+    },
+    {
+     "id": "i231",
+     "ten": "Phàm Tật Giới Chỉ",
+     "loai": "Nhẫn",
+     "cap": 11,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 2,
+       "chu": "Chí mạng % +2"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 2,
+       "chu": "Tốc đánh % +2"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -3,
+       "chu": "Máu tối đa % −3"
+      }
+     ]
+    },
+    {
+     "id": "i233",
+     "ten": "Phàm Huyết Hạng Liên",
+     "loai": "Dây chuyền",
+     "cap": 11,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 1,
+       "chu": "Hút máu % +1"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -8,
+       "chu": "Năng lượng tối đa % −8"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 10,
+       "chu": "Kháng tứ hệ +10"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 12,
+       "chu": "Kháng tứ hệ +12"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 18,
+       "chu": "Kháng tứ hệ +18"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 10,
+       "chu": "Máu tối đa % +10"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ",
+    "Máu và giáp",
+    "Tốc đánh và chí mạng",
+    "Dồn sát thương",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s12",
+   "ten": "Tật Phong Truy Ảnh",
+   "loai": "Bộ đồ • 3 món",
+   "mon": [
+    {
+     "id": "i250",
+     "ten": "Tinh Sát Cung",
+     "loai": "Cung",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 5,
+       "chu": "Sát thương % +5"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -6,
+       "chu": "Máu tối đa % −6"
+      }
+     ]
+    },
+    {
+     "id": "i262",
+     "ten": "Tinh Sát Hộ Thủ",
+     "loai": "Găng",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 5,
+       "chu": "Sát thương % +5"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -6,
+       "chu": "Máu tối đa % −6"
+      }
+     ]
+    },
+    {
+     "id": "i260",
+     "ten": "Tinh Huyết Ngoa",
+     "loai": "Giày",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 2,
+       "chu": "Hút máu % +2"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -12,
+       "chu": "Năng lượng tối đa % −12"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 6,
+       "chu": "Chí mạng % +6"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 12,
+       "chu": "Tốc đánh % +12"
+      },
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 8,
+       "chu": "Chí mạng % +8"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Tốc đánh và chí mạng",
+    "Dồn sát thương",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s13",
+   "ten": "Huyết Thệ Tà Dương",
+   "loai": "Bộ đồ • 4 món",
+   "mon": [
+    {
+     "id": "i275",
+     "ten": "Thượng Tật Phủ",
+     "loai": "Rìu",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 6,
+       "chu": "Chí mạng % +6"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 6,
+       "chu": "Tốc đánh % +6"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -7,
+       "chu": "Máu tối đa % −7"
+      }
+     ]
+    },
+    {
+     "id": "i297",
+     "ten": "Thượng Hộ Hộ Thủ",
+     "loai": "Găng",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 12,
+       "chu": "Kháng tứ hệ +12"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -7,
+       "chu": "Sát thương % −7"
+      }
+     ]
+    },
+    {
+     "id": "i299",
+     "ten": "Thượng Tật Giới Chỉ",
+     "loai": "Nhẫn",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 6,
+       "chu": "Chí mạng % +6"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 6,
+       "chu": "Tốc đánh % +6"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -7,
+       "chu": "Máu tối đa % −7"
+      }
+     ]
+    },
+    {
+     "id": "i305",
+     "ten": "Thượng Linh Đai",
+     "loai": "Đai",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": 26,
+       "chu": "Năng lượng tối đa % +26"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -7,
+       "chu": "Sát thương % −7"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 3,
+       "chu": "Hút máu % +3"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Hồi máu",
+       "gia_tri": 15,
+       "chu": "Hồi máu +15"
+      }
+     ]
+    },
+    {
+     "so_mon": 4,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 5,
+       "chu": "Hút máu % +5"
+      },
+      {
+       "chi_so": "Hồi máu khi kết combo %",
+       "gia_tri": 4,
+       "chu": "Hồi máu khi kết combo % +4"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)",
+    "Tốc đánh và chí mạng",
+    "Hút máu và hồi phục",
+    "Kháng hệ",
+    "Combo"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s14",
+   "ten": "Liên Hoàn Thức Tỉnh",
+   "loai": "Bộ đồ • 5 món",
+   "mon": [
+    {
+     "id": "i248",
+     "ten": "Tinh Huyết Đoản Trượng",
+     "loai": "Đũa",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 2,
+       "chu": "Hút máu % +2"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -12,
+       "chu": "Năng lượng tối đa % −12"
+      }
+     ]
+    },
+    {
+     "id": "i256",
+     "ten": "Tinh Hộ Khôi",
+     "loai": "Mũ",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 8,
+       "chu": "Kháng tứ hệ +8"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -5,
+       "chu": "Sát thương % −5"
+      }
+     ]
+    },
+    {
+     "id": "i262",
+     "ten": "Tinh Sát Hộ Thủ",
+     "loai": "Găng",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": 5,
+       "chu": "Sát thương % +5"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -6,
+       "chu": "Máu tối đa % −6"
+      }
+     ]
+    },
+    {
+     "id": "i266",
+     "ten": "Tinh Trấn Hạng Liên",
+     "loai": "Dây chuyền",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 10,
+       "chu": "Máu tối đa % +10"
+      },
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": -3,
+       "chu": "Chí mạng % −3"
+      }
+     ]
+    },
+    {
+     "id": "i270",
+     "ten": "Tinh Tật Đai",
+     "loai": "Đai",
+     "cap": 21,
+     "dong_an": [
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": 4,
+       "chu": "Chí mạng % +4"
+      },
+      {
+       "chi_so": "Tốc đánh %",
+       "gia_tri": 4,
+       "chu": "Tốc đánh % +4"
+      },
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": -5,
+       "chu": "Máu tối đa % −5"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương combo %",
+       "gia_tri": 15,
+       "chu": "Sát thương combo % +15"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giảm phí combo %",
+       "gia_tri": 20,
+       "chu": "Giảm phí combo % +20"
+      }
+     ]
+    },
+    {
+     "so_mon": 5,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Sát thương combo %",
+       "gia_tri": 40,
+       "chu": "Sát thương combo % +40"
+      },
+      {
+       "chi_so": "Lượt giữ combo",
+       "gia_tri": 1,
+       "chu": "Lượt giữ combo +1"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Combo",
+    "Máu và giáp",
+    "Kháng hệ",
+    "Tốc đánh và chí mạng",
+    "Dồn sát thương",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "s15",
+   "ten": "Dị Quân Di Giáp",
+   "loai": "Bộ đồ • 3 món",
+   "mon": [
+    {
+     "id": "i289",
+     "ten": "Thượng Huyết Giáp",
+     "loai": "Giáp",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Hút máu %",
+       "gia_tri": 3,
+       "chu": "Hút máu % +3"
+      },
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": -16,
+       "chu": "Năng lượng tối đa % −16"
+      }
+     ]
+    },
+    {
+     "id": "i293",
+     "ten": "Thượng Linh Thuẫn",
+     "loai": "Khiên",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Năng lượng tối đa %",
+       "gia_tri": 26,
+       "chu": "Năng lượng tối đa % +26"
+      },
+      {
+       "chi_so": "Sát thương %",
+       "gia_tri": -7,
+       "chu": "Sát thương % −7"
+      }
+     ]
+    },
+    {
+     "id": "i295",
+     "ten": "Thượng Trấn Ngoa",
+     "loai": "Giày",
+     "cap": 51,
+     "dong_an": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 14,
+       "chu": "Máu tối đa % +14"
+      },
+      {
+       "chi_so": "Chí mạng %",
+       "gia_tri": -4,
+       "chu": "Chí mạng % −4"
+      }
+     ]
+    }
+   ],
+   "thuong": [
+    {
+     "so_mon": 2,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Giáp %",
+       "gia_tri": 20,
+       "chu": "Giáp % +20"
+      }
+     ]
+    },
+    {
+     "so_mon": 3,
+     "cuong_hoa": 0,
+     "chi_so": [
+      {
+       "chi_so": "Máu tối đa %",
+       "gia_tri": 15,
+       "chu": "Máu tối đa % +15"
+      },
+      {
+       "chi_so": "Kháng tứ hệ",
+       "gia_tri": 10,
+       "chu": "Kháng tứ hệ +10"
+      }
+     ]
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp",
+    "Năng lượng (mana)",
+    "Kháng hệ",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "roi_tu": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  }
+ ],
+ "ket_ngu": [
+  {
+   "id": "w0",
+   "ten": "Thần Sương",
+   "loai": "Kết ngữ • Kiếm",
+   "phu_van": [
+    {
+     "id": "r0",
+     "ten": "Ấn An"
+    },
+    {
+     "id": "r1",
+     "ten": "Ấn Bình"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w1",
+   "ten": "Tân Nguyệt",
+   "loai": "Kết ngữ • Rìu",
+   "phu_van": [
+    {
+     "id": "r1",
+     "ten": "Ấn Bình"
+    },
+    {
+     "id": "r2",
+     "ten": "Ấn Chi"
+    },
+    {
+     "id": "r3",
+     "ten": "Ấn Dạ"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w2",
+   "ten": "Phong Ba",
+   "loai": "Kết ngữ • Chùy",
+   "phu_van": [
+    {
+     "id": "r2",
+     "ten": "Ấn Chi"
+    },
+    {
+     "id": "r3",
+     "ten": "Ấn Dạ"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w3",
+   "ten": "Xích Triều",
+   "loai": "Kết ngữ • Dao",
+   "phu_van": [
+    {
+     "id": "r3",
+     "ten": "Ấn Dạ"
+    },
+    {
+     "id": "r4",
+     "ten": "Ấn Tĩnh"
+    },
+    {
+     "id": "r5",
+     "ten": "Ấn Giao"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 15,
+     "chu": "Cường hoá +15"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w4",
+   "ten": "Thạch Tâm",
+   "loai": "Kết ngữ • Trượng",
+   "phu_van": [
+    {
+     "id": "r4",
+     "ten": "Ấn Tĩnh"
+    },
+    {
+     "id": "r5",
+     "ten": "Ấn Giao"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 16,
+     "chu": "Cường hoá +16"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w5",
+   "ten": "Ám Lưu",
+   "loai": "Kết ngữ • Đũa",
+   "phu_van": [
+    {
+     "id": "r5",
+     "ten": "Ấn Giao"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    },
+    {
+     "id": "r7",
+     "ten": "Ấn Ích"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 17,
+     "chu": "Cường hoá +17"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w6",
+   "ten": "Dạ Liệp",
+   "loai": "Kết ngữ • Cung",
+   "phu_van": [
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    },
+    {
+     "id": "r7",
+     "ten": "Ấn Ích"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 18,
+     "chu": "Cường hoá +18"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w7",
+   "ten": "Vũ Điệu",
+   "loai": "Kết ngữ • Giáo",
+   "phu_van": [
+    {
+     "id": "r7",
+     "ten": "Ấn Ích"
+    },
+    {
+     "id": "r8",
+     "ten": "Ấn Kỳ"
+    },
+    {
+     "id": "r9",
+     "ten": "Ấn Lôi"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 19,
+     "chu": "Cường hoá +19"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w8",
+   "ten": "Thành Trì",
+   "loai": "Kết ngữ • Giáp",
+   "phu_van": [
+    {
+     "id": "r8",
+     "ten": "Ấn Kỳ"
+    },
+    {
+     "id": "r9",
+     "ten": "Ấn Lôi"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 20,
+     "chu": "Cường hoá +20"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w9",
+   "ten": "Minh Triết",
+   "loai": "Kết ngữ • Mũ",
+   "phu_van": [
+    {
+     "id": "r9",
+     "ten": "Ấn Lôi"
+    },
+    {
+     "id": "r10",
+     "ten": "Ấn Mộc"
+    },
+    {
+     "id": "r11",
+     "ten": "Ấn Nhật"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 21,
+     "chu": "Cường hoá +21"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w10",
+   "ten": "Thiên Thuẫn",
+   "loai": "Kết ngữ • Khiên",
+   "phu_van": [
+    {
+     "id": "r10",
+     "ten": "Ấn Mộc"
+    },
+    {
+     "id": "r11",
+     "ten": "Ấn Nhật"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 22,
+     "chu": "Cường hoá +22"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w11",
+   "ten": "Vạn Lý",
+   "loai": "Kết ngữ • Giày",
+   "phu_van": [
+    {
+     "id": "r11",
+     "ten": "Ấn Nhật"
+    },
+    {
+     "id": "r12",
+     "ten": "Ấn Ô"
+    },
+    {
+     "id": "r13",
+     "ten": "Ấn Phong"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 23,
+     "chu": "Cường hoá +23"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w12",
+   "ten": "Thần Thủ",
+   "loai": "Kết ngữ • Găng",
+   "phu_van": [
+    {
+     "id": "r12",
+     "ten": "Ấn Ô"
+    },
+    {
+     "id": "r13",
+     "ten": "Ấn Phong"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 24,
+     "chu": "Cường hoá +24"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w13",
+   "ten": "Mạt Thế",
+   "loai": "Kết ngữ • Kiếm",
+   "phu_van": [
+    {
+     "id": "r13",
+     "ten": "Ấn Phong"
+    },
+    {
+     "id": "r14",
+     "ten": "Ấn Quang"
+    },
+    {
+     "id": "r15",
+     "ten": "Ấn Sơn"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 25,
+     "chu": "Cường hoá +25"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 18,
+     "chu": "Kháng tứ hệ +18"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w14",
+   "ten": "Phá Môn",
+   "loai": "Kết ngữ • Kiếm",
+   "phu_van": [
+    {
+     "id": "r19",
+     "ten": "Ấn Yên"
+    },
+    {
+     "id": "r3",
+     "ten": "Ấn Dạ"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": 18,
+     "chu": "Sát thương % +18"
+    },
+    {
+     "chi_so": "Xuyên kháng %",
+     "gia_tri": 10,
+     "chu": "Xuyên kháng % +10"
+    }
+   ],
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w15",
+   "ten": "Nghịch Tế",
+   "loai": "Kết ngữ • Rìu",
+   "phu_van": [
+    {
+     "id": "r18",
+     "ten": "Ấn Vũ"
+    },
+    {
+     "id": "r10",
+     "ten": "Ấn Mộc"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Sát thương combo %",
+     "gia_tri": 25,
+     "chu": "Sát thương combo % +25"
+    },
+    {
+     "chi_so": "Giảm phí combo %",
+     "gia_tri": 15,
+     "chu": "Giảm phí combo % +15"
+    }
+   ],
+   "loi_build": [
+    "Combo"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w16",
+   "ten": "Thức Tỉnh",
+   "loai": "Kết ngữ • Chùy",
+   "phu_van": [
+    {
+     "id": "r17",
+     "ten": "Ấn Uy"
+    },
+    {
+     "id": "r17",
+     "ten": "Ấn Uy"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 30,
+     "chu": "Năng lượng tối đa % +30"
+    },
+    {
+     "chi_so": "Hồi năng lượng %",
+     "gia_tri": 2,
+     "chu": "Hồi năng lượng % +2"
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w17",
+   "ten": "Dị Quân",
+   "loai": "Kết ngữ • Dao",
+   "phu_van": [
+    {
+     "id": "r16",
+     "ten": "Ấn Thủy"
+    },
+    {
+     "id": "r4",
+     "ten": "Ấn Tĩnh"
+    },
+    {
+     "id": "r16",
+     "ten": "Ấn Thủy"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 18,
+     "chu": "Máu tối đa % +18"
+    },
+    {
+     "chi_so": "Giáp %",
+     "gia_tri": 20,
+     "chu": "Giáp % +20"
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w18",
+   "ten": "Ngoại Lực",
+   "loai": "Kết ngữ • Trượng",
+   "phu_van": [
+    {
+     "id": "r15",
+     "ten": "Ấn Sơn"
+    },
+    {
+     "id": "r11",
+     "ten": "Ấn Nhật"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Công vật lý %",
+     "gia_tri": 20,
+     "chu": "Công vật lý % +20"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 6,
+     "chu": "Chí mạng % +6"
+    }
+   ],
+   "loi_build": [
+    "Dồn sát thương",
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w19",
+   "ten": "Linh Triều",
+   "loai": "Kết ngữ • Đũa",
+   "phu_van": [
+    {
+     "id": "r14",
+     "ten": "Ấn Quang"
+    },
+    {
+     "id": "r18",
+     "ten": "Ấn Vũ"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 15,
+     "chu": "Cường hoá +15"
+    },
+    {
+     "chi_so": "Giảm tiêu hao %",
+     "gia_tri": 18,
+     "chu": "Giảm tiêu hao % +18"
+    },
+    {
+     "chi_so": "Hút năng lượng %",
+     "gia_tri": 3,
+     "chu": "Hút năng lượng % +3"
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w20",
+   "ten": "Huyết Thệ",
+   "loai": "Kết ngữ • Cung",
+   "phu_van": [
+    {
+     "id": "r13",
+     "ten": "Ấn Phong"
+    },
+    {
+     "id": "r5",
+     "ten": "Ấn Giao"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Hút máu %",
+     "gia_tri": 4,
+     "chu": "Hút máu % +4"
+    },
+    {
+     "chi_so": "Hồi máu",
+     "gia_tri": 12,
+     "chu": "Hồi máu +12"
+    }
+   ],
+   "loi_build": [
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w21",
+   "ten": "Trấn Giới",
+   "loai": "Kết ngữ • Giáo",
+   "phu_van": [
+    {
+     "id": "r12",
+     "ten": "Ấn Ô"
+    },
+    {
+     "id": "r12",
+     "ten": "Ấn Ô"
+    },
+    {
+     "id": "r16",
+     "ten": "Ấn Thủy"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Kháng tứ hệ",
+     "gia_tri": 15,
+     "chu": "Kháng tứ hệ +15"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 8,
+     "chu": "Máu tối đa % +8"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ",
+    "Máu và giáp"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w22",
+   "ten": "Tật Ảnh",
+   "loai": "Kết ngữ • Giáp",
+   "phu_van": [
+    {
+     "id": "r11",
+     "ten": "Ấn Nhật"
+    },
+    {
+     "id": "r19",
+     "ten": "Ấn Yên"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Tốc đánh %",
+     "gia_tri": 12,
+     "chu": "Tốc đánh % +12"
+    },
+    {
+     "chi_so": "Chí mạng %",
+     "gia_tri": 8,
+     "chu": "Chí mạng % +8"
+    }
+   ],
+   "loi_build": [
+    "Tốc đánh và chí mạng"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w23",
+   "ten": "Liên Hoàn",
+   "loai": "Kết ngữ • Mũ",
+   "phu_van": [
+    {
+     "id": "r10",
+     "ten": "Ấn Mộc"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Sát thương combo %",
+     "gia_tri": 20,
+     "chu": "Sát thương combo % +20"
+    },
+    {
+     "chi_so": "Lượt giữ combo",
+     "gia_tri": 1,
+     "chu": "Lượt giữ combo +1"
+    }
+   ],
+   "loi_build": [
+    "Combo"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w24",
+   "ten": "Tứ Tượng",
+   "loai": "Kết ngữ • Khiên",
+   "phu_van": [
+    {
+     "id": "r9",
+     "ten": "Ấn Lôi"
+    },
+    {
+     "id": "r13",
+     "ten": "Ấn Phong"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Kháng lửa",
+     "gia_tri": 25,
+     "chu": "Kháng lửa +25"
+    },
+    {
+     "chi_so": "Kháng sét",
+     "gia_tri": 25,
+     "chu": "Kháng sét +25"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w25",
+   "ten": "Bất Diệt",
+   "loai": "Kết ngữ • Giày",
+   "phu_van": [
+    {
+     "id": "r8",
+     "ten": "Ấn Kỳ"
+    },
+    {
+     "id": "r0",
+     "ten": "Ấn An"
+    },
+    {
+     "id": "r16",
+     "ten": "Ấn Thủy"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 15,
+     "chu": "Cường hoá +15"
+    },
+    {
+     "chi_so": "Máu tối đa %",
+     "gia_tri": 22,
+     "chu": "Máu tối đa % +22"
+    },
+    {
+     "chi_so": "Hồi máu",
+     "gia_tri": 10,
+     "chu": "Hồi máu +10"
+    }
+   ],
+   "loi_build": [
+    "Máu và giáp",
+    "Hút máu và hồi phục"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w26",
+   "ten": "Vô Tận",
+   "loai": "Kết ngữ • Găng",
+   "phu_van": [
+    {
+     "id": "r7",
+     "ten": "Ấn Ích"
+    },
+    {
+     "id": "r7",
+     "ten": "Ấn Ích"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 10,
+     "chu": "Cường hoá +10"
+    },
+    {
+     "chi_so": "Hồi năng lượng %",
+     "gia_tri": 3,
+     "chu": "Hồi năng lượng % +3"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 15,
+     "chu": "Năng lượng tối đa % +15"
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w27",
+   "ten": "Thiên Khải",
+   "loai": "Kết ngữ • Kiếm",
+   "phu_van": [
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    },
+    {
+     "id": "r14",
+     "ten": "Ấn Quang"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 11,
+     "chu": "Cường hoá +11"
+    },
+    {
+     "chi_so": "Sát thương %",
+     "gia_tri": 12,
+     "chu": "Sát thương % +12"
+    },
+    {
+     "chi_so": "Năng lượng tối đa %",
+     "gia_tri": 15,
+     "chu": "Năng lượng tối đa % +15"
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)",
+    "Dồn sát thương"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w28",
+   "ten": "U Tịch",
+   "loai": "Kết ngữ • Rìu",
+   "phu_van": [
+    {
+     "id": "r5",
+     "ten": "Ấn Giao"
+    },
+    {
+     "id": "r1",
+     "ten": "Ấn Bình"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 12,
+     "chu": "Cường hoá +12"
+    },
+    {
+     "chi_so": "Kháng băng",
+     "gia_tri": 25,
+     "chu": "Kháng băng +25"
+    },
+    {
+     "chi_so": "Kháng độc",
+     "gia_tri": 25,
+     "chu": "Kháng độc +25"
+    }
+   ],
+   "loi_build": [
+    "Kháng hệ"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w29",
+   "ten": "Hồng Hoang",
+   "loai": "Kết ngữ • Chùy",
+   "phu_van": [
+    {
+     "id": "r4",
+     "ten": "Ấn Tĩnh"
+    },
+    {
+     "id": "r8",
+     "ten": "Ấn Kỳ"
+    },
+    {
+     "id": "r16",
+     "ten": "Ấn Thủy"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 13,
+     "chu": "Cường hoá +13"
+    },
+    {
+     "chi_so": "Sát thương lửa %",
+     "gia_tri": 20,
+     "chu": "Sát thương lửa % +20"
+    },
+    {
+     "chi_so": "Sát thương sét %",
+     "gia_tri": 20,
+     "chu": "Sát thương sét % +20"
+    }
+   ],
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w30",
+   "ten": "Quy Nguyên",
+   "loai": "Kết ngữ • Dao",
+   "phu_van": [
+    {
+     "id": "r3",
+     "ten": "Ấn Dạ"
+    },
+    {
+     "id": "r15",
+     "ten": "Ấn Sơn"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 14,
+     "chu": "Cường hoá +14"
+    },
+    {
+     "chi_so": "Hồi máu khi kết combo %",
+     "gia_tri": 4,
+     "chu": "Hồi máu khi kết combo % +4"
+    },
+    {
+     "chi_so": "Giảm tiêu hao %",
+     "gia_tri": 10,
+     "chu": "Giảm tiêu hao % +10"
+    }
+   ],
+   "loi_build": [
+    "Năng lượng (mana)",
+    "Combo"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  },
+  {
+   "id": "w31",
+   "ten": "Tịch Diệt",
+   "loai": "Kết ngữ • Trượng",
+   "phu_van": [
+    {
+     "id": "r2",
+     "ten": "Ấn Chi"
+    },
+    {
+     "id": "r2",
+     "ten": "Ấn Chi"
+    },
+    {
+     "id": "r6",
+     "ten": "Ấn Hư"
+    }
+   ],
+   "chi_so": [
+    {
+     "chi_so": "Cường hoá",
+     "gia_tri": 15,
+     "chu": "Cường hoá +15"
+    },
+    {
+     "chi_so": "Sát thương băng %",
+     "gia_tri": 20,
+     "chu": "Sát thương băng % +20"
+    },
+    {
+     "chi_so": "Sát thương độc %",
+     "gia_tri": 20,
+     "chu": "Sát thương độc % +20"
+    }
+   ],
+   "loi_build": [
+    "Dồn sát thương"
+   ],
+   "danh_doi": [],
+   "mo_ta": "[CHỜ CHATGPT]"
+  }
+ ],
+ "tong": {
+  "doc_ban": 90,
+  "bo_do": 16,
+  "ket_ngu": 32
+ }
+}

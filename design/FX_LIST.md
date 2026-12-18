@@ -155,26 +155,26 @@ Kiểu: đơn = một mục tiêu; diện rộng = phủ cả nhóm địch; buf
 | k132 | Linh Thú Hô | Xạ Thủ | Vật lý | buff | _vatly.png |
 | k133 | Mãnh Thú Kích | Xạ Thủ | Vật lý | buff | _vatly.png |
 | k134 | Bách Thú Triều | Xạ Thủ | Vật lý | buff | _vatly.png |
-| an_0_0 | (Đoạn Mạch • Đơn mục tiêu) | Đoạn Mạch | Vật lý | đơn | _vatly.png |
-| an_0_1 | (Đoạn Mạch • Diện rộng) | Đoạn Mạch | Vật lý | diện rộng | _vatly.png |
-| an_0_2 | (Đoạn Mạch • Sinh tồn) | Đoạn Mạch | Vật lý | buff | _vatly.png |
-| an_0_3 | (Đoạn Mạch • Khống chế) | Đoạn Mạch | Vật lý | đơn | _vatly.png |
-| an_0_5 | (Đoạn Mạch • Tuyệt kỹ) | Đoạn Mạch | Vật lý | diện rộng | _vatly.png |
-| an_1_0 | (Huyết Giáp • Đơn mục tiêu) | Huyết Giáp | Vật lý | đơn | _vatly.png |
-| an_1_1 | (Huyết Giáp • Diện rộng) | Huyết Giáp | Vật lý | diện rộng | _vatly.png |
-| an_1_2 | (Huyết Giáp • Sinh tồn) | Huyết Giáp | Vật lý | buff | _vatly.png |
-| an_1_3 | (Huyết Giáp • Khống chế) | Huyết Giáp | Vật lý | đơn | _vatly.png |
-| an_1_5 | (Huyết Giáp • Tuyệt kỹ) | Huyết Giáp | Vật lý | buff | _vatly.png |
-| an_2_0 | (Dẫn Linh • Đơn mục tiêu) | Dẫn Linh | Vật lý | buff | _vatly.png |
-| an_2_1 | (Dẫn Linh • Diện rộng) | Dẫn Linh | Vật lý | diện rộng | _vatly.png |
-| an_2_2 | (Dẫn Linh • Sinh tồn) | Dẫn Linh | Vật lý | hồi | _hoi.png |
-| an_2_3 | (Dẫn Linh • Khống chế) | Dẫn Linh | Vật lý | đơn | _vatly.png |
-| an_2_5 | (Dẫn Linh • Tuyệt kỹ) | Dẫn Linh | Vật lý | diện rộng | _vatly.png |
-| an_3_0 | (Chiết Quang • Đơn mục tiêu) | Chiết Quang | Vật lý | đơn | _vatly.png |
-| an_3_1 | (Chiết Quang • Diện rộng) | Chiết Quang | Vật lý | diện rộng | _vatly.png |
-| an_3_2 | (Chiết Quang • Sinh tồn) | Chiết Quang | Vật lý | buff | _vatly.png |
-| an_3_3 | (Chiết Quang • Khống chế) | Chiết Quang | Vật lý | đơn | _vatly.png |
-| an_3_5 | (Chiết Quang • Tuyệt kỹ) | Chiết Quang | Vật lý | buff | _vatly.png |
+| an_0_0 | Tiệt Khí Trảm | Đoạn Mạch | Vật lý | đơn | _vatly.png |
+| an_0_1 | Khô Nguyên Ba | Đoạn Mạch | Vật lý | diện rộng | _vatly.png |
+| an_0_2 | Hấp Lực Bích | Đoạn Mạch | Vật lý | buff | _vatly.png |
+| an_0_3 | Phong Khiếu Chỉ | Đoạn Mạch | Vật lý | đơn | _vatly.png |
+| an_0_5 | Tuyệt Mạch Trận | Đoạn Mạch | Vật lý | diện rộng | _vatly.png |
+| an_1_0 | Thị Huyết Kích | Huyết Giáp | Vật lý | đơn | _vatly.png |
+| an_1_1 | Xích Lãng Tảo | Huyết Giáp | Vật lý | diện rộng | _vatly.png |
+| an_1_2 | Hiến Khu Giáp | Huyết Giáp | Vật lý | buff | _vatly.png |
+| an_1_3 | Liệt Thương Chùy | Huyết Giáp | Vật lý | đơn | _vatly.png |
+| an_1_5 | Bất Diệt Thệ | Huyết Giáp | Vật lý | buff | _vatly.png |
+| an_2_0 | Triệu Hồn Tín | Dẫn Linh | Vật lý | buff | _vatly.png |
+| an_2_1 | Bạo Linh Khúc | Dẫn Linh | Vật lý | diện rộng | _vatly.png |
+| an_2_2 | Tế Phách | Dẫn Linh | Vật lý | hồi | _hoi.png |
+| an_2_3 | U Minh Chú | Dẫn Linh | Vật lý | đơn | _vatly.png |
+| an_2_5 | Đại Tướng Giáng | Dẫn Linh | Vật lý | diện rộng | _vatly.png |
+| an_3_0 | Xuyên Quang Thứ | Chiết Quang | Vật lý | đơn | _vatly.png |
+| an_3_1 | Kính Hoa Loạn | Chiết Quang | Vật lý | diện rộng | _vatly.png |
+| an_3_2 | Huyễn Bộ | Chiết Quang | Vật lý | buff | _vatly.png |
+| an_3_3 | Mê Tung Đạo | Chiết Quang | Vật lý | đơn | _vatly.png |
+| an_3_5 | Hồi Chiếu Thuẫn | Chiết Quang | Vật lý | buff | _vatly.png |
 | an_he_0 | Ấn Lửa | Mọi lớp | Lửa | đơn | _lua.png |
 | an_he_1 | Ấn Băng | Mọi lớp | Băng | đơn | _bang.png |
 | an_he_2 | Ấn Sét | Mọi lớp | Sét | đơn | _set.png |

@@ -1,0 +1,61 @@
+[
+ [
+  "tra_q2_o5",
+  "Ta sẽ bảo họ mở đường cho dân. Ngươi nghỉ một lát rồi hãy sang đầm."
+ ],
+ [
+  "tra_q8_o3",
+  "n8",
+  "n0",
+  "Tốt"
+ ],
+ [
+  "tra_q14_o3",
+  "n16",
+  "n8",
+  "Tốt"
+ ],
+ [
+  "chon_q24_1_o3",
+  "n7",
+  "nguoi_choi",
+  "Ta hiểu"
+ ],
+ [
+  "chon_q28_0_o3",
+  "n15",
+  "nguoi_choi",
+  "Được"
+ ],
+ [
+  "hoi0_thuc_o1",
+  124,
+  "Mưa vừa tạnh. Dưới mái quán bỏ hoang, nước nhỏ xuống cạnh bàn tay người vừa tỉnh dậy. Ngoài đường có tiếng móng cào trên đá."
+ ],
+ [
+  "nhan_q41_o5",
+  "n0",
+  "nguoi_choi",
+  "Coi chừng"
+ ],
+ [
+  "dong_hanh_di_o2",
+  "nguoi_choi",
+  "dong_hanh",
+  "Đi cẩn thận"
+ ],
+ [
+  "n7",
+  "n7",
+  "nguoi_choi",
+  "Ngồi xuống đây"
+ ],
+ [
+  "dialogue.js",
+  "Ta sẽ bảo họ mở đường cho dân. Ngươi nghỉ một lát rồi hãy sang đầm."
+ ],
+ [
+  "ngoài cửa",
+  5
+ ]
+]

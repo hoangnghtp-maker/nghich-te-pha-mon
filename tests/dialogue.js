@@ -2,7 +2,8 @@ require('./load')
 assert(achievements.length>=40)
 assert.equal(new Set(achievements.map(x=>x.id)).size,achievements.length)
 require('./pending')(dialogues)
-assert.equal(dialogues.length,179)
+assert.equal(dialogues.length,209)
+const {merged}=require('./text-source')()
 const opening=['hoi0_truoc','hoi0_thuc']
 assert.deepEqual(openingIds,opening)
 assert.deepEqual(bridges.map(x=>x.act),[-1,-1,-1,-1,3,3])
@@ -15,7 +16,7 @@ for(let page of dialogues){
  assert(!expected.has(page.id));expected.add(page.id)
  loadLines(page,0)
  for(let o of page.lines){
-  assert(artIndex[panoramaFor(page)||portraitFor(page)])
+  assert(artIndex[panoramaFor(page)||portraitFor(page)]||!portraitFor(page)&&!page.lines.some(l=>l.dialogue.some(d=>artIndex[d.speakerId])))
   assert(!expected.has(o.id));expected.add(o.id)
   assert(o.sfx)
   for(let d of o.dialogue){
@@ -60,6 +61,11 @@ for(let b of bosses){
  }
  drain()
 }
+// Trang sự kiện: lần đầu vào hàng chờ, lần sau chỉ ghi nhật ký.
+for(const id of Object.keys(ntHooks)){
+ if(!opened.has(id)){ntEvent(id);assert(p.queue.includes(id),id)}
+ drain();ntEvent(id);assert.equal(p.queue.length,0)
+}
 assert.deepEqual(dialogues.filter(a=>a.disabled).map(a=>a.id),['ket_q23_0','ket_q23_1','ket_q23_2','hoi0_bien','hoi0_chuong'])
 assert.deepEqual(opened,new Set(dialogues.filter(a=>!a.disabled).map(a=>a.id)))
 updateHistory()
@@ -84,12 +90,18 @@ for(const [,pid,oid,to,from] of pairs){
  o.dialogue[0].text=approved[oid]??to
 }
 for(const a of original)if(a.id.startsWith('ket_q23_'))a.disabled=true
-assert.deepEqual(dialogues.slice(0,original.length),original)
+// Trang có trong file DOT đã được so từng ô ở tests/text-source.js; trang còn lại phải giữ nguyên bản đã duyệt cũ.
+for(const [i,a] of original.entries()){
+ if(merged[a.id])assert.deepEqual({...dialogues[i],lines:0},{...a,lines:0})
+ else assert.deepEqual(dialogues[i],a)
+}
+assert.equal(original.filter(a=>!merged[a.id]).length,33)
 const source=JSON.parse(fs.readFileSync(dir+'Hoi0-va-cau-noi.json'))
 assert.equal(source.length,6)
 for(const [i,page] of source.entries()){
  const a=bridges[i]
  for(const k of ['id','title','place'])assert.equal(a[k],page[k])
+ if(merged[a.id])continue
  assert.equal(a.lines.length,page.lines.length)
  for(const [j,o] of page.lines.entries()){
   assert.equal(a.lines[j].id,page.id+'_o'+(j+1))
@@ -97,7 +109,7 @@ for(const [i,page] of source.entries()){
  }
  assert.equal(libraryAct(a),i<4?'Vùng 0':'Vùng III')
 }
-assert.equal(bridges.flatMap(a=>a.lines).length,34)
+assert.equal(bridges.filter(a=>!merged[a.id]).map(a=>a.id).join(),'hoi0_bien,hoi0_chuong')
 const legacy=vm.runInThisContext('(()=>{'+fs.readFileSync('archive/comics.js','utf8')+';return comics})()')
 assert.equal(legacy.length,173)
 for(let a of legacy){

@@ -4,6 +4,9 @@ function ntEvent(id){
  events.push(id)
  if(events.length>100)events.shift()
  log(ntHooks[id])
+ // Trang sự kiện chỉ phát lần đầu; các lần sau chỉ ghi nhật ký.
+ const page=dialogueById[id]
+ if(page&&!page.disabled&&!p.pages.includes(id)){p.pages.push(id);addOnce(p.queue,id)}
 }
 function recordNT(){return {cores:[],traces:[],solo:false,low:false,mobile:false,floor:0,attempts:[0,0,0,0],done:[],pending:null,branch:null}}
 function initNT(v,fresh=false){

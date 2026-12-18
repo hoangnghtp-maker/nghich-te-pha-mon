@@ -1,0 +1,34 @@
+[
+ {
+  "w": 390,
+  "log": [
+   "sau tạo: lớp Pháp Sư, hàng chờ hoi0_truoc,hoi0_thuc,hoi_a0,nghe_c1",
+   "mở đầu: Tạm dừng Trước mùa nước • Trái Đất 1 / 5 Lời dẫn Buổi sáng, dân ven sông vẫn mở chợ. Đò chở gạo vừa cập bến. Bỏ qua mở đầu Tự Chạy Nhật Ký Thoại Đóng Tiếp tục",
+   "nút trình đọc: Tạm dừng | Bỏ qua mở đầu | Tự Chạy | Nhật Ký Thoại | Đóng | Tiếp tục • bấm 1 lần • còn chờ 0",
+   "trận thường: {\"luot\":3,\"su_kien\":\"skill,hit!,hit,text\",\"trang_thai\":3,\"dich\":\"Độc Hạt Vụ Ẩn+Lưu Đồ Vụ Ẩn\"}",
+   "chạm trạng thái: Lộ hệMất miễn hệ và kháng hệ.",
+   "gặp trùm: hàng chờ gap_b0 | Đồng Ngưu",
+   "trang gặp trùm: Tạm dừng Đối mặt • Đồng Ngưu • Thiết Miêu Than 1 / 5 Lời dẫn Đồng Ngưu đứng t Bỏ Qua Tự Chạy Nhật Ký Thoại Đóng Tiếp tục Lộ hệ Mất miễn hệ v"
+  ],
+  "imgs": "4 ảnh, hỏng 0",
+  "thieu_anh_tren_man": false,
+  "tran_ngang": 0,
+  "loi_console": []
+ },
+ {
+  "w": 1366,
+  "log": [
+   "sau tạo: lớp Pháp Sư, hàng chờ hoi0_truoc,hoi0_thuc,hoi_a0,nghe_c1",
+   "mở đầu: Tạm dừng Trước mùa nước • Trái Đất 1 / 5 Lời dẫn Buổi sáng, dân ven sông vẫn mở chợ. Đò chở gạo vừa cập bến. Bỏ qua mở đầu Tự Chạy Nhật Ký Thoại Đóng Tiếp tục",
+   "nút trình đọc: Tạm dừng | Bỏ qua mở đầu | Tự Chạy | Nhật Ký Thoại | Đóng | Tiếp tục • bấm 1 lần • còn chờ 0",
+   "trận thường: {\"luot\":2,\"su_kien\":\"skill,hit!,hit\",\"trang_thai\":3,\"dich\":\"Độc Hạt Vụ Ẩn+Lưu Đồ Vụ Ẩn\"}",
+   "chạm trạng thái: Vết thươngKhông hồi máu được.",
+   "gặp trùm: hàng chờ gap_b0 | Đồng Ngưu",
+   "trang gặp trùm: Tạm dừng Đối mặt • Đồng Ngưu • Thiết Miêu Than 1 / 5 Lời dẫn Đồng Ngưu đứng t Bỏ Qua Tự Chạy Nhật Ký Thoại Đóng Tiếp tục Vết thương Không hồ"
+  ],
+  "imgs": "4 ảnh, hỏng 0",
+  "thieu_anh_tren_man": false,
+  "tran_ngang": -15,
+  "loi_console": []
+ }
+]

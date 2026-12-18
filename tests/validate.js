@@ -92,6 +92,12 @@ for(let d=0;d<3;d++)expectPage('ket',quests[23].id+'_'+d,{difficulty:d})
 for(const k of ['truoc','bien','chuong','thuc'])expectPage('hoi0',k)
 expectPage('noi','hoi4_ket')
 expectPage('ket','giai_phong')
+// Trang sự kiện Nghịch Tế: mỗi móc trong engine có đúng một trang.
+for(const id of Object.keys(ntHooks)){
+ const page=dialogueById[id]
+ assert(page,'Thiếu trang '+id);assert.deepEqual(page.trigger,{type:'nt',id},id);assert.deepEqual(page.conditions,{},id)
+ triggers.add(id)
+}
 assert.equal(triggers.size,dialogues.length)
 for(const a of dialogues){
  assert(triggers.has(a.id))

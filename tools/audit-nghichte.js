@@ -10,7 +10,7 @@ for(const f of files.sort()){
 console.log(lines.length-5,'dòng khớp')
 fs.writeFileSync('design/CON_SOT_TEN.md',[...lines,'~~~',''].join('\n'))
 const pending=['# Hàng chờ biên tập','','Nguồn trong data/balance-nghichte.js. Các ID móc sự kiện dùng nhật ký, chưa phải trang thoại. Các lần thử q52 trở đi dùng mẫu q46–q49 cùng nhánh.','','| ID | Chữ cần điền |','|---|---|']
-for(const q of ntTasks)pending.push('| '+q.id+' | Tên và mô tả nhiệm vụ |')
+for(const q of ntTasks)if(q.name===pendingText||q.text===pendingText)pending.push('| '+q.id+' | Tên và mô tả nhiệm vụ |')
 const editorial={
  "cut": "Chém một địch. Nếu địch đang báo đòn, hủy chiêu và làm choáng 1 lượt khi khóa thành công.",
  "burn": "Đánh cả nhóm, đốt 60–100 năng lượng mỗi địch. Cạn năng lượng gây khóa 1 lượt nếu không kháng.",
@@ -44,5 +44,5 @@ for(const k of skills.filter(k=>k.secret!=null)){
  skillRows.push('| '+[k.id,k.tree,k.role,power,k.cost,k.cd,editorial[k.effect]].join(' | ')+' |')
 }
 skillRows.push('','Địch có 100 năng lượng, hồi 20 mỗi lượt. Dưới 40 thì chỉ đánh thường khi không kháng khóa. Sau khóa có 3 lượt kháng khóa. Trùm vừa bị ngắt có quyền tung chiêu báo tiếp theo mà không bị cắt mạch lần nữa. Hiệu ứng thi triển như khóa hay triệu hồi không phụ thuộc vào việc phần sát thương có đánh trúng hay không. Đồng hành dùng chung cơ chế với hệ số đòn trực tiếp riêng bằng 45% hệ số trong bảng.')
-for(const id of Object.keys(ntHooks))pending.push('| '+id+' | Lời dẫn hoặc thoại sự kiện |')
+for(const id of Object.keys(ntHooks))if(ntHooks[id]===pendingText)pending.push('| '+id+' | Lời dẫn hoặc thoại sự kiện |')
 fs.writeFileSync('design/CHO_CHATGPT.md',[...pending,...skillRows].join('\n')+'\n')

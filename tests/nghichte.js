@@ -4,6 +4,8 @@ const db=new Map()
 global.localStorage={getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)}
 Math.random=seeded(47313)
 function drain(){while(p.queue.length)endReading(p);p.scene=null}
+// Trang sự kiện Nghịch Tế được coi như đã đọc ngay, để test hệ thống không bị trang thoại chặn Điểm lưu. Mạch phát trang kiểm ở tests/story-flow.js.
+{const fire=ntEvent;ntEvent=id=>{fire(id);if(p.queue.includes(id)){p.queue=p.queue.filter(x=>x!==id);addOnce(p.seen,id)}}}
 function fresh(hc=false){
  resume(0,null);create(0,'An',[0,4,6],hc);drain();assert(save())
 }
@@ -13,7 +15,8 @@ for(const line of fs.readFileSync(root+'SHA256SUMS','utf8').trim().split('\n')){
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(root+path)).digest('hex'),hash)
 }
 assert.equal(fs.readFileSync('data/quests.js','utf8'),fs.readFileSync(root+'data/quests.js','utf8'))
-assert.equal(fs.readFileSync('data/dialogue.js','utf8').replaceAll('"disabled":true,',''),fs.readFileSync(root+'data/dialogue.js','utf8'))
+// Chữ thoại nay lấy từ file DOT đã duyệt; so từng ô ở tests/text-source.js.
+require('./text-source')()
 // Tạo bản lưu bằng chính mã Playcheck đã lưu trữ.
 const old=vm.createContext({localStorage})
 for(const [,path] of fs.readFileSync('index.html','utf8').matchAll(/script src="([^"]+)"/g)){
@@ -64,19 +67,19 @@ for(let t of [6,8,9,10,11,12,13,14]){
 assert.equal(Object.keys(a.eq).length,8)
 let wounded=false
 for(let j=0;j<40&&!wounded;j++){
- dispatch();assert(a.trip>=3&&a.trip<=6&&!activePartner())
+ drain();dispatch();assert(a.trip>=3&&a.trip<=6&&!activePartner())
  const n=a.trip,prev=p.gold,found=p.found
  for(let k=0;k<n;k++){start(['e0'],'săn',1);const gold=p.gold;victory();assert.equal(a.trip,n-k-1);if(k===n-1)assert(p.gold>gold+19||p.found>found+n)}
  wounded=a.wound
 }
-assert(wounded);const hp=maxAlly(a);treat();assert(maxAlly(a)>hp)
+assert(wounded);drain();const hp=maxAlly(a);treat();assert(maxAlly(a)>hp)
 a.hp=1;const pots=p.belt[0];alliedTurn({hp:500},{turn:1});assert(a.hp>1&&p.belt[0]===pots-1)
 travel(1);hurtAlly(a,99999);assert(!activePartner());travel(0);collectMark();assert(!a.mark)
-travel(1);collectMark();travel(0);treat();assert(a.dead)
+travel(1);collectMark();travel(0);drain();treat();assert(a.dead)
 for(let i=0;i<300&&p.nt.materials<3;i++){
  start([freeBosses[i%5]],'trùm');victory();drain()
 }
-assert.equal(p.nt.materials,3);treat();assert(!a.dead&&a.hp===maxAlly(a)&&!p.nt.materials)
+assert.equal(p.nt.materials,3);drain();treat();assert(!a.dead&&a.hp===maxAlly(a)&&!p.nt.materials)
 assert.deepEqual(decodeSave(JSON.stringify(snapshot())).p,p)
 fresh(true);recruit(1);assert(save());hurtAlly(companion(),1e5);resume(0,read(0));recruit(2);assert(!companion()&&p.nt.lost)
 console.log('Đồng hành, 8 ô, điều đi, chữa trị, sinh tử đạt')
@@ -161,7 +164,7 @@ function setup(h,merge=false){
  assert.equal(new Set(list.map(k=>k.effect)).size,6)
  list.forEach((k,j)=>{
   assert.equal(k.id,'an_'+h+'_'+j)
-  assert(k.name===pendingText&&k.description===pendingText)
+  assert(k.name!==pendingText&&k.description!==pendingText&&speechLength(k.name)<=30)
   learn(k.i)
  })
  assert.notEqual(p.hot,list[4].i)

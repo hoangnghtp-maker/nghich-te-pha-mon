@@ -80,7 +80,7 @@ if(q.i===23){
  rest()
  while(p.belt[0]<15&&p.gold>=8)pay(8,()=>p.belt[0]++)
  while(p.belt[3]<8&&p.gold>=8)pay(8,()=>p.belt[3]++)
- realGate();assert(p.fight?.kind==='q41');fight();assert(p.finale);delete p.finale
+ readPending();realGate();assert(p.fight?.kind==='q41');fight();assert(p.finale);delete p.finale
 }
 if(q.i===5&&!diff){
 for(let i=0;i<5;i++){rest();tower();fight()}

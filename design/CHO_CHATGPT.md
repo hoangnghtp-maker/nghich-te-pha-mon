@@ -1,55 +1,15 @@
 # Hàng chờ biên tập
 
+> Bản Chơi: ĐÃ NẠP q40–q51 (tên + mô tả), 30 trang sự kiện và tên + mô tả 24 kỹ năng ẩn từ file đã duyệt (xem design/NAP_CHU_LOI.md). Còn chờ 160 ô mô tả, không ô nào là lời thoại: 36 mô tả combo, 90 lời đồ độc bản (u0–u89), 34 mô tả trạng thái. Nguồn số liệu cho người viết: DANH_SACH_DO.json.
+
 Nguồn trong data/balance-nghichte.js. Các ID móc sự kiện dùng nhật ký, chưa phải trang thoại. Các lần thử q52 trở đi dùng mẫu q46–q49 cùng nhánh.
 
 | ID | Chữ cần điền |
 |---|---|
-| q40 | Tên và mô tả nhiệm vụ |
-| q41 | Tên và mô tả nhiệm vụ |
-| q42 | Tên và mô tả nhiệm vụ |
-| q43 | Tên và mô tả nhiệm vụ |
-| q44 | Tên và mô tả nhiệm vụ |
-| q45 | Tên và mô tả nhiệm vụ |
-| q46 | Tên và mô tả nhiệm vụ |
-| q47 | Tên và mô tả nhiệm vụ |
-| q48 | Tên và mô tả nhiệm vụ |
-| q49 | Tên và mô tả nhiệm vụ |
-| q50 | Tên và mô tả nhiệm vụ |
-| q51 | Tên và mô tả nhiệm vụ |
-| chon_dong_hanh | Lời dẫn hoặc thoại sự kiện |
-| gap_su_gia | Lời dẫn hoặc thoại sự kiện |
-| ha_su_gia | Lời dẫn hoặc thoại sự kiện |
-| nhan_q41 | Lời dẫn hoặc thoại sự kiện |
-| tra_q41 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q42 | Lời dẫn hoặc thoại sự kiện |
-| tra_q42 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q43 | Lời dẫn hoặc thoại sự kiện |
-| tra_q43 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q44 | Lời dẫn hoặc thoại sự kiện |
-| tra_q44 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q45 | Lời dẫn hoặc thoại sự kiện |
-| tra_q45 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q46 | Lời dẫn hoặc thoại sự kiện |
-| tra_q46 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q47 | Lời dẫn hoặc thoại sự kiện |
-| tra_q47 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q48 | Lời dẫn hoặc thoại sự kiện |
-| tra_q48 | Lời dẫn hoặc thoại sự kiện |
-| nhan_q49 | Lời dẫn hoặc thoại sự kiện |
-| tra_q49 | Lời dẫn hoặc thoại sự kiện |
-| roll_trung | Lời dẫn hoặc thoại sự kiện |
-| roll_truot | Lời dẫn hoặc thoại sự kiện |
-| chon_merge | Lời dẫn hoặc thoại sự kiện |
-| chon_doi_class | Lời dẫn hoặc thoại sự kiện |
-| dong_hanh_di | Lời dẫn hoặc thoại sự kiện |
-| dong_hanh_ve | Lời dẫn hoặc thoại sự kiện |
-| dong_hanh_bi_thuong | Lời dẫn hoặc thoại sự kiện |
-| dong_hanh_chet | Lời dẫn hoặc thoại sự kiện |
-| dong_hanh_hoi_sinh | Lời dẫn hoặc thoại sự kiện |
 
 ## 24 kỹ năng ẩn
 
-Chỉ dùng để đặt tên và viết mô tả. Trong game hai trường vẫn để [CHỜ CHATGPT]. Sát thương là phần trăm công gốc ở cấp 1 và 20, trước chí mạng và các hiệu ứng khác. Hồi chiêu tính số lượt phải đợi sau khi thi triển. Thời hạn hiệu ứng tính cả lượt dùng. Nội tại tự kích hoạt.
+Bảng số liệu gốc dùng khi đặt tên và viết mô tả (đã nạp từ KY_NANG_AN.json). Sát thương là phần trăm công gốc ở cấp 1 và 20, trước chí mạng và các hiệu ứng khác. Hồi chiêu tính số lượt phải đợi sau khi thi triển. Thời hạn hiệu ứng tính cả lượt dùng. Nội tại tự kích hoạt.
 
 | ID | Nhánh | Vai trò | Công | Năng lượng | Hồi | Tác dụng thực tế |
 |---|---|---|---|---:|---:|---|
@@ -87,7 +47,7 @@ Tên ngắn (≤30 ký tự) đã đặt, liệt kê đủ trong design/TEN_DO_M
 | Nhóm | Số ô | Trường | Ghi chú |
 |---|---|---|---|
 | Combo cb_* | 36 | desc | Một câu tả chuỗi đòn. Luật (thứ tự, thưởng) game tự hiện. |
-| Độc bản u66–u89 | 24 | flavor | Một câu lời đồ. Dòng "rule" là luật, game tự sinh, không sửa. |
+| Độc bản u0–u89 | 90 | flavor | Một câu lời đồ. Dòng "rule" là luật, game tự sinh, không sửa. |
 | Trạng thái (design/STATUS_LIST.md) | 34 | desc | Một câu văn. Trường "hint" là luật ngắn hiện khi chạm, giữ nguyên. |
 
 Tên bộ đồ, kết ngữ, dòng thuộc tính, đồ nền, tinh thể, cơ chế địch và tính chất tinh anh không có mô tả dài; nếu muốn đổi tên thì sửa trong data/balance-build.js và chạy node tools/export-design.js.

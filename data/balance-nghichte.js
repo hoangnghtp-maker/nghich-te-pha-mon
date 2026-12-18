@@ -16,7 +16,7 @@ const coreQuests=[2,4,5,8,10,11,17,22,23]
 const freeBosses=['b6','b7','b9','b12','b13']
 const allies=[[0,4],[2,0],[3,3],[5,2]]
 const secretNames=['Đoạn Mạch','Huyết Giáp','Dẫn Linh','Chiết Quang']
-const ntTasks=seq(12,i=>({id:'q'+(40+i),i:40+i,side:i!==1,name:pendingText,text:pendingText}))
+const ntTasks=seq(12,i=>({id:'q'+(40+i),i:40+i,side:i!==1,name:ntText.tasks['q'+(40+i)]?.name??pendingText,text:ntText.tasks['q'+(40+i)]?.desc??pendingText}))
 const region=a=>['I','II','III','III'][a]
 const secretStart=skills.length
 const secretRoles=['Đơn mục tiêu','Diện rộng','Sinh tồn','Khống chế','Nội tại','Tuyệt kỹ']
@@ -29,7 +29,7 @@ const secretKit=[
 ]
 for(const [h,kit] of secretKit.entries())for(const [j,[effect,cost,cd,min,max]] of kit.entries()){
  const i=skills.length
- skills.push({i,id:'an_'+h+'_'+j,tree:secretNames[h],name:pendingText,description:pendingText,level:[1,2,4,6,9,12][j],
+ skills.push({i,id:'an_'+h+'_'+j,tree:secretNames[h],name:ntText.skills['an_'+h+'_'+j]?.name??pendingText,description:ntText.skills['an_'+h+'_'+j]?.desc??pendingText,level:[1,2,4,6,9,12][j],
   pre:j?i-1:null,syn:j?i-1:i+1,secret:h,role:secretRoles[j],mode:secretRoles[j],passive:j===4,all:j===1||['silence','giant'].includes(effect),
   el:-1,effect,cost,cd,min,max})
 }
@@ -41,4 +41,4 @@ const ntHooks=Object.fromEntries([
  ...seq(8,i=>['nhan_q'+(42+i),'tra_q'+(42+i)]).flat(),
  'roll_trung','roll_truot','chon_merge','chon_doi_class',
  ...['di','ve','bi_thuong','chet','hoi_sinh'].map(k=>'dong_hanh_'+k)
-].map(id=>[id,pendingText]))
+].map(id=>[id,dialogueById[id]?.title??pendingText]))
