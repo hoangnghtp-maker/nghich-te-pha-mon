@@ -23,7 +23,7 @@ for(let c=0;c<5;c++){
    let n=0
    while(p.fight){
     assert(++n<300)
-    const f=p.fight,k=[2,1,0].map(i=>c*27+i).find(i=>!f.cd[i]&&p.mp>=skills[i].cost)
+    const f=p.fight,k=[2,1,0].map(i=>c*27+i).find(i=>!f.cd[i]&&p.mp>=manaCost(skills[i],f,calc()))
     if(smart&&f.es.some(x=>x.warn)){turn('guard');guards++}
     else if(p.hp<.45*calc().hp&&p.belt[0])turn('pot',0)
     else if(smart&&reply(f))sealsUsed++

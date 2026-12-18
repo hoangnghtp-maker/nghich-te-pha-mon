@@ -1,0 +1,1795 @@
+[
+  {
+    "id": "hoi_a1",
+    "lines": [
+      {
+        "id": "hoi_a1_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Dọc tường chợ, người ta xếp vò dưới một máng nước. Gió thổi cát vào cả những vò đã đậy nắp."
+          }
+        ]
+      },
+      {
+        "id": "hoi_a1_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Khách từ bến sông tới à? Ôn Lam có nhắn người mang giấy qua đây."
+          }
+        ]
+      },
+      {
+        "id": "hoi_a1_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Đây. Lệnh chuyển hàng lấy ở cửa sông. Xe đi qua trấn này phải không?"
+          }
+        ]
+      },
+      {
+        "id": "hoi_a1_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa đón tờ lệnh, ngón tay lần qua dấu sáp vỡ ở góc giấy rồi ngoái nhìn ra cổng chợ."
+          }
+        ]
+      },
+      {
+        "id": "hoi_a1_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Xe của chúng đi qua từ sáng sớm. Coi chừng cát lấp mất vết bánh, vào trong bàn ta trải bản đồ."
+          }
+        ]
+      },
+      {
+        "id": "hoi_a1_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Nước ở đây thiếu lắm à? Ta thấy dân xếp hàng dài ngoài máng."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q6",
+    "lines": [
+      {
+        "id": "nhan_q6_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa trải tờ lệnh lên một bao tải, lấy ngón tay chỉ dấu bánh xe in ngoài cổng."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q6_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Xe nặng đi về Hổ Phách Khâu. Khách đi ngay đi, chiều nổi gió là mất dấu."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q6_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta sẽ xem chúng chở gì và dừng ở đâu."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q6_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngoài cổng trấn, một cơn gió nóng thổi qua, làm mờ dần hai vệt bánh xe hằn sâu trên cát."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q6_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Đừng đánh động đám gác dọc đường. Chỉ cần xem thùng xe chở thứ gì rồi quay về báo ta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q6",
+    "lines": [
+      {
+        "id": "tra_q6_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một mảnh gỗ vỡ từ thùng xe được đặt trước mặt Tần Sa. Trên gỗ còn dính bột đá đen."
+          }
+        ]
+      },
+      {
+        "id": "tra_q6_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Xe chạy qua Hoang Doanh rồi vòng về giếng cạn. Có lính đi theo."
+          }
+        ]
+      },
+      {
+        "id": "tra_q6_o3",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Giếng ấy bỏ lâu rồi. Chở hàng đến đó làm gì?"
+          }
+        ]
+      },
+      {
+        "id": "tra_q6_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa lấy móng tay cạo lớp bột đá đen trên mảnh gỗ vỡ, đưa lên mũi ngửi khẽ."
+          }
+        ]
+      },
+      {
+        "id": "tra_q6_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Đá dẫn lực từ vùng núi. Nếu chúng chở vào giếng cạn thì bên dưới chắc đã dựng xong trạm rồi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q7",
+    "lines": [
+      {
+        "id": "nhan_q7_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa kéo tấm mành xuống khi một đoàn áp tải đi ngang chợ."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q7_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Đúng bọn ấy. Chúng vừa quay về lấy chuyến nữa. Khách chặn ở ngoài khâu, đừng đánh giữa chợ."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q7_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta cần xem giấy chỉ đường của chúng."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q7_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Qua khe mành, ba tên lính áp tải dừng lại mua nước rồi vội vã thúc xe chạy ra cổng đông."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q7_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Hàn Đao đã cho người giữ cổng chợ, chúng không vòng lại được đâu. Cứ chặn ở đoạn đất trống ngoài khâu."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q7",
+    "lines": [
+      {
+        "id": "tra_q7_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tờ bản đồ dính cát được giũ trên bàn. Tần Sa lấy móng tay lần theo đường từ khâu đến giếng."
+          }
+        ]
+      },
+      {
+        "id": "tra_q7_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Chúng đánh dấu một lối xuống dưới giếng. Hàng đều chuyển vào đó."
+          }
+        ]
+      },
+      {
+        "id": "tra_q7_o3",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Khô Tỉnh. Dân đi nhặt củi từng thấy trứng ma trùng ở đấy. Phải xuống xem rồi."
+          }
+        ]
+      },
+      {
+        "id": "tra_q7_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Hàn Đao bước vào đặt hai thanh đao thu được lên cạnh bàn, lưỡi còn bám đầy cát đỏ."
+          }
+        ]
+      },
+      {
+        "id": "tra_q7_o5",
+        "dialogue": [
+          {
+            "speakerId": "n14",
+            "type": "nói",
+            "text": "Lính áp tải khai chúng chỉ giao hàng tới miệng giếng, không đứa nào dám trèo xuống đáy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q8",
+    "lines": [
+      {
+        "id": "nhan_q8_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa đặt một vỏ trứng rỗng cạnh bản đồ giếng."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q8_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Một đứa trẻ nhặt được cái này ngoài Khô Tỉnh. Trong giếng có cả ổ lớn, Trùng Hậu giữ lối xuống tháp."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q8_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Nếu chỉ giết đàn ngoài giếng thì chúng lại nở tiếp. Ta xuống tận ổ."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q8_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Lớp vỏ trứng trên bàn nứt thêm một đường mảnh khi nắng chiều chiếu thẳng vào."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q8_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Đáy giếng chật, không lùi xa được. Hạ Trùng Hậu rồi đập lõi ngay trước khi ổ trứng nở đợt mới."
+          },
+          {
+            "speakerId": "dong_hanh",
+            "type": "nói",
+            "text": "Ta đứng gần vách giếng bắn tỉa, đừng để đàn con vây kín.",
+            "variants": {
+              "n0": "Ta đứng gần vách giếng bắn tỉa, đừng để đàn con vây kín.",
+              "n2": "Chỗ chật càng dễ vung rìu. Ta đập đàn con trước.",
+              "n3": "Bám sát ta, trúng độc trùng thì uống thuốc ngay.",
+              "n5": "Dưới giếng có nhiều xác vật nuôi cũ. Ta tận dụng được."
+            },
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gap_b3",
+    "lines": [
+      {
+        "id": "gap_b3_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Dưới đáy giếng, từng dãy trứng bám vào vách. Những ống dẫn từ tháp cắm sâu vào lớp đất ẩm."
+          }
+        ]
+      },
+      {
+        "id": "gap_b3_o2",
+        "dialogue": [
+          {
+            "speakerId": "b3",
+            "type": "nói",
+            "text": "Lại có thịt tươi tự bò xuống đây."
+          }
+        ]
+      },
+      {
+        "id": "gap_b3_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Mày nuôi cả đàn bằng sức mạnh lấy từ dân trong trấn?"
+          }
+        ]
+      },
+      {
+        "id": "gap_b3_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Trùng Hậu nhấc bụng khỏi ổ. Một con non vừa chui ra đã bò lên chân nó."
+          }
+        ]
+      },
+      {
+        "id": "gap_b3_o5",
+        "dialogue": [
+          {
+            "speakerId": "b3",
+            "type": "nói",
+            "text": "Đừng đụng vào con ta."
+          }
+        ]
+      },
+      {
+        "id": "gap_b3_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta không để chúng bò lên mặt đất nữa."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ha_b3",
+    "lines": [
+      {
+        "id": "ha_b3_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Trùng Hậu đổ nghiêng. Hai chân trước cào vào vách giếng rồi bất động."
+          }
+        ]
+      },
+      {
+        "id": "ha_b3_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Sau lưng nó, các ống dẫn vẫn rung. Một quả trứng sát chân tháp bắt đầu nứt."
+          }
+        ]
+      },
+      {
+        "id": "ha_b3_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Chết rồi mà ổ vẫn được nuôi. Lõi còn chạy."
+          }
+        ]
+      },
+      {
+        "id": "ha_b3_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Bên cạnh bệ lõi có một mảnh sơ đồ đường dẫn, mép giấy bị gặm nham nhở."
+          }
+        ]
+      },
+      {
+        "id": "ha_b3_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Phải giữ tờ này. Tần Sa có thể biết đường dẫn đi đâu."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q8",
+    "lines": [
+      {
+        "id": "tra_q8_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa đón khách ngoài cổng. Hai người gác giếng đang khiêng những vỏ trứng khô về."
+          }
+        ]
+      },
+      {
+        "id": "tra_q8_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta đã đập lõi. Dòng lực nuôi ổ trứng ngừng rồi."
+          }
+        ]
+      },
+      {
+        "id": "tra_q8_o3",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Tốt. Ta cho người lấp lối bò lên, con nào còn sống thì phải bắt nốt."
+          }
+        ]
+      },
+      {
+        "id": "tra_q8_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa đưa viên ngọc dò ra ánh nắng. Vệt sáng vẫn nhích lên, chậm hơn lúc sáng."
+          }
+        ]
+      },
+      {
+        "id": "tra_q8_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Huyết Tế chưa dừng. Mảnh giấy khách mang về chỉ sang Cẩm Lĩnh, xem ra còn việc trên đèo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q9",
+    "lines": [
+      {
+        "id": "nhan_q9_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa ghim mảnh sơ đồ vào tấm bản đồ đèo. Một đoạn đường bị khoanh bằng mực đỏ."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q9_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Đội săn người thường qua Kỳ Trụ. Khách xem chúng đánh dấu đường nào, dân chạy nạn đang tránh lối ấy."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q9_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta sẽ tìm chỗ chúng tập kết."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q9_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một người đàn ông chạy nạn ngồi cạnh cột nhà, vai áo rách toạc, đang kể lại hướng toán lính đi qua."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q9_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Nhìn kỹ mấy dải vải chúng buộc trên cọc đá dọc đèo. Đấy là dấu chỉ đường cho đội săn người."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q9",
+    "lines": [
+      {
+        "id": "tra_q9_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một dải vải buộc cờ và mảnh giấy ghi đường được đặt cạnh nhau."
+          }
+        ]
+      },
+      {
+        "id": "tra_q9_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Cờ đánh dấu đường săn người. Có dấu giao hàng từ bến sông trên nút buộc."
+          }
+        ]
+      },
+      {
+        "id": "tra_q9_o3",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Giữ lại đã. Dấu ấy chưa nói được ai biết hàng dùng vào việc gì."
+          }
+        ]
+      },
+      {
+        "id": "tra_q9_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa buộc dải vải vào cổ tay xem thử độ dài rồi gập gọn cất vào ngăn kéo."
+          }
+        ]
+      },
+      {
+        "id": "tra_q9_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Nút buộc giống kiểu bến sông, chứng tỏ có kẻ đứng giữa nối hai miền với nhau."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q10",
+    "lines": [
+      {
+        "id": "nhan_q10_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa dùng một hòn sỏi chặn đường đèo trên bản đồ."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q10_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Manh Kỵ Sĩ đứng ở Cẩm Lĩnh. Hắn nghe tiếng chân rất xa, đội săn nhận lệnh từ chỗ hắn."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q10_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta sẽ lên trạm chỉ huy. Nếu cắt được đường lệnh, dân có cơ hội qua đèo."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q10_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Từ phía đèo Cẩm Lĩnh, gió mang theo tiếng kim loại va vào đá vọng xuống tận cổng chợ."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q10_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Cát trên đèo rất dễ lăn sỏi. Hắn nghe giỏi hơn nhìn, khách đừng bước vội."
+          },
+          {
+            "speakerId": "dong_hanh",
+            "type": "nói",
+            "text": "Ta men theo mỏm đá cao đánh lạc tiếng chân của hắn.",
+            "variants": {
+              "n0": "Ta men theo mỏm đá cao đánh lạc tiếng chân của hắn.",
+              "n2": "Nghe được thì mặc hắn. Cứ xông thẳng vào đánh vỡ giáp.",
+              "n3": "Đi chậm lại, ta đi sau che hướng hắn quét đòn.",
+              "n5": "Hắn chỉ nghe động dưới đất. Giữ nhịp bước đều vào."
+            },
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gap_b4",
+    "lines": [
+      {
+        "id": "gap_b4_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một toán lính vừa rời chân tháp. Kỵ sĩ quay đầu về phía tiếng sỏi lăn dưới giày."
+          }
+        ]
+      },
+      {
+        "id": "gap_b4_o2",
+        "dialogue": [
+          {
+            "speakerId": "b4",
+            "type": "nói",
+            "text": "Dừng. Ta nghe thấy ngươi rồi."
+          }
+        ]
+      },
+      {
+        "id": "gap_b4_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Bọn vừa xuống đèo đi bắt người ở đâu?"
+          }
+        ]
+      },
+      {
+        "id": "gap_b4_o4",
+        "dialogue": [
+          {
+            "speakerId": "b4",
+            "type": "nói",
+            "text": "Ngươi hỏi nhiều quá. Đứng yên, ta sẽ cho chúng quay lại đón ngươi."
+          }
+        ]
+      },
+      {
+        "id": "gap_b4_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Hắn gõ cán vũ khí xuống đá. Trong tháp vang lên tiếng kim loại đáp lại."
+          }
+        ]
+      },
+      {
+        "id": "gap_b4_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Không cần gọi. Ta đến tìm ngươi đây."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ha_b4",
+    "lines": [
+      {
+        "id": "ha_b4_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Kỵ sĩ khuỵu xuống, tay buông cán vũ khí. Hắn không đứng dậy nữa."
+          }
+        ]
+      },
+      {
+        "id": "ha_b4_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Từ trong tháp, tiếng kim loại vẫn vang từng hồi. Một tờ lệnh rơi khỏi túi áo hắn."
+          }
+        ]
+      },
+      {
+        "id": "ha_b4_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Hắn chết rồi, nhưng tín hiệu vẫn phát đi."
+          }
+        ]
+      },
+      {
+        "id": "ha_b4_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tờ lệnh có hình đường đèo nối với Hoàng Sa Điện."
+          }
+        ]
+      },
+      {
+        "id": "ha_b4_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta phải phá lõi trước khi toán lính quay lại."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q10",
+    "lines": [
+      {
+        "id": "tra_q10_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa đang buộc lại quai dép cho một người vừa vượt đèo."
+          }
+        ]
+      },
+      {
+        "id": "tra_q10_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Trạm chỉ huy đã tắt. Ta thấy mấy toán săn người bỏ vị trí, không còn nhận được lệnh."
+          }
+        ]
+      },
+      {
+        "id": "tra_q10_o3",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Thế thì đưa dân qua từng nhóm được rồi. Đừng đi đông, lính vẫn còn trên đèo."
+          }
+        ]
+      },
+      {
+        "id": "tra_q10_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Hai mảnh sơ đồ ghép vừa khít. Đường dẫn từ giếng và đèo cùng chạy về Hoàng Sa Điện."
+          }
+        ]
+      },
+      {
+        "id": "tra_q10_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Chúng dồn sức về điện. Khách mang bản này theo, ta lo đường cho dân."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q11",
+    "lines": [
+      {
+        "id": "nhan_q11_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Trên bàn, viên ngọc dò sáng mạnh khi đặt cạnh dấu Hoàng Sa Điện."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q11_o2",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Đường dẫn từ miền cát lên núi đi qua điện. Nữ Đế giữ chỗ ấy, không ai được tới gần ngai."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q11_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta sẽ tìm lõi và xem đường dẫn đi đâu."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q11_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Đinh Cương đứng gần cửa, lặng lẽ mài lại mũi dao rồi đặt thêm hai bầu nước đầy lên bàn."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q11_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Tháp 6 trong Hoàng Sa Điện gom toàn bộ năng lượng miền cát đẩy lên núi. Cắt được chỗ này là cắt đứt tuyến giữa."
+          },
+          {
+            "speakerId": "dong_hanh",
+            "type": "nói",
+            "text": "Phá xong điện này là rời miền cát. Đi cẩn thận.",
+            "variants": {
+              "n0": "Phá xong điện này là rời miền cát. Đi cẩn thận.",
+              "n2": "Nữ Đế hay gì cũng thế, lõi ở đâu ta đập ở đó.",
+              "n3": "Mang đủ nước, hơi nóng trong điện làm kiệt sức nhanh lắm.",
+              "n5": "Các ống đồng đều tụ sau ngai. Hạ ả rồi đập thẳng vào đó."
+            },
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gap_b5",
+    "lines": [
+      {
+        "id": "gap_b5_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Trong điện, những ống dẫn chạy dưới bậc ngai. Hoàng Sa Nữ Đế đứng dậy khi cửa đá mở."
+          }
+        ]
+      },
+      {
+        "id": "gap_b5_o2",
+        "dialogue": [
+          {
+            "speakerId": "b5",
+            "type": "nói",
+            "text": "Ai cho ngươi vào điện của trẫm?"
+          }
+        ]
+      },
+      {
+        "id": "gap_b5_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Hai trạm ngoài kia đã bị phá. Ngươi còn chuyển sức mạnh cho ai?"
+          }
+        ]
+      },
+      {
+        "id": "gap_b5_o4",
+        "dialogue": [
+          {
+            "speakerId": "b5",
+            "type": "nói",
+            "text": "Ngươi tưởng mấy cái giếng và con đường ấy đáng gì sao? Trẫm chỉ cần giữ đường lên núi."
+          }
+        ]
+      },
+      {
+        "id": "gap_b5_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Nàng đặt tay lên thành ngai. Ánh sáng chạy dọc các ống dưới nền."
+          }
+        ]
+      },
+      {
+        "id": "gap_b5_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Vậy ta sẽ cắt nốt đường ấy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ha_b5",
+    "lines": [
+      {
+        "id": "ha_b5_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Nữ Đế ngã xuống bậc ngai. Bàn tay trượt khỏi tay vịn, không còn cử động."
+          }
+        ]
+      },
+      {
+        "id": "ha_b5_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Dưới nền, ánh sáng vẫn chạy về phía ống lớn sau ngai."
+          }
+        ]
+      },
+      {
+        "id": "ha_b5_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Đường lên núi vẫn còn truyền lực."
+          }
+        ]
+      },
+      {
+        "id": "ha_b5_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một tập lệnh giao hàng nằm trong hộc đá bên bệ lõi. Trên cùng có dấu của một xưởng ở Vân Lô."
+          }
+        ]
+      },
+      {
+        "id": "ha_b5_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta mang lệnh về. Trước hết phải phá lõi ở đây."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q11",
+    "lines": [
+      {
+        "id": "tra_q11_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa đón tờ lệnh giao hàng, phủi cát khỏi dấu xưởng."
+          }
+        ]
+      },
+      {
+        "id": "tra_q11_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Lõi trong điện đã vỡ. Ống dẫn lên núi tắt hẳn rồi."
+          }
+        ]
+      },
+      {
+        "id": "tra_q11_o3",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Ngọc dò cũng lên chậm hơn. Nhưng số sức mạnh chúng đã lấy vẫn còn đó."
+          }
+        ]
+      },
+      {
+        "id": "tra_q11_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tần Sa mở bản đồ, chỉ con đường qua chân núi."
+          }
+        ]
+      },
+      {
+        "id": "tra_q11_o5",
+        "dialogue": [
+          {
+            "speakerId": "n8",
+            "type": "nói",
+            "text": "Vân Lô. Lục Dung ở đó biết các xưởng rèn. Khách đưa tờ lệnh cho ông ấy, hỏi xem ai làm những ống này."
+          }
+        ]
+      },
+      {
+        "id": "tra_q11_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta đi ngay. Nhờ ông báo tin cho đội canh ở bến."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q28",
+    "lines": [
+      {
+        "id": "nhan_q28_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm đặt một chiếc bát rỗng cạnh cuốn sổ bị xé mất vài trang."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q28_o2",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Sổ nước bị lấy đi khi xe áp tải qua khâu. Ta cần bản còn trong rương, không thì chẳng biết ai đã lĩnh."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q28_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta tìm cho. Còn nước trong kho không?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q28",
+    "lines": [
+      {
+        "id": "tra_q28_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm so từng dòng trong sổ mới tìm được với những trang còn lại."
+          }
+        ]
+      },
+      {
+        "id": "tra_q28_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Đoàn áp tải đã lấy phần của dân. Tên họ bị ghi vào hai lượt."
+          }
+        ]
+      },
+      {
+        "id": "tra_q28_o3",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Còn một chum dự trữ. Chia cho đoàn dân thì họ đi tiếp được; bán thì có bạc mua đồ chống ma vật. Khách tính sao?"
+          }
+        ]
+      },
+      {
+        "id": "tra_q28_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngoài cửa kho, hai chiếc xe chở dân chạy nạn đang dừng bánh. Mấy đứa trẻ ngồi bệt xuống bóng râm, môi nứt nẻ."
+          }
+        ]
+      },
+      {
+        "id": "tra_q28_o5",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Trấn cũng thiếu bạc mua giáp cho đội canh. Chia hay bán, khách chọn một đường đi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chon_q28_0",
+    "lines": [
+      {
+        "id": "chon_q28_0_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm mở nắp chum, người đứng cuối hàng đưa bát lên."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_0_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Chia đều đi. Để cả phần cho những người chưa tới."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_0_o3",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Được. Ta ghi từng nhà. Khi đoàn xe quay lại, họ có thể mang lương thực tiếp tế cho trấn."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_0_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Tiếng gáo múc nước chạm vào thành chum vang đều. Người đánh xe gật đầu cảm ơn rồi vội rót vào bình da."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_0_o5",
+        "dialogue": [
+          {
+            "speakerId": "nan_dan",
+            "type": "nói",
+            "text": "Có nước này là đoàn qua được đèo rồi. Chuyến sau quay lại, bà con mang gạo về cho trấn."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chon_q28_1",
+    "lines": [
+      {
+        "id": "chon_q28_1_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm đặt cân bạc cạnh chum. Một người mẹ kéo đứa trẻ ra khỏi hàng."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_1_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Bán lấy bạc mua trang bị. Ta cần đủ sức đánh tiếp."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_1_o3",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Ta ghi số bạc. Những nhà không mua nổi sẽ phải tản đi tìm nước, khó trông vào đoàn xe tiếp tế nữa."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_1_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Vài người có bạc bước lên mua từng bầu nhỏ, số còn lại lặng lẽ quay về dỡ bớt đồ nặng khỏi xe."
+          }
+        ]
+      },
+      {
+        "id": "chon_q28_1_o5",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Số bạc này ta giao ngay cho Đinh Cương rèn thêm khiên. Đường đèo sắp tới sẽ vắng hẳn đoàn tiếp tế."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q29",
+    "lines": [
+      {
+        "id": "nhan_q29_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm đưa một mẩu sáp niêm đã vỡ ra dưới đèn."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q29_o2",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Rương cạnh giếng còn giấy giao hàng. Khách lấy cả giấy lẫn dấu niêm về, ta muốn đối lại."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q29_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta sẽ giữ nguyên dấu."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q29",
+    "lines": [
+      {
+        "id": "tra_q29_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm đặt hai dấu niêm cạnh nhau, xoay tờ giấy về phía đèn."
+          }
+        ]
+      },
+      {
+        "id": "tra_q29_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Tên Ôn Lam ở đây. Cô ấy từng giao hàng cho họ sao?"
+          }
+        ]
+      },
+      {
+        "id": "tra_q29_o3",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Có tên và dấu nhận, chưa có lời giải thích. Ta giữ bản sao, đừng vội buộc tội cô ấy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q30",
+    "lines": [
+      {
+        "id": "nhan_q30_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm gạch một khoản tiền trong sổ, rồi khoanh chỗ trống bên cạnh."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q30_o2",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Tiền mua lụa nhiều quá. Bản kê ở rương trên đèo có thể ghi người nhận. Khách tìm giúp ta."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q30_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Nếu là tiền mua đường, chắc có tên lính canh."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q30",
+    "lines": [
+      {
+        "id": "tra_q30_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm kéo bản kê sát lại, đọc từng tên dưới khoản tiền lụa."
+          }
+        ]
+      },
+      {
+        "id": "tra_q30_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Có cả tiền đưa cho quân canh. Họ cho xe qua đèo mà không khám hàng."
+          }
+        ]
+      },
+      {
+        "id": "tra_q30_o3",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Ta chép tên từng người. Đội bảo vệ cần biết ai không còn đáng tin."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhan_q31",
+    "lines": [
+      {
+        "id": "nhan_q31_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm lấy một tờ hóa đơn cũ từ ngăn bàn."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q31_o2",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Ống dẫn trong điện phải có người đặt làm. Rương ở đó còn giấy đặt hàng, khách tìm hộ ta."
+          }
+        ]
+      },
+      {
+        "id": "nhan_q31_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta sẽ xem ai ký và hàng gửi từ đâu."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra_q31",
+    "lines": [
+      {
+        "id": "tra_q31_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Ngọc Tàm đọc tên trên đơn đặt hàng rồi lật lại ngày ghi ở mặt sau."
+          }
+        ]
+      },
+      {
+        "id": "tra_q31_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ôn Trầm đứng tên đặt những bộ phận này."
+          }
+        ]
+      },
+      {
+        "id": "tra_q31_o3",
+        "dialogue": [
+          {
+            "speakerId": "n15",
+            "type": "nói",
+            "text": "Ngày đặt còn trước chuyến xe ở bến. Ta sẽ giữ giấy, lên Vân Lô hỏi người làm hàng mới rõ."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ham_d2",
+    "lines": [
+      {
+        "id": "ham_d2_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Chìa khóa xoay trong ổ đá dưới Khô Tỉnh. Một cánh cửa hẹp mở ra, mùi mật đặc tràn tới."
+          }
+        ]
+      },
+      {
+        "id": "ham_d2_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Có dấu kéo thùng vào đây. Hầm này còn thứ gì sống sao?"
+          }
+        ]
+      },
+      {
+        "id": "ham_d2_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Từ sâu trong Mật Phong Sào vang lên tiếng cánh đập liên hồi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gap_b14",
+    "lines": [
+      {
+        "id": "gap_b14_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Sáp phủ kín vách hầm. Hổ Phách Phong rời tổ, cánh quạt tung bụi trên nền."
+          }
+        ]
+      },
+      {
+        "id": "gap_b14_o2",
+        "dialogue": [
+          {
+            "speakerId": "b14",
+            "type": "nói",
+            "text": "Lại gần nữa đi. Ta đang thiếu thức ăn."
+          }
+        ]
+      },
+      {
+        "id": "gap_b14_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Chỗ này không phải tháp. Nó tự nuôi tổ bằng con mồi."
+          }
+        ]
+      },
+      {
+        "id": "gap_b14_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Hổ Phách Phong rũ cánh làm rơi từng mảng sáp nóng xuống nền đá. Vài con ong thợ bò ra từ các lỗ tổ xung quanh."
+          }
+        ]
+      },
+      {
+        "id": "gap_b14_o5",
+        "dialogue": [
+          {
+            "speakerId": "b14",
+            "type": "nói",
+            "text": "Chạm vào tổ nữa đi. Mật ở đây vừa đủ bọc kín đầu ngươi."
+          }
+        ]
+      },
+      {
+        "id": "gap_b14_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ta chỉ cần lấy món đồ kẹt trong sáp rồi ra ngoài."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ha_b14",
+    "lines": [
+      {
+        "id": "ha_b14_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Hổ Phách Phong rơi xuống nền, cánh giật vài lần rồi nằm im."
+          }
+        ]
+      },
+      {
+        "id": "ha_b14_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Mật chảy khỏi tổ vỡ, để lộ vật báu mắc trong lớp sáp."
+          }
+        ]
+      },
+      {
+        "id": "ha_b14_o3",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Lấy được rồi. Ra ngoài thôi, trong hầm vẫn còn tiếng ong."
+          }
+        ]
+      },
+      {
+        "id": "ha_b14_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Đàn ong nhỏ bay tán loạn lên vòm hang, không còn con nào lao xuống nữa."
+          }
+        ]
+      },
+      {
+        "id": "ha_b14_o5",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Vật báu còn nguyên lớp bọc sáp. Mang về Thái Dương Thị lau sạch là dùng được."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gap_su_gia",
+    "lines": [
+      {
+        "id": "gap_su_gia_o1",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Hai mép khe nứt đang khép thì một bàn tay khổng lồ ép vào từ phía bên kia. Đá dưới chân tháp bật tung."
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o2",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Một kẻ bước qua khe, chống hai tay lên mép nứt. Bàn tay phía sau vẫn chưa lọt qua được."
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o3",
+        "dialogue": [
+          {
+            "speakerId": "b27",
+            "type": "nói",
+            "text": "Chín cái tháp mà cũng để các ngươi phá hết. Lũ giữ cửa thật vô dụng."
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o4",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Ngươi là kẻ sai chúng đi giết dân?"
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o5",
+        "dialogue": [
+          {
+            "speakerId": "b27",
+            "type": "nói",
+            "text": "Dân? Chỗ sức mạnh lấy được từ chúng còn chẳng đủ cho chủ nhân ta bước qua đây."
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o6",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_ke",
+            "type": "lời dẫn",
+            "text": "Sứ giả buông một tay khỏi mép khe. Ngoại lực từ cánh tay ấy dồn xuống nền đá, hất văng những mảnh lõi."
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o7",
+        "dialogue": [
+          {
+            "speakerId": "nguoi_choi",
+            "type": "nói",
+            "text": "Vậy thì ngươi cũng đừng hòng bước thêm một bước."
+          },
+          {
+            "speakerId": "dong_hanh",
+            "type": "nói",
+            "text": "Ta ở đây. Đừng để hắn tới gần khe nữa.",
+            "variants": {
+              "n0": "Ta ở đây. Đừng để hắn tới gần khe nữa.",
+              "n2": "Đánh đi! Ta chặn hắn lại.",
+              "n3": "Cứ tiến lên, ta giữ phía sau.",
+              "n5": "Hắn đang giữ khe bằng sức mình. Đánh vào hắn."
+            },
+            "optional": true
+          }
+        ]
+      },
+      {
+        "id": "gap_su_gia_o8",
+        "dialogue": [
+          {
+            "speakerId": "b27",
+            "type": "nói",
+            "text": "Đến đây. Ta sẽ lấy phần còn thiếu từ ngươi."
+          }
+        ]
+      }
+    ]
+  }
+]

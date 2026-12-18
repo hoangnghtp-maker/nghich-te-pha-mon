@@ -8,12 +8,15 @@ function arcRank(a,j){
  const b=arcBranch(a)
  if(!b)return 0
  const k=skills[secretStart+6*b.h+j]
- return a===p?(p.learn[k.i]?p.learn[k.i]+rankExtra(calc(),k):0):a.lv<k.level?0:Math.min(20,Math.ceil(a.lv/3))
+ return a===p?(p.learn[k.i]?syncRank(p.learn[k.i],p.fight)+rankExtra(arcStats||calc(),k):0):a.lv<k.level?0:Math.min(20,Math.ceil(a.lv/3))
 }
 const scaleRank=(lo,hi,r)=>lo+(hi-lo)*(r-1)/19
-const arcLife=a=>a===p?calc().hp:maxAlly(a)
+const arcLife=a=>a===p?(arcStats||calc()).hp:maxAlly(a)
+const arcCost=(a,f,k)=>a===p?manaCost(k,f,arcStats||calc()):k.cost
 function tryLock(x,n){
  if(x.fx.lock||x.fx.resolve||x.protectedCast)return false
+ // Khoá chỉ ngắt được chiêu đã báo. Khoá khi địch chưa vận chiêu thì hụt và địch sinh kháng khống chế.
+ if(!x.tell&&!x.warn){x.fx.resolve=BB.resolve+1;return false}
  // Sau một lần bị ngắt, trùm phải có cơ hội tung đòn báo tiếp theo.
  if(foes[x.id].boss&&x.warn)x.protectedCast=true
  x.fx.lock=n
@@ -24,7 +27,7 @@ function tryLock(x,n){
 function arcReady(a,f,k){
  if(!k||k.passive||arcBranch(a)?.h!==k.secret||!arcRank(a,k.i-secretStart-6*k.secret))return false
  const z=arc(f,a)
- if((a===p?f.cd:z.cd)[k.i]||a.mp<k.cost)return false
+ if((a===p?f.cd:z.cd)[k.i]||a.mp<arcCost(a,f,k))return false
  if(k.effect==='offering'&&!z.souls)return false
  if(k.effect==='shell'&&a.hp<=Math.ceil(arcLife(a)*.1))return false
  return true
@@ -34,7 +37,7 @@ function castArc(a,f,k,e,atk){
  if(!arcReady(a,f,k))return null
  const z=arc(f,a),t=z.time,r=arcRank(a,(k.i-secretStart)%6),max=arcLife(a)
  const scale=(l,h)=>scaleRank(l,h,r)
- a.mp-=k.cost
+ a.mp-=arcCost(a,f,k)
  const cd=a===p?f.cd:z.cd
  cd[k.i]=k.cd+1
  let mult=scale(k.min,k.max)
@@ -109,8 +112,8 @@ function arcGuard(a,f,x,dmg){
  const z=arc(f,a),t=z.time
  if(t.debt){z.bank+=dmg;return 0}
  if(!x)return dmg
- if(t.mirror){x.hp-=dmg;return 0}
- if(t.step||t.glint){
+ if(t.mirror&&!f.bigHit){x.hp-=dmg;return 0}
+ if((t.step||t.glint)&&!f.bigHit){
   if(Math.random()<(t.step?z.step:.15)){arcDodge(a,f);return 0}
  }
  if(t.scatter)x.hp-=Math.ceil(dmg*z.scatter)

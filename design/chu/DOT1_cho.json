@@ -1,0 +1,50 @@
+{
+  "q40": {
+    "name": "Chọn người đồng hành",
+    "desc": "Chọn một trong bốn thức tỉnh giả tại trấn."
+  },
+  "q41": {
+    "name": "Đóng cánh cổng",
+    "desc": "Phá đủ chín lõi tháp, đến điểm lưu ở vùng III và đánh bại sứ giả Dị Quân."
+  },
+  "q42": {
+    "name": "Thử sức ngắt phép",
+    "desc": "Phá ba lõi tháp, tự hạ một trùm tự do bậc 12 trở lên. Thắng thử thách trong 12 lượt để được roll."
+  },
+  "q43": {
+    "name": "Giữ người qua nạn",
+    "desc": "Sống sót sau trận trùm bậc 12 trở lên với dưới 10% máu. Thắng trong 16 lượt, thủ thế bảo vệ người được hộ tống để roll."
+  },
+  "q44": {
+    "name": "Thu hồi sức mạnh",
+    "desc": "Thắng ba trùm khác nhau. Hoàn thành thử thách trong 20 lượt để được roll."
+  },
+  "q45": {
+    "name": "Đuổi bắt ma vật",
+    "desc": "Qua tầng 50 tháp thử luyện và thắng một trùm cơ động. Thắng thử thách trong 10 lượt để roll."
+  },
+  "q46": {
+    "name": "Thử lại ngắt phép",
+    "desc": "Vượt một thử thách mới trong 12 lượt để được roll lại."
+  },
+  "q47": {
+    "name": "Thử lại hộ tống",
+    "desc": "Vượt thử thách mới trong 16 lượt, giữ người được hộ tống sống sót để roll lại."
+  },
+  "q48": {
+    "name": "Thử lại gọi hồn",
+    "desc": "Vượt một thử thách mới trong 20 lượt để được roll lại."
+  },
+  "q49": {
+    "name": "Thử lại bẻ hướng",
+    "desc": "Vượt một thử thách mới trong 10 lượt để được roll lại."
+  },
+  "q50": {
+    "name": "Việc ngoài trấn",
+    "desc": "Điều đồng hành đi làm nhiệm vụ tại điểm lưu. Chờ người ấy trở về sau các trận thắng."
+  },
+  "q51": {
+    "name": "Đưa đồng hành trở về",
+    "desc": "Thu dấu vết tại nơi đồng hành ngã xuống, kiếm ba vật liệu hiếm từ trùm tự do rồi về điểm lưu hồi sinh. Không áp dụng chế độ chết vĩnh viễn."
+  }
+}

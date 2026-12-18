@@ -1,6 +1,6 @@
 const defaultKeys=['i','c','s','q','m','1','2','3','4']
 const keyLabels=[...Object.values(shortcuts),...beltNames.map((n,i)=>'Thuốc '+(i+1)+' • '+n)]
-const cfg={delay:3,music:35,effects:70,speed:35,font:100,light:100,shake:true,auto:false,skip:false,mute:true,keys:defaultKeys.slice(),...read('cai')}
+const cfg={delay:3,music:35,effects:70,speed:35,font:100,light:100,shake:true,calm:false,auto:false,skip:false,mute:true,keys:defaultKeys.slice(),...read('cai')}
 let screen='',notice='',replay='',profile=-1,readerTimer,typingTimer,bind=-1,filterBook=0
 muted=cfg.mute
 function storeCfg(){
@@ -59,7 +59,7 @@ function rebind(k){
 }
 function settings(){
  return B(muted?'Bật âm thanh':'Tắt âm thanh',toggleSound)+range('delay','Nghỉ giữa hai câu (giây)',1,10)+range('music','Âm lượng nhạc',0,100)+range('effects','Âm lượng hiệu ứng',0,100)+range('speed','Tốc độ chữ mỗi giây • 0 hiện ngay',0,100)+range('font','Cỡ chữ (%)',85,135)+range('light','Độ sáng (%)',55,145)+
- join([['shake','Rung màn'],['auto','Tự chạy hội thoại'],['skip','Bỏ qua truyện đã xem']],([k,label])=>row(B((cfg[k]?'Bật':'Tắt')+' • '+label,()=>{cfg[k]=!cfg[k];storeCfg()})))+
+ join([['shake','Rung màn'],['calm','Giảm chớp sáng'],['auto','Tự chạy hội thoại'],['skip','Bỏ qua truyện đã xem']],([k,label])=>row(B((cfg[k]?'Bật':'Tắt')+' • '+label,()=>{cfg[k]=!cfg[k];storeCfg()})))+
  H('Phím tắt')+line('Chọn lệnh rồi nhấn chữ cái hoặc chữ số. Nếu phím đã dùng, hai lệnh sẽ đổi chỗ.')+
  join(keyLabels,(s,i)=>B(s+'　'+(bind===i?'Nhấn phím…':cfg.keys[i].toUpperCase()),()=>bind=i))+
  (bind<0?'':'<label class="setting">Chạm để chọn phím cho '+keyLabels[bind]+' <select id="binding"><option value="">Chọn phím</option>'+join(Array.from('abcdefghijklmnopqrstuvwxyz0123456789'),k=>'<option value="'+k+'">'+k.toUpperCase()+'</option>')+'</select></label>')+

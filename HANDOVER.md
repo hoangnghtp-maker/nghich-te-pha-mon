@@ -76,3 +76,34 @@ Nguồn Nghich-Te-Pha-Mon-Mua-1-Ky-Nang-An.zip, SHA-256 c2da92694d042a981cd48616
 ### Kiểm thử
 
 Chạy node tests/tactics.js và node tests/strategy.js. Xem design/CHIEN_THUAT.md. tests/respond.js là hàm chọn hành động cho mô phỏng. tests/simulate.js mua thuốc, dùng vàng rèn đồ và chạy thêm trùm trước q41 Địa Ngục. tests/playcheck.js và tests/balance-nt.js tái tạo các bảng định lượng. Tám món theo cấu hình kiểm thử cũ, không tự tối ưu đai hay kháng. Đối chiếu các cờ trong design/PLAYCHECK_REGRESSION.md. Kết quả kỹ năng ẩn ở mục bàn giao trước thuộc phiên bản cũ, số liệu mới nằm trong design/BALANCE_SKILLS.md.
+
+## Độ khó, build, đồ, hiệu ứng combat
+
+Nguồn Nghich-Te-Pha-Mon-Mua-1-Chien-Thuat.zip, SHA-256 99a042386f6846264c6e174a0f5d9183c6cf769684494d78491ab527f3f98d00. Giữ khoá vongtrieu.1.*, mọi ID cũ, data/dialogue.js, data/quests.js và art_pixel/ không đổi.
+
+### Tệp mới
+
+- data/balance-build.js: mọi hệ số của bản này (combo, năng lượng, build, cấp, cơ chế địch, chỉ số địch theo cấp, rơi đồ, hiệu ứng) kèm chú thích; cũng sinh đồ nền theo hướng build, dòng thuộc tính, độc bản, bộ đồ, kết ngữ, combo, tinh thể, bảng rơi trùm, danh mục trạng thái.
+- engine/build.js: combo, phí năng lượng, cơ chế địch, dự báo, kiểu kiểm tra build, hàng đợi hiệu ứng fxq.
+- ui/fx.js: chớp, đẩy lùi, rung màn, số sát thương, ảnh kỹ năng, biểu tượng trạng thái, khung combo.
+- tests/bots.js (3 bot), tests/difficulty.js, tests/items.js, tests/fx.js, tests/flow.js (bọc cho phép thử luồng cũ).
+- tools/export-design.js: xuất design/FX_LIST.md, design/STATUS_LIST.md, phần "Bản Build" của design/TEN_DO_MOI.md. Chạy lại sau khi đổi dữ liệu.
+
+### Cách chơi
+
+- Combo: mỗi lớp (5 gốc + 4 nhánh ẩn) có 3 combo gốc 2–4 bước, thêm 1 combo do độc bản mở. Đúng thứ tự trong số bước + 2 lượt thì đòn kết nhân 1,7/2,2/2,7 và kích hiệu ứng (cấm hồi, giảm kháng, phá khiên, kết liễu, hồi máu, hồi năng lượng, hộ thân, khoá). Bước 2/3/4 tốn thêm 40/60/80% năng lượng; thiếu năng lượng, sai thứ tự hoặc quá hạn thì đứt. Khung combo trong trận hiện bước hiện tại và năng lượng cho bước kế.
+- Build: 6 nhóm chỉ số cạnh tranh trên số ô và số dòng có hạn. Đồ nền theo hướng build có một dòng ẩn mạnh kèm một dòng trừ; độc bản mới có dòng cộng kèm dòng trừ. Mỗi trùm kiểm tra một trong năm kiểu (kháng / hồi / phá khiên / năng lượng / nhịp), ghi ở trường check và hiện trong Bách Khoa sau lần gặp đầu.
+- Cấp: hơn cấp lợi tối đa +10%, thấp hơn −8%/cấp đến −60%; kinh nghiệm giảm mạnh khi địch thấp hơn từ 6 cấp.
+- Cơ chế địch: 12 loại, xem design/DIFFICULTY.md. Mọi cơ chế báo trước 1 lượt ở dòng "Lượt tới". Địch miễn một hệ: dùng ấn hệ khác, kỹ năng vật lý hoặc combo giảm kháng để xử lý.
+- Đồ: 306 nền, 116 dòng, 90 độc bản, 16 bộ (3–5 món, thưởng 2/3/đủ), 32 kết ngữ, ngọc hệ (gắn vũ khí cộng sát thương hệ), tinh thể rơi từ trùm tự do để chế theo hướng, mỗi trùm có bảng rơi riêng, độ khó cao và Huyết Tế tăng tỉ lệ và giá trị dòng.
+- Hiệu ứng: engine đẩy sự kiện vào fxq, ui/fx.js phát sau mỗi lần vẽ, tổng không quá 600 ms mỗi lượt, tối đa 24 sự kiện. Ảnh kỹ năng assets/fx/<ID>.png → ảnh hệ assets/fx/_<hệ>.png → khối màu. Biểu tượng assets/status/<ID>.png → ô màu + chữ tắt. Cài Đặt có "Rung màn" và "Giảm chớp sáng".
+- Bản lưu: engine/save.js nhận mảng thuộc tính 8, 86 hoặc 116 phần tử; đồ cũ giữ ID và chỉ số, thuộc tính mới mặc định 0. Không viết lại bản lưu cũ khi nạp.
+
+### Kiểm thử
+
+Chạy mọi tệp trong tests/ bằng Node 22 hoặc 24; tất cả exit 0. node tests/difficulty.js mất khoảng 75–90 giây (TRIALS=200 mặc định). tests/validate.js đạt 20/20 lần liên tiếp trên cả hai bản Node. Kết quả và ghi chú trong design/DIFFICULTY.md.
+
+### Việc còn lại cho phiên khác
+
+- Phiên ẢNH: vẽ theo design/FX_LIST.md và design/STATUS_LIST.md; hiện chưa có ảnh nào nên game dùng khối màu và ô chữ tắt.
+- Phiên CHỮ: điền các ô "[CHỜ CHATGPT]" liệt kê trong design/CHO_CHATGPT.md mục "Bản Build"; tên ngắn nằm trong design/TEN_DO_MOI.md.

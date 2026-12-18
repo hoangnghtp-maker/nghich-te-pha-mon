@@ -1,15 +1,15 @@
 require('./load')
 Math.random=seeded(196)
 create(0,'An',[0,4,6]);p.scene=null
-assert.equal(bases.length,204);assert.equal(affixes.length,86)
-for(let t=0;t<types.length;t++)for(let grade=0;grade<3;grade++)assert.equal(bases.filter(b=>b.t===t&&b.grade===grade).length,4)
+assert.equal(firstCrafted,204);assert.equal(oldAffixCount,86);assert(bases.length>=306&&affixes.length>=116)
+for(let t=0;t<types.length;t++)for(let grade=0;grade<3;grade++)assert(bases.filter(b=>b.t===t&&b.grade===grade).length>=4)
 for(const a of affixes){
  assert(a.name.length<=30&&modPools[a.grade][a.side].includes(a))
  const x=make(bases[16*BT.tiers*a.grade],2)
  assert.equal(x.mods.filter(Boolean).length,2)
 }
-assert.equal(new Set(uniques.map(u=>u.rule)).size,66)
-for(const u of uniques){
+assert.equal(firstRelic,66);assert.equal(new Set(uniques.map(u=>u.rule)).size,uniques.length)
+for(const u of uniques.slice(0,firstRelic)){
  const item=unique(u);item.known=true
  p.eq={};p.bag=[]
  if(baseOf(item).t===15)p.bag=[item];else p.eq[baseOf(item).slot]=item
@@ -32,8 +32,10 @@ p.realm=null;p.map=p.diff=0
 const x=make(bases[8]);x.sockets=['g4','g4','g4'];p.eq[1]=x
 start(['e1'],'tháp',30);potion(3);assert.equal(calc().res[0],75);assert.equal(calc().res[1],45)
 for(const m of [...monsters,...bosses]){
- const y=enemy(m.id,30),s=calc(),f={turn:2,es:[y],gap:gapEffects(30),proc:{}}
- assert(intent(y,f).includes(tacticsNames[m.pattern]))
+ const y=enemy(m.id,30),s=calc(),f={turn:2,L:30,es:[y],gap:gapEffects(30),proc:{}}
+ // Ý định giờ báo cơ chế lượt tới kèm cách đáp; mọi địch phải có ít nhất một cơ chế đã khai trong mechs.
+ const text=intent(y,f);assert(text.startsWith('Lượt tới • ')&&text.includes(resistanceInfo(m,y)))
+ assert(m.mech.length>=(m.boss?2:1)&&m.mech.every(id=>mechs[id]),m.id)
  if(m.boss){
   const big=incomingHit(y,f,s,m.res,true,false,1)
   assert(big>=s.hp*.5&&big<=Math.ceil(s.hp*.8))
@@ -44,13 +46,19 @@ for(const m of [...monsters,...bosses]){
  assert(strikeScale(f,s,y,null,m.weak,false)>0&&!y.shield)
  eliteRoll(y);assert(y.elite.length>=1&&y.elite.length<=3&&new Set(y.elite).size===y.elite.length)
 }
-for(let j=0;j<4;j++){
- const y=enemy('e'+j,30),f={turn:3};y.hp=1;y.struck=true;rest();const hp=p.hp
- pulse(y,f,false,false);assert([y.hp>1,y.shield,p.hp<hp,y.stacks===1][j])
- if(j===0){y.hp=1;y.fx.wound=2;pulse(y,f,false,false);assert.equal(y.hp,1)}
- if(j===3){pulse(y,f,false,true);assert.equal(y.stacks,0)}
+// Cơ chế báo trước rồi mới ra: hút sinh lực (vết thương chặn), khiên hệ, khiên huyết, hút năng lượng, hơi thở hệ.
+for(const id of ['heal','shield','bulwark','drain','breath']){
+ start(['b0'],'tháp',30);const f=p.fight,y=f.es[0],s=calc();rest()
+ let lost=0;const hurt=n=>{lost+=n}
+ y.hp=1;y.tell=id;p.mp=s.mp
+ assert(special(y,f,s,false,hurt)&&y.tell===null,id)
+ assert({heal:y.hp>1&&lost>0,shield:y.shield&&y.fuse===1,bulwark:y.bulwark>0&&y.fuse===BB.bulwarkTurns,drain:p.mp<s.mp,breath:lost>0}[id],id)
+ if(id==='heal'){y.hp=1;y.fx.wound=2;y.tell=id;lost=0;special(y,f,s,false,hurt);assert(y.hp===1&&!lost)}
+ if(id==='drain'){p.mp=0;y.tell=id;lost=0;special(y,f,s,false,hurt);assert(lost>0,'Cạn năng lượng phải bị phản phệ')}
+ if(id==='breath'){const open=lost;y.tell=id;lost=0;special(y,f,s,true,hurt);assert(lost<open)}
+ p.fight=null
 }
-console.log('204 nền, 86 dòng, 66 độc bản, 108 địch, cấp và kháng đạt')
+console.log(bases.length+' nền, '+affixes.length+' dòng, '+uniques.length+' độc bản, '+(monsters.length+bosses.length)+' địch, cấp và kháng đạt')
 for(const u of uniques.filter(u=>u.convert!=null)){
  const f={previous:u.when===4?'guard':'pot'}
  assert.equal(converted(f,{relics:[u]},u.when===1?skills[0]:null,-1),u.convert)

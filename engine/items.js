@@ -5,13 +5,13 @@ let [a,z]=modPools[b.grade].map(pool=>pick(pool)),mods=seq(affixes.length,()=>0)
 if(r)for(let q of [a,z])mods[q.i]=modMin(q,b,r)+roll(q.max-q.min+1)
 let name=special?special.name+' • '+b.name:r?a.name+' '+b.name+' '+z.name:b.name
 if(name.length>30)name=special?special.name:b.name
-return {id:b.id,r,name,mods,dur:40,sockets:[],known:r===0||r===5,set:r===3?special.id:null,unique:r===4?special.id:null,power:special?.bonus||0}
+return {id:b.id,r,name,mods,dur:40,sockets:[],known:r===0||r===5,set:r===3?special.id:null,unique:r===4?special.id:null,power:r===4?special.bonus||0:0}
 }
 function unique(u){return make(bases[+u.base.slice(1)],4,u)}
 function loot(tc,boost=0){
 let tier=clamp(Math.floor((p.lv+roll(5)-1)/5),0,11),b=rollBase(tier),v=roll(1000)-Math.min(120,calc().mf)-p.diff*35-boost-Math.min(tc,35)
-if(v<15)return unique(pick(uniques.slice(0,60).filter(u=>baseOf({id:u.base}).tier<=tier)))
-if(v<50){let s=pick(sets.slice(0,tier+1));return make(baseOf({id:pick(s.parts)}),3,s)}
+if(v<15)return unique(pick([...uniques.slice(0,60),...uniques.slice(firstRelic)].filter(u=>baseOf({id:u.base}).tier<=tier)))
+if(v<50){let s=pick(sets.filter(s=>s.parts.every(id=>baseOf({id}).tier<=Math.max(tier,3))));return make(baseOf({id:pick(s.parts)}),3,s)}
 return make(b,v<160?2:v<480?1:0)
 }
 function layout(items){
@@ -26,28 +26,42 @@ return spots
 }
 function give(x){catalogItem(x);if(layout([...p.bag,x]).some(s=>Math.floor(s.k/10)+s.h>6)){p.box.push(x);log('Túi đầy, gửi về rương riêng.')}else p.bag.push(x)
 log('Nhận '+title(x),colors[x.r||0])}
+function setBonus(s,n){
+ const out=[]
+ for(const [k,v] of Object.entries(s.bonus))if(n>=+k)out.push(v)
+ return out
+}
 function calc(){
-let a=p.stats.slice(),mods=seq(modNames.length,()=>0),relics=[],atk=0,def=0,block=0,res=seq(4,()=>-resistanceTax()+(p.fight?.flask?BT.flask:0)),groups={},power=0
+let a=p.stats.slice(),mods=seq(modNames.length,()=>0),relics=[],atk=0,def=0,block=0,res=seq(4,()=>-resistanceTax()+(p.fight?.flask?BT.flask:0)),groups={},power=0,gemDamage=[0,0,0,0]
+const L=p.lv,F=Math.min(L,p.fight?.L??L)
+// Hơn cấp quái: điểm chỉ số gốc được đồng bộ về cấp quái (BB.sync).
+if(BB.sync&&F<L){const k=(20+5*F)/(20+5*L);a=a.map(v=>Math.round(v*k))}
 for(let i of p.traits){let t=traits[i];a[t.up]+=t.amount;a[t.down]-=2}
+const add=list=>{for(const [i,v] of list||[])mods[i]+=v}
 for(let x of [...Object.values(p.eq),...p.bag.filter(x=>isGear(x)&&baseOf(x).t===15&&x.known)]){
 if(!x.dur)continue
 let b=baseOf(x)
 if(b.slot===0)atk+=5+b.tier*5+(classes[p.c].fav.includes(b.t)?5:0)
 else if(b.t<13||b.t===16)def+=5+3*b.tier
 if(b.t===10)block=22
-x.mods.forEach((v,i)=>{if(v)mods[affixes[i].stat]+=v})
-if(x.unique){const u=uniques[+x.unique.slice(1)];if(u&&!relics.includes(u))relics.push(u)}
-if(x.word)res=res.map(v=>v+BT.wordRes)
+x.mods.forEach((v,i)=>{if(v)mods[affixes[i].stat]+=affixes[i].flat?Math.min(v,BB.leechItem):v})
+add(b.imp)
+if(x.unique){const u=uniques[+x.unique.slice(1)];if(u&&!relics.includes(u)){relics.push(u);add(u.plus);add(u.minus)}}
+if(x.word)add(words[+x.word.slice(1)].mods)
 power+=x.power
 if(x.set)groups[x.set]=(groups[x.set]||0)+1
 for(let id of x.sockets)if(id){let n=+id.slice(1)
-if(id[0]==='g'){let j=Math.floor(n/5);if(j<4)res[j]+=5*(1+n%5);else def+=4*(1+n%5)}
+if(id[0]==='g'){let j=Math.floor(n/5);if(j<4){if(b.slot===0)gemDamage[j]+=BB.gemDamage*(1+n%5);else res[j]+=5*(1+n%5)}else def+=4*(1+n%5)}
 else mods[n%8]+=2+Math.floor(n/4)}
 }
-for(let n of Object.values(groups))power+=n===4?35:n>=2?8:0
+for(let [id,n] of Object.entries(groups))for(const v of setBonus(setById[id],n)){power+=v.power||0;add(v.mods)}
 a=a.map((v,i)=>v+mods[i])
-let [s,d,t,e]=a,L=p.lv,F=Math.min(L,p.fight?.L??L)
-return {a,mods,relics,hp:55+t*4+L*8+power*2,mp:15+e*3+L*3,sp:30+t+d,atk:Math.floor(4+F*2+atk+a[[0,3,3,0,1][p.c]]*.5+power),def:def+d+F*2+mods[7]*2,ar:50+d*3+F*6,crit:Math.min(48,5+d/3+mods[32]),block:Math.min(BT.blockCap,block+mods[23]),res:res.map((x,j)=>Math.min(BT.cap,x+mods[8+j]+mods[12]-(law(1)?BT.law:0)+Math.floor(power/3))),life:mods[4],mana:mods[5],mf:mods[6]*5+10*complete(0)+8*complete(3)+(p.crown?15:0),regen:1+mods[33]+Math.floor(t/18),groups}
+let [s,d,t,e]=a
+const hpBase=55+t*4+F*8+power*2,mpBase=15+e*3+F*3
+return {a,mods,relics,gemDamage,hp:Math.max(1,Math.ceil(hpBase*(1+clamp(mods[34],-60,BB.lifeCap)/100))),mpBase,mp:Math.max(1,Math.ceil(mpBase*(1+clamp(mods[35],-60,BB.poolCap)/100))),sp:30+t+d,
+atk:Math.floor(4+F*2+atk+a[[0,3,3,0,1][p.c]]*.5+power),def:Math.max(0,Math.ceil((def+d+F*2+mods[7]*2)*(1+clamp(mods[42],-60,BB.armorCap)/100))),ar:50+d*3+F*6,crit:clamp(5+d/3+mods[32],0,48),block:clamp(block+mods[23],0,BT.blockCap),
+res:res.map((x,j)=>Math.min(BT.cap,x+mods[8+j]+mods[12]-(law(1)?BT.law:0)+Math.floor(power/3))),life:clamp(mods[4],0,BB.leechCap),mana:clamp(mods[5],0,BB.manaLeechCap),
+mf:mods[6]*5+10*complete(0)+8*complete(3)+(p.crown?15:0),regen:1+Math.min(Math.ceil(hpBase*BB.regenTurn),Math.ceil(hpBase*BB.regenUnit*Math.max(0,mods[33])))+Math.floor(t/18),groups}
 }
 function equip(i,merc=false){
 let x=p.bag[i];if(!isGear(x)||!x.known||p.fight)return
@@ -67,6 +81,8 @@ if(p.fight||new Set(ids).size!==ids.length||ids.some(i=>!p.bag[i]))return 'Chọ
 if(ids.length===5&&seals.every(x=>ids.some(i=>p.bag[i].id===x.id)))return ritual(ids,apply)
 const jewel=ids.map(i=>p.bag[i]).find(x=>jewels.some(j=>j.id===x.id))
 if(jewel&&ids.length===2)return forge(ids.map(i=>p.bag[i]).find(isGear),jewel,line,apply)
+const ess=ids.map(i=>p.bag[i]).find(x=>essences.some(e=>e.id===x.id))
+if(ess&&ids.length===2)return infuse(ids.map(i=>p.bag[i]).find(isGear),ess,apply)
 if(ids.some(i=>specialItems.some(x=>x.id===p.bag[i].id)))return 'Chọn trang bị và ngọc chế hoặc đủ năm vật báu'
 let xs=ids.map(i=>p.bag[i]),key=xs.map(x=>x.id).sort().join(),r=recipes.find(r=>r.need.join()===key),gear=xs.filter(isGear),x=gear[0],g=xs.filter(x=>x.id.startsWith('g')).length,mode=-1
 if(xs.length===3&&g===3&&!r)mode=4
@@ -83,6 +99,20 @@ let out=r?{id:r.out}:mode===4?make(bases[15],5):mode===3?x:make(baseOf(x),mode==
 if(mode===3)x.sockets.push(null)
 if(mode===0||mode===1)out.sockets=x.sockets
 p.bag=p.bag.filter((_,i)=>!ids.includes(i));give(out)
+}
+// Tinh hồn: đổi một dòng (không khóa) thành dòng thuộc nhóm build của tinh hồn, cùng phía tiền tố/hậu tố.
+function infuse(x,ess,apply){
+ const e=essences.find(e=>e.id===ess.id)
+ if(!x||!x.known||x.word||![1,2].includes(x.r))return 'Cần một trang bị Ma thuật hoặc Hiếm đã nhận diện'
+ const b=baseOf(x),lines=x.mods.map((v,k)=>v?k:-1).filter(k=>k>=0&&k!==x.lock)
+ const pool=affixes.filter(a=>buildStats[e.build].includes(a.stat)&&(a.i<8||a.grade===b.grade)&&!x.mods[a.i])
+ if(!lines.length||!pool.length)return 'Trang bị không phù hợp'
+ if(!apply)return e.use
+ const to=pick(pool),same=lines.filter(k=>affixes[k].side===to.side),from=pick(same.length?same:lines)
+ while(x.mods.length<affixes.length)x.mods.push(0)
+ x.mods[from]=0;x.mods[to.i]=modMin(to,b,x.r)+roll(to.max-to.min+1)
+ p.bag.splice(p.bag.indexOf(ess),1);catalogItem(x)
+ return e.use
 }
 function refresh(){
 p.shop=seq(7,()=>make(rollBase(Math.floor((p.lv-1)/5)),roll(2)))

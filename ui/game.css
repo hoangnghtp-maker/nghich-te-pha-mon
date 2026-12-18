@@ -175,3 +175,32 @@ button:focus-visible{outline:2px solid #ffd668;outline-offset:1px}
 .reader .verse{overflow-wrap:anywhere}
 .readerNav{background:#130619e6}
 @media(max-width:560px){.reader .sheet{min-height:60svh}.reader .duet .actor{height:32svh}}
+/* Hiệu ứng combat, trạng thái, combo */
+#fxLayer{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.fxNum{position:absolute;transform:translate(-50%,-50%);font:bold 26px/1 Trieu,Georgia,serif;text-shadow:0 2px 0 #000,0 0 6px #000;animation:fxRise .9s ease-out forwards;white-space:nowrap;will-change:transform,opacity}
+.fxNum.crit{font-size:42px;text-shadow:0 2px 0 #5a0000,0 0 10px #000}
+.fxNum.word{font-size:20px;font-style:italic}
+@keyframes fxRise{from{transform:translate(-50%,-50%) scale(1.25);opacity:1}70%{opacity:1}to{transform:translate(-50%,-190%) scale(1);opacity:0}}
+.fxSkill{position:absolute;transform:translate(-50%,-50%);border-radius:14%;background:radial-gradient(circle,var(--fx) 0,transparent 68%) center/contain no-repeat;mix-blend-mode:screen;animation:fxFade .5s ease-out forwards;will-change:opacity}
+.fxSkill.img{mix-blend-mode:normal;border-radius:0}
+.fxSkill.calm{mix-blend-mode:normal;filter:brightness(.6)}
+@keyframes fxFade{from{opacity:.95}60%{opacity:.9}to{opacity:0}}
+.sts{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:24px;margin:2px 0}
+.st{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid #000;border-radius:4px;background:var(--st) center/cover no-repeat;font-style:normal;cursor:help;box-shadow:inset 0 0 0 1px #fff5}
+.st u{text-decoration:none;font:bold 11px/1 sans-serif;color:#111;text-shadow:0 0 2px #fff}
+.st.img u{display:none}
+.st sub{position:absolute;right:-3px;bottom:-4px;font:bold 11px/1 sans-serif;color:#fff;background:#000c;border-radius:6px;padding:1px 3px;text-shadow:none}
+#stTip{position:fixed;z-index:20;max-width:min(280px,92vw);background:#090412fa;border:2px ridge #bc8141;padding:.5em .7em;font-size:.9em;text-align:left;pointer-events:none}
+.party{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.unit{flex:0 1 300px;background:#12071dcd;border-bottom:1px solid #c88b4b;padding:4px 8px;font-size:.92em}
+.hpbar{display:block;height:7px;background:#1b0d12;border:1px solid #5a3a22;margin-top:2px}
+.hpbar span{display:block;height:100%;background:#ed3027;transition:width .3s}
+.hpbar.mp span{background:#2f8ff0}
+.combos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
+.combo{flex:1 1 250px;max-width:380px;background:#12071dcd;border:1px solid #6b4a2a;padding:4px 8px;font-size:.86em;text-align:left}
+.combo.on{border-color:#ffd24a;box-shadow:0 0 10px #ffd24a66}
+.combo .done{color:#8dffb0}.combo .next{color:#ffd24a;font-weight:bold}
+.combo .lack{display:inline;width:auto;color:#ff8a70}
+.combo button{display:block;margin:4px 0 0;font-size:.95em}
+.battle button{touch-action:manipulation}
+@media(max-width:450px){.battle button{flex:1 0 45%;min-width:0;font-size:.82em}.unit{flex:1 1 100%}.combo{flex:1 1 100%;max-width:none}.fxNum{font-size:21px}.fxNum.crit{font-size:32px}.stage{padding-top:1vh}.st{width:22px;height:22px}}

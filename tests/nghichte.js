@@ -167,7 +167,7 @@ function setup(h,merge=false){
  assert.notEqual(p.hot,list[4].i)
  start(['b27','b6'],'tháp',60)
  const f=p.fight,[x,y]=f.es,z=arc(f,p)
- for(const e of f.es){e.hp=e.max=1000000;e.atk=1}
+ for(const e of f.es){e.hp=e.max=1000000;e.atk=1;e.fx={bare:99,wound:99}} // bỏ kháng khống chế đầu trận, lộ hệ + cấm hồi: phép thử này đo mục tiêu của chiêu, không đo miễn hệ hay hồi máu của trùm
  return {f,x,y,z,list,cast:j=>castArc(p,f,list[j],x,calc().atk)}
 }
 for(let h=0;h<4;h++)for(let j=0;j<6;j++){
@@ -182,8 +182,9 @@ for(let h=0;h<4;h++)for(let j=0;j<6;j++){
  if(j===1)assert(x.hp<x.max&&y.hp<y.max)
  if(j===5){assert(k.cd>=10);assert(!arcReady(p,f,k))}
  if(j===0){
-  assert.equal(p.mp,mp-k.cost+2)
-  turn('skill',0);assert.equal(p.mp,mp-k.cost+4-skills[0].cost)
+  // Năng lượng giờ tính theo % bể (BB.costShare) và trùm có thể rút: chỉ khẳng định chiêu có tốn.
+  assert(p.mp<mp);const left=p.mp
+  turn('skill',0);assert(p.mp<left+calc().mp*.2)
  }
 }
 {

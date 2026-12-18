@@ -1,5 +1,5 @@
 require('./load')
-const respond=require('./respond')
+const {act}=require('./flow')
 Math.random=seeded(3877)
 const storage=new Map()
 global.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}
@@ -25,17 +25,11 @@ let back=decodeSave(JSON.stringify({version:1,p,stash})).p;assert.deepEqual(back
 }
 function fight(){
 readPending()
-let limit=120
+let limit=200
 while(p.fight){
 let f=p.fight
 assert(--limit>0,JSON.stringify([p.c,p.lv,p.map,p.hp,p.mp,f,p.log.slice(0,4)]))
-if(f.es.some(e=>e.warn))turn('guard')
-else if(f.es[f.target].shield&&respond(f))continue
-else if(p.hp<calc().hp*(f.kind==='q41'?.69:.45)&&p.belt[0])turn('pot',0)
-else if(f.kind==='q41'&&!f.flask&&p.belt[3])turn('pot',3)
-else if(respond(f))continue
-else if(!f.cd[p.hot]&&p.mp>=skills[p.hot].cost)turn('skill',p.hot)
-else turn()
+act(f)
 if(f.turn===1)check()
 }
 readPending()

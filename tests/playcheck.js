@@ -1,5 +1,5 @@
 require('./load')
-const respond=require('./respond')
+const {act}=require('./flow')
 run('ui/nghichte.js');run('ui/season.js')
 const db=new Map()
 global.localStorage={getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v)}
@@ -25,12 +25,7 @@ function battle(){
  assert(p.fight)
  while(p.fight){
   if(++n>=400)assert.fail(JSON.stringify([p.hp,p.mp,p.fight,p.log.slice(0,5)]))
-  let f=p.fight,k=[2,1,0].map(i=>27*p.c+i).find(i=>p.learn[i]&&!f.cd[i]&&p.mp>=skills[i].cost)
-  if(f.es.some(x=>x.warn))turn('guard')
-else if(respond(f)){assert(Number.isFinite(p.hp));continue}
-  else if(p.hp<calc().hp*.4&&p.belt[0])turn('pot',0)
-  else if(k!=null)turn('skill',k)
-  else turn()
+  act(p.fight)
   assert(Number.isFinite(p.hp))
  }
  return n

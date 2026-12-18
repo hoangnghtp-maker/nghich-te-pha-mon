@@ -79,3 +79,15 @@ Chỉ dùng để đặt tên và viết mô tả. Trong game hai trường vẫ
 | an_3_5 | Chiết Quang | Tuyệt kỹ | — | 20 | 10 | Trong 1 lượt, trả 100% mọi đòn trực tiếp nhắm vào mình cho kẻ đánh và không mất máu từ những đòn đó. Không phản độc hoặc cháy đã có. |
 
 Địch có 100 năng lượng, hồi 20 mỗi lượt. Dưới 40 thì chỉ đánh thường khi không kháng khóa. Sau khóa có 3 lượt kháng khóa. Trùm vừa bị ngắt có quyền tung chiêu báo tiếp theo mà không bị cắt mạch lần nữa. Hiệu ứng thi triển như khóa hay triệu hồi không phụ thuộc vào việc phần sát thương có đánh trúng hay không. Đồng hành dùng chung cơ chế với hệ số đòn trực tiếp riêng bằng 45% hệ số trong bảng.
+
+## Bản Build • chữ chờ viết
+
+Tên ngắn (≤30 ký tự) đã đặt, liệt kê đủ trong design/TEN_DO_MOI.md mục "Bản Build • tên mới". Các ô dưới đây đang là "[CHỜ CHATGPT]" trong data/balance-build.js; chỉ điền chữ, không đổi ID, số hay tên trường.
+
+| Nhóm | Số ô | Trường | Ghi chú |
+|---|---|---|---|
+| Combo cb_* | 36 | desc | Một câu tả chuỗi đòn. Luật (thứ tự, thưởng) game tự hiện. |
+| Độc bản u66–u89 | 24 | flavor | Một câu lời đồ. Dòng "rule" là luật, game tự sinh, không sửa. |
+| Trạng thái (design/STATUS_LIST.md) | 34 | desc | Một câu văn. Trường "hint" là luật ngắn hiện khi chạm, giữ nguyên. |
+
+Tên bộ đồ, kết ngữ, dòng thuộc tính, đồ nền, tinh thể, cơ chế địch và tính chất tinh anh không có mô tả dài; nếu muốn đổi tên thì sửa trong data/balance-build.js và chạy node tools/export-design.js.

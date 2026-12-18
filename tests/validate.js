@@ -19,7 +19,7 @@ for(let m of maps){if(m.z)m.mobs.forEach(foe);if(m.boss)foe(m.boss);assert.equal
 for(let k of skills){assert(skills[k.syn]);if(k.pre!==null)assert(skills[k.pre].level<=k.level&&k.tree===skills[k.pre].tree)}
 for(let t of traits)if(t.parent)assert(traits[t.parent].req<t.req)
 for(let u of uniques)assert(artIndex[u.base])
-for(let s of sets){assert.equal(s.parts.length,4);s.parts.forEach(id=>assert(artIndex[id]))}
+for(let s of sets){assert(s.parts.length>=3&&s.parts.length<=5);s.parts.forEach(id=>assert(artIndex[id]))}
 for(let w of words){assert(bases.some(b=>b.t===w.t));assert(w.runes.length<=3);w.runes.forEach(id=>assert(materials[id]))}
 for(let r of recipes){assert(materials[r.out]);r.need.forEach(id=>assert(materials[id]));create(0,'An',[0,4,5]);p.bag=r.need.map(id=>({id}));formula([0,1,2],true);assert.equal(p.bag[0].id,r.out)}
 for(let i=1;i<=100;i++){let f=floorData(i,12);f.mobs.forEach(foe);if(i%10===0)assert(foes[f.mobs[0]].boss)}
@@ -34,7 +34,8 @@ for(let d of dungeons){assert(p.keys.includes(d.i));foe(d.boss);assert(artIndex[
 assert(maps.every(m=>canGo(m.i)));assert.equal(reachable.size,monsters.length+bosses.length)
 for(let L=1;L<=60;L++){
 p.lv=L;let s=calc(),e=enemy('e0',L)
-assert(s.hp>e.atk*4&&s.atk>e.max/18)
+// Nhân vật trần, chưa cộng điểm, chỉ đánh thường. Máu quái đã tăng theo thiết kế "cấp không thay được build" nên mốc đánh thường nới từ 18 lên 40 đòn; mốc sống sót giữ nguyên.
+assert(s.hp>e.atk*4&&s.atk>e.max/40)
 for(let i=0;i<30;i++)assert(isGear(loot(L)))
 }
 for(let w of words){p.bag=[make(bases[w.t]),...w.runes.map(id=>({id}))];p.bag[0].sockets=w.runes.map(()=>null);for(let id of w.runes)socket(0,1);assert.equal(p.bag[0].word,w.id)}
@@ -97,7 +98,7 @@ for(const a of dialogues){
  loadLines(a,0)
 }
 assert.equal(fs.readFileSync('STYLE_BIBLE.md','utf8'),require('../tools/manifest').style)
-assert.equal(all.length,880)
+assert.equal(all.length,1038)
 assert.equal(quests.length,52)
 assert(quests.every((q,i)=>q.id==='q'+i))
 assert.equal(skills.filter(k=>k.secret!=null).length,24)

@@ -1,5 +1,5 @@
 require('./load')
-const respond=require('./respond')
+const {act}=require('./flow'),respond=require('./respond')
 const storage=new Map()
 global.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}
 function readAll(){
@@ -23,12 +23,7 @@ function battle(){
  assert(p.fight)
  while(p.fight){
   if(++n>=400)assert.fail(JSON.stringify([p.hp,p.mp,p.fight,p.log.slice(0,5)]))
-  let f=p.fight,k=[2,1,0].map(i=>27*p.c+i).find(i=>p.learn[i]&&!f.cd[i]&&p.mp>=skills[i].cost)
-  if(f.es.some(x=>x.warn))turn('guard')
-else if(respond(f)){assert(Number.isFinite(p.hp));continue}
-  else if(p.hp<calc().hp*.4&&p.belt[0])turn('pot',0)
-  else if(k!=null)turn('skill',k)
-  else turn()
+  act(p.fight)
   assert(Number.isFinite(p.hp))
  }
  return n
@@ -168,7 +163,7 @@ function compareBranches(bloodLevel){
   result.push('','Cấu hình 6 điểm gốc phân bổ 20/20/2/3/4/6 vào nhánh ẩn. Không dùng kết quả bổ sung để thay số liệu chính.')
  }
  currentRealm=raw
- const intro=['# Kiểm tra kỹ năng ẩn','','7.800 lượt trên Địa Ngục, cấp 60, Huyết Tế '+bloodLevel+', trang bị vừa, lính không đồ, không đồng hành. Mỗi bậc chạy 200 hạt giống cho 5 lớp gốc và 8 cấu hình ẩn. Dùng cùng hạt giống cho trang bị và giới, thắng khi vượt cả 4 đợt.','','Lớp gốc dùng ba chiêu đầu cấp 20. So sánh hai hướng từ cùng Cuồng Chiến với 60 điểm và một điểm mở nhánh. MERGE giữ 16 điểm chiêu gốc, chia nhánh 16/15/2/3/4/5. Đổi hẳn dùng 20/20/3/4/6/8. Ưu tiên phòng đòn báo trước, phá khiên và cấm hồi bằng ấn, hồi máu, đánh nhóm rồi đánh đơn. MERGE xen chiêu gốc khi sẵn sàng ở lượt chia hết cho 3.','','Cảnh báo theo chênh lệch tương đối, cao hơn 1,1 lần lớp gốc tốt nhất, dưới 0,9 lần lớp yếu nhất hoặc MERGE trên 1,1 lần đổi hẳn. Kết quả phụ thuộc cách chơi, không phải giới hạn cho mọi tổ hợp.']
+ const intro=['# Kiểm tra kỹ năng ẩn','','Từ bản Build: phép thử này chạy với địch đã làm yếu (tests/flow.js) nên chỉ còn kiểm luồng và so sánh tương đối; độ khó thật xem design/DIFFICULTY.md.','','7.800 lượt trên Địa Ngục, cấp 60, Huyết Tế '+bloodLevel+', trang bị vừa, lính không đồ, không đồng hành. Mỗi bậc chạy 200 hạt giống cho 5 lớp gốc và 8 cấu hình ẩn. Dùng cùng hạt giống cho trang bị và giới, thắng khi vượt cả 4 đợt.','','Lớp gốc dùng ba chiêu đầu cấp 20. So sánh hai hướng từ cùng Cuồng Chiến với 60 điểm và một điểm mở nhánh. MERGE giữ 16 điểm chiêu gốc, chia nhánh 16/15/2/3/4/5. Đổi hẳn dùng 20/20/3/4/6/8. Ưu tiên phòng đòn báo trước, phá khiên và cấm hồi bằng ấn, hồi máu, đánh nhóm rồi đánh đơn. MERGE xen chiêu gốc khi sẵn sàng ở lượt chia hết cho 3.','','Cảnh báo theo chênh lệch tương đối, cao hơn 1,1 lần lớp gốc tốt nhất, dưới 0,9 lần lớp yếu nhất hoặc MERGE trên 1,1 lần đổi hẳn. Kết quả phụ thuộc cách chơi, không phải giới hạn cho mọi tổ hợp.']
  fs.writeFileSync('design/BALANCE_SKILLS.md',[...intro,...result,''].join('\n'),{flag:bloodLevel?'a':'w'})
  console.log('7800',flags)
 }

@@ -10,7 +10,7 @@ function decodeSave(raw){
  function ints(arr,n){return Array.isArray(arr)&&arr.length===n&&arr.every(count)}
  function gear(x){
   requireValid(isGear(x)&&artIndex[x.id]?.type==='items'&&baseOf(x)?.id===x.id)
-  requireValid((ints(x.mods,8)||ints(x.mods,affixes.length))&&count(x.r)&&x.r<=5&&count(x.dur)&&count(x.power)&&typeof x.name==='string')
+  requireValid((ints(x.mods,8)||ints(x.mods,oldAffixCount)||ints(x.mods,affixes.length))&&count(x.r)&&x.r<=5&&count(x.dur)&&count(x.power)&&typeof x.name==='string')
   if(x.lock!=null)requireValid(index(x.lock,x.mods)&&x.mods[x.lock]>0)
   if(x.quality!=null)requireValid(count(x.quality)&&x.quality<=3)
   requireValid(Array.isArray(x.sockets)&&x.sockets.length<=3&&x.sockets.every(v=>v===null||/^[gr]\d+$/.test(v)&&Object.hasOwn(materials,v)))
