@@ -1,0 +1,46 @@
+v22.24.0 assets exit 0
+v22.24.0 balance-nt exit 0
+v22.24.0 dialogue exit 0
+v22.24.0 difficulty exit 0
+v22.24.0 fx exit 0
+v22.24.0 items exit 0
+v22.24.0 layout exit 0
+v22.24.0 nghichte exit 0
+v22.24.0 old-save exit 0
+v22.24.0 pending exit 0
+v22.24.0 playcheck exit 0
+v22.24.0 season exit 0
+v22.24.0 simulate exit 0
+v22.24.0 story-flow exit 0
+v22.24.0 strategy exit 0
+v22.24.0 tactics exit 0
+v22.24.0 text-source exit 0
+v22.24.0 validate exit 0
+v22.24.0 voice-lint exit 0
+v22.24.0 voice-lint --release exit 0
+v22.24.0 dialogue --release exit 0
+v22.24.0 check-assets exit 0
+v22.24.0 check-thu exit 0
+v24.22.3 assets exit 0
+v24.22.3 balance-nt exit 0
+v24.22.3 dialogue exit 0
+v24.22.3 difficulty exit 0
+v24.22.3 fx exit 0
+v24.22.3 items exit 0
+v24.22.3 layout exit 0
+v24.22.3 nghichte exit 0
+v24.22.3 old-save exit 0
+v24.22.3 pending exit 0
+v24.22.3 playcheck exit 0
+v24.22.3 season exit 0
+v24.22.3 simulate exit 0
+v24.22.3 story-flow exit 0
+v24.22.3 strategy exit 0
+v24.22.3 tactics exit 0
+v24.22.3 text-source exit 0
+v24.22.3 validate exit 0
+v24.22.3 voice-lint exit 0
+v24.22.3 voice-lint --release exit 0
+v24.22.3 dialogue --release exit 0
+v24.22.3 check-assets exit 0
+v24.22.3 check-thu exit 0

@@ -141,3 +141,8 @@ Chữ: bỏ file mới vào `design/chu/` rồi chạy `node tools/import-text.j
 - **Bố cục bảng chi tiết**: nút hành động của món đang chọn nằm trong `.acts`, ngay dưới lưới túi và trên bảng chi tiết. Khung `khung_bang.png` và `khung_thanh.png` vẽ bằng `border-image` (chỉ viền), không còn là ảnh phủ lên nội dung.
 - **Test mới**: `tests/items.js` thêm 6 mục (không món nào 2 dòng cùng chỉ số, tổng hiển thị = tổng `calc()`); `tests/layout.js` (Chrome headless, cần Chrome; đặt `CHROME=<đường dẫn>` nếu không tự dò được) kiểm nút nhìn thấy, không bị che và bấm thật có tác dụng ở mọi màn có bảng chi tiết đồ; `tests/browser.js` là thư viện phụ.
 - **Ảnh**: đã nạp Lo6, Lo7, Lo8; `tools/check-assets.js` báo 0 ảnh thiếu.
+
+## Bản thử giao diện (thu-nghiem/)
+- Link riêng: https://hoangnghtp-maker.github.io/nghich-te-pha-mon/thu-nghiem/ — không thay bản chính. Mô tả và quy tắc: BAN_THU_GIAO_DIEN.md.
+- Đăng lại: `node tools/deploy-thu.js` (chỉ chép thu-nghiem/). `node tools/deploy-web.js` giữ nguyên thư mục thu-nghiem/ trên web.
+- Kiểm: `node tools/check-thu.js [URL]` (30 mục, chụp ảnh vào design/ban-thu/).

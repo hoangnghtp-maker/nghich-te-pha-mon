@@ -1,0 +1,1110 @@
+=== màn hình chính ===
+MÙA 1
+NGHỊCH TẾ PHÁ MÔN
+
+Chín khe nứt mở ra trên ba miền, ma vật tràn qua, và ngươi vừa tỉnh dậy với bàn tay nóng đỏ.
+
+Game Mới
+Tiếp Tục
+Tải Game
+Cài Đặt
+Thành Tựu
+Thư Viện Hội Thoại
+Bách Khoa
+Hướng Dẫn
+Giới Thiệu
+
+Bản thử giao diện • Bản Chơi v3 • 7061d0f
+
+=== chọn ô ===
+Quay lại
+Game Mới
+
+Ô 1
+Chưa có nhân vật
+
+Tạo nhân vậtNhập JSON
+
+Ô 2
+Chưa có nhân vật
+
+Tạo nhân vậtNhập JSON
+
+Ô 3
+Chưa có nhân vật
+
+Tạo nhân vậtNhập JSON
+
+=== 1_tao_nhan_vat ===
+‹ Quay về
+Ngươi thức tỉnh theo kiểu nào?
+Cuồng Chiến
+Pháp Sư
+Tử Linh Sư
+Hiệp Sĩ Thánh
+Xạ Thủ
+
+Ngoại lực ngấm vào bắp thịt ngươi. Cây rìu hôm qua phải hai tay mới nhấc nổi, giờ ngươi xách một tay, tay kia ngứa ngáy muốn cầm thêm cây nữa.
+
+Sức 24 · Nhanh 14 · Thể 22 · Năng 8 · quen dùng rìu, chùy
+Ba nhánh kỹ năng: Song Đao, Chiến Hống, Thiết Thể
+
+Tên ngươi 
+▸ Xuất thân và đặc tính đã chọn sẵn, đổi nếu muốn
+Lên đường
+
+=== 1b_tao_nhan_vat_xa_thu ===
+‹ Quay về
+Ngươi thức tỉnh theo kiểu nào?
+Cuồng Chiến
+Pháp Sư
+Tử Linh Sư
+Hiệp Sĩ Thánh
+Xạ Thủ
+
+Ngươi dồn ngoại lực vào đầu mũi tên, nín thở, buông dây. Thứ gì ngươi nhìn thấy thì ngươi bắn tới, miễn đừng để nó lại gần.
+
+Sức 13 · Nhanh 28 · Thể 15 · Năng 12 · quen dùng cung, giáo
+Ba nhánh kỹ năng: Cung Thuật, Thương Thuật, Ngự Thú
+
+Tên ngươi 
+▸ Xuất thân và đặc tính đã chọn sẵn, đổi nếu muốn
+Lên đường
+
+=== mở đầu ===
+Tạm dừng
+Trước mùa nước • Trái Đất
+1 / 5
+Lời dẫn
+
+Buổi sáng, dân ven sông vẫn mở c
+
+Bỏ qua mở đầu
+Tự Chạy
+Nhật Ký Thoại
+Đóng
+Tiếp tục
+
+=== 2_tran_sang ===
+Vô Ảnh Tân bến
+Cấp 1
+180 vàng
+
+Bến Vô Ảnh Tân sáng nay còn ướt sương, ván cầu trơn dưới đế giày ngươi, mùi cá khô lẫn với khói bếp. Dân chạy nạn ngồi kín hai bên cầu, ai cũng ôm khư khư tay nải.
+
+Ôn Lam đứng bên chồng thùng gỗ, một tay đè tấm bản đồ cho gió khỏi lật, tay kia vẫy ngươi lại. Từ dãy chợ vọng ra tiếng búa nện đều tay, lò của Đỉnh Vũ đã đỏ lửa từ sớm.
+
+Lại chỗ Ôn Lam
+Ghé lò rèn
+Vào quán thuốc
+Đi dọc dãy chợ
+Ra cầu đò
+143/143
+Mở bảng
+36/36
+
+=== 3_tran_toi ===
+Vô Ảnh Tân bến
+Cấp 1
+180 vàng
+
+Trời tối hẳn. Bến Vô Ảnh Tân chỉ còn mấy ngọn đèn lồng treo dọc cầu ván, gió sông tạt mùi dầu cháy vào mặt ngươi. Dân chạy nạn ngồi kín hai bên cầu, ai cũng ôm khư khư tay nải.
+
+Ôn Lam đứng bên chồng thùng gỗ, một tay đè tấm bản đồ cho gió khỏi lật, tay kia vẫy ngươi lại. Dãy chợ đóng gần hết cửa, còn lò rèn hắt ánh đỏ ra đường, và quán thuốc vẫn sáng đèn.
+
+Lại chỗ Ôn Lam
+Ghé lò rèn
+Vào quán thuốc
+Đi dọc dãy chợ
+Ra cầu đò
+143/143
+Mở bảng
+36/36
+
+=== 3b_tran_huyet_te_qua_moc ===
+Vô Ảnh Tân bến
+Cấp 1
+180 vàng
+
+Bến Vô Ảnh Tân sáng nay còn ướt sương, ván cầu trơn dưới đế giày ngươi, mùi cá khô lẫn với khói bếp. Lại thêm mấy đò người chạy nạn vừa cập bến, trẻ con khóc ri rỉ dưới gầm cầu ván.
+
+Ôn Lam đứng bên chồng thùng gỗ, một tay đè tấm bản đồ cho gió khỏi lật, tay kia vẫy ngươi lại. Từ dãy chợ vọng ra tiếng búa nện đều tay, lò của Đỉnh Vũ đã đỏ lửa từ sớm.
+
+Sáng nay có con đò trôi về bến không người lái, trên ván còn nguyên ba đôi dép.
+
+Lại chỗ Ôn Lam
+Ghé lò rèn
+Vào quán thuốc
+Đi dọc dãy chợ
+Ra cầu đò
+143/143
+Mở bảng
+36/36
+
+=== 4_on_lam ===
+Vô Ảnh Tân bến
+Cấp 1
+180 vàng
+Ôn Lam
+người rủ ngươi về bến
+
+Ôn Lam dịch cây cung sang bên, lấy cùi tay miết phẳng một nếp gấp trên bản đồ. Về sau ngươi mới biết, người cô tìm không còn ở phía con sông này.
+
+“Liễu Bi là tấm bia đá ở bìa rừng lau, người ta bảo mấy hôm nay mặt bia cứ rịn nước. Ngươi ra xem giúp ta, tiện làm quen tay chân luôn.”
+
+Nhận lời ra Liễu Bi
+Rủ một người đi cùng
+Hỏi chuyện
+Quay ra bến
+143/143
+Mở bảng
+36/36
+
+=== 4b_ru_nguoi_di_cung ===
+Vô Ảnh Tân bến
+Cấp 1
+180 vàng
+Ôn Lam
+người rủ ngươi về bến
+
+Ôn Lam dịch cây cung sang bên, lấy cùi tay miết phẳng một nếp gấp trên bản đồ. Về sau ngươi mới biết, người cô tìm không còn ở phía con sông này.
+
+“Liễu Bi là tấm bia đá ở bìa rừng lau, người ta bảo mấy hôm nay mặt bia cứ rịn nước. Ngươi ra xem giúp ta, tiện làm quen tay chân luôn.”
+
+Ôn Lam hất hàm về phía bến, nơi mấy người đang giúp đội canh dỡ hàng. Bốn người ở đây đã thức tỉnh, kể cả cô. Ngươi chỉ rủ được một.
+
+Ôn Lam bắn cung, thuộc đường sông
+Đỉnh Vũ vác rìu, đứng mũi chịu đòn
+Thanh Liên cầm khiên, chữa thương
+Huyền Mặc gọi thứ còn sót lại trong xác dậy
+Nhận lời ra Liễu Bi
+Rủ một người đi cùng
+Hỏi chuyện
+Quay ra bến
+143/143
+Mở bảng
+36/36
+
+=== 4c_on_lam_hoi_chuyen ===
+Vô Ảnh Tân bến
+Cấp 1
+180 vàng
+Ôn Lam
+người rủ ngươi về bến
+
+Ôn Lam đang đếm lại bó tên, đếm tới nửa chừng thì quên, lại đếm từ đầu.
+
+Thanh Liên gật đầu: “Được. Đường thông tới đâu, thuốc theo tới đó.”
+
+“Còn đứng đây à? Liễu Bi ở ngay bìa rừng lau, xuống đò một quãng là tới. Hay ngươi sợ ướt giày?”
+
+Hỏi chuyện
+Quay ra bến
+143/143
+Mở bảng
+36/36
+
+=== 5_lo_ren ===
+Vô Ảnh Tân lò rèn
+Cấp 1
+180 vàng
+Đỉnh Vũ
+thợ rèn
+
+Đỉnh Vũ quay lưng ra cửa, nện búa xuống một lưỡi giáo còn đỏ, tàn lửa bắn lên tạp dề da. Ông không ngẩng lên, chỉ hất cằm về cái ghế đẩu.
+
+“Lò này lò mượn, bễ hở, than ẩm. Lò của ta nằm bên kia rừng lau, giờ ma vật nó ngủ trong ấy.”
+
+Nhờ sửa và rèn đồ
+Hỏi chuyện
+Rời lò rèn
+143/143
+Mở bảng
+36/36
+
+=== 5b_lo_ren_sua_do ===
+Vô Ảnh Tân lò rèn
+Cấp 1
+180 vàng
+Đỉnh Vũ
+thợ rèn
+
+Đỉnh Vũ quay lưng ra cửa, nện búa xuống một lưỡi giáo còn đỏ, tàn lửa bắn lên tạp dề da. Ông không ngẩng lên, chỉ hất cằm về cái ghế đẩu.
+
+“Lò này lò mượn, bễ hở, than ẩm. Lò của ta nằm bên kia rừng lau, giờ ma vật nó ngủ trong ấy.”
+
+Thôi không sửa nữa
+Hỏi chuyện
+Rời lò rèn
+
+Ngươi có 180 vàng
+
+Sửa toàn bộ • 0Lò chế tác
+Thanh Đồng Phủ
+Rìu Thường • Thường
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Sức gốc 7
+Độ bền 40/40
+Rèn +1 công • 120
+143/143
+Mở bảng
+36/36
+
+=== 5c_quan_thuoc ===
+Vô Ảnh Tân quán thuốc
+Cấp 1
+180 vàng
+Thanh Liên
+Hiệp Sĩ Thánh
+
+Thanh Liên quỳ một gối bên chiếu, hai bàn tay úp trên vết rách ở bắp chân một người gác bến, kẽ ngón tay rịn ra ánh sáng nhạt. Tấm khiên dựng ở góc quán, cạnh mấy sọt thuốc đã buộc dây chờ chuyển đi.
+
+Nhờ chữa thương
+Hỏi chuyện
+Rời quán thuốc
+143/143
+Mở bảng
+36/36
+
+=== quán thuốc sau chữa ===
+Vô Ảnh Tân quán thuốc
+Cấp 1
+180 vàng
+Thanh Liên
+Hiệp Sĩ Thánh
+
+Thanh Liên quỳ một gối bên chiếu, hai bàn tay úp trên vết rách ở bắp chân một người gác bến, kẽ ngón tay rịn ra ánh sáng nhạt. Tấm khiên dựng ở góc quán, cạnh mấy sọt thuốc đã buộc dây chờ chuyển đi.
+
+Thanh Liên áp bàn tay lên vai ngươi, hơi ấm chạy dọc sống lưng, chỗ đau dịu dần rồi mất hẳn.
+
+Nhờ chữa thương
+Hỏi chuyện
+Rời quán thuốc
+143/143
+Mở bảng
+36/36
+
+=== 5d_day_cho ===
+Vô Ảnh Tân dãy chợ
+Cấp 1
+180 vàng
+
+Dãy chợ chỉ còn một nửa số sạp mở, lối đi vương vỏ sò với rơm ướt. Bắc Thần ngồi sau quầy tạp hóa gảy bàn tính, cách đó hai sạp, Tiêu Dật trùm mũ kín đầu bày hàng trên một tấm vải dầu. Cuối dãy là cửa kho, Huyền Mặc ngồi giữ chùm chìa, bên hiên cậu ký sử Tử Vân cắm cúi chép sổ.
+
+Tới quầy Bắc Thần
+Cúi xem tấm vải dầu của Tiêu Dật
+Vào kho gặp Huyền Mặc
+Lại hiên chỗ Tử Vân
+Quay ra bến
+143/143
+Mở bảng
+36/36
+
+=== Tới quầy Bắc Thần ===
+Vô Ảnh Tân dãy chợ
+Cấp 1
+180 vàng
+Bắc Thần
+chủ quầy tạp hóa
+
+Bắc Thần không rời mắt khỏi cuốn sổ, ngón tay gảy bàn tính nhanh tới mức hạt gỗ kêu liền một tràng. Thấy bóng ngươi đổ lên quầy mới gập sổ lại, đẩy cái khay thuốc ra trước.
+
+“Khách cứ xem, giá ghi cả rồi. Mua chịu thì không, ta còn chưa biết mai có đò hàng nào về.”
+
+Thôi không mua nữa
+Hỏi chuyện
+Quay ra dãy chợ
+
+Ngươi có 180 vàng
+
+Máu • 8Năng lượng • 8Toàn hồi • 8Giải độc, hồi sức và kháng hệ • 8Cuộn nhận diện • 6Bom đồng • 18
+Ngọc chế
+Ngọc Hoán Văn • Đổi một dòng ngẫu nhiênMua • 120
+Ngọc Tẩy Văn • Đổi mọi dòng chưa khóaMua • 260
+Ngọc Khai Linh • Thường lên Ma ThuậtMua • 90
+Ngọc Thăng Phẩm • Ma Thuật lên HiếmMua • 460
+Ngọc Xuyên Khổng • Thêm một lỗ, tối đa baMua • 350
+Ngọc Định Văn • Giữ dòng chọn qua các lần đổiMua • 550
+Ngọc Tinh Luyện • Sửa bền, tăng chất lượng tối đa ba bậcMua • 220
+Ngọc Tịnh Tâm • Nhận diện hoặc làm sạch hư hạiMua • 80
+Hàng mới mỗi ba phút
+Phàm Sát Cung
+Cung Thường • Thường
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Nhanh gốc 7
+Độ bền 40/40
+Sát thương % +3
+Máu tối đa % −4
+Mua • 18
+Phàm Hộ Đoản Đao
+Dao Thường • Ma thuật
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Nhanh gốc 7
+Độ bền 40/40
+Chưa nhận diện
+Mua • 36
+Thanh Đồng Chùy
+Chùy Thường • Ma thuật
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Sức gốc 7
+Độ bền 40/40
+Chưa nhận diện
+Mua • 36
+Thanh Đồng Thương
+Giáo Thường • Thường
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Nhanh gốc 7
+Độ bền 40/40
+Mua • 18
+Thanh Đồng Thương
+Giáo Thường • Thường
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Nhanh gốc 7
+Độ bền 40/40
+Mua • 18
+Thanh Đồng Khôi
+Mũ Thường • Ma thuật
+Giáp: 5
+Yêu cầu cấp 1
+Yêu cầu Thể gốc 7
+Độ bền 40/40
+Chưa nhận diện
+Mua • 36
+Thanh Đồng Phủ
+Rìu Thường • Thường
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Sức gốc 7
+Độ bền 40/40
+Mua • 18
+Lục ngọc tinh khiết • Kháng Độc +25Mua • 30
+Ấn Mộc • Thể +4Mua • 30
+Bán từ túi
+143/143
+Mở bảng
+36/36
+
+=== Cúi xem tấm vải dầu ===
+Vô Ảnh Tân dãy chợ
+Cấp 1
+180 vàng
+Tiêu Dật
+người bán hàng không rõ gốc
+
+Tiêu Dật ngồi xổm sau tấm vải dầu, mũ trùm sụp xuống tận mày, trước mặt là mấy cái bọc buộc kín bằng dây gai. Ngươi vừa cúi xuống, gã đã lấy bàn tay che cái bọc gần nhất.
+
+“Hàng ta nhặt ở mấy làng bỏ hoang, không hỏi của ai. Mở bọc ra là của tiểu hữu, hay dở gì cũng không trả lại.”
+
+Thôi không mua nữa
+Hỏi chuyện
+Quay ra dãy chợ
+
+Ngươi có 180 vàng
+
+Mua đồ bí ẩn • 95
+143/143
+Mở bảng
+36/36
+
+=== Vào kho gặp ===
+Vô Ảnh Tân kho
+Cấp 1
+180 vàng
+Huyền Mặc
+người giữ kho
+
+Huyền Mặc ngồi trên bậc cửa kho, chùm chìa khóa gài ở thắt lưng, tay xoay chậm một viên ngọc tím. Thấy ngươi, chỉ gật đầu một cái rồi nhích sang bên, chừa lối vào.
+
+“Gửi thì gửi. Lấy thì lấy.”
+
+Đóng kho
+Hỏi chuyện
+Quay ra dãy chợ
+Kho chung • 0/60
+Rương riêng • 0
+Gửi từ túi
+143/143
+Mở bảng
+36/36
+
+=== Lại hiên chỗ Tử Vân ===
+Vô Ảnh Tân dãy chợ
+Cấp 1
+180 vàng
+Tử Vân
+ký sử của trấn
+
+Tử Vân ngồi bệt dưới hiên kho, sổ đặt trên đầu gối, lá cờ hiệu dựng sau lưng cứ chực đổ. Cậu thấy ngươi thì lóng ngóng đứng dậy, làm sánh cả mực ra tay.
+
+“Ai ra khỏi cổng tiểu đệ cũng ghi giờ. Tiền bối nhớ về để tiểu đệ còn gạch tên khỏi cột chưa về.”
+
+Nhận lời tìm hòm trong bụi lau
+Hỏi chuyện
+Quay ra dãy chợ
+143/143
+Mở bảng
+36/36
+
+=== Vân Đằng ===
+Vô Ảnh Tân cầu đò
+Cấp 1
+180 vàng
+Vân Đằng
+đội trưởng đội canh
+
+Vân Đằng không rời tay khỏi cán giáo, mắt lướt từ vũ khí xuống đôi giày ngươi rồi mới gật đầu. Sau lưng anh, mấy tân binh đang tập đâm vào bao cát.
+
+Thôi không mượn nữa
+Hỏi chuyện
+Quay lại cầu đò
+
+Ngươi có 180 vàng
+
+Thuê lính • 100
+143/143
+Mở bảng
+36/36
+
+=== 6a_cau_do_nhac_buoc_dau ===
+Vô Ảnh Tân cầu đò
+Cấp 1
+180 vàng
+
+Cuối cầu ván, con đò của trấn dập dềnh bên cọc mốc, người lái ngồi vá lưới chờ khách. Vân Đằng chống giáo chắn ngang lối xuống, soát từng người một.
+
+Ngươi vừa đặt một chân xuống đò thì người lái hất hàm về phía cọc mốc. Chưa buộc dấu mà đi, ngã ngoài ấy là mất trắng quãng vừa rồi.
+
+Buộc dấu rồi xuống đò
+Cứ thế mà đi
+Thôi, quay lại
+143/143
+Mở bảng
+36/36
+
+=== 6_lo_hoa_lam ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+Đò chạm bãi. Rừng lau Lô Hoa Lâm cao quá đầu người, bông lau trắng rụng lấm tấm xuống mặt bùn, đâu đó có tiếng nước nhỏ giọt.
+
+Giữa lối mòn, một vệt kéo in sâu xuống bùn, to bằng thân người, chạy mất hút vào trong. Tấm bia Liễu Bi mà Ôn Lam dặn nằm ở cuối lối rẽ bên trái.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+143/143
+Mở bảng
+36/36
+
+=== 6b_lo_hoa_lam_sau_khi_tim_bia ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+(trận phục kích bỏ qua khi kiểm)
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+143/143
+Mở bảng
+36/36
+
+=== 7_tran_mo_dau ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+Độc tôn Nhanh Ma Lang Vụ Ẩn
+
+1263/1263 • Bắn xa
+
+Lượt tới • Bắn xa • Kháng 55% Sét • Yếu Độc • Kết tinh / Phản chấn
+
+Lữ khách 143/143
+Thanh Liên 74/74
+Vệt kéo chưa hết thì lau bên trái rẽ ra, một con lang lông xám tro bước tới, mũi hếch lên đánh hơi ngươi.
+Đòn thườngẤn Lửa • 2Ấn Băng • 2Ấn Sét • 2Ấn Độc • 2Thủ thếKỹ năng và hào quangBom • 3Bỏ chạy
+143/143
+×3×3×3×3Bảng
+36/36
+
+=== 7b_tran_luot_co_cau_ke ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+Độc tôn Nhanh Ma Lang Vụ Ẩn
+1
+1
+
+1228/1263 • Bắn xa
+
+Lượt tới • Sắp bạo phát → Thủ thế để xóa tầng • Kháng 55% Sét • Yếu Độc • Kết tinh / Phản chấn • Tích lực ×1 • Sét
+
+ĐÒN MẠNH SẮP TỚI
+Lữ khách 92/143
+Thanh Liên 74/74
+Lưỡi rìu của ngươi ăn vào vai nó, nghe sựt một tiếng. Con lang rạp mình xuống, lông gáy dựng lên từng lớp, tiếng gừ trong họng to dần, thủ thế mà cắt đà nó.
+Đòn thườngẤn Lửa • 2Ấn Băng • 2Ấn Sét • 2Ấn Độc • 2Thủ thếKỹ năng và hào quangBom • 3Bỏ chạy
+92/143
+×3×3×3×3Bảng
+36/36
+
+=== 7c_tran_het_nang_luong ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+Độc tôn Nhanh Ma Lang Vụ Ẩn
+1
+1
+
+1228/1263 • Bắn xa
+
+Lượt tới • Sắp bạo phát → Thủ thế để xóa tầng • Kháng 55% Sét • Yếu Độc • Kết tinh / Phản chấn • Tích lực ×1 • Sét
+
+ĐÒN MẠNH SẮP TỚI
+Lữ khách 92/143
+Thanh Liên 74/74
+Ngươi kết ấn, đầu ngón tay chỉ lóe một đốm sáng rồi tắt, trong ngực trống rỗng. Thủ thế một nhịp cho lực hồi lại, hoặc uống bình thuốc xanh.
+Đòn thườngẤn Lửa • 2Ấn Băng • 2Ấn Sét • 2Ấn Độc • 2Thủ thếKỹ năng và hào quangBom • 3Bỏ chạy
+92/143
+×3×3×3×3Bảng
+0/36
+
+=== 8_tran_bao_don_lon ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+Độc tôn Nhanh Ma Lang Vụ Ẩn
+1
+
+1261/1263 • Bắn xa
+
+Lượt tới • Sắp dựng thế phản kích → Đừng đánh lượt tới: thủ hoặc uống thuốc • Kháng 55% Sét • Yếu Độc • Kết tinh / Phản chấn
+
+Lữ khách 143/143
+Thanh Liên 65/74
+Ngươi thu người sau vũ khí, hít một hơi dài, nghe lực dồn trở lại. Con lang đang dồn sức, sắp dựng thế phản kích, đừng đánh lượt tới: thủ hoặc uống thuốc.
+Đòn thườngẤn Lửa • 2Ấn Băng • 2Ấn Sét • 2Ấn Độc • 2Thủ thếKỹ năng và hào quangBom • 3Bỏ chạy
+143/143
+×3×3×3×3Bảng
+36/36
+
+=== 8b_tran_bang_gom ===
+Lô Hoa Lâm
+Cấp 1
+180 vàng
+
+Độc tôn Nhanh Ma Lang Vụ Ẩn
+1
+
+1261/1263 • Bắn xa
+
+Lượt tới • Sắp dựng thế phản kích → Đừng đánh lượt tới: thủ hoặc uống thuốc • Kháng 55% Sét • Yếu Độc • Kết tinh / Phản chấn
+
+Lữ khách 143/143
+Thanh Liên 65/74
+Ngươi thu người sau vũ khí, hít một hơi dài, nghe lực dồn trở lại. Con lang đang dồn sức, sắp dựng thế phản kích, đừng đánh lượt tới: thủ hoặc uống thuốc.
+Đòn thườngẤn Lửa • 2Ấn Băng • 2Ấn Sét • 2Ấn Độc • 2Thủ thếKỹ năng và hào quangBom • 3Bỏ chạy
+143/143
+×3×3×3×3Bảng
+36/36
+Đóng × Hành trang
+Túi
+Nhân vật
+Kỹ năng
+Nhiệm vụ
+Bản đồ
+Nhật ký
+Người đi cùngTạm dừngBật âmVề giao diện cũ
+
+=== 9_sau_tran ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Nhận Thanh Đồng Thương
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+
+=== 10_nut_gom_bang ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Hành trang
+Túi
+Nhân vật
+Kỹ năng
+Nhiệm vụ
+Bản đồ
+Nhật ký
+
+Bình thuốc ở thắt lưng
+
+Máu ×3
+Năng lượng ×3
+Toàn hồi ×3
+Giải độc ×3
+Người đi cùngTạm dừngBật âmVề giao diện cũ
+
+=== 11_tui_do_tu_nut_gom ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Túi
+Túi đồ • 199 vàng
+Đang mặc
+Thanh Đồng Phủ
+Rìu Thường • Thường
+Công: 5
+Yêu cầu cấp 1
+Yêu cầu Sức gốc 7
+Độ bền 40/40
+Tháo
+
+=== bảng Nhân vật ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Nhân vật
+Lữ khách • Cuồng Chiến • Cấp 1
+
+Kinh nghiệm 43/94 • 0 điểm tự do
+
+Sức 33 (gốc 24)
+Nhanh 17 (gốc 14)
+Thể 20 (gốc 22)
+Năng 6 (gốc 8)
+
+Công 32 • Giáp 19 • Chính xác 107 • Chặn 0% • Chí mạng 10%
+
+Hồi máu 2 • Hút máu 0% • Hút năng lượng 0% • Tìm đồ 0%
+
+Lửa 0%　Băng 0%　Sét 0%　Độc 0%　
+
+Đặc tính • 3 điểm
+
+Chú Sư • Sức +4 / Nhanh −2
+
+Đồng Cân • Sức +5 / Thể −2
+
+Ưng Nhãn • Nhanh +5 / Năng −2
+
+Phá Đê • Sức +8 / Thể −2
+
+1 nhiệm vụ hoặc 4 thành tựu
+
+Học
+Vũ Công • Nhanh +8 / Năng −2
+
+1 nhiệm vụ hoặc 5 thành tựu
+
+Học
+Thạch Trụ • Thể +8 / Sức −2
+
+1 nhiệm vụ hoặc 6 thành tựu
+
+Học
+Thính Âm • Năng +8 / Nhanh −2
+
+1 nhiệm vụ hoặc 7 thành tựu
+
+Học
+Luyện Cốt • Sức +9 / Năng −2
+
+4 nhiệm vụ hoặc 8 thành tựu • Cần Phá Đê
+
+Học
+Phong Bộ • Nhanh +9 / Sức −2
+
+4 nhiệm vụ hoặc 9 thành tựu • Cần Vũ Công
+
+Học
+Địa Mạch • Thể +9 / Nhanh −2
+
+4 nhiệm vụ hoặc 10 thành tựu • Cần Thạch Trụ
+
+Học
+Chiếu Hồn • Năng +9 / Thể −2
+
+4 nhiệm vụ hoặc 11 thành tựu • Cần Thính Âm
+
+Học
+Phụ Chung • Sức +10 / Nhanh −2
+
+7 nhiệm vụ hoặc 12 thành tựu • Cần Luyện Cốt
+
+Học
+Lăng Ba • Nhanh +10 / Thể −2
+
+7 nhiệm vụ hoặc 13 thành tựu • Cần Phong Bộ
+
+Học
+Long Bì • Thể +10 / Năng −2
+
+7 nhiệm vụ hoặc 14 thành tựu • Cần Địa Mạch
+
+Học
+Thiên Nhãn • Năng +10 / Sức −2
+
+7 nhiệm vụ hoặc 15 thành tựu • Cần Chiếu Hồn
+
+Học
+Kình Lực • Sức +11 / Thể −2
+
+10 nhiệm vụ hoặc 16 thành tựu • Cần Phụ Chung
+
+Học
+Vô Ảnh • Nhanh +11 / Năng −2
+
+10 nhiệm vụ hoặc 17 thành tựu • Cần Lăng Ba
+
+Học
+Bất Khuất • Thể +11 / Sức −2
+
+10 nhiệm vụ hoặc 18 thành tựu • Cần Long Bì
+
+Học
+Thông Thiên • Năng +11 / Nhanh −2
+
+10 nhiệm vụ hoặc 19 thành tựu • Cần Thiên Nhãn
+
+Học
+Huyết Tế
+
+Mức đã tích: 10.38 • tốc độ thu gom 100% • đã phá 0/9 lõi tháp
+
+Quái mạnh thêm 0.5% do Huyết Tế.
+
+Chặng đường chưa buộc dấu
+
+2 trận, 0 phút kể từ lần buộc dấu gần nhất ở Vô Ảnh Tân.
+
+=== bảng Kỹ năng ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Kỹ năng
+Điểm còn lại • 1
+Song ĐaoChiến HốngThiết Thể
+
+Mỗi bậc cộng hưởng tăng 5% sát thương. Kỹ năng sau cần một điểm kỹ năng liền trước.
+
+Khai Sơn 0/20 • Cấp 1
+
+choáng • Vật lý • 122% công • 4 năng lượng • hồi 1 lượt • cộng hưởng Đoạn Thủy
+
+Học
+Đoạn Thủy 0/20 • Cấp 2
+
+choáng • Vật lý • 133% công • 6 năng lượng • hồi 2 lượt • cộng hưởng Khai Sơn
+
+Học
+Liên Hoàn Trảm 0/20 • Cấp 4
+
+choáng • Vật lý • 144% công • cả đàn • 8 năng lượng • hồi 3 lượt • cộng hưởng Đoạn Thủy
+
+Học
+Hồi Phong 0/20 • Cấp 6
+
+choáng • Vật lý • 155% công • 10 năng lượng • hồi 1 lượt • cộng hưởng Liên Hoàn Trảm
+
+Học
+Toái Giáp 0/20 • Cấp 9
+
+choáng • Vật lý • 166% công • 12 năng lượng • hồi 2 lượt • cộng hưởng Hồi Phong
+
+Học
+Hoành Tảo 0/20 • Cấp 12
+
+choáng • Vật lý • 177% công • cả đàn • 14 năng lượng • hồi 3 lượt • cộng hưởng Toái Giáp
+
+Học
+Song Đao Vũ 0/20 • Cấp 16
+
+choáng • Vật lý • 188% công • 16 năng lượng • hồi 1 lượt • cộng hưởng Hoành Tảo
+
+Học
+Bạo Vũ Đao 0/20 • Cấp 21
+
+choáng • Vật lý • 199% công • 18 năng lượng • hồi 2 lượt • cộng hưởng Song Đao Vũ
+
+Học
+Loạn Nhận Trận 0/20 • Cấp 27
+
+choáng • Vật lý • 210% công • cả đàn • 20 năng lượng • hồi 3 lượt • cộng hưởng Bạo Vũ Đao
+
+Học
+
+=== bảng Nhiệm vụ ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Nhiệm vụ
+Khảo sát Liễu Bi ở Lô Hoa Lâm
+
+Đã xong, về báo cho Ôn Lam.
+
+“Mé bia ướt cả tay ta. Nếm thử, mặn lắm.”
+
+Thưởng 43 kinh nghiệm, 50 vàng
+
+Tìm trong rương tại Lô Hoa Lâm
+
+Tử Vân có việc muốn nhờ, tới gặp ở trấn.
+
+Thưởng 43 kinh nghiệm, 50 vàng
+
+=== bảng Bản đồ ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Bản đồ
+
+Trở về trạm trước khi dịch chuyển.
+
+=== bảng Nhật ký ===
+Lô Hoa Lâm
+Cấp 1
+199 vàng
+
+Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.
+
+Nhặt được 19 vàng
+
+Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.
+
+Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.
+
+Lần theo vết kéo
+Tìm tới bia Liễu Bi
+Lục bụi lau
+Quay về bến
+80/143
+Mở bảng
+36/36
+Đóng × Nhật ký
+
+Thành tựu • Tìm được vật phẩm • 1 • +1 điểm đặc tính
+
+Thành tựu • Hạ quái • 1 • +1 điểm đặc tính
+
+Nhận Thanh Đồng Thương
+
+Ma Lang Vụ Ẩn phản kích 65.
+
+Đòn thường −61
+
+Thu mình sau vũ khí.
+
+Ma Lang Vụ Ẩn gây 8 sát thương.
+
+Thu mình sau vũ khí.
+
+Tầng tích lực đã tan.
+
+Thu mình sau vũ khí.
+
+Thiếu năng lượng.
+
+Đỏ rực rồi! Lượt sau mau thủ thế.
+
+Ma Lang Vụ Ẩn gây 51 sát thương.
+
+Đòn thường −32
+
+Độc tôn • Cành khô rụng rào rào theo tiếng gầm. Ma Lang Vụ Ẩn chặn đường.
+
+Lửa diêm sinh bò sát gấu áo. Giác Quỷ Vụ Ẩn chặn đường.
+
+Sau gáy có tiếng giẫm lá khô. Sậy tách đôi!
+
+Việc Ôn Lam nhờ đã xong.
+
+Lô Hoa Lâm • Cỏ rạp theo gió, để lộ dấu chân đi về phía Liễu Bi.
+
+Khảo sát Liễu Bi • Lô Hoa Lâm
+
+Thành tựu • Nộp nhiệm vụ • 1 • +1 điểm đặc tính
+
+Chọn người đồng hành
+
+=== 12_ve_tran ===
+Vô Ảnh Tân bến
+Cấp 1
+199 vàng
+
+Giữa trưa, nắng dội thẳng xuống bến Vô Ảnh Tân, mùi bùn sông bốc lên hăng hắc, ván cầu nóng rẫy. Lại thêm mấy đò người chạy nạn vừa cập bến, trẻ con khóc ri rỉ dưới gầm cầu ván.
+
+Ôn Lam thấy ngươi từ xa, bỏ dở bó tên đang chuốt, đứng bật dậy. Dãy chợ thưa người, chỉ nghe bàn tính của Bắc Thần lách cách sau quầy.
+
+Sáng nay có con đò trôi về bến không người lái, trên ván còn nguyên ba đôi dép.
+
+Lại chỗ Ôn Lam
+Ghé lò rèn
+Vào quán thuốc
+Đi dọc dãy chợ
+Ra cầu đò
+80/143
+Mở bảng
+36/36
+
+=== 12b_tra_viec ===
+Vô Ảnh Tân bến
+Cấp 1
+249 vàng
+Ôn Lam
+người rủ ngươi về bến
+
+Ôn Lam đẩy bát nước về phía ngươi, tay kia vẫn giữ một góc bản đồ.
+
+“Ngoài rừng lau có mấy thứ cứ chặn lối ra bến, đò chở người chạy nạn không dám cập. Ngươi dẹp một trận cho chúng dạt đi.”
+
+Nhận lời dẹp lối rừng lau
+Hỏi chuyện
+Quay ra bến
+80/143
+Mở bảng
+36/36
+
+=== sau khi tải lại ===
+Vô Ảnh Tân bến
+Cấp 1
+249 vàng
+
+Giữa trưa, nắng dội thẳng xuống bến Vô Ảnh Tân, mùi bùn sông bốc lên hăng hắc, ván cầu nóng rẫy. Lại thêm mấy đò người chạy nạn vừa cập bến, trẻ con khóc ri rỉ dưới gầm cầu ván.
+
+Ôn Lam đã trải tấm bản đồ ra mặt thùng, lấy sỏi chặn bốn góc, ngón tay gõ gõ chờ ngươi. Dãy chợ thưa người, chỉ nghe bàn tính của Bắc Thần lách cách sau quầy.
+
+Lại chỗ Ôn Lam
+Ghé lò rèn
+Vào quán thuốc
+Đi dọc dãy chợ
+Ra cầu đò
+80/143
+Mở bảng
+36/36

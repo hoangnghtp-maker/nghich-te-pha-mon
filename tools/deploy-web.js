@@ -16,12 +16,12 @@ try{
  run('git',['clone','--quiet',repo,work],root)
  try{run('git',['checkout','--quiet','main'],work,true)}catch{run('git',['checkout','--quiet','--orphan','main'],work)}
  // Xoá sạch nội dung cũ (trừ .git) để file đã bỏ không còn sót trên web.
- for(const n of fs.readdirSync(work))if(n!=='.git')fs.rmSync(path.join(work,n),{recursive:true,force:true})
+ for(const n of fs.readdirSync(work))if(n!=='.git'&&n!=='thu-nghiem')fs.rmSync(path.join(work,n),{recursive:true,force:true})
  const list=[...files(),'data/version.js']
  for(const f of list){const to=path.join(work,f);fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(root,f),to)}
  // .nojekyll: GitHub Pages mặc định bỏ file bắt đầu bằng "_" (assets/fx/_lua.png…); file này tắt việc đó.
  fs.writeFileSync(path.join(work,'.nojekyll'),'')
- const banned=fs.readdirSync(work).filter(n=>!['.git','.nojekyll','index.html','data','engine','ui','art','assets'].includes(n))
+ const banned=fs.readdirSync(work).filter(n=>!['.git','.nojekyll','index.html','data','engine','ui','art','assets','thu-nghiem'].includes(n))
  if(banned.length||fs.readdirSync(path.join(work,'art')).join()!=='loader.js'){console.error('DỪNG: có file ngoài danh sách chạy game: '+banned.join(', '));process.exit(1)}
  run('git',['add','-A'],work)
  if(!run('git',['status','--porcelain'],work).trim()){console.log('Web đã là bản '+name+' • '+sha+', không có gì để đăng.')}
