@@ -142,3 +142,5 @@ html.thuMot #app:before{display:none}
 @media(max-height:700px){.art.chanDung{width:56px;height:66px}.tao .hinh{height:18dvh}}
 /* Màn rộng: vẫn một cột giữa màn hình, không giãn chữ */
 @media(min-width:900px){.thuKhung{width:620px;border-left:1px solid #4a3324;border-right:1px solid #4a3324}}
+/* Số bay chỉ có nghĩa khi còn thẻ quái/phe trên màn; ra khỏi trận thì không hiện. */
+html.thuMot:not(:has([data-unit])) #fxLayer{display:none}
