@@ -116,6 +116,8 @@ if(typeof document!=='undefined'){
  render=function(){ve();thuSauVe()}
  addEventListener('resize',()=>thuSauVe())
  addEventListener('load',()=>thuSauVe())
+ // Phông chữ về muộn làm chữ cao thêm: chia trang lại khi phông tải xong.
+ document.fonts?.ready.then(()=>thuSauVe());document.fonts?.addEventListener?.('loadingdone',()=>thuSauVe())
  // Chạm vào đoạn chữ để đọc tiếp trang sau.
  document.addEventListener('click',e=>{
   if(e.target.closest('button'))return
