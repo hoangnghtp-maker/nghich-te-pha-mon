@@ -192,9 +192,10 @@ function alliedTurn(e,f){
  if(charged&&!branch?.replace){
   a.mp-=NT.cost;a.cast=(a.cast||0)+1;dmg*=NT.skill
   a.last=k.id
-  if(k.mode==='hộ thể'||k.mode==='hào quang')f.fx[k.mode]=2
-  else if(k.mode==='triệu hồi')dmg*=1+NT.spirit
-  else e.fx[k.mode]=1
+  // Đòn nạp của đồng hành giữ luật cũ theo lớp: choáng, đóng băng, gọi linh thể, (không), chảy máu.
+  const mode=['choáng','đóng băng','triệu hồi','hồi phục','chảy máu'][a.c]
+  if(mode==='triệu hồi')dmg*=1+NT.spirit
+  else e.fx[mode]=1
 
  }else a.mp=Math.min(NT.mana,a.mp+NT.regen)
  for(const x of charged&&!branch?.replace&&k.all?f.es:[e])if(x.hp>0)x.hp-=Math.ceil(dmg*arcBoost(a,f,x)*(arcCrit(a,f)?1.65:1))

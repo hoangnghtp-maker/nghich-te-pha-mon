@@ -77,7 +77,7 @@ const add=list=>{for(const [i,v] of list||[])mods[i]+=v}
 for(let x of [...Object.values(p.eq),...p.bag.filter(x=>isGear(x)&&baseOf(x).t===15&&x.known)]){
 if(!x.dur)continue
 let b=baseOf(x)
-if(b.slot===0)atk+=5+b.tier*5+(classes[p.c].fav.includes(b.t)?5:0)
+if(b.slot===0){if(x!==p.eq[3])atk+=5+b.tier*5+(classes[p.c].fav.includes(b.t)?5:0)}
 else if(b.t<13||b.t===16)def+=5+3*b.tier
 if(b.t===10)block=22
 x.mods.forEach((v,i)=>{if(v)mods[affixes[i].stat]+=affixes[i].flat?Math.min(v,BB.leechItem):v})
@@ -91,19 +91,52 @@ if(id[0]==='g'){let j=Math.floor(n/5);if(j<4){if(b.slot===0)gemDamage[j]+=BB.gem
 else mods[n%8]+=2+Math.floor(n/4)}
 }
 for(let [id,n] of Object.entries(groups))for(const v of setBonus(setById[id],n)){power+=v.power||0;add(v.mods)}
+const pas=passiveSheet(mods)
 a=a.map((v,i)=>v+mods[i])
 let [s,d,t,e]=a
 const hpBase=55+t*4+F*8+power*2,mpBase=15+e*3+F*3
 return {a,mods,relics,gemDamage,hp:Math.max(1,Math.ceil(hpBase*(1+clamp(mods[34],-60,BB.lifeCap)/100))),mpBase,mp:Math.max(1,Math.ceil(mpBase*(1+clamp(mods[35],-60,BB.poolCap)/100))),sp:30+t+d,
 atk:Math.floor(4+F*2+atk+a[[0,3,3,0,1][p.c]]*.5+power),def:Math.max(0,Math.ceil((def+d+F*2+mods[7]*2)*(1+clamp(mods[42],-60,BB.armorCap)/100))),ar:50+d*3+F*6,crit:clamp(5+d/3+mods[32],0,48),block:clamp(block+mods[23],0,BT.blockCap),
 res:res.map((x,j)=>Math.min(BT.cap,x+mods[8+j]+mods[12]-(law(1)?BT.law:0)+Math.floor(power/3))),life:clamp(mods[4],0,BB.leechCap),mana:clamp(mods[5],0,BB.manaLeechCap),
-mf:mods[6]*5+10*complete(0)+8*complete(3)+(p.crown?15:0),regen:1+Math.min(Math.ceil(hpBase*BB.regenTurn),Math.ceil(hpBase*BB.regenUnit*Math.max(0,mods[33])))+Math.floor(t/18),groups}
+mf:mods[6]*5+10*complete(0)+8*complete(3)+(p.crown?15:0),regen:1+Math.min(Math.ceil(hpBase*BB.regenTurn),Math.ceil(hpBase*BB.regenUnit*Math.max(0,mods[33])))+Math.floor(t/18),groups,pas,dual:dualWield()}
 }
-function equip(i,merc=false){
+function equip(i,merc=false,left=false){
 let x=p.bag[i];if(!isGear(x)||!x.known||p.fight)return
 let b=baseOf(x),eq=merc?p.merc.eq:p.eq
 if(b.t===15||p.lv<b.lv||p.stats[b.stat]<b.req)return log('Chưa đủ cấp hoặc chỉ số gốc, hoặc vật này là bùa túi.')
-p.bag.splice(i,1);if(eq[b.slot])give(eq[b.slot]);eq[b.slot]=x
+let slot=b.slot
+if(merc){if(left||b.slot===3&&b.t!==10)return log('Lính chỉ cầm khiên ở tay trái.')}
+else if(left||b.slot===3){
+ const why=offhandWhy(p.c,b,eq[0]?baseOf(eq[0]):null)
+ if(why)return log(why)
+ slot=3
+}
+p.bag.splice(i,1);if(eq[slot])give(eq[slot]);eq[slot]=x
+// Đổi vũ khí tay phải: món tay trái không còn hợp lệ thì tự về túi.
+if(!merc&&slot===0&&eq[3]&&offhandWhy(p.c,baseOf(eq[3]),b)){const y=eq[3];delete eq[3];give(y);log('Tay trái buông '+title(y)+'.')}
+}
+// --- Ô Tay trái theo lớp ---
+// Vũ khí hai tay: pháp trượng, cung, thương. Cầm chúng thì tay trái bị khóa; riêng cung đi cùng ống tên.
+const twoHandTypes=[4,6,7]
+const isWeaponBase=b=>!!b&&b.slot===0,isTwoHand=b=>isWeaponBase(b)&&twoHandTypes.includes(b.t)
+// Loại đồ mỗi lớp cầm được ở tay trái: 'w' là vũ khí một tay, số là loại đồ (10 khiên, 17 pháp khí, 18 vật tế, 19 ống tên).
+const offhandByClass=[['w',10],[10,17],[10,18],[10,'w'],[19,10]]
+// Trả về chuỗi rỗng nếu lớp c cầm được món nền b ở tay trái khi tay phải đang cầm right; ngược lại trả về câu báo ngắn. c = null: lính đánh thuê, chỉ khiên.
+function offhandWhy(c,b,right){
+ const kind=isWeaponBase(b)?'w':b.t,allowed=c==null?[10]:offhandByClass[c]
+ if(kind!=='w'&&b.slot!==3)return 'Món này không cầm ở tay trái.'
+ if(kind==='w'&&isTwoHand(b))return 'Vũ khí hai tay không cầm được ở tay trái.'
+ if(!allowed.includes(kind))return c==null?'Lính chỉ cầm khiên ở tay trái.':classes[c].name+' không cầm '+(kind==='w'?'vũ khí':types[b.t].toLowerCase())+' ở tay trái.'
+ if(kind===19)return right&&right.t===6?'':'Ống tên chỉ đi cùng cung ở tay phải.'
+ if(isTwoHand(right))return 'Vũ khí hai tay đang khóa tay trái.'
+ return ''
+}
+// Song thủ: hai tay đều cầm vũ khí còn độ bền.
+function dualWield(){const a=p.eq[0],b=p.eq[3];return !!(a&&b&&a.dur&&b.dur&&isWeaponBase(baseOf(a))&&isWeaponBase(baseOf(b)))}
+// Save cũ: món tay trái trái luật mới (vd khiên đi cùng cung) được trả về rương, không mất.
+function fixOffhand(v){
+ const y=v.eq?.[3]
+ if(y&&isGear(y)&&offhandWhy(v.c,baseOf(y),v.eq[0]?baseOf(v.eq[0]):null)){delete v.eq[3];v.box.push(y)}
 }
 function socket(i,j){
 let x=p.bag[i],y=p.bag[j],n=x.sockets.indexOf(null)

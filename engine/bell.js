@@ -31,7 +31,7 @@ function migrate(v){
  if(!v.at){v.at='cũ';v.clear=v.clear.filter(i=>!maps[i].boss||foes[maps[i].boss].role!=='truyện'||v.quests[maps[i].act*6+5]>=2);if(v.fight){v.fight=null;v.hp=Math.max(1,v.hp)}}
  for(let c of v.corpses||[])v.box.push(...c.items)
  delete v.corpses
- seasonInit(v);initNT(v);ntRecall(v)
+ seasonInit(v);initNT(v);ntRecall(v);fixOffhand(v)
  return v
 }
 function resume(i,v,shared){
