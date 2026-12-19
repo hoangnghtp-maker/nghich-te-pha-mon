@@ -28,6 +28,7 @@ function dimensions(b){
 // Tệp đúng ID thì hợp lệ (chỉ cần là PNG đọc được); sai ID vẫn tính là tệp thừa.
 const optional=new Set([...skills.filter(k=>!k.passive).map(k=>'fx/'+k.id),...[0,1,2,3].map(i=>'fx/an_he_'+i),
  ...['lua','bang','set','doc','vatly','hoi'].map(n=>'fx/_'+n),...statuses.map(v=>'status/'+v.id)])
+const retired=new Set(skills.filter(k=>k.passive).map(k=>'fx/'+k.id))
 function check(root='assets'){
  const errors={missing:[],invalid:[],wrongSize:[],extra:[],duplicates:[],effects:[],effectsMissing:[]}
  const expected=new Map(rows.map(r=>[r.type+'/'+r.id,r])),found=new Map()
@@ -42,6 +43,8 @@ function check(root='assets'){
     try{if(ext!=='.png'||dimensions(fs.readFileSync(file)).type!=='png')throw Error();errors.effects.push(key)}catch{errors.invalid.push(file)}
     continue
    }
+   // Ảnh hiệu ứng vẽ từ trước cho chiêu nay đã thành nội tại: giữ lại, không tính thừa, không tính thiếu.
+   if(!r&&retired.has(key))continue
    if(!r){errors.extra.push(file);continue}
    try{
     if(!formats.includes(ext.slice(1)))throw Error()

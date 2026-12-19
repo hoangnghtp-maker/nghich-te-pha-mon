@@ -88,7 +88,7 @@ for(const [c,right,left] of [[0,1,1],[0,1,10],[1,5,17],[2,5,18],[3,0,10]]){
 for(const t of [17,18,19]){
  const list=bases.filter(b=>b.t===t)
  if(list.length<4)fail(types[t]+': dưới 4 món nền')
- for(const b of list)if(b.name!=='CHO_B_VIET'||b.desc!=='CHO_B_VIET'||b.slot!==3)fail(b.id+': tên/mô tả phải là CHO_B_VIET')
+ for(const b of list)if(!b.name||!b.desc||(b.name+b.desc).includes('CHO_B_VIET')||b.slot!==3)fail(b.id+': thiếu tên/mô tả hoặc còn ô chờ CHO_B_VIET')
  if(new Set(list.map(b=>JSON.stringify(b.imp))).size!==list.length)fail(types[t]+': có hai món nền trùng dòng sẵn')
 }
 console.log(checks+' lần thử lắp • 5 lớp × '+items.length+' loại món • 3 loại vũ khí hai tay')

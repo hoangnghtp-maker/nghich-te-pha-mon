@@ -56,6 +56,7 @@ function itemCard(x){
  // Lỗ khảm chỉ ghi tên viên đã khảm; chỉ số của nó đã nằm trong các dòng gộp ở trên.
  for(const id of x.sockets)out.push(cardLine(id?'◆ '+esc(materials[id].name):'◇ Lỗ trống',id?itemTones.white:itemTones.grey,'sk'))
  if(special?.flavor&&special.flavor!==pendingText)out.push(cardLine(esc(special.flavor),cardTones.flavor,'fl'))
+ else if(baseOf(x).desc)out.push(cardLine(esc(baseOf(x).desc),cardTones.flavor,'fl'))
  return '<span class="card">'+out.join('')+'</span>'
 }
 // Ô biểu tượng có viền và ánh theo màu phẩm.
