@@ -4,8 +4,8 @@ Mỗi lớp đánh 100 cặp trận trùm cấp 60, luân phiên b0–b27 trong 
 
 | Lớp | Ưu tiên công | Đọc dấu hiệu | Chênh điểm % |
 |---|---:|---:|---:|
-| Cuồng Chiến | 0% | 18% | 18 |
-| Pháp Sư | 0% | 21% | 21 |
-| Tử Linh Sư | 0% | 14% | 14 |
-| Hiệp Sĩ Thánh | 6% | 58% | 52 |
-| Xạ Thủ | 0% | 16% | 16 |
+| Cuồng Chiến | 11% | 55% | 44 |
+| Pháp Sư | 0% | 26% | 26 |
+| Tử Linh Sư | 6% | 12% | 6 |
+| Hiệp Sĩ Thánh | 0% | 22% | 22 |
+| Xạ Thủ | 14% | 57% | 43 |

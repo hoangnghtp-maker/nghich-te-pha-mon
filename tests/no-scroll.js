@@ -178,6 +178,31 @@ async function walk(open,W,H){
  for(let i=0;i<3;i++){await js(`thuTab.kn=${i};thuSel=null`);await man('Kỹ năng • nhánh '+(i+1),{anh:i===0})}
  await js(`thuTab.kn=0;thuSel=null`);d=await man('Kỹ năng • trước khi học',{anh:false})
  await must('Học');d=await man('Kỹ năng • vừa học');check(tag+' • Kỹ năng có nút Nâng/Gán phím sau khi học',/Gán phím/.test(d.chu)||await pg.ev('p.hot===skills[p.c*27].i'))
+ // Màn Kỹ năng mới: đo cả 135 kỹ năng (mọi lớp, mọi nhánh, mọi trang lật của ô chi tiết); mô tả phải đọc từ dữ liệu.
+ const lop0=await pg.ev('p.c'),hoc0=await pg.ev('JSON.stringify(p.learn)')
+ for(let i=0;i<135;i++){
+  await js(`p.c=${Math.floor(i/27)};p.learn={${i}:3,${i-i%9}:5,${i-i%9+1}:5,${i-i%9+2}:5};thuTab.kn=${Math.floor(i%27/9)};thuSel={k:'kn',i:${i}}`)
+  d=await man('Kỹ năng • k'+i,{anh:[6,35,66,99,112].includes(i),anhTrang:true})
+  // Gom chữ của mọi trang lật trong ô chi tiết rồi so với dữ liệu.
+  let chu=d.chu
+  for(const key of Object.keys(d.lat||{}))for(let j=1;j<d.lat[key];j++){await pg.ev(`(()=>{thuLatToi(${JSON.stringify(key)},1);render();return 1})()`);await pg.sleep(40);chu+=' '+await pg.ev('document.querySelector(".thuKhung").innerText')}
+  d.chu=chu
+  const t=JSON.parse(await pg.ev(`JSON.stringify(skillLines(skills[${i}],p.learn[${i}]+rankExtra(calc(),skills[${i}])))`)),thay=d.chu.replace(/\s+/g,' ')
+  if(/\{|undefined|NaN|cộng thêm 5% sát thương cho chiêu này/.test(d.chu))check(tag+' • Kỹ năng k'+i+' • mô tả còn khuôn cũ hoặc ô chưa điền',false)
+  for(const [ten,dong] of [['phần chính',t.main],['hiệu ứng phụ',t.sub],...t.res.map(r=>['cộng hưởng',r])])if(!thay.includes(dong.replace(/\s+/g,' ')))check(tag+' • Kỹ năng k'+i+' • không thấy '+ten+' đọc từ dữ liệu',false,dong.slice(0,50))
+ }
+ await js(`p.c=${lop0};p.learn=${hoc0};thuTab.kn=0;thuSel=null`)
+ // Màn Túi mới: ô Tay trái. Món cầm được/không cầm được ghi rõ; lắp sai thì món ở nguyên và có câu báo ngắn.
+ await tab('Túi')
+ await js(`p.c=0;p.lv=30;p.stats=[90,90,90,90];if(p.eq[3]){p.box.push(p.eq[3]);delete p.eq[3]}for(const t of [1,7,10,0]){const x=make(bases[t],0);x.known=true;p.bag.push(x)}p.bag.push(Object.assign(make(bases.find(b=>b.t===17),0),{known:true}));thuTab.tui='tui';thuSel={k:'tui',i:p.bag.length-5}`)
+ await must('Trang bị')
+ await js(`thuSel={k:'tui',i:p.bag.findIndex(x=>x.id==='i7')}`);d=await man('Túi • thương hai tay');check(tag+' • Túi ghi rõ vũ khí hai tay',d.chu.includes('Vũ khí hai tay • khóa tay trái'))
+ await must('Cầm tay trái');d=await man('Túi • lắp sai tay trái');check(tag+' • lắp sai: có câu báo, món ở nguyên',d.chu.includes('Vũ khí hai tay không cầm được ở tay trái.')&&await pg.ev(`p.bag.some(x=>x.id==='i7')&&!p.eq[3]`))
+ await js(`thuSel={k:'tui',i:p.bag.findIndex(x=>x.id===bases.find(b=>b.t===17).id)}`);d=await man('Túi • pháp khí sai lớp',{anh:false});check(tag+' • Túi ghi món không cầm được tay trái',/Tay trái: không/.test(d.chu))
+ await must('Trang bị');d=await man('Túi • pháp khí sai lớp • sau khi bấm',{anh:false});check(tag+' • sai lớp: có câu báo, món ở nguyên',d.chu.includes('Cuồng Chiến không cầm pháp khí ở tay trái.')&&await pg.ev(`!p.eq[3]`))
+ await js(`thuSel={k:'tui',i:p.bag.findIndex(x=>x.id==='i0')}`);d=await man('Túi • kiếm cầm được tay trái',{anh:false});check(tag+' • Túi ghi món cầm được tay trái',d.chu.includes('Tay trái: cầm được'))
+ await must('Cầm tay trái');d=await man('Túi • song thủ');check(tag+' • song thủ: kiếm vào ô Tay trái',await pg.ev(`p.eq[3]?.id==='i0'&&calc().dual`))
+ await js(`delete p.eq[3];p.bag=p.bag.filter(x=>!['i0','i7','i10',bases.find(b=>b.t===17).id].includes(x.id));p.lv=1;thuSel=null`)
  await tab('Nhiệm vụ');await man('Nhiệm vụ')
  await tab('Bản đồ');await man('Bản đồ');await js(`thuSel={k:'bd',i:1}`);await man('Bản đồ • chọn Lô Hoa Lâm',{anh:false})
  await tab('Nhật ký');await js(`for(let i=0;i<40;i++)log('Dòng ghi chép thử số '+i+' để kiểm lật trang.')`);await man('Nhật ký');await js(`thuTab.nk='tc'`);await man('Nhật ký • tuỳ chọn',{anh:false});await js(`thuTab.nk='ghi';panel=''`)

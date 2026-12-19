@@ -83,7 +83,9 @@ function kit(c,g){
  for(let i=0;i<3;i++)for(let j=0;j<20;j++)learn(27*c+i)
  assert.equal(p.learn[c*27+2],20)
  p.bag=[]
- for(const t of [classes[c].fav[0],8,9,10,11,12,13,14]){
+// Vũ khí một tay để tay trái còn cầm được khiên; Xạ Thủ cầm cung nên không có khiên.
+ for(const t of [[1,5,5,0,6][c],8,9,10,11,12,13,14]){
+  if(t===10&&c===4)continue
   const b=bases[(g===0?7:g===1?10:11)*16+t],x=make(b,g)
   x.known=true;p.bag=[x];equip(0);assert.equal(p.eq[b.slot],x)
  }

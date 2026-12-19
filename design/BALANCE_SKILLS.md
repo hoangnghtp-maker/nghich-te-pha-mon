@@ -10,36 +10,36 @@ Cảnh báo theo chênh lệch tương đối, cao hơn 1,1 lần lớp gốc t�
 
 ## Bậc 8
 
-Cuồng Chiến 99% • Pháp Sư 100% • Tử Linh Sư 97% • Hiệp Sĩ Thánh 98.5% • Xạ Thủ 100%
+Cuồng Chiến 100% • Pháp Sư 98% • Tử Linh Sư 100% • Hiệp Sĩ Thánh 100% • Xạ Thủ 100%
 
 | Lớp | MERGE | Đổi hẳn | Chênh điểm % | Chênh tương đối | Cảnh báo |
 |---|---:|---:|---:|---:|---|
-| Đoạn Mạch | 53% | 57.5% | -4.5 | -7.83% | MERGE thấp, Đổi thấp |
+| Đoạn Mạch | 52.5% | 57.5% | -5 | -8.70% | MERGE thấp, Đổi thấp |
 | Huyết Giáp | 98.5% | 98.5% | 0 | 0.00% | — |
-| Dẫn Linh | 97% | 99% | -2 | -2.02% | — |
-| Chiết Quang | 31% | 34.5% | -3.5 | -10.14% | MERGE thấp, Đổi thấp |
+| Dẫn Linh | 97.5% | 99% | -1.5 | -1.52% | — |
+| Chiết Quang | 29% | 34.5% | -5.5 | -15.94% | MERGE thấp, Đổi thấp |
 
 ## Bậc 12
 
-Cuồng Chiến 99.5% • Pháp Sư 100% • Tử Linh Sư 98% • Hiệp Sĩ Thánh 94% • Xạ Thủ 100%
+Cuồng Chiến 100% • Pháp Sư 98.5% • Tử Linh Sư 100% • Hiệp Sĩ Thánh 100% • Xạ Thủ 100%
 
 | Lớp | MERGE | Đổi hẳn | Chênh điểm % | Chênh tương đối | Cảnh báo |
 |---|---:|---:|---:|---:|---|
-| Đoạn Mạch | 48.5% | 53.5% | -5 | -9.35% | MERGE thấp, Đổi thấp |
+| Đoạn Mạch | 52.5% | 53.5% | -1 | -1.87% | MERGE thấp, Đổi thấp |
 | Huyết Giáp | 98.5% | 99.5% | -1 | -1.01% | — |
 | Dẫn Linh | 98% | 98% | 0 | 0.00% | — |
-| Chiết Quang | 29.5% | 31% | -1.5 | -4.84% | MERGE thấp, Đổi thấp |
+| Chiết Quang | 29% | 30.5% | -1.5 | -4.92% | MERGE thấp, Đổi thấp |
 
 ## Bậc 16
 
-Cuồng Chiến 99.5% • Pháp Sư 100% • Tử Linh Sư 97.5% • Hiệp Sĩ Thánh 93.5% • Xạ Thủ 100%
+Cuồng Chiến 100% • Pháp Sư 99% • Tử Linh Sư 100% • Hiệp Sĩ Thánh 100% • Xạ Thủ 100%
 
 | Lớp | MERGE | Đổi hẳn | Chênh điểm % | Chênh tương đối | Cảnh báo |
 |---|---:|---:|---:|---:|---|
-| Đoạn Mạch | 50.5% | 53.5% | -3 | -5.61% | MERGE thấp, Đổi thấp |
+| Đoạn Mạch | 53.5% | 53% | 0.5 | 0.94% | MERGE thấp, Đổi thấp |
 | Huyết Giáp | 98.5% | 99.5% | -1 | -1.01% | — |
 | Dẫn Linh | 97% | 98% | -1 | -1.02% | — |
-| Chiết Quang | 29.5% | 31% | -1.5 | -4.84% | MERGE thấp, Đổi thấp |
+| Chiết Quang | 28.5% | 31% | -2.5 | -8.06% | MERGE thấp, Đổi thấp |
 # Kiểm tra kỹ năng ẩn
 
 Từ bản Build: phép thử này chạy với địch đã làm yếu (tests/flow.js) nên chỉ còn kiểm luồng và so sánh tương đối; độ khó thật xem design/DIFFICULTY.md.
@@ -52,36 +52,36 @@ Cảnh báo theo chênh lệch tương đối, cao hơn 1,1 lần lớp gốc t�
 
 ## Bậc 8
 
-Cuồng Chiến 99% • Pháp Sư 99% • Tử Linh Sư 94.5% • Hiệp Sĩ Thánh 95% • Xạ Thủ 99%
+Cuồng Chiến 99% • Pháp Sư 100% • Tử Linh Sư 99.5% • Hiệp Sĩ Thánh 100% • Xạ Thủ 100%
 
 | Lớp | MERGE | Đổi hẳn | Chênh điểm % | Chênh tương đối | Cảnh báo |
 |---|---:|---:|---:|---:|---|
-| Đoạn Mạch | 43% | 48.5% | -5.5 | -11.34% | MERGE thấp, Đổi thấp |
+| Đoạn Mạch | 43.5% | 49% | -5.5 | -11.22% | MERGE thấp, Đổi thấp |
 | Huyết Giáp | 97% | 98% | -1 | -1.02% | — |
-| Dẫn Linh | 97.5% | 97% | 0.5 | 0.52% | — |
-| Chiết Quang | 29% | 26% | 3 | 11.54% | MERGE thấp, Đổi thấp, MERGE vượt 10% |
+| Dẫn Linh | 97% | 97% | 0 | 0.00% | — |
+| Chiết Quang | 28% | 25% | 3 | 12.00% | MERGE thấp, Đổi thấp, MERGE vượt 10% |
 
 ## Bậc 12
 
-Cuồng Chiến 98.5% • Pháp Sư 99.5% • Tử Linh Sư 87% • Hiệp Sĩ Thánh 92.5% • Xạ Thủ 99%
+Cuồng Chiến 98.5% • Pháp Sư 100% • Tử Linh Sư 99.5% • Hiệp Sĩ Thánh 100% • Xạ Thủ 99%
 
 | Lớp | MERGE | Đổi hẳn | Chênh điểm % | Chênh tương đối | Cảnh báo |
 |---|---:|---:|---:|---:|---|
-| Đoạn Mạch | 39% | 42% | -3 | -7.14% | MERGE thấp, Đổi thấp |
-| Huyết Giáp | 96.5% | 98.5% | -2 | -2.03% | — |
+| Đoạn Mạch | 34.5% | 43.5% | -9 | -20.69% | MERGE thấp, Đổi thấp |
+| Huyết Giáp | 98% | 98.5% | -0.5 | -0.51% | — |
 | Dẫn Linh | 96% | 95.5% | 0.5 | 0.52% | — |
-| Chiết Quang | 27.5% | 29% | -1.5 | -5.17% | MERGE thấp, Đổi thấp |
+| Chiết Quang | 28.5% | 29.5% | -1 | -3.39% | MERGE thấp, Đổi thấp |
 
 ## Bậc 16
 
-Cuồng Chiến 98.5% • Pháp Sư 99.5% • Tử Linh Sư 86.5% • Hiệp Sĩ Thánh 92.5% • Xạ Thủ 99%
+Cuồng Chiến 98.5% • Pháp Sư 100% • Tử Linh Sư 99.5% • Hiệp Sĩ Thánh 100% • Xạ Thủ 99%
 
 | Lớp | MERGE | Đổi hẳn | Chênh điểm % | Chênh tương đối | Cảnh báo |
 |---|---:|---:|---:|---:|---|
-| Đoạn Mạch | 36% | 42.5% | -6.5 | -15.29% | MERGE thấp, Đổi thấp |
-| Huyết Giáp | 97% | 98.5% | -1.5 | -1.52% | — |
+| Đoạn Mạch | 32% | 44.5% | -12.5 | -28.09% | MERGE thấp, Đổi thấp |
+| Huyết Giáp | 98% | 98.5% | -0.5 | -0.51% | — |
 | Dẫn Linh | 95.5% | 95% | 0.5 | 0.53% | — |
-| Chiết Quang | 27% | 28.5% | -1.5 | -5.26% | MERGE thấp, Đổi thấp |
+| Chiết Quang | 29.5% | 29.5% | 0 | 0.00% | MERGE thấp, Đổi thấp |
 
 ## Kiểm tra thêm Dẫn Linh bậc 16
 
@@ -89,8 +89,8 @@ Thêm 600 lượt, dùng lại đúng 200 hạt giống và thay một hoặc c�
 
 | Điểm chiêu gốc | Tần suất ưu tiên chiêu gốc | Thắng |
 |---:|---|---:|
-| 16 | Mỗi 6 lượt | 95.5% |
-| 6 | Mỗi 3 lượt | 96% |
+| 16 | Mỗi 6 lượt | 96.5% |
+| 6 | Mỗi 3 lượt | 95.5% |
 | 6 | Mỗi 6 lượt | 96% |
 
 Cấu hình 6 điểm gốc phân bổ 20/20/2/3/4/6 vào nhánh ẩn. Không dùng kết quả bổ sung để thay số liệu chính.

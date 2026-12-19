@@ -16,7 +16,7 @@ for(const [key,list] of Object.entries(audit))if(list.length)console.warn('Cản
 let reachable=new Set
 function foe(id){assert(foes[id],id);reachable.add(id)}
 for(let m of maps){if(m.z)m.mobs.forEach(foe);if(m.boss)foe(m.boss);assert.equal(npcs.filter(n=>n.act===m.act).length,8)}
-for(let k of skills){assert(skills[k.syn]);if(k.pre!==null)assert(skills[k.pre].level<=k.level&&k.tree===skills[k.pre].tree)}
+for(let k of skills){assert(k.secret!=null||k.res.length&&k.res.every(r=>skills[r.from]&&r.from!==k.i));if(k.pre!==null)assert(skills[k.pre].level<=k.level&&k.tree===skills[k.pre].tree)}
 for(let t of traits)if(t.parent)assert(traits[t.parent].req<t.req)
 for(let u of uniques)assert(artIndex[u.base])
 for(let s of sets){assert(s.parts.length>=3&&s.parts.length<=5);s.parts.forEach(id=>assert(artIndex[id]))}
@@ -47,7 +47,9 @@ for(let k of skills.slice(c*27,c*27+27)){
 for(let n=0;n<21;n++)learn(k.i)
 assert.equal(p.learn[k.i],20)
 rest();start(['b27'],'tháp',60);turn('skill',k.i)
-assert(p.fight.cd[k.i]>0)
+// Nội tại không bấm được; chiêu song thủ không ra khi chưa cầm hai vũ khí.
+if(k.passive||k.dual){const t0=p.fight.turn;turn('skill',k.i);assert(!p.fight.cd[k.i]&&p.fight.turn===t0,k.id);continue}
+assert(p.fight.turn===1&&(skillNow(k,20).cd===0||p.fight.cd[k.i]>0),k.id)
 }
 }
 create(1,'An',[0,4,6])
@@ -104,7 +106,7 @@ for(const a of dialogues){
  loadLines(a,0)
 }
 assert.equal(fs.readFileSync('STYLE_BIBLE.md','utf8'),require('../tools/manifest').style)
-assert.equal(all.length,1038)
+assert.equal(all.length,1050)
 assert.equal(quests.length,52)
 assert(quests.every((q,i)=>q.id==='q'+i))
 assert.equal(skills.filter(k=>k.secret!=null).length,24)

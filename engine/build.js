@@ -6,7 +6,7 @@ const refLife=L=>BB.refLife[0]+BB.refLife[1]*L
 // Hơn cấp quái: cấp kỹ năng cũng đồng bộ về cấp quái.
 function syncRank(rank,f){return BB.sync&&f&&p.lv>f.L?Math.max(1,Math.ceil(rank*f.L/p.lv)):rank}
 // --- Năng lượng ---
-function skillShare(k){return k.secret!=null?k.cost*BB.secretShare:BB.costShare[k.i%9]}
+function skillShare(k){return k.secret!=null?k.cost*BB.secretShare:k.cost/100*skillNow(k,1).cost}
 function comboPool(s){
  const b=p.nt.record.branch
  return combos.filter(c=>(c.secret!=null?b?.h===c.secret:!b?.replace&&c.cls===p.c)&&(!c.relic||s.relics.some(u=>u.id===c.relic))&&c.seq.every(i=>p.learn[i]))
@@ -170,4 +170,49 @@ function statusList(who,f){
 function foeLore(m){
  return (m.immune?'Miễn ':'Kháng '+BT.resist+'% ')+elements[m.res]+' • Yếu '+elements[m.weak]+' • Cơ chế: '+m.mech.map(id=>mechs[id].name+' ('+mechs[id].answer+')').join('; ')+
  (m.boss?' • Kiểm tra build: '+checkNames[m.check]+' • Dưới 50% đổi sang '+elements[m.weak]+' • Rơi riêng: '+m.table.unique.map(id=>uniques[+id.slice(1)].name).join(', ')+', bộ '+setById[m.table.set].name+(m.table.essence?', '+materials[m.table.essence].name:''):'')
+}
+
+// --- Kỹ năng thường: số đang có hiệu lực, đọc thẳng từ data/skills.js ---
+const learnedPts=i=>p?Math.min(20,p.learn[i]||0):0
+// Cộng hưởng: dmg % mỗi điểm • dur +1 lượt mỗi n điểm • cost −n% mỗi điểm • hits +1 đòn mỗi n điểm • chance +n% mỗi điểm • cd −1 lượt khi đủ n điểm • eff +n% hiệu ứng phụ mỗi điểm.
+function skillNow(k,rank){
+ const r=Math.max(1,rank||0),sub=k.sub,sum=(t,f,only=()=>true)=>k.res.filter(x=>x.t===t&&only(x)).reduce((n,x)=>n+f(x,learnedPts(x.from)),0)
+ const dmg=1+sum('dmg',(x,n)=>x.n*n)/100,eff=1+sum('eff',(x,n)=>x.n*n)/100
+ const toMain=x=>!!x.main||sub.dur==null,step=(x,n)=>Math.floor(n/x.n)
+ const o={dmg,pow:k.pow?Math.round((k.pow[0]+k.pow[1]*(r-1))*dmg):0,hits:(k.hits||1)+Math.min(BB.resHits,sum('hits',step)),
+  cost:1-Math.min(BB.resCost,sum('cost',(x,n)=>x.n*n))/100,cd:Math.max(0,k.cd-sum('cd',(x,n)=>n>=x.n?1:0)),
+  pet:k.pet?Math.round((k.pet[0]+k.pet[1]*(r-1))*dmg):0,heal:k.heal?Math.round((k.heal[0]+k.heal[1]*(r-1))*10)/10:0,
+  bdur:k.dur!=null?k.dur+sum('dur',step,toMain):0,dur:sub.dur!=null?sub.dur+sum('dur',step,x=>!toMain(x)):0,
+  chance:sub.chance!=null?Math.min(95,sub.chance+sum('chance',(x,n)=>x.n*n)):100,n:sub.n!=null?Math.round(sub.n*eff*10)/10:0,
+  v:k.passive?Math.max(1,Math.floor((k.mods?k.mods[0][1]:k.hook[1])*r)):0}
+ return o
+}
+const skillFill=(text,o)=>text.replace(/\{(\w+)\}/g,(_,key)=>o[key])
+// Mô tả hiển thị: mọi dòng lấy từ dữ liệu của chính chiêu đó.
+function skillLines(k,rank){
+ const o=skillNow(k,rank)
+ return {main:skillFill(k.a,o),sub:skillFill(k.sub.text,o),res:k.res.map(x=>x.text+' (đang có '+learnedPts(x.from)+' điểm).'),
+  cd:o.cd}
+}
+// Dòng tiêu hao: số năng lượng thật theo bể hiện tại và số lượt hồi sau cộng hưởng và đồ.
+function skillUse(k,rank,s){
+ if(k.passive)return 'Nội tại • luôn có tác dụng khi đã học'
+ const o=skillNow(k,rank),cd=o.cd>1?Math.max(1,o.cd-Math.min(BT.cdCap,s.mods[13])):o.cd
+ return (elements[k.el]||'Vật lý')+' • '+manaCost(k,null,s)+' năng lượng • '+(cd?'hồi '+cd+' lượt':'không cần hồi')+(k.dual?' • cần hai vũ khí':'')
+}
+// Sức đánh ước lượng của một chiêu (% công cho cả lần dùng), cho bot và bảng so sánh.
+function skillPower(k,rank){const o=skillNow(k,rank);return o.pow*o.hits+(k.pet&&!k.pow?o.pet*2:0)}
+// Tổng nội tại đang học: cộng vào chỉ số (mods) và gom các luật riêng (pas) cho trận đánh.
+function passiveSheet(mods){
+ const pas={offhand:0,lowdmg:0,petdmg:0,offbleed:0,laststand:0,lowheal:0,clean:0,guardhit:0,killmp:0,guardmp:0,open:0,blockheal:0}
+ for(const key in p.learn){
+  const k=skills[key],r=Math.min(20,p.learn[key])
+  if(!k||!k.passive||k.secret!=null||!r||Math.floor(k.i/27)!==p.c||p.nt?.record?.branch?.replace)continue
+  const o=skillNow(k,r)
+  if(k.mods)for(const [stat,per] of k.mods)mods[stat]+=Math.max(1,Math.floor(per*r))
+  else pas[k.hook[0]]+=o.v
+  if(k.sub.t==='mod')mods[k.sub.stat]+=Math.round(o.n)
+  else pas[k.sub.t]+=k.sub.chance!=null?o.chance:o.n
+ }
+ return pas
 }

@@ -130,7 +130,18 @@ const BB={
  gemDamage:4
 }
 // Ô hệ số chỉnh riêng từng lớp gốc (sát thương kỹ năng) để chênh lệch giữa các lớp nhỏ.
-BB.classPower=[1.07,1.07,.87,1.11,.8]
+BB.classPower=[1.3,1.14,.93,1.38,1.18]
+// === KỸ NĂNG THƯỜNG VÀ TAY TRÁI ===
+// Cộng hưởng: tối đa thêm resHits đòn, giảm tối đa resCost % năng lượng.
+BB.resHits=3;BB.resCost=40
+// Khống chế cứng (choáng, đóng băng) lên trùm chỉ còn phần này của tỉ lệ ghi trên chiêu.
+BB.hardBoss=.4
+// Làm chậm: % địch không kịp ra đòn thường. Vỡ giáp: số tầng tối đa. Đẩy lùi: số lượt địch không bị đẩy tiếp. Khóa từ chiêu thường (lượt).
+BB.slowMiss=30;BB.rendMax=5;BB.pushRest=3;BB.skillLock=2
+// Ngưỡng máu: kết liễu (exec) địch dưới execLife, đòn mở đầu (first) địch từ firstLife, nội tại máu thấp dưới lowLife.
+BB.execLife=.35;BB.firstLife=.9;BB.lowLife=.35
+// Song thủ: [% ra đòn tay trái sau đòn thường hoặc chiêu vật lý một đòn, phần sát thương của đòn tay trái so với đòn tay phải].
+BB.offhand=[35,.5]
 // Tương tự cho 4 nhánh ẩn: Đoạn Mạch, Huyết Giáp, Dẫn Linh, Chiết Quang.
 BB.branchPower=[1.02,1.12,.87,1.07]
 Object.freeze(BB)
@@ -179,7 +190,8 @@ const statuses=[
  ['bao_don','warn','Báo đòn lớn','!','#ff3030'],['trieu_hoi','triệu hồi','Triệu hồi','TH','#4ab08a'],['binh_khang','flask','Thuốc kháng','TK','#3a9ad0'],
  ['combo','combo','Chuỗi combo','CB','#ffd24a'],['ho_than','ward','Hộ thân','HN','#b0c8e0'],['mien_he','immune','Miễn hệ','MH','#e8e8e8'],
  ['ket_tinh','crystal','Kết tinh','KT','#9ad8e8'],['tang_toc','haste','Tăng tốc','TC','#f0c040'],['hut_nang','drainer','Hút năng lượng','HL','#3a60d0'],
- ['trong_thuong','maim','Trọng thương','TR','#b02020'],['phan_the','riposte','Phản thế','PT','#ffe08a'],['lo_he','bare','Lộ hệ','LO','#f0f0a0'],['he_khi','aura','Hệ khí','HK','#e08a4a']
+ ['trong_thuong','maim','Trọng thương','TR','#b02020'],['phan_the','riposte','Phản thế','PT','#ffe08a'],['lo_he','bare','Lộ hệ','LO','#f0f0a0'],['he_khi','aura','Hệ khí','HK','#e08a4a'],
+ ['cham','chậm','Chậm','C','#8fb4c8'],['vo_giap','rend','Vỡ giáp','VG','#b08a5a'],['day_lui','pushed','Vừa bị đẩy lùi','ĐL','#a0a0a0']
 ].map(([id,key,name,tag,color])=>({id,key,name,tag,color,desc:pendingText}))
 const statusByKey=Object.fromEntries(statuses.map(s=>[s.key,s]))
 // Mô tả ngắn hiện khi chạm biểu tượng (luật chơi, không phải lời văn).
@@ -188,7 +200,8 @@ const statusHints={choang:'Mất lượt.',chay_mau:'Mất máu mỗi lượt.',
  giam_khang:'Nhận thêm sát thương.',tang_suc:'Công tăng.',tich_tang:'Mỗi tầng tăng sát thương. Thủ thế để xóa.',phan_don:'Đánh vào sẽ bị phản lại.',vet_thuong:'Không hồi máu được.',
  nguyen:'Nhận thêm sát thương.',suy_yeu:'Công giảm.',lac_huong:'Đòn đánh lệch sang kẻ khác.',khang_khoa:'Tạm miễn khống chế.',huyet_chu:'Mất máu mỗi lượt, thuốc máu yếu đi.',
  cuong_no:'Mỗi tầng tăng công. Tốc đánh cao dễ xóa tầng.',trong_thuong:'Mất máu mỗi lượt. Thủ thế hoặc uống thuốc để dứt.',phan_the:'Thủ đúng nhịp: đòn kế mạnh hơn.',lo_he:'Mất miễn hệ và kháng hệ.',he_khi:'Mỗi lượt gây sát thương hệ. Cần kháng.',bao_don:'Lượt tới tung đòn lớn. Thủ thế hoặc ngắt.',trieu_hoi:'Linh thú cùng đánh.',binh_khang:'Tăng kháng bốn hệ.',
- combo:'Đang trong chuỗi combo.',ho_than:'Giảm sát thương nhận.',mien_he:'Miễn một hệ.',ket_tinh:'Máu tăng.',tang_toc:'Đòn đánh nặng hơn.',hut_nang:'Rút năng lượng theo nhịp.'}
+ combo:'Đang trong chuỗi combo.',ho_than:'Giảm sát thương nhận.',mien_he:'Miễn một hệ.',ket_tinh:'Máu tăng.',tang_toc:'Đòn đánh nặng hơn.',hut_nang:'Rút năng lượng theo nhịp.',
+ cham:'Có lúc không kịp ra đòn thường.',vo_giap:'Mỗi tầng nhận thêm sát thương.',day_lui:'Chưa thể bị đẩy lùi tiếp.'}
 for(const s of statuses)s.hint=statusHints[s.id]
 // --- Combo: [tên, hiệu ứng, [[nhánh trong lớp 0..2, kỹ năng 0..8]…]] ---
 // Hiệu ứng: execute kết liễu theo trạng thái hại, wound cấm hồi, break phá khiên, lock ngắt/khóa, mana hồi năng lượng,
@@ -240,6 +253,10 @@ for(const g of [0,1,2])for(let t=0;t<17;t++)for(const v of [0,1]){
  bases.push({...old,id:'i'+bases.length,name:['Phàm','Tinh','Thượng'][g]+' '+baseWords[group]+' '+gearNames[t],t,tier,grade:g,lv:1+tier*5,req:7+tier*3,
   build:group,imp:baseLines[group].map(([stat,a,b])=>[stat,a+b*g])})
 }
+// Đồ tay trái theo lớp (data/items.js): nối sau cùng để không đổi id cũ.
+const firstOffhand=bases.length
+types[17]='Pháp khí';types[18]='Vật tế';types[19]='Ống tên'
+for(const b of offhandBases)bases.push({...b,id:'i'+bases.length,slot:3,grade:Math.floor(b.tier/BT.tiers),lv:1+b.tier*5,req:7+b.tier*3,build:b.t===19?0:1})
 // Tên đã duyệt (data/text-items.js). Giữ tên cũ để đổi tên đồ trong save cũ.
 for(const b of bases)if(itemText.names[b.id]){b.oldName=b.name;b.name=itemText.names[b.id]}
 const basesByTier=seq(12,t=>bases.filter(b=>b.tier===t&&b.imp))

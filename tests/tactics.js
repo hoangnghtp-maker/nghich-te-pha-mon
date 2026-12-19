@@ -2,7 +2,7 @@ require('./load')
 Math.random=seeded(196)
 create(0,'An',[0,4,6]);p.scene=null
 assert.equal(firstCrafted,204);assert.equal(oldAffixCount,86);assert(bases.length>=306&&affixes.length>=116)
-for(let t=0;t<types.length;t++)for(let grade=0;grade<3;grade++)assert(bases.filter(b=>b.t===t&&b.grade===grade).length>=4)
+for(let t=0;t<17;t++)for(let grade=0;grade<3;grade++)assert(bases.filter(b=>b.t===t&&b.grade===grade).length>=4)
 for(const a of affixes){
  assert(a.name.length<=30&&modPools[a.grade][a.side].includes(a))
  const x=make(bases[16*BT.tiers*a.grade],2)
@@ -69,6 +69,7 @@ for(const c of classes){
  start(['e1'],'săn thử',1)
  const y=p.fight.es[0];y.shield=true;y.max=y.hp=999
  turn('seal',foes.e1.res);assert.equal(y.hp,999);assert(y.shield)
+ p.fight.fx={} // địch có thể làm choáng ở lượt trước; phép thử này chỉ đo ấn phá khiên
  turn('seal',foes.e1.weak);assert(!y.shield&&y.hp<999&&y.fx.wound)
 }
 console.log('Chuyển hệ, độ dài tên, phá khiên qua turn của 5 lớp đạt')

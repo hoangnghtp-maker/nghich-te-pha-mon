@@ -16,3 +16,24 @@ const sets=split('Triều Dực|Hồng Thủy Chi Tử|Sa Vương|Xích Dạ|Đ�
 const uniques=seq(66,i=>({id:'u'+i,name:split('Ôn Miên|Á Kình|Sa Hậu|Lô Giám|Đê Thần|Thiên Hải')[Math.floor(i/11)]+' '+split('Lệ|Dao Khúc|Thệ Ước|Di Ngôn|Bí Ấn|Di Tích|Linh Âm|Tâm Mạch|Khí Tức|Tàn Hôi|Mộng')[i%11],base:'i'+((i*17)%192),bonus:6+i%9}))
 const affixes=split('Dũng mãnh|Nhanh nhẹn|Bất khuất|Huyền bí|của máu|của trăng|của vận may|của núi').map((name,i)=>({name,i,min:1+i%3,max:6+i%4}))
 const gems=seq(25,i=>({id:'g'+i,name:split('Hồng ngọc|Lam ngọc|Hoàng ngọc|Lục ngọc|Kim cương')[Math.floor(i/5)]+' '+split('vỡ|thô|mài|sáng|tinh khiết')[i%5]}))
+
+// --- Đồ tay trái theo lớp: pháp khí (Pháp Sư), vật tế (Tử Linh Sư), ống tên (Xạ Thủ, đi cùng cung) ---
+// Mỗi món viết riêng: bậc, chỉ số yêu cầu và dòng sẵn [chỉ số, giá trị]. Tên và mô tả chờ người viết lời: giữ nguyên chuỗi CHO_B_VIET.
+// t: 17 pháp khí, 18 vật tế, 19 ống tên. stat: chỉ số yêu cầu (1 Nhanh, 3 Năng). Số chỉ số theo modNames.
+const offhandBases=[
+ // Pháp khí: thêm năng lượng và một hệ phép.
+ {t:17,tier:0,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[35,8],[27,4]]},            // bể năng lượng, lửa
+ {t:17,tier:3,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[35,12],[28,7]]},           // bể năng lượng, băng
+ {t:17,tier:6,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[36,2],[29,10],[35,10]]},   // hồi năng lượng, sét
+ {t:17,tier:9,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[35,20],[14,6],[34,-5]]},   // bể lớn, xuyên kháng, đổi lại mất máu
+ // Vật tế: đầu lâu, bình hồn.
+ {t:18,tier:0,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[30,4],[4,1]]},             // độc, hút máu
+ {t:18,tier:3,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[34,6],[30,6]]},            // máu, độc
+ {t:18,tier:6,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[5,2],[35,12],[42,-6]]},    // hút năng lượng, bể, đổi lại mỏng giáp
+ {t:18,tier:9,stat:3,w:1,h:2,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[41,8],[25,10],[34,-8]]},   // sát thương, cấm hồi, đổi lại mất máu
+ // Ống tên: thêm sát thương hoặc hiệu ứng cho mũi tên.
+ {t:19,tier:0,stat:1,w:1,h:3,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[31,5]]},                   // tên thường: công vật lý
+ {t:19,tier:3,stat:1,w:1,h:3,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[31,7],[25,8]]},            // tên ngạnh: cấm hồi
+ {t:19,tier:6,stat:1,w:1,h:3,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[32,4],[22,5]]},            // tên nhẹ: chí mạng, tốc đánh
+ {t:19,tier:9,stat:1,w:1,h:3,name:'CHO_B_VIET',desc:'CHO_B_VIET',imp:[[31,12],[14,8],[1,-4]]}     // tên nặng: công, xuyên kháng, đổi lại chậm tay
+]

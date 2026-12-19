@@ -6,9 +6,11 @@ const className=c9=>c9<5?classes[c9].name:secretNames[c9-5]
 // Dòng thuộc tính tốt nhất của một phía cho một chỉ số ở bậc g.
 function affixFor(stat,g,side){return affixes.find(a=>a.stat===stat&&a.side===side&&(a.i<8||a.grade===g))}
 function gear(slot,c,L,pre,suf,group){
- const tier=clamp(Math.floor((L-1)/5),0,11),g=Math.floor(tier/BT.tiers),t=slot?slot===8?16:slot+7:classes[c].fav[0]
+ // Tay phải: vũ khí một tay quen dùng (Xạ Thủ: cung). Tay trái: Cuồng Chiến cầm rìu thứ hai (song thủ), Xạ Thủ cầm ống tên, ba lớp còn lại cầm khiên.
+ const tier=clamp(Math.floor((L-1)/5),0,11),g=Math.floor(tier/BT.tiers),t=slot?slot===8?16:slot===3&&c===0?1:slot+7:[1,5,5,0,6][c]
  let b=t<16?bases[tier*16+t]:bases[192+tier]
- if(group!=null){const v=[0,1].find(v=>(t+v*3)%6===group);if(v!=null)b=bases[+craftedOf(t,g,v).slice(1)]}
+ if(slot===3&&c===4)b=bases.slice(firstOffhand).filter(v=>v.t===19&&v.tier<=tier).pop()
+ if(group!=null&&!(slot===3&&c===4)){const v=[0,1].find(v=>(t+v*3)%6===group);if(v!=null)b=bases[+craftedOf(t,g,v).slice(1)]}
  const x=make(b,2)
  x.mods=x.mods.map(()=>0);x.known=true
  for(const [stat,side] of [[pre,0],[suf,1]]){
@@ -41,8 +43,8 @@ function setup(c9,L,diff,plan,gearLevel=L){
  return c
 }
 // Kỹ năng gây sát thương mạnh nhất đang dùng được.
-function usable(i,f,s){const k=skills[i];return !k.passive&&p.learn[i]&&!f.cd[i]&&p.mp>=manaCost(k,f,s)&&(k.secret==null||arcReady(p,f,k))}
-function power(i){const k=skills[i];return k.secret!=null?scaleRank(k.min,k.max,Math.min(20,p.learn[i])):['hồi phục','hộ thể','hào quang','triệu hồi'].includes(k.mode)?0:1.22+p.learn[i]*.12+(i%9)*.11}
+function usable(i,f,s){const k=skills[i];return !k.passive&&p.learn[i]&&!f.cd[i]&&p.mp>=manaCost(k,f,s)&&(k.secret==null||arcReady(p,f,k))&&(!k.dual||s.dual)}
+function power(i){const k=skills[i];return k.secret!=null?scaleRank(k.min,k.max,Math.min(20,p.learn[i])):skillPower(k,p.learn[i])}
 function strongest(f,s,filter=()=>true){
  const own=Object.keys(p.learn).map(Number).filter(i=>usable(i,f,s)&&power(i)>0&&filter(skills[i]))
  return own.sort((a,b)=>power(b)-power(a))[0]

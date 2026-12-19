@@ -34,6 +34,12 @@ function itemCard(x){
  out.push(cardLine('Yêu cầu cấp '+b.lv,lowLv?cardTones.bad:'',lowLv?'no':''))
  out.push(cardLine('Yêu cầu '+stats[b.stat]+' gốc '+b.req,lowStat?cardTones.bad:'',lowStat?'no':''))
  out.push(cardLine('Độ bền '+x.dur+'/40',x.dur?'':cardTones.bad))
+ // Tay cầm: vũ khí hai tay, và món này có cầm được ở tay trái của lớp đang chơi không.
+ if(p&&(b.slot===0||b.slot===3)){
+  const why=offhandWhy(p.c,b,p.eq[0]&&p.eq[0]!==x?baseOf(p.eq[0]):null)
+  if(isTwoHand(b))out.push(cardLine('Vũ khí hai tay • khóa tay trái'+(b.t===6?', trừ ống tên':''),'','ty'))
+  else out.push(cardLine(why?'Tay trái: không • '+why:'Tay trái: cầm được',why?cardTones.bad:cardTones.mod,why?'no':''))
+ }
  if(!x.known)return '<span class="card">'+out.join('')+cardLine('Chưa nhận diện',cardTones.bad)+'</span>'
  // Mỗi chỉ số một dòng: đồ nền + dòng thuộc tính + độc bản + kết ngữ + ngọc/ấn khảm đã cộng dồn (itemMods).
  const locked=x.lock!=null&&x.mods[x.lock]?affixes[x.lock].stat:-1
@@ -58,7 +64,7 @@ function item(x){return itemIcon(x)+(isGear(x)?itemCard(x):'<span style="color:'
 function bag(){
 let x=p.bag[sel],spots=layout(p.bag),town=inTown()
 return H('Túi đồ • '+p.gold+' vàng')+'<div class="bag">'+join(p.bag,(a,i)=>{let {k,w,h}=spots[i];return B(art(a.unique||a.word||a.id,'')+'<small>'+detail(a)+'</small>',()=>sel=i,(i===sel?'active ':'')+'q-'+toneOf(a),'grid-area:'+ (1+Math.floor(k/10))+'/'+(1+k%10)+'/span '+h+'/span '+w+';--q:'+itemColor(a))})+'</div>'+
-(x?'<div class="acts">'+(p.fight?line('Kết thúc trận để thay đồ.'):(!isGear(x)?'':!x.known?B('Nhận diện • '+p.scroll+' cuộn',()=>{if(p.scroll){p.scroll--;x.known=true}}):baseOf(x).t===15?'':B('Trang bị',()=>{equip(sel);sel=-1})+(p.merc?B('Giao lính',()=>{equip(sel,true);sel=-1}):'')+(x.sockets.includes(null)?H('Khảm vĩnh viễn')+join(p.bag,(y,j)=>!/^([gr])\d+$/.test(y.id)?'':B(title(y),()=>{socket(sel,j);sel=-1})):''))+(town?B('Bán • '+Math.floor(price(x)/3),()=>{p.gold+=Math.floor(price(x)/3);p.bag.splice(sel,1);sel=-1})+B('Gửi kho chung',()=>{if(stash.length>=capacity())return log('Kho chung đầy.');stash.push(...p.bag.splice(sel,1));sel=-1}):'')+B('Cất rương riêng',()=>{p.box.push(...p.bag.splice(sel,1));sel=-1}))+'</div>'+row(item(x)+(x.id==='ban_do'?realmLabel(x):'')):'')+
+(x?'<div class="acts">'+(p.fight?line('Kết thúc trận để thay đồ.'):(!isGear(x)?'':!x.known?B('Nhận diện • '+p.scroll+' cuộn',()=>{if(p.scroll){p.scroll--;x.known=true}}):baseOf(x).t===15?'':B('Trang bị',()=>{equip(sel);sel=-1})+(baseOf(x).slot===0?B('Cầm tay trái',()=>{const n=p.bag.length;equip(sel,false,true);if(p.bag.length!==n||p.bag[sel]!==x)sel=-1}):'')+(p.merc?B('Giao lính',()=>{equip(sel,true);sel=-1}):'')+(x.sockets.includes(null)?H('Khảm vĩnh viễn')+join(p.bag,(y,j)=>!/^([gr])\d+$/.test(y.id)?'':B(title(y),()=>{socket(sel,j);sel=-1})):''))+(town?B('Bán • '+Math.floor(price(x)/3),()=>{p.gold+=Math.floor(price(x)/3);p.bag.splice(sel,1);sel=-1})+B('Gửi kho chung',()=>{if(stash.length>=capacity())return log('Kho chung đầy.');stash.push(...p.bag.splice(sel,1));sel=-1}):'')+B('Cất rương riêng',()=>{p.box.push(...p.bag.splice(sel,1));sel=-1}))+'</div>'+row(item(x)+(x.id==='ban_do'?realmLabel(x):'')):'')+
 H('Đang mặc')+gearList(p.eq)+(p.merc?H('Dong Binh')+gearList(p.merc.eq):'')+(town?B('Chế tác',()=>openPanel('Chế tác'))+B('Kho đồ',()=>openPanel('Kho đồ')):'')
 }
 function gearList(eq){return join(Object.entries(eq),([i,x])=>row(item(x)+(p.fight?'':B('Tháo',()=>{delete eq[i];give(x)}))))}
@@ -75,9 +81,10 @@ const sheet=calc()
 const b=p.nt.record.branch,hidden=b&&(b.replace||branch===3)
 if(!b&&branch===3)branch=0
 
-return H('Điểm còn lại • '+p.kp)+(b?B(secretNames[b.h],()=>branch=3):'')+join(b?.replace?[]:trees.slice(p.c*3,p.c*3+3),(t,i)=>B(t,()=>branch=i,i===branch?'active':''))+line('Mỗi bậc cộng hưởng tăng 5% sát thương. Kỹ năng sau cần một điểm kỹ năng liền trước.')+join(hidden?skills.filter(k=>k.secret===b.h):skills.slice(p.c*27+branch*9,p.c*27+branch*9+9),k=>{let n=p.learn[k.i]||0,bonus=n?rankExtra(sheet,k):0,delay=Math.max(k.cd?1:0,k.cd-Math.min(BT.cdCap,sheet.mods[13]))
+return H('Điểm còn lại • '+p.kp)+(b?B(secretNames[b.h],()=>branch=3):'')+join(b?.replace?[]:trees.slice(p.c*3,p.c*3+3),(t,i)=>B(t,()=>branch=i,i===branch?'active':''))+line('Mỗi chiêu có phần chính, hiệu ứng phụ và cộng hưởng riêng. Muốn học một chiêu phải có ít nhất một điểm ở chiêu ghi trong dòng "cần".')+join(hidden?skills.filter(k=>k.secret===b.h):skills.slice(p.c*27+branch*9,p.c*27+branch*9+9),k=>{let n=p.learn[k.i]||0,bonus=n?rankExtra(sheet,k):0,delay=Math.max(k.cd?1:0,k.cd-Math.min(BT.cdCap,sheet.mods[13]))
 if(k.secret!=null)return row(art(k.id,'icon')+'<b>'+k.name+' '+n+'/20'+(bonus?' +'+bonus:'')+'</b> • '+k.id+line(k.role+' • '+k.description+' • Cấp '+k.level+(k.passive?'':' • '+k.cost+' năng lượng • hồi '+delay+' lượt'))+B('Học',()=>learn(k.i))+(n&&!k.passive?B(p.fight?'Thi triển '+(p.fight.cd[k.i]||''):'Ghim',()=>{p.hot=k.i;panel='';if(p.fight)turn('skill',k.i)}):''))
-return row(art(k.id,'icon')+'<b>'+k.name+' '+n+'/20'+(bonus?' +'+bonus:'')+'</b> • Cấp '+k.level+line(k.mode+' • '+(elements[k.el]||'Vật lý')+' • '+Math.round(122+(n+bonus)*12+k.i%9*11+(p.learn[k.syn]||0)*5)+'% công'+(k.all?' • cả đàn':'')+' • '+k.cost+' năng lượng • hồi '+delay+' lượt • cộng hưởng '+skills[k.syn].name)+B('Học',()=>learn(k.i))+(n?B(p.fight?'Thi triển '+(p.fight.cd[k.i]||''):'Ghim',()=>{p.hot=k.i;panel='';if(p.fight)turn('skill',k.i)}):''))})
+const t=skillLines(k,n+bonus)
+return row(art(k.id,'icon')+'<b>'+k.name+' '+n+'/20'+(bonus?' +'+bonus:'')+'</b> • Cấp '+k.level+(k.pre!=null?' • cần '+skills[k.pre].name:'')+line(skillUse(k,n+bonus,sheet))+line(t.main)+line(t.sub)+join(t.res,r=>line('Cộng hưởng • '+r))+B('Học',()=>learn(k.i))+(n&&!k.passive?B(p.fight?'Thi triển '+(p.fight.cd[k.i]||''):'Ghim',()=>{p.hot=k.i;panel='';if(p.fight)turn('skill',k.i)}):''))})
 }
 function journal(npc){
 return (npc?'':ntJournal())+join(campaignQuests.filter(q=>npc?q.npc===npc.id:true).sort((a,b)=>(p.quests[a.i]===3)-(p.quests[b.i]===3)),q=>{
