@@ -531,8 +531,7 @@ function thuTranDanh(){
 }
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
-let thuMacLoi=''
-const thuO9=[[7,'Dây'],[2,'Mũ'],[6,'Nhẫn'],[0,'Vũ khí'],[1,'Giáp'],[3,'Tay trái'],[5,'Găng'],[8,'Đai'],[4,'Giày']]
+const thuO9=[[7,'Dây'],[2,'Mũ'],[6,'Nhẫn'],[0,'Vũ khí'],[1,'Giáp'],[3,'Khiên'],[5,'Găng'],[8,'Đai'],[4,'Giày']]
 function thuDongDo(x){
  if(isGear(x))return itemCard(x).replace(/^<span class="card">/,'').replace(/<\/span>$/,'').replace(/<span class="/g,'<span data-o class="')
  const t=detail(x).replace(/Về Chuông đã lưu/,'Về cọc mốc đã buộc vải').split(' • ')
@@ -544,10 +543,10 @@ function thuBangTui(){
  const head=thuTabCon('tui',tabs,thuLat('tui')),tab=thuTab.tui,ds=tab==='kho'?stash:tab==='ruong'?p.box:p.bag
  let s=thuSel;if(s&&!(s.k==='mac'?p.eq[s.i]:s.k===tab&&ds[s.i])){s=thuSel=null;thuKham=false}
  const x=s?(s.k==='mac'?p.eq[s.i]:ds[s.i]):null
- const o=(a,k,i)=>thuONut(art(a.unique||a.word||a.id,''),()=>{thuSel={k,i};thuKham=false;thuMacLoi=''},s&&s.k===k&&String(s.i)===String(i),itemColor(a))
- const html='<div class="bang tui">'+head+'<div class="tuiThan"><div class="bupBe">'+join(thuO9,([i,t])=>p.eq[i]?o(p.eq[i],'mac',i):'<span class="trong">'+(i===3&&p.eq[0]&&isTwoHand(baseOf(p.eq[0]))&&baseOf(p.eq[0]).t!==6?'Khóa':t)+'</span>')+'</div>'+
+ const o=(a,k,i)=>thuONut(art(a.unique||a.word||a.id,''),()=>{thuSel={k,i};thuKham=false},s&&s.k===k&&String(s.i)===String(i),itemColor(a))
+ const html='<div class="bang tui">'+head+'<div class="tuiThan"><div class="bupBe">'+join(thuO9,([i,t])=>p.eq[i]?o(p.eq[i],'mac',i):'<span class="trong">'+t+'</span>')+'</div>'+
   '<div class="luoi" data-lat="tui">'+(join(ds,(a,i)=>o(a,tab,i))||'<p data-o class="mo">'+(tab==='tui'?'Túi trống.':tab==='kho'?'Kho chung trống. Đồ gửi ở đây, nhân vật nào của ngươi cũng lấy được.':'Rương riêng trống. Túi đầy thì đồ nhặt được tự về đây.')+'</p>')+'</div></div>'+
-  thuChiTiet(x?(thuMacLoi?thuDong(thuMacLoi,'no'):'')+thuDongDo(x)+(p.fight?thuDong('Hết trận mới thay đồ được.','mo'):''):thuDong('Chạm vào một món để xem.','mo')+thuDong('Ô bên trái là đồ đang mặc, lưới bên phải là '+(tab==='tui'?'túi':tab==='kho'?'kho chung':'rương riêng')+'.','mo'))+'</div>'
+  thuChiTiet(x?thuDongDo(x)+(p.fight?thuDong('Hết trận mới thay đồ được.','mo'):''):thuDong('Chạm vào một món để xem.','mo')+thuDong('Ô bên trái là đồ đang mặc, lưới bên phải là '+(tab==='tui'?'túi':tab==='kho'?'kho chung':'rương riêng')+'.','mo'))+'</div>'
  const chon=[]
  if(x&&!p.fight){
   const i=s.i
@@ -559,10 +558,7 @@ function thuBangTui(){
   }else{
    if(isGear(x)&&!x.known)chon.push(B('Nhận diện <small>còn '+p.scroll+' cuộn</small>',()=>{if(p.scroll){p.scroll--;x.known=true}},'main'))
    else if(isGear(x)&&baseOf(x).t!==15){
-    // Lắp không được thì món ở nguyên trong túi và câu báo của engine hiện ngay đầu ô chi tiết.
-    const mac=left=>{equip(i,false,left);if(p.bag[i]===x)thuMacLoi=p.log[0][0];else{thuSel=null;thuMacLoi=''}}
-    chon.push(B('Trang bị',()=>mac(false),'main'))
-    if(baseOf(x).slot===0)chon.push(B('Cầm tay trái',()=>mac(true)))
+    chon.push(B('Trang bị',()=>{equip(i);thuSel=null},'main'))
     if(x.sockets.includes(null)&&p.bag.some(y=>/^([gr])\d+$/.test(y.id)))chon.push(B('Khảm',()=>thuKham=true))
     if(p.merc)chon.push(B('Giao cho lính',()=>{equip(i,true);thuSel=null}))
    }
@@ -584,7 +580,7 @@ function thuBangKyNang(){
  const duoc=p.kp>0&&p.lv>=k.level&&(k.pre==null||p.learn[k.pre])&&n<20&&allowedSkill(k.i)
  const dong=[thuDong(k.name+' '+n+'/20'+(bonus?' +'+bonus:''),'nm'),thuDong('Học được từ cấp '+k.level+(k.pre!=null?' • cần 1 điểm ở '+skills[k.pre].name:''),p.lv<k.level||(k.pre!=null&&!p.learn[k.pre])?'no':'ty')]
  if(k.secret!=null)dong.push(thuDong(k.role+' • '+k.description),thuDong(k.passive?'Luôn có tác dụng':k.cost+' năng lượng • hồi '+delay+' lượt'))
- else{const t=skillLines(k,n+bonus);dong.push(thuDong(skillUse(k,n+bonus,sheet),'ty'),thuDong(t.main),thuDong(t.sub),...t.res.map(r=>thuDong(r,'ty')))}
+ else dong.push(thuDong((elements[k.el]||'Vật lý')+' • '+Math.round(122+(n+bonus)*12+k.i%9*11+(p.learn[k.syn]||0)*5)+'% công'+(k.all?' • trúng cả đàn':'')),thuDong('Kèm '+k.mode+' • '+k.cost+' năng lượng • hồi '+delay+' lượt'),thuDong('Mỗi điểm ở '+skills[k.syn].name+' cộng thêm 5% sát thương cho chiêu này.','ty'))
  if(p.hot===k.i)dong.push(thuDong('Đang gán làm chiêu nhanh: đứng đầu hàng nút trong trận.','on'))
  const html='<div class="bang kn">'+head+'<div class="luoiKn">'+join(ds,x=>{const m=p.learn[x.i]||0;return B(art(x.id,'')+'<b>'+x.name+'</b><small>'+m+'/20</small>',()=>thuSel={k:'kn',i:x.i},'o chu'+(x.i===k.i?' active':'')+(m?'':' mo')+(p.hot===x.i?' ghim':''))})+'</div>'+thuChiTiet(dong.join(''))+'</div>'
  return {chinh:html,khoa:'kn'+k.i,chon:[duoc?B(n?'Nâng lên '+(n+1):'Học',()=>learn(k.i),'main'):null,
