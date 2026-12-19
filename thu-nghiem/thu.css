@@ -1,0 +1,81 @@
+/* BẢN THỬ GIAO DIỆN — chỉ thêm kiểu cho các màn trong phạm vi bản thử. */
+.thuTop{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:10px 4vw 8px;font-size:.95em;background:linear-gradient(#0b0317,#0b031700)}
+.thuTop b{font-weight:normal;color:#ffda84;letter-spacing:.05em;font-size:1.12em;margin-right:auto}
+.thuTop small{display:inline;color:#cdb690;font-size:.8em;letter-spacing:0}
+.thuTop span{color:#f1dcb4;white-space:nowrap}
+.play.thu{padding:0 4vw 150px;min-height:calc(100svh - 50px)}
+.play.thu .stage{margin:auto;padding-top:0;width:min(100%,640px);text-align:left}
+.play.thu.tran .stage{width:min(100%,1170px);text-align:center;margin:auto auto 12px}
+.ta{background:linear-gradient(90deg,#0a0312e6,#0a0312cc);border-left:3px solid #a8743c;padding:14px 16px;margin:10px 0 12px;font-size:1.16em;line-height:1.62;color:#fff1d6}
+.ta p{margin:0 0 .6em}.ta p:last-child{margin:0}
+.them1{font-size:.8em;color:#bfe7a8;font-style:normal}
+.noi{background:#150a1ce6;border:1px solid #6e4a2a;padding:10px 14px;margin:0 0 12px;font-size:1.08em;line-height:1.5;color:#ffe9bd}
+.tin{background:#0a0312cc;padding:6px 14px;margin:0 0 10px;font-size:.92em}
+.chon{display:flex;flex-direction:column;gap:6px}
+.chon button{margin:0;text-align:left;padding:.7em 1em;font-size:1.06em;min-height:48px;width:100%}
+.chon button:before{content:"› ";color:#c9914d}
+.chon .main{clip-path:none;border:1px solid #ffce62;min-width:0;font-size:1.06em}
+.chon .lui{background:none;box-shadow:none;border-color:#5d4330;color:#d8c29c}
+.nho{display:block;font-size:.74em;color:#cbb58e;letter-spacing:0}
+.chon .nho{display:inline;margin-left:.5em}
+.gap{display:flex;align-items:flex-end;gap:12px;margin-top:6px}
+.gap .ten{background:#0a0312d9;padding:4px 10px}
+.gap .ten b{display:block;font-weight:normal;font-size:1.3em;color:#ffda84;letter-spacing:.05em}
+.gap .ten em{font-style:normal}
+.art.chanDung{width:96px;height:112px;overflow:hidden;border:1px solid #8a6238;background:#0c0614;flex:none}
+.art.chanDung img{width:100%;height:auto;display:block}
+.ru{background:#0a0312e6;border:1px solid #6e4a2a;padding:10px 12px;margin:0 0 12px}
+.ru button{display:block;width:100%;text-align:left;margin:5px 0}
+.ru .nho{display:inline}
+.dichVu{margin-top:14px;padding:10px 12px;background:#0a0312e6;border-top:1px solid #6e4a2a;text-align:left}
+.dichVu .vang{color:#ffd76a;margin:0 0 6px}
+/* Câu kể mỗi lượt, ngay trên nút đòn */
+.ke{max-width:640px;margin:10px auto;padding:10px 14px;text-align:left;background:#0a0312f2;border-left:3px solid #a8743c;font-size:1.08em;line-height:1.5;color:#fff1d6}
+.ke .bao{color:#ffb35c}
+/* Chân màn: một nút */
+.thuChan .bar{border:0;background:none;box-shadow:none;padding:0 0 14px}
+.thuChan .nutBang{font-size:1.05em;padding:.6em 1.5em;min-height:48px}
+.thuChan .nho2{font-size:.85em;padding:.33em .7em;min-height:0}
+.play.thu.tran~.thuChan .bar{border:4px ridge #825733;border-bottom:none;background:repeating-linear-gradient(95deg,#24152a,#110b18 5px,#261722 11px);padding:4px 1.5vw}
+.thuBang .o6{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.thuBang .o6 button{margin:0;min-height:56px;font-size:1.1em}
+.thuBang .o4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.thuBang .o4 button{margin:0;text-align:left}
+.thuBang .nhan{color:#cbb58e;font-size:.85em;margin:0 0 6px}
+.thuBang .phu{margin-top:18px;border-top:1px solid #6e4a2a;padding-top:10px}
+.thuBang .phu button{font-size:.85em;box-shadow:none;background:none;border-color:#5d4330;color:#d8c29c}
+.viec b{font-weight:normal;color:#ffda84;font-size:1.08em}.viec.xong{opacity:.6}
+/* Tạo nhân vật */
+.thuTao{width:min(640px,100%);text-align:left;padding:14px}
+.thuTao .dau{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.thuTao .dau span{color:#ffda84;font-size:1.2em;letter-spacing:.04em}
+.thuTao .dau button{font-size:.85em;background:none;box-shadow:none;border-color:#5d4330}
+.thuTao .lop{display:flex;flex-wrap:wrap;gap:6px}
+.thuTao .lop button{margin:0;flex:1 1 30%;min-height:44px}
+.art.lung{display:block;width:min(46vw,210px);margin:10px auto 0;filter:drop-shadow(0 0 22px #7a3cff55)}
+.art.lung img{width:100%;display:block}
+.chiSo{font-size:.8em;color:#cbb58e;margin:0 0 12px;line-height:1.5}
+.thuTao .ten{display:block;margin:0 0 6px}
+.thuTao .ten input{width:60%}
+.thuTao .moRong{display:block;width:100%;text-align:left;margin:6px 0;background:none;box-shadow:none;border-color:#5d4330}
+.thuTao .moRong .nho{display:inline;margin-left:.4em}
+.thuTao .them{background:#0a0312cc;padding:8px 10px;margin-bottom:8px}
+.thuTao .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.thuTao .luoi button{margin:0;text-align:left}
+.thuTao .sinhTu{display:block;margin-top:10px;font-size:.9em}
+.thuTao>.main{display:block;width:100%;margin:12px 0 0;min-height:52px}
+.thuNga{text-align:left}
+kbd{font:inherit}
+@media(max-width:850px),(max-height:550px){
+ /* Trong trận: hai quả cầu xuống cùng hàng với bình thuốc, không đè nút đòn */
+ .play.thu.tran~.thuChan{align-items:center;background:#0b0412}
+ .play.thu.tran~.thuChan .orb{position:relative;bottom:auto;left:auto;right:auto;flex:none;width:56px;margin:4px 2px}
+ .play.thu.tran~.thuChan .bar{flex:1;min-width:0;width:auto;border-width:2px 0 0;padding:4px 0}
+ .play.thu.tran~.thuChan kbd{display:none}
+ .play.thu.tran~.thuChan .vial{padding:.3em .35em;margin:1px;min-width:0}
+ .play.thu.tran~.thuChan .stamina{display:none}
+ .play.thu.tran{padding-bottom:110px}
+ .play.thu{padding:0 14px 120px}
+ .ta{font-size:1.1em;padding:12px 14px}
+ .thuChan .orb{margin-bottom:8px}
+}
