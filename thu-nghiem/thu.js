@@ -92,17 +92,23 @@ function thuXep(){
  for(const box of document.querySelectorAll('[data-lat]')){
   const key=box.dataset.lat,its=[...box.querySelectorAll('[data-o]')],sig=its.length+'|'+box.textContent.length+'|'+box.textContent.slice(0,24)
   if(thuKy[key]!==sig){thuKy[key]=sig;thuTrang[key]=0}
-  for(const e of its)e.hidden=true
-  const pages=[[]]
-  for(const e of its){
-   e.hidden=false
-   if(box.scrollHeight>box.clientHeight&&pages.at(-1).length){for(const x of pages.at(-1))x.hidden=true;pages.push([])}
-   pages.at(-1).push(e)
+  const nut=document.querySelector('[data-nut="'+key+'"]')
+  // Đo hai lượt: nút ‹ › hiện ra có thể lấy bớt chỗ của chính ô đang chia, nên khi nó vừa hiện thì chia lại.
+  let pages
+  for(let luot=0;luot<2;luot++){
+   for(const e of its)e.hidden=true
+   pages=[[]]
+   for(const e of its){
+    e.hidden=false
+    if(box.scrollHeight>box.clientHeight&&pages.at(-1).length){for(const x of pages.at(-1))x.hidden=true;pages.push([])}
+    pages.at(-1).push(e)
+   }
+   if(!nut||pages.length<2||!nut.classList.contains('an'))break
+   nut.classList.remove('an')
   }
   const n=thuSoTr[key]=pages.length,k=thuTrang[key]=clamp(thuTrang[key]||0,0,n-1)
   for(const e of its)e.hidden=true
   for(const e of pages[k])e.hidden=false
-  const nut=document.querySelector('[data-nut="'+key+'"]')
   if(nut){nut.classList.toggle('an',n<2);nut.querySelector('i').textContent=(k+1)+'/'+n}
  }
 }
