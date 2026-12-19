@@ -5,6 +5,73 @@ Link chính (không đổi): https://hoangnghtp-maker.github.io/nghich-te-pha-mo
 
 Phạm vi: tạo nhân vật → trấn Vô Ảnh Tân → Lô Hoa Lâm → một trận → về trấn. Hết phạm vi (bản đồ khác, hầm, tháp, Giới Vô Tận) game tự trở về giao diện cũ.
 
+## 0. Lần sửa thứ hai: MỘT KHUNG, KHÔNG CUỘN
+
+Mục này thay cho mọi chỗ ở dưới nói khác đi (nút "Mở bảng", nút cao 48px, chữ to, bảng cũ, `tools/check-thu.js`).
+
+### Luật
+
+1. **Một khung.** Trang cao đúng `100dvh`. Không cuộn trang, không cuộn trong bảng, không cuộn danh sách. `thu.css` không có `overflow:auto` hay `overflow:scroll`.
+2. **Bốn vùng, không đổi chỗ giữa các màn** (cao cố định 38px • phần còn lại • 126px • 112px):
+   - Thanh trên: tên nơi • cấp • vàng. Trong trận: tên nơi • lượt.
+   - Vùng chính: cảnh + đoạn kể, hoặc bảng đang mở. Bảng THAY vào vùng này, không đè, không mở trang mới.
+   - Vùng lựa chọn: nhiều nhất 6 nút, xếp 2 cột × 3 hàng. Hơn 6 thì nút cuối là "Thêm ›" / "‹ Trang đầu".
+   - Thanh dưới: quả cầu máu, 4 bình thuốc, quả cầu năng lượng; dưới là 6 tab Túi • Nhân vật • Kỹ năng • Nhiệm vụ • Bản đồ • Nhật ký. Bấm lại tab đang mở thì đóng.
+3. **Dài hơn chỗ trống thì lật trang.** Đoạn kể tự chia trang theo chiều cao thật của vùng chính; lưới và danh sách có nút ‹ 1/3 ›. Số món mỗi trang đo theo chỗ trống, không đặt cứng.
+4. **Cỡ chữ ở 390px:** thân chữ 14,5px (360px: 14px; rộng hơn 400px: 15px); chữ phụ 12px; tiêu đề 16–17px; nút cao 36px, chữ trong nút 13,5px (360px: 13px); chữ 6 tab ở thanh dưới 11,5px.
+5. **Ô chi tiết cố định.** Bảng nào có thứ để chọn thì có đúng MỘT ô chi tiết, luôn ở cùng chỗ. Bấm một món thì chữ trong ô đó đổi ngay; nút việc làm được với món ấy hiện ở vùng lựa chọn. Không bung bảng, không che lưới.
+6. **Chữ luật chơi nằm trong ô chi tiết**, không nằm trong lời kể. Trong trận, bấm vào quái mới thấy máu, kháng, yếu, đòn sắp tới và cách đỡ.
+
+### Từng bảng
+
+| Bảng | Bố cục |
+|---|---|
+| Túi | Tab con Túi • Kho • Rương. Trái là 9 ô đồ đang mặc, phải là lưới túi (lật trang), dưới là ô chi tiết. Nút: Trang bị / Tháo, Bán (chỉ khi đang ở trấn), Gửi kho / Lấy về, Khảm. Viền ô theo màu phẩm. |
+| Kỹ năng | Tab con mỗi nhánh. Lưới 9 kỹ năng, ô chi tiết bên dưới. Nút: Học / Nâng, Gán phím (đưa lên đầu hàng nút trong trận). |
+| Nhân vật | Tab con Chỉ số • Chiến đấu • Đặc tính • Huyết Tế. Bấm một chỉ số thì ô chi tiết giải thích nó. Số Huyết Tế và tiến độ chưa lưu chỉ có ở đây. |
+| Nhiệm vụ | Danh sách việc (lật trang) + ô chi tiết: việc cần làm, người nhờ, thưởng. |
+| Bản đồ | Danh sách vùng + ô chi tiết; nút đi đò chỉ hiện khi đang ở cầu đò hoặc bãi đò. |
+| Nhật ký | Tab con Ghi chép • Tuỳ chọn; ghi chép lật trang. |
+| Quầy hàng, lò rèn, kho | Cùng khuôn: lưới + ô chi tiết + nút ở vùng lựa chọn. |
+
+### Trận đánh
+
+- Trên xuống: thẻ quái (hình, thanh máu, biểu tượng trạng thái) • thanh máu và năng lượng của phe mình • ô lời kể • 6 nút • thanh dưới.
+- Chỉ hiện thứ đã có: kỹ năng đã học; ấn và bom từ cấp 3. Cấp 1 có 4 nút: Đòn thường, Thủ thế, kỹ năng đầu (khi đã học), Bỏ chạy.
+- Lời kể mỗi lượt nhiều nhất 2 câu: việc ngươi làm, việc quái làm. Đòn lớn báo trước một lượt bằng một câu tả hành động con quái (màu cam), không có chữ hệ thống.
+- Bấm thẻ quái: ô chi tiết thay ô lời kể; bấm lại để về lời kể.
+
+### Lỗi a–g đã sửa
+
+| | Lỗi | Sửa |
+|---|---|---|
+| a | Nhận việc xong, khung thoại cũ kể lại | Lời giao việc chỉ còn bản mới; trang thoại cũ của việc đó được đánh dấu đã xem, không phát. |
+| b | "Trước mùa nước • Trái Đất", "Vô Ảnh Tân bến", "Vô Ảnh Tân • Vô Ảnh Tân" | "Ngày khe nứt mở", "Quán bỏ hoang ven đường", "Bến Vô Ảnh Tân". Trang đọc truyện giờ cũng nằm trong khung 4 vùng, lật trang. |
+| c | Trận đầu ra 3 quái có tính chất | Ở Lô Hoa Lâm, cấp 1–2: mỗi trận đúng 1 quái thường, không tinh anh, không tính chất ngẫu nhiên. Từ cấp 3: 1 hoặc 2 quái. Báo đòn giữ nguyên. Chỉ áp trong bản thử (`thu.js`); `engine/` không đổi. |
+| d | Gục ngã không một lời | Màn "Ngươi gục ngã": một câu theo loại quái hạ ngươi, một câu tỉnh lại ở cọc mốc đã buộc vải, một câu kể rõ mất gì (số trận, vàng, cấp, món nhặt). |
+| e | Câu đòn lặp | `thu-loi.js`: mỗi lớp 12 câu đòn thường trúng (2 cho mỗi loại quái xác/quỷ/thú/người + 4 câu chung), 2 câu hụt, 2 câu chí mạng; mỗi kỹ năng trong phạm vi 2–3 câu. Không lặp liền hai lượt. |
+| f | Lời kể lòi chữ hệ thống | Mọi báo đòn là câu tả con quái. Luật chơi ở ô chi tiết quái. |
+| g | Đỉnh Vũ bị gọi "Ông" | Hình là người đàn ông trung niên; lời tả gọi "anh". Đỉnh Vũ xưng "ta". |
+
+### Cách kiểm
+
+`node tests/no-scroll.js [URL] [--shots <thư mục>]` mở Chrome headless ở 390×844, 360×740 và 1366×768, đi qua tạo nhân vật, mở đầu, bến sáng và tối, từng chỗ NPC, quầy, lò, kho, cầu đò, từng tab và tab con, Lô Hoa Lâm, trận (cấp 1 và cấp 3), gục ngã, về trấn trả việc; lật hết mọi trang của từng màn. Mỗi màn/trang kiểm:
+- `document.scrollingElement.scrollHeight ≤ innerHeight`, không tràn ngang;
+- không phần tử nào có `scrollHeight > clientHeight` hay `scrollWidth > clientWidth`; không phần tử nào mang `overflow:auto/scroll`;
+- 4 vùng đúng vị trí; vùng lựa chọn ≤ 6 nút; mọi nút nằm trọn trong vùng và không bị che;
+- thân chữ ≤ 15px, chữ trong nút 13–14px, nút cao ≥ 36px;
+- bấm một món trong túi: ô chi tiết giữ nguyên toạ độ, chữ đổi, số bảng không tăng;
+- không chữ cấm, không chữ hệ thống trong lời kể.
+
+Có lỗi thì exit 1. Ảnh 390×844: `design/ban-thu-2/`. Đăng: `node tools/deploy-thu.js` (chép `index.html`, `thu.js`, `thu-loi.js`, `thu.css`).
+
+### Còn chưa đạt sau lần sửa này
+
+- Ngoài phạm vi (bản đồ khác, hầm, tháp) game vẫn về giao diện cũ, có cuộn.
+- Câu kể trận chỉ viết cho 5 loại quái của Lô Hoa Lâm và các kỹ năng mở được ở cấp 1–3; thứ khác dùng câu chung.
+- Luật quái vùng đầu (mục c) chỉ có trong bản thử; link chính vẫn theo engine cũ.
+- Ảnh nền trấn chưa đổi theo giờ.
+
 ## 1. Cách dựng
 
 Bản thử là MỘT lớp phủ, nạp sau mọi tệp của game:

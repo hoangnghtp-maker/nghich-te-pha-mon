@@ -145,4 +145,4 @@ Chữ: bỏ file mới vào `design/chu/` rồi chạy `node tools/import-text.j
 ## Bản thử giao diện (thu-nghiem/)
 - Link riêng: https://hoangnghtp-maker.github.io/nghich-te-pha-mon/thu-nghiem/ — không thay bản chính. Mô tả và quy tắc: BAN_THU_GIAO_DIEN.md.
 - Đăng lại: `node tools/deploy-thu.js` (chỉ chép thu-nghiem/). `node tools/deploy-web.js` giữ nguyên thư mục thu-nghiem/ trên web.
-- Kiểm: `node tools/check-thu.js [URL]` (30 mục, chụp ảnh vào design/ban-thu/).
+- Kiểm: `node tests/no-scroll.js [URL] [--shots design/ban-thu-2]` (390×844, 360×740, 1366×768; một khung, không cuộn). `tools/check-thu.js` là bản kiểm của giao diện thử lần đầu, không còn khớp.
