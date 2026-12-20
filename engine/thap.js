@@ -80,7 +80,7 @@ function towerText(t){
  const left=towerLeft()
  const hot=towerHot()===t?' Đợt này hòm ở tháp này có gấp đôi vàng và thêm một món đồ.':' Đợt này hòm thưởng gấp đôi nằm ở tháp '+maps[towerHot().m].name+'.'
  const prize=hot+(left?' Hòm cuối tháp còn có thể ra '+left+' món đồ tháp ta chưa có.':' Ta đã gom đủ mọi món đồ tháp.')
- if(w)return head+' Tháp này ta vừa quét sạch. Ta phải đánh thêm '+w+' trận ở nơi khác thì quái trong tháp mới đông lại.'
+ if(w)return head+' Tháp này ta vừa quét sạch. Ta phải đánh thêm '+w+' trận nữa thì quái trong tháp mới đông lại.'
  return head+' Tháp đã bị phá, giờ loài người giữ nó để vào kiếm đồ.'+(k<TW.guards?' Ta đã hạ '+k+'/'+TW.guards+' toán canh.':' Ta đã hạ đủ toán canh, có thể lên đánh '+b.name+'.')+prize
 }
 for(const b of towerBases)if(artIndex[b.id]&&artIndex[b.art])artIndex[b.id].path=artIndex[b.art].path

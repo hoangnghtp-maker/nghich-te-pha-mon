@@ -2,7 +2,7 @@
 const TW=Object.freeze({
  guards:3,      // số toán canh phải hạ trước khi gặp trùm tháp
  perCore:.03,   // mỗi tháp đã phá làm máu và công của tháp chưa phá tăng thêm
- wait:10,       // số trận phải đánh ở nơi khác trước khi vào lại tháp đã quét
+ wait:10,       // số trận phải đánh thêm (ở đâu cũng được) trước khi vào lại tháp đã quét
  chest:6,       // vàng trong hòm cuối tháp, tính theo số trận
  jackpot:1,     // phần nghìn rơi báu vật Tinh Không mỗi lần quét xong tháp
  cycle:20,      // cứ sau số trận này, tháp có hòm thưởng gấp đôi đổi sang tháp khác
