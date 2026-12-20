@@ -100,7 +100,13 @@ function storyTests(){
     assert.equal(p.quests[q.i],1,q.id)
     skip()
     travel(q.m)
-    if(q.task==='tìm')explore(false)
+    if(q.i===18){
+     const random=Math.random
+     try{Math.random=()=>0;explore(false)}finally{Math.random=random}
+     assert.equal(p.quests[18],2)
+     assert(!p.fight)
+    }
+    else if(q.task==='tìm')explore(false)
     else{
      field(q.task==='trùm')
      if(p.at==='trước'&&!p.fight)field(true)
@@ -113,6 +119,10 @@ function storyTests(){
     quest(q.i)
     assert.equal(p.quests[q.i],3,q.id)
     assert(p.queue.includes('tra_'+q.id))
+    if(q.i===18){
+     assert.match(route(),/con quái đã đi khỏi/)
+     assert.match(q.text,/Ta tìm được mẩu sừng/)
+    }
     if(q.i===22)assert(route().includes(lead.rescue))
     skip()
     p.scene=null

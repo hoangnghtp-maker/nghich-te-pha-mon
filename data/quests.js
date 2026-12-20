@@ -17,7 +17,7 @@ const clues=[
  'Ta tìm thấy toán thợ nấp dưới dốc Hỏa Uyên. Họ nghe quân Thiết Lang đi về phố rèn.',
  'Ta vừa hạ Tam Ngạc Khuyển thì thấy cờ Thiết Lang trên mái Vân Lô.',
  'Ta phá lõi thứ bảy. Trên đe còn thần binh Phá Môn đang rèn dở.',
- 'Ta hạ Độc Giác. Trong bùn lộ ra chiếc sừng anh Túc từng chém gãy; ta đem nó theo.',
+ 'Ta tìm được mẩu sừng anh Túc từng chém gãy và đánh dấu lối cao dẫn về Diêm Kiều.',
  'Ta mở đường qua bãi lầy. Trấn Đê Long vẫn quấn mình dưới nhịp cầu gãy.',
  'Ta hạ Trấn Đê Long. Bên kia cầu, nước đã tràn qua bậc thang xuống Địa Cung.',
  'Ta nghe người bị bắt đập xích vào song sát cửa nước. Nước đã ngập cổ chân họ.',
