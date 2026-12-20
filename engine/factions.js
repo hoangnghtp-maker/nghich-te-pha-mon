@@ -167,7 +167,8 @@ function factionSpeech(id,tinhHuong,f=p.fight){
  const foe=factionFoes[id]
  if(!foe?.house)return ''
  const cheDo=f?.faction?.duel?'thachDau':'that'
- return chonThoaiPhe(id,tinhHuong,factionInit().rel[foe.house],{cheDo})
+ const line=chonThoaiPhe(id,tinhHuong,factionInit().rel[foe.house],{cheDo})
+ return line?foes[id].name+' · '+line:''
 }
 function factionCanEscape(f=p.fight){
  return !!f?.faction&&(f.faction.escape||f.faction.power>=factionPace()+2)
