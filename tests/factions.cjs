@@ -59,6 +59,16 @@ function factionsTests(){
   assert(p.nt.closed)
   assert.match(thuPheDanh().chinh,/Đồng Tế Minh/)
  }
+ fresh();p.hp=Math.ceil(calc().hp/2)-1
+ const lowEscape=thuPheEvent({id:12}).chon.find(x=>typeof x==='string'&&x.includes('Bỏ trốn'))
+ assert.equal(lowEscape,'<button disabled>Bỏ trốn<small>Cần ít nhất 50% máu</small></button>')
+ assert.equal(scene(12,'escape'),undefined);assert.equal(p.fight,null)
+ fresh();p.hp=Math.ceil(calc().hp/2)
+ const readyEscape=thuPheEvent({id:12}).chon.find(x=>typeof x==='string'&&x.includes('Bỏ trốn'))
+ assert(!readyEscape.startsWith('<button disabled>'))
+ scene(12,'escape');assert(p.fight);assert.equal(p.fight.faction.escape,true);assert.equal(p.fight.faction.forced,true)
+ fresh();p.hp=Math.ceil(calc().hp/2)-1
+ assert.equal(scene(7,'escape'),undefined);assert.equal(p.fight,null)
  fresh()
  const old=snapshot();old.p.nt.cores=coreQuests.slice(0,3);delete old.p.factions
  resume(0,decodeSave(JSON.stringify(old)).p)

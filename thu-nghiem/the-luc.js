@@ -44,7 +44,7 @@ function thuPheEvent(event){
  case 9:choices=[fight('Hộ tống đoàn nước'),toggle('Không hộ tống','pass')];break
  case 10:choices=[fight('Nhận chuyến hàng'),toggle('Không nhận','pass')];break
  case 11:choices=[toggle('Nhận chén rượu','drink'),toggle(n.refusals===1?'Từ chối lần nữa':'Từ chối','pass')];break
- case 12:choices=[fight('Vớ lấy vũ khí'),toggle('Bỏ trốn','escape')];break
+ case 12:choices=[fight('Vớ lấy vũ khí'),p.hp*2>=calc().hp?toggle('Bỏ trốn','escape'):'<button disabled>Bỏ trốn<small>Cần ít nhất 50% máu</small></button>'];break
  case 14:choices=[fight('Kéo Thanh Liên ra','rescue'),toggle('Lùi khỏi đoàn xe','pass')];break
  case 15:choices=[toggle('Đứng về Thương Hội','kim'),toggle('Đứng về Liệp Hồn Đường','liep'),toggle('Ôm lõi rời điện','self')];break
  case 17:choices=[fight('Tiếp viện Đồng Tế Minh','minh'),toggle('Theo Liệp Hồn Đường','liep'),toggle('Không can dự','pass')];break

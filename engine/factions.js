@@ -352,6 +352,7 @@ function factionChoose({id,ally},choice){
   factionShift('liep',1);p.gold+=85;return finish()
  case 7:
   if(choice==='cede'){factionAssign(5,'liep');return finish()}
+  if(choice==='escape'&&p.hp*2<calc().hp)return
   return battle(['sat_ba','liep1'],{offset:2,forced:choice==='escape'&&p.hp*2>=calc().hp})
  case 8:factionKnow('kim');return finish()
  case 9:
@@ -365,7 +366,9 @@ function factionChoose({id,ally},choice){
   n.refusals=(n.refusals||0)+1
   if(n.refusals>=2)return finish()
   return
- case 12:return battle(['anh_that','liep0','liep1'],{offset:1,escape:choice==='escape',forced:choice==='escape'})
+ case 12:
+  if(choice==='escape'&&p.hp*2<calc().hp)return
+  return battle(['anh_that','liep0','liep1'],{offset:1,escape:choice==='escape',forced:choice==='escape'})
  case 13:n.lam=Math.max(2,n.lam||0);return finish()
  case 14:
   if(choice==='rescue')factionRecruit('n3')
