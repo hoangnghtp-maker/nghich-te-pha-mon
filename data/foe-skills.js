@@ -47,7 +47,7 @@ const bossTells={
  breath:['wave','Một luồng khí cuộn ngang chiến địa.'],
  heal:['magic','Tơ máu vươn tới vết thương của ta.'],
  drain:['magic','Linh lực trong kinh mạch chảy ngược.'],
- blast:['wave','Mảnh thuẫn sắp văng tứ phía.'],
+ blast:['wave','Mảnh khiên sắp văng tứ phía.'],
  bulwarkBlast:['wave','Huyết thuẫn căng đến cực hạn.'],
  frenzyBurst:['wave','Cuồng nộ bùng lên, không còn chỗ nấp.'],
  b0_0:['wave','Móng đồng giẫm xuống. Đất nứt dưới chân ta.'],

@@ -538,7 +538,7 @@ turn=function(action='hit',i){
  const loai=thuLoai[e.id]||'quy',D=thuDon[p.c],native=weapon===[1,4,5,0,6][p.c]&&(p.c!==3||p.eq[3]?.dur&&baseOf(p.eq[3]).t===10)
  let a
  if(choang&&action!=='guard'&&action!=='pot')a=thuBoc('cung',thuCung)
- else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào mặt thuẫn, chân sau đạp mạnh xuống đất.':'Ta ghì chặt binh khí, cắn răng đón đòn.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
+ else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào mặt khiên, chân sau đạp mạnh xuống đất.':'Ta ghì chặt binh khí, cắn răng đón đòn.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
  else if(action==='evade')a='Ta dồn sức xuống chân, nghiêng người né đòn.'
  else if(action==='react')a=classResponse().pose
  else if(action==='pot')a=thuBoc('thuoc'+i,thuThuoc[i])
@@ -1095,8 +1095,8 @@ function thuGucNga(){
  const g=thuNga||{},x=g.boi,noi=bellName()
  const mat=[g.tran?g.tran+' trận':'',g.vang?g.vang+' vàng':'',g.cap?g.cap+' cấp':'',g.do?g.do+' món đồ':''].filter(Boolean)
  sky(maps[p.map].id)
- return thuKhung({cl:'nga',noi:'Ta đã gục ngã',khoa:'nga',chinh:thuVan('nga',[
-  'Ta đã gục ngã. Quay về điểm lưu ở '+noi+'.',
+ return thuKhung({cl:'nga',noi:'Ta đã chết',khoa:'nga',chinh:thuVan('nga',[
+  'Ta đã chết. Quay về điểm lưu ở '+noi+'.',
   mat.length?'Mất từ lần lưu trước: '+mat.join(', ')+'.':'Không mất gì từ lần lưu trước.',
   p.nt.closed?'':'Huyết Tế: '+Math.floor(blood())+'. Quái mạnh thêm '+Number((danger()*100).toFixed(1))+'% máu và sức đánh.',
   g.loiTrum||null,
