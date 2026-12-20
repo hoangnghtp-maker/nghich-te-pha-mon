@@ -74,6 +74,7 @@ function towerText(t){
  const b=foes[maps[t.m].boss],k=towerKeys(t),w=towerWait(t)
  const head='Tháp ở đây thuộc vùng '+t.env.toLowerCase()+'. '+t.text
  if(!towerBroken(t)){
+  if(coreHere())return head+' '+b.name+' đã bị hạ. Lõi tháp lộ ra ngay trước mặt, ta phá nó thì tháp sập.'
   const more=p.nt.cores.length?' Ta đã phá '+p.nt.cores.length+' tháp, nên quái ở các tháp còn lại mạnh hơn '+Math.round(TW.perCore*p.nt.cores.length*100)+'%.':''
   return head+(k<TW.guards?' Ta phải hạ '+TW.guards+' toán canh thì mới lên được chỗ '+b.name+'. Ta đã hạ '+k+'/'+TW.guards+' toán.':' Ta đã hạ đủ toán canh. '+b.name+' đang chờ ở trên.')+more
  }

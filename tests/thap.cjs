@@ -40,7 +40,7 @@ function thapTests(){
  }
  assert(!towerCanGuard())
  field(true);assert.equal(p.fight.kind,'trùm');assert.equal(p.fight.es[0].id,maps[t0.m].boss);win()
- assert(coreHere())
+ assert(coreHere());assert(!towerText(t0).includes('đang chờ'));assert(towerText(t0).includes('đã bị hạ'))
  const gold=p.gold,found=p.found
  breakCore();win()
  assert(towerBroken(t0));assert.equal(towerKeys(t0),0)
