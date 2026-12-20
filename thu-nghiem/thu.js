@@ -413,10 +413,10 @@ function thuVaoTran(mo){
  if(!p.fight)return
  const x=p.fight.es[0];thuXem=false;thuTranTr=0
  const boss=p.fight.es.find(e=>foes[e.id]?.boss)
- const moTrum=boss?thuMoTrum(boss):''
+ const loi=p.fight.faction&&factionSpeech(x.id,'mo')
+ const moTrum=boss&&!loi?thuMoTrum(boss):''
  thuKe=[{t:mo||(x.intel&&thuMuu(x))||moTrum||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
  if(boss&&moTrum&&thuKe[0].t!==moTrum)thuKe.push({t:moTrum})
- const loi=p.fight.faction&&!moTrum&&factionSpeech(x.id,'gap')
  if(loi)thuKe.push({t:esc(loi)})
  if(!p.fight.es.some(bossThreat)){
   const w=thuBao(p.fight);if(w)thuKe.push({t:w,cl:'bao'})
@@ -558,7 +558,9 @@ turn=function(action='hit',i){
  if(e.hp<=0)a=(action==='hit'||action==='skill'||action==='seal'||action==='bomb'?a+' ':'')+thuKetTran(e)
  // Câu 2: báo đòn lớn nếu có, không thì việc địch làm.
  const warning=thuChieuSap(nay)
- const reply=f.faction&&factionFoes[e.id]?.house?(f.turn%3===1?esc(factionSpeech(e.id,ne?'khieu_khich':trung?'bi_thuong':'tan_cong')||''):''):thuDoiDap(f,e,trung,ne,ev.some(v=>v.t==='hit'&&v.unit==='p'))
+ const wounded=ev.some(v=>v.t==='hit'&&v.unit==='p')
+ const loi=f.faction&&e.hp>0&&f.turn%3===1&&(ne||trung||wounded)&&factionSpeech(e.id,ne?'chocTuc':trung?'biThuong':'xemThuong',f)
+ const reply=loi?esc(loi):thuDoiDap(f,e,trung,ne,wounded)
  thuKe=[{t:(f.response||a)+(reply?' '+reply:'')}]
  const proc=[]
  if(f.moveResult)proc.push(f.moveResult)

@@ -159,16 +159,15 @@ function factionStart(id,ids,opt={}){
   x.max=x.hp=Math.ceil(x.max*hp);x.atk=Math.ceil(x.atk*atk)
  }
  if(opt.forced)f.es[0].clock=BB.period[f.es[0].tier]-1
- const line=factionSpeech(ids[0],'gap')
+ const line=factionSpeech(ids[0],'mo',f)
  if(line)log(line,'#ffb375')
  return f
 }
-function factionSpeech(id,tinhHuong){
+function factionSpeech(id,tinhHuong,f=p.fight){
  const foe=factionFoes[id]
  if(!foe?.house)return ''
- const rel=factionRelations[factionInit().rel[foe.house]]
- return (typeof thoaiPhe==='function'&&thoaiPhe(id==='van_dang'?'n6':id,tinhHuong,rel))||tinhHuong==='gap'&&
-  ({b11:'“Đặt lõi xuống. Ngươi còn kịp đi.”',sat_ba:'“Lúa đã lên xe. Tránh ra.”',thiet_lang:'“Lò này đã đổi chủ.”',van_dang:'“Cậu cứ đánh hết sức.”',anh_that:'“Đừng với tay lấy thuốc.”',hac_tieu:'“Ta giữ hàng, không giữ mạng ngươi.”'}[id]||'')
+ const cheDo=f?.faction?.duel?'thachDau':'that'
+ return chonThoaiPhe(id,tinhHuong,factionInit().rel[foe.house],{cheDo})
 }
 function factionCanEscape(f=p.fight){
  return !!f?.faction&&(f.faction.escape||f.faction.power>=factionPace()+2)

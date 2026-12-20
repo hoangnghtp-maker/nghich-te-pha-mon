@@ -88,6 +88,10 @@ function factionsTests(){
  assert(factionEscape('ally'));assert.equal(p.factions.allies.n0.status,'bị bắt')
  assert.equal(factionNext().id,28);scene(28,'fight','n0');win();assert.equal(companion().id,'n0')
  fresh();factionRecruit('n0');p.map=14;p.factions.weapon=true;scene(19)
+ p.factions.rel.liep=0
+ thuVaoTran()
+ const cuuLiet=chonThoaiPhe('cuu_liet','mo','Thù',{uuTienDau:true})
+ assert(thuKe.some(({t})=>t===esc(cuuLiet)))
  companion().lv=p.lv+3
  assert(factionEscape('ally'));assert.equal(p.factions.allies.n0.foe,'b11')
  p.way.push(19);travel(19);p.queue=[];p.quests[23]=1
@@ -111,6 +115,8 @@ function factionsTests(){
  thuAction=''
  assert(thuTranDanh().chon.some(s=>s?.includes('>Đánh<')))
  const fight=p.fight;turn('guard');assert.equal(fight.turn,1)
+ fresh();scene(21,'fight')
+ assert.equal(factionSpeech('van_dang','mo'),chonThoaiPhe('n6','mo',2,{cheDo:'thachDau',uuTienDau:true}))
  for(const previouslyMigrated of [false,true]){
   fresh()
   const legacy=snapshot()
