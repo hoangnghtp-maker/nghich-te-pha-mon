@@ -6,11 +6,11 @@ const NT=Object.freeze({
  // Độ dài nhiệm vụ, chiến lợi phẩm và xác suất.
  minTrip:3,maxTrip:6,wound:.25,penalty:.30,rare:.15,need:3,rewardGold:12,
  // Chỉ số đồng hành, năng lượng, kỹ năng, chia sát thương.
- hp:65,hpLevel:9,armor:3,mana:30,regen:3,cost:12,attack:1.45,skill:1.6,focus:.20,
+ hp:65,hpLevel:9,armor:3,mana:30,regen:3,cost:12,attack:.4,skill:1.5,focus:.03,
  healAt:.35,heal:.55,levelXP:60,levelStep:20,cap:60,tripXP:40,
  // Sứ giả thật và thử thách.
  escortTurns:3,escortLives:2,trialSize:[1,2,3,1],xpPerLevel:2,gateLevel:60,gateHp:1.05,gateAtk:1.05,challengeMin:10,trialTurns:[12,16,20,10],
- bloodCost:.05,barrier:.45,counter:.5,spirit:.6,redirect:.35
+ bloodCost:.05,barrier:.45,counter:.5,spirit:.6,redirect:.12
 })
 const coreQuests=[2,4,5,8,10,11,17,22,23]
 const freeBosses=['b6','b7','b9','b12','b13']
@@ -30,8 +30,8 @@ const secretKit=[
 for(const [h,kit] of secretKit.entries())for(const [j,[effect,cost,cd,min,max]] of kit.entries()){
  const i=skills.length
  skills.push({i,id:'an_'+h+'_'+j,tree:secretNames[h],name:ntText.skills['an_'+h+'_'+j]?.name??pendingText,description:ntText.skills['an_'+h+'_'+j]?.desc??pendingText,level:[1,2,4,6,9,12][j],
-  pre:j?i-1:null,syn:j?i-1:i+1,secret:h,role:secretRoles[j],mode:secretRoles[j],passive:j===4,all:j===1||['silence','giant'].includes(effect),
-  el:-1,effect,cost,cd,min,max})
+  secret:h,role:secretRoles[j],mode:secretRoles[j],passive:j===4,all:j===1||['silence','giant'].includes(effect),
+  el:-1,effect,cost,cd,min,max,cap:['focus','mirror'].includes(effect)?1:20})
 }
 // Nhóm cũ có NPC, bản đồ và tranh riêng. Nhóm hệ thống xử lý theo hành động.
 const campaignQuests=quests.slice()

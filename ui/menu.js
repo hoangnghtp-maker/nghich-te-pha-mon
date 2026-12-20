@@ -7,6 +7,7 @@ function storeCfg(){
  cfg.mute=muted
  try{localStorage.setItem(key('cai'),JSON.stringify(cfg))}catch{notice='Không thể lưu cài đặt.'}
  document.body.style.fontSize='calc(var(--base) * '+cfg.font/100+')'
+ document.body.style.setProperty('--reading-size',cfg.font/100)
  document.documentElement.style.filter=cfg.light===100?'none':'brightness('+cfg.light/100+')'
 }
 function audioOn(){
@@ -29,9 +30,12 @@ function timeLabel(n=0){return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map
 function rootMenu(){
  sky('m1')
  const recent=latest()
- return '<section class="intro front"><div class="brand">MÙA 1</div><h1>Nghịch Tế Phá Môn</h1>'+line('Mỗi tên người giữ một tấc đất khỏi chìm.')+
- '<nav>'+B('Game Mới',()=>navigate('Game Mới'),'main')+B('Tiếp Tục',()=>recent?loadGame(recent.i,recent.v):notice='Chưa có nhân vật đang chơi.')+
- join(['Tải Game','Cài Đặt','Thành Tựu','Thư Viện Hội Thoại','Bách Khoa','Hướng Dẫn','Giới Thiệu'],s=>B(s,()=>navigate(s)))+'</nav>'+line(notice)+'<p class="ver">'+esc(buildInfo.name)+' • '+buildInfo.sha+'</p></section>'
+ const link=s=>B(s,()=>navigate(s))
+ return '<section class="intro front"><div class="brand">MÙA 1</div><h1>Nghịch Tế Phá Môn</h1>'+
+ '<nav>'+(recent?B('Tiếp Tục <small>'+esc(recent.v.name)+' · Cấp '+recent.v.lv+'</small>',()=>loadGame(recent.i,recent.v),'main'):'')+
+ B('Khởi Hành',()=>navigate('Khởi Hành'),recent?'':'main')+link('Tải Bản Lưu')+
+ '<div class="menuPhu">'+join(['Cài Đặt','Hướng Dẫn','Thành Tựu','Bách Khoa','Thư Viện Hội Thoại','Giới Thiệu'],link)+'</div></nav>'+
+ (notice?line(esc(notice)):'')+'</section>'
 }
 function slotList(fresh=false){
  return join(slots(),({i,v})=>{
@@ -73,11 +77,11 @@ function statsView(v){
  ],([a,b])=>row(a+'　'+b))
 }
 function pauseMenu(){
- return B('Tiếp Tục',()=>navigate(''),'main')+B('Lưu',()=>{notice=save()?'Đã lưu ô '+(slot+1):'Chỉ lưu tại Chuông khi hết cảnh, hết thoại và ngoài trận. Kiểm tra dung lượng hoặc thẻ khác.'})+
- join(['Tải Game','Cài Đặt','Nhật Ký Quest','Thống Kê','Thành Tựu','Thư Viện Hội Thoại','Bách Khoa','Hướng Dẫn'],s=>B(s,()=>navigate(s)))+
+ return B('Tiếp Tục',()=>navigate(''),'main')+B('Lưu game',()=>{notice=save()?'Đã lưu vào ô '+(slot+1):'Chỉ lưu game ở điểm lưu khi hết cảnh, hết thoại và ngoài trận. Kiểm tra bộ nhớ máy hoặc chọn ô khác.'})+
+ join(['Tải Bản Lưu','Cài Đặt','Nhiệm Vụ Ký','Thống Kê','Thành Tựu','Thư Viện Hội Thoại','Bách Khoa','Hướng Dẫn'],s=>B(s,()=>navigate(s)))+
  B('Đi bộ về trạm rồi về trấn',()=>{
   if(p.queue.length||p.pendingChoice||p.finale||p.scene!==null){notice='Cần kết thúc cảnh đang xem trước.';return}
-  if(p.fight){if(!confirm('Rời trận để trở về trấn?'))return;turn('run');if(p.fight){notice='Cần 5 thể lực để chạy. Mau thủ thế.';return}}
+  if(p.fight){if(!confirm('Rời trận để trở về trấn?'))return;turn('run');if(p.fight){notice='Cần 5 thể lực để chạy. Mau phòng thủ.';return}}
   if(p.realm){notice='Rời giới từ cổng hoặc đường trong giới.';return}if(maps[p.map].z)portal()
   panel='';navigate('')
  })+B('Về Màn Hình Chính',()=>{if(confirm('Bỏ tiến độ sau Điểm lưu gần nhất?'))home()})
@@ -87,7 +91,7 @@ function collection(v){
  if(screen==='Thống Kê')return statsView(v)
  if(screen==='Thành Tựu')return line(v.badges.length+' / '+achievements.length+' • Mỗi thành tựu thưởng một điểm đặc tính. Từ mốc 4 đến 19, mỗi thành tựu mở sớm một đặc tính phụ. Vẫn cần học nhánh trước.')+join(achievements,a=>row((v.badges.includes(a.id)?'◆ Đã nhận　':'◇　')+a.name))
  if(screen==='Thư Viện Hội Thoại')return line(v.pages.filter(id=>!dialogueById[id]?.disabled).length+' đoạn đã mở')+join(v.pages.filter(id=>dialogueById[id]&&!dialogueById[id].disabled),id=>{const a=dialogueById[id];return row(B(libraryAct(a)+' • '+pageTitle(a),()=>{openReplay(v,id)}))})
- const groups=[['Quái và trùm',[...monsters,...bosses]],['Đồ',[...bases,...gems,...runes,...specialItems]],['Độc bản',uniques],['Bộ',sets],['Ấn ngữ',words],['Nhân vật',npcs]]
+ const groups=[['Quái và trùm',[...monsters,...bosses]],['Đồ',[...bases,...gems,...runes,...specialItems]],['Độc bản',uniques],['Bộ',sets],['Bộ ấn',words],['Nhân vật',npcs]]
  const list=groups[filterBook][1].filter(x=>v.known.includes(x.id))
  return join(groups,([label],i)=>B(label,()=>filterBook=i,i===filterBook?'active':''))+line('Đã gặp '+list.length)+join(list,x=>{
   let info=x.brain!=null?families[x.f]+' • '+ai[x.brain]+' • '+resistanceInfo(x):
@@ -102,11 +106,27 @@ function collection(v){
 }
 function screenContent(){
  switch(screen){
- case 'Tạm dừng':return '<nav>'+pauseMenu()+'</nav>'
- case 'Tải Game':case 'Game Mới':return slotList(screen==='Game Mới')
+ case 'Tạm dừng':return pauseMenu()
+ case 'Tải Bản Lưu':case 'Khởi Hành':return slotList(screen==='Khởi Hành')
  case 'Cài Đặt':return settings()
- case 'Nhật Ký Quest':return ntJournal()+join(campaignQuests,q=>row(q.name+line(['Chưa nhận','Đang làm','Đã xong','Đã nhận thưởng'][p.quests[q.i]]+' • '+npcs.find(n=>n.id===q.npc).name)+(p.quests[q.i]>=2?line(q.text):'')))
- case 'Hướng Dẫn':return H('Bắt đầu')+line('Gặp Ôn Lam, nhận việc rồi mở bản đồ đi Lô Hoa Lâm. Khảo sát Liễu Bi và đi bộ về trạm, về trấn trả việc. Gặp Ký Sử Quan để nhận việc phụ.')+H('Chiến đấu')+line('Học kỹ năng và chọn mục tiêu. Thủ thế khi thấy báo đòn mạnh. Chọn thuốc ở đai hoặc dùng phím bên dưới. Gục ngã sẽ trở về Điểm lưu gần nhất. Sinh tử sẽ xóa nhân vật.')+H('Điều khiển')+line('Esc mở hoặc đóng tạm dừng. Tab chọn, Enter xác nhận. Trong thoại chạm khung hoặc nhấn phím cách để hiện hết lời, rồi thao tác lại để qua câu kế. Bỏ Qua đi tới trang sau. Đóng kết thúc chuỗi đang phát. F2 đánh dấu ảnh thiếu.')+join(keyLabels,(s,i)=>row(cfg.keys[i].toUpperCase()+' • '+s))
+ case 'Nhiệm Vụ Ký':return ntJournal()+join(campaignQuests,q=>row(q.name+line(['Chưa nhận','Đang làm','Đã xong','Đã nhận thưởng'][p.quests[q.i]]+' • '+npcs.find(n=>n.id===q.npc).name)+(p.quests[q.i]>=2?line(choiceNote(q.i)||q.text):'')))
+ case 'Hướng Dẫn':return H('Bắt đầu')+line('Gặp Ôn Lam để nhận nhiệm vụ ở Liễu Bi. Ra bến đò, lưu game rồi xuống đò đi Lô Hoa Lâm. Chọn Tìm để đến bia Liễu Bi. Mở Nhiệm vụ để đi thẳng đến nơi làm nhiệm vụ chính hoặc gặp người giao việc.')+
+  line('Trước khi đánh, mở Kỹ năng để học chiêu. Nhặt được đồ, mở Hành trang rồi chạm vào món đó để so với đồ đang mặc. Ghé lò rèn để sửa, nâng cấp và xem công thức. Tìm Tử Vân ở dãy chợ để nhận việc phụ.')+
+  H('Kỹ năng')+line('Chọn tối đa 3 chiêu từ các nhánh. Khi học chiêu mới, game sẽ xếp chiêu vào ô trống. Nếu cả 3 ô đều đầy, hãy đợi hết trận rồi chọn chiêu dự bị và bấm Thay chiêu. Nội tại không chiếm ô.')+
+  line('Khi đủ cấp, dùng 1 điểm kỹ năng để học bậc đầu. Mỗi lần dùng chiêu thành công được 10 điểm kinh nghiệm cho chiêu đó, hoặc 20 điểm khi đánh trùm. Đòn nhiều nhát chỉ tính một lần. Khi thanh kinh nghiệm đầy, dùng 1 điểm kỹ năng để nâng bậc. Nội tại nhận kinh nghiệm khi phát huy tác dụng.')+
+  line('Muốn đổi hướng, đến điểm lưu, chọn chiêu rồi bấm Hoàn điểm. Chiêu đó sẽ mất kinh nghiệm chiêu. Nhớ lưu game trước.')+
+  line('Khi mở lớp ẩn, đến điểm lưu để chọn chuyển hẳn sang lớp đó, dùng cả hai lớp hoặc hợp chiêu. Nếu hợp chiêu, game giữ lớp gốc và trả điểm kỹ năng, nhưng chiêu đã hợp về bậc 1 và phải luyện lại.')+
+  line('Một số chiêu ghép thành chuỗi khi cùng mang vào trận. Đánh đúng thứ tự tốn thêm năng lượng nhưng đòn kết mạnh hơn. Phòng thủ không làm đứt chuỗi.')+
+  H('Chiến đấu')+line('Khi trùm chuẩn bị ra chiêu, đọc dòng chữ vàng rồi chọn Chống đòn hoặc tiếp tục đánh. Đỡ đòn giúp giảm sát thương và hồi năng lượng. Nếu né không kịp, đòn đánh sẽ gây đủ sát thương. Chiêu chống đòn riêng của lớp tốn năng lượng ngay cả khi thất bại. Nếu thành công, chỉ chiêu được báo trước bị chặn; độc đang ngấm và sát thương thụ động vẫn có tác dụng.')+
+  line('Nhanh nhẹn giúp né đòn trực tiếp, còn khiên giúp đỡ đòn tốt hơn. Tỉ lệ trên nút chỉ áp dụng cho chiêu của con địch đang chọn, game tính riêng cho từng con. Từ cấp 3, dùng ấn cùng hệ mà địch yếu để phá khiên hoặc chặn hút máu.')+
+  H('Chống đòn theo lớp nhân vật')+join(classResponses,(r,i)=>line(classes[i].name+' · '+r.name+': '+r.desc))+
+  line('Nếu chuyển hẳn sang lớp ẩn, chiêu chống đòn sẽ đổi. Nếu dùng cả hai lớp hoặc hợp chiêu, chiêu chống đòn của lớp gốc vẫn giữ nguyên.')+
+  H('Tin về ngươi')+line('Trùm ghi nhớ vũ khí và chiêu mà người chơi hay dùng. Trùm có Mưu Trí cao sẽ xem lại nhiều trận hơn. Trên mốc '+BB.intelBase+' sức đánh, cứ thêm 5 điểm thì địch được thêm 1 điểm kháng hoặc né. Phần tăng này không cộng dồn giữa các trận. Xem thông tin địch để biết chúng đã chuẩn bị gì.')+
+  line('Sau khi né thành công, có thể chọn Đánh trả. Khi địch bị Yếu hệ, phần kháng nguyên tố mà nó học được từ những trận trước tạm thời mất tác dụng.')+
+  line('Nếu địch miễn Độc nhưng yếu Băng, dùng ấn Băng trước. Trong '+BB.bare+' lượt Yếu hệ, địch nhận thêm '+BB.bareBonus+'% sát thương Độc thay vì miễn nhiễm.')+
+  line('Nhanh nhẹn giúp né đòn, giáp giảm sát thương vật lý, còn khiên giúp chặn đòn. Đánh kép có thể nhân đôi sát thương, không cho thêm lượt. Đòn hiểm khi địch bị làm chậm không cộng dồn với chí mạng.')+
+  H('Lưu game và khi chết')+line('Chỉ lưu được ở điểm lưu. Game không tự lưu. Chết sẽ quay về lần lưu gần nhất và mất những gì có sau đó. Huyết Tế vẫn giữ mức đã tích. Sinh tử: chết là xóa ô lưu.')+
+  H('Điều khiển')+line('Nhật ký → Tuỳ chọn để tạm dừng. Chọn Tiếp tục để qua câu thoại. Trên máy tính, dùng Esc để tạm dừng, Tab để chọn và Enter để xác nhận.')+join(keyLabels,(s,i)=>row(cfg.keys[i].toUpperCase()+' • '+s))
  case 'Giới Thiệu':return H('Nghịch Tế Phá Môn')+line(bible.origin)+line('Trò chơi nhập vai theo lượt bằng tiếng Việt. Mã và kịch bản do Codex thực hiện. Minh họa do ChatGPT tạo riêng theo danh mục ảnh. Nhạc và âm thanh được tổng hợp ngay trong trình duyệt.')
  }
  const saves=slots().filter(x=>x.v),v=p||saves.find(x=>x.i===profile)?.v||saves[0]?.v

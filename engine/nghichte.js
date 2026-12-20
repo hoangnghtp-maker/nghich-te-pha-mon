@@ -10,7 +10,8 @@ function ntEvent(id){
 }
 function recordNT(){return {cores:[],traces:[],solo:false,low:false,mobile:false,floor:0,attempts:[0,0,0,0],done:[],pending:null,branch:null}}
 function initNT(v,fresh=false){
- if(skills[v.hot]?.passive)v.hot=Object.keys(v.learn).map(Number).find(i=>v.learn[i]&&!skills[i].passive)??null
+ v.opened??=campaignQuests.filter(q=>q.side&&v.quests[q.i]>=2).map(q=>q.m)
+ v.aided??=[]
  if(!v.nt){
   const completed=coreQuests.filter(i=>v.quests[i]>=2)
   v.nt={id:fresh?(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+v.seed):'old-'+v.seed,
@@ -18,10 +19,23 @@ function initNT(v,fresh=false){
   v.nt.record.cores=completed.slice()
   if(!fresh&&v.quests[23]===3){v.quests[41]=1;v.finale=false;if(v.scene===10||v.scene===11)v.scene=null}
  }
+ if(!validReports(v.nt.intel))v.nt.intel=[]
+ if(v.activeClass==='Hiệp Sĩ Thánh')v.activeClass=classes[3].name
+ if(v.nt.partner){
+  const a=v.nt.partner
+  delete a.rest
+  a.eq??={}
+  a.xp??=0
+  a.mp??=NT.mana
+  a.record??=recordNT()
+ }
+ fixOffhand(v)
+ migrateSkills(v)
  while(v.quests.length<52)v.quests.push(0)
  for(let i=40;i<52;i++)v.quests[i]??=0
  v.queue=v.queue.filter(id=>!dialogueById[id]?.disabled)
- if(dialogueById[v.reading?.id]?.disabled)delete v.reading
+ v.dialogLog=v.dialogLog.filter(([id,i])=>!dialogueById[id]?.disabled&&dialogueById[id]?.lines[i])
+ if(v.reading&&(dialogueById[v.reading.id]?.disabled||!dialogueById[v.reading.id]?.lines[v.reading.at]))delete v.reading
  return v
 }
 function ntKey(v){return 'nt.'+v.nt.id}
@@ -31,37 +45,17 @@ function ntRecall(v){
  const unseen=n.events.filter(id=>!old.events.includes(id)).length
  n.blood=Math.max(n.blood,old.blood+unseen*NT.death*NT.base*NT.minute)
  for(const id of old.events)addOnce(n.events,id)
- for(const q of old.cores||[]){
-  addOnce(n.cores,q);addOnce(n.record.cores,q)
-  if(v.quests[q]===1&&n.guard===q){v.quests[q]=2;n.guard=null}
- }
  if(v.hc&&old.lost&&!n.lost){
   if(n.partner)v.box.push(...Object.values(n.partner.eq))
   n.partner=null;n.lost=old.lost;v.quests[40]=3
- }
- for(const [a,k] of [[n.record,'hero'],[n.partner?.record,n.partner?.id]]){
-  if(!a||!old[k])continue
-  const b=old[k]
-  for(const id of b.done){
-   addOnce(a.done,id)
-   if(a===n.record){
-    const index=+id.slice(1)
-    while(v.quests.length<=index)v.quests.push(0)
-    v.quests[index]=3
-   }
-  }
-  a.attempts=a.attempts.map((x,i)=>Math.max(x,b.attempts[i]))
-  if(!a.branch&&b.pending!=null)a.pending=b.pending
  }
 }
 function ntRemember(){
  if(typeof localStorage==='undefined')return
  ntRecall(p)
- const n=p.nt,old=readRaw(ntKey(p))||{}
- const store=a=>({done:a.done,attempts:a.attempts,pending:a.branch?.h??a.pending})
- Object.assign(old,{cores:n.cores,lost:n.lost,blood:n.blood,events:n.events,hero:store(n.record)})
- if(n.partner)old[n.partner.id]=store(n.partner.record)
- localStorage.setItem(key(ntKey(p)),JSON.stringify(old))
+ const {blood,events,lost}=p.nt
+ try{localStorage.setItem(key(ntKey(p)),JSON.stringify({blood,events,lost}))}
+ catch{log('Không ghi được mức Huyết Tế. Hãy kiểm tra dung lượng lưu.')}
 }
 function bloodRate(n=p.nt.cores.length){return Math.max(NT.floor,NT.base-NT.perCore*n)}
 function blood(){return p.nt.blood/(NT.base*NT.minute)}
@@ -89,9 +83,9 @@ function realGate(){
  ntEvent('gap_su_gia');start(['b27'],'q41',NT.gateLevel)
 }
 function closeGate(){
- ntEvent('ha_su_gia');ntEvent('tra_q41')
+ ntEvent('ha_su_gia');p.nt.journal.push('tra_q41')
  p.nt.closed=true;p.quests[41]=3;p.ending=true;p.finale=true
- endSeason();trigger('ket','giai_phong')
+ endSeason()
  p.unlock=Math.max(p.unlock,Math.min(2,p.diff+1))
  p.scene=p.diff===2?11:10
  if(p.diff===2)p.plus=true
@@ -99,7 +93,7 @@ function closeGate(){
 function companion(){return p.nt.partner}
 function activePartner(){
  const a=companion()
- return a&&!a.trip&&!a.dead&&!a.rest&&a.hp>0?a:null
+ return a&&!a.trip&&!a.dead&&a.hp>0?a:null
 }
 function maxAlly(a){
  return Math.floor((NT.hp+NT.hpLevel*a.lv+Object.values(a.eq).reduce((s,x)=>s+NT.armor*(1+baseOf(x).tier)+x.mods[2],0))*(a.wound?1-NT.penalty:1))
@@ -121,13 +115,16 @@ function swapAlly(i,slot){
  if(!a||p.fight||a.trip||a.dead)return
  const x=p.bag[i]
  if(i>=0){
-  if(!isGear(x)||!x.known||baseOf(x).lv>a.lv||baseOf(x).slot>=8)return
-  slot=baseOf(x).slot;p.bag.splice(i,1)
+  if(!isGear(x)||!x.known||baseOf(x).lv>a.lv||baseOf(x).slot>=9||baseOf(x).t===15)return
+  slot=baseOf(x).slot
+  if(slot===3&&offhandWhy(a.c,baseOf(x),a.eq[0]&&baseOf(a.eq[0])))return
+  p.bag.splice(i,1)
  }
  const prev=a.eq[slot]
  if(i>=0)a.eq[slot]=x
  else delete a.eq[slot]
  if(prev)give(prev)
+ if(+slot===0&&a.eq[3]&&offhandWhy(a.c,baseOf(a.eq[3]),a.eq[0]&&baseOf(a.eq[0]))){give(a.eq[3]);delete a.eq[3]}
  a.hp=Math.min(a.hp,maxAlly(a))
 }
 function dispatch(){
@@ -168,37 +165,56 @@ function treat(){
  const a=companion()
  if(!a||!atBell()||a.trip)return
  if(a.dead){
-  if(!a.mark||p.nt.materials<NT.need)return
+  if(p.map!==0||!a.mark||p.nt.materials<NT.need)return
   p.nt.materials-=NT.need;a.dead=false;a.mark=false;p.quests[51]=3;ntEvent('dong_hanh_hoi_sinh')
  }
  a.wound=false;a.hp=maxAlly(a);a.mp=NT.mana
 }
+const allyTech={
+ 0:['Đỡ vai','Chia sức đòn thường kế tiếp với ngươi.'],
+ 2:['Linh vệ','Gọi linh thể tăng sức đánh và đỡ một phần đòn thường.'],
+ 3:['Tiếp sức','Chữa cho người bị thương nặng hơn.'],
+ 4:['Tên ghìm','Bắn vào khớp chân khi địch lấy đà, giảm sức đòn lớn.']
+}
 function alliedTurn(e,f){
  const a=activePartner()
+ f.allyMove=''
+ f.cover=0
  if(!a)return
- if(a.hp<maxAlly(a)*NT.healAt&&p.belt[0]){
-  p.belt[0]--;a.hp=Math.min(maxAlly(a),a.hp+Math.ceil(maxAlly(a)*NT.heal));return
+ if(a.hp<maxAlly(a)*NT.healAt&&!f.allyHealed){
+  f.allyHealed=true;a.hp=Math.min(maxAlly(a),a.hp+Math.ceil(maxAlly(a)*NT.heal));f.allyMove='Tự băng bó';return
  }
- const branch=a.record.branch
- const charged=a.mp>=NT.cost
- const useHidden=branch&&(branch.replace||f.turn%2===1)
- const k=skills[a.c*27]
- let dmg=NT.attack*a.lv+Object.values(a.eq).reduce((n,x)=>n+baseOf(x).tier+x.r+x.power,0)
- if(branch&&e.hp<=0){
-  e=f.es.find(x=>x.hp>0)
-  if(!e)return
- }
- if(useHidden&&allyArc(a,f,e,dmg))return
- if(charged&&!branch?.replace){
+ const branch=a.record.branch,live=f.es.filter(x=>x.hp>0)
+ if(!live.length)return
+ const danger=live.find(x=>x.tell==='heavy'&&!castLocked(x)&&!x.fx['choáng']&&!x.fx['đóng băng'])
+ const aid=live.find(x=>x.healer!=null),target=e.hp>0&&!e.shield?e:null
+ e=(a.c===4&&danger)||aid||target||live.find(x=>!x.shield)||live[0]
+ const life=p.hp/(arcStats||calc()).hp,lowest=Math.min(life,a.hp/maxAlly(a))
+ const urgent=a.c===3&&lowest<.72||a.c===4&&danger
+ const reserve=a.c===4&&!danger&&live.some(x=>foes[x.id].boss)&&a.mp<NT.cost*2||
+  a.c===3&&!urgent||a.c===0&&!danger&&a.hp<maxAlly(a)*.4&&life>.5
+ const useHidden=branch&&(branch.replace||!urgent&&!reserve&&(e.warn||a.hp<maxAlly(a)*.55||live.length>1||f.turn%2===1))
+ let dmg=NT.attack*Math.min(a.lv,f.L)+Object.values(a.eq).reduce((n,x)=>n+baseOf(x).tier+x.r+x.power,0)
+ if(useHidden&&allyArc(a,f,e,dmg)){f.allyMove=skills.find(k=>k.id===a.last)?.name;return}
+ if(a.mp>=NT.cost&&!branch?.replace&&!reserve&&(!e.shield||urgent)){
   a.mp-=NT.cost;a.cast=(a.cast||0)+1;dmg*=NT.skill
-  a.last=k.id
-  // Đòn nạp của đồng hành giữ luật cũ theo lớp: choáng, đóng băng, gọi linh thể, (không), chảy máu.
-  const mode=['choáng','đóng băng','triệu hồi','hồi phục','chảy máu'][a.c]
-  if(mode==='triệu hồi')dmg*=1+NT.spirit
-  else e.fx[mode]=1
-
- }else a.mp=Math.min(NT.mana,a.mp+NT.regen)
- for(const x of charged&&!branch?.replace&&k.all?f.es:[e])if(x.hp>0)x.hp-=Math.ceil(dmg*arcBoost(a,f,x)*(arcCrit(a,f)?1.65:1))
+  f.allyMove=allyTech[a.c][0]
+  if(a.c===2){dmg*=1+NT.spirit;f.cover=NT.redirect/3}
+  if(a.c===3){
+   const max=calc().hp,n=Math.ceil(Math.min(a.lv,f.L)*1.5)
+   if(a.hp/maxAlly(a)<p.hp/max)a.hp=Math.min(maxAlly(a),a.hp+n)
+   else p.hp=Math.min(max,p.hp+n)
+  }
+  if(a.c===0)f.cover=NT.redirect
+  if(a.c===4){dmg*=1.3;if(e.tell==='heavy')e.pinned=true;else f.allyMove='Bắn yểm trợ'}
+ }else{
+  a.mp=Math.min(NT.mana,a.mp+NT.regen)
+  if(e.shield)f.allyMove='Chờ phá khiên'
+  else if(aid)f.allyMove='Nhắm hộ vệ'
+  else if(reserve&&a.c===4)f.allyMove='Giữ sức ghìm đòn lớn'
+ }
+ const n=Math.ceil(dmg*arcBoost(a,f,e)*(arcCrit(a,f)?1.65:1))
+ if(!e.shield){e.hp-=n;fxPush({t:'hit',unit:e.uid,n,el:-1,ally:true})}
 }
 function hiddenReady(r,i){
  return [r.cores.length>=NT.soloCores&&r.solo,r.low,r.traces.length>=NT.traces,r.floor>=NT.highFloor&&r.mobile][i]
@@ -222,13 +238,18 @@ function trial(h,npc=false){
 }
 function drawHidden(r,h,id){
  if(r.pending!=null||r.branch||id!==trialID(r,h)||r.done.includes(id))return
+ // Each character draws the same sequence for a branch when replaying a checkpoint.
+ const owner=r===p.nt.record?0:1+allies.findIndex(([id])=>'n'+id===companion().id)
+ const draw=seeded(p.seed)
+ const index=(r.attempts[h]*(allies.length+1)+owner)*secretNames.length+h
+ for(let i=0;i<=index;i++)draw()
  r.done.push(id);r.attempts[h]++
- if(Math.random()<NT.roll)r.pending=h
+ if(draw()<NT.roll)r.pending=h
  return r.pending===h
 }
 function chooseHidden(npc,replace){
  const r=npc?activePartner()?.record:p.nt.record
- if(!r||r.branch||r.pending==null||p.fight)return
+ if(!r||r.branch||r.pending==null||p.fight||typeof replace!=='boolean')return
  const h=r.pending
  r.branch={h,replace};r.pending=null
  ntEvent(replace?'chon_doi_class':'chon_merge')
@@ -237,14 +258,44 @@ function chooseHidden(npc,replace){
   if(replace){
    p.kp+=Object.values(p.learn).reduce((x,y)=>x+y,0)
    p.learn={}
+   p.mastery={}
+   p.loadout=[]
   }
-  p.hot=secretStart+h*6;p.learn[p.hot]=1
+  const i=secretStart+h*6
+  p.learn[i]=1
+  if(p.loadout.length<skillSlots)setLoadout([i,...p.loadout])
  }
- ntRemember()
 }
-function allowedSkill(i){
- const k=skills[i],b=p.nt.record.branch
- return !!k&&(k.secret!=null?b?.h===k.secret:!b?.replace&&Math.floor(i/27)===p.c)
+function allowedSkill(i,v=p){
+ const k=skills[i],b=v.nt.record.branch
+ return !!k&&!k.retired&&(k.secret!=null?!b?.fusion&&b?.h===k.secret:!b?.replace&&Math.floor(i/27)===v.c)
+}
+function migrateSkills(v){
+ v.mastery??={}
+ const legacy=!Array.isArray(v.loadout)
+ let refund=0
+ for(const key of Object.keys(v.learn)){
+  const i=Number(key)
+  if(!allowedSkill(i,v)||legacy&&skills[i].gear!=null){
+   refund+=v.learn[key];delete v.learn[key];delete v.mastery[key]
+  }else if(v.learn[key]>skills[i].cap){
+   refund+=v.learn[key]-skills[i].cap;v.learn[key]=skills[i].cap
+  }
+ }
+ if(refund){
+  v.kp+=refund
+  v.log.unshift(['Đã trả lại '+refund+' điểm từ các chiêu cũ. Chọn Kỹ năng để học lại.','#ffdb61'])
+ }
+ if(legacy&&v.fight)v.fight.combo=null
+ const ids=legacy?[v.hot,...Object.keys(v.learn).map(Number).sort((a,b)=>v.learn[b]-v.learn[a])]:v.loadout
+ setLoadout(ids,v)
+}
+function setLoadout(ids,v=p){
+ v.loadout=[...new Set(ids)].filter(i=>Number.isInteger(i)&&allowedSkill(i,v)&&v.learn[i]&&!skills[i].passive).slice(0,skillSlots)
+ v.hot=v.loadout[0]??null
+}
+function equippedSkill(i){
+ return p.loadout.includes(i)&&allowedSkill(i)&&p.learn[i]>0&&!skills[i].passive
 }
 function noteVictory(r,f,id,hp,max,solo){
  if(f.kind==='lõi')addOnce(r.cores,f.core)
@@ -264,11 +315,11 @@ function ntVictory(f){
   if(q!=null&&!n.cores.includes(q))n.guard=q
  }
  if(f.kind==='lõi'){
-  addOnce(n.cores,f.core);n.guard=null;p.quests[f.core]=2;ntRemember()
+  addOnce(n.cores,f.core);n.guard=null;p.quests[f.core]=2
+  towerClear(towers[coreQuests.indexOf(f.core)],f.L)
  }
- if(f.kind==='trùm'&&n.cores.includes(coreQuests.find(i=>quests[i].m===p.map))&&a)addOnce(a.record.cores,coreQuests.find(i=>quests[i].m===p.map))
  if(f.kind==='q41')closeGate()
- if(freeBosses.includes(id)&&Math.random()<NT.rare)n.materials++
+ if(f.L>=NT.high&&freeBosses.includes(id)&&Math.random()<NT.rare){n.materials++;log('Nhận vật liệu hồi sinh • '+n.materials+'/'+NT.need)}
  noteVictory(n.record,f,id,f.remaining,f.maxLife,f.solo)
  if(a&&f.partner===a.id){
   noteVictory(a.record,f,id,a.hp,maxAlly(a),f.npcSolo)
@@ -280,7 +331,6 @@ function ntVictory(f){
    ntEvent('tra_'+f.trial.script)
    ntEvent(drawHidden(r,h,id)?'roll_trung':'roll_truot')
    if(!npc)p.quests[+id.slice(1)]=3
-   ntRemember()
   }
  }
  if(buddy?.trip&&!--buddy.trip)returnAlly(buddy)

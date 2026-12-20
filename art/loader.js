@@ -10,7 +10,7 @@ const formats=['png','webp','jpg']
 const artState=new Map()
 function artContent(id){
  const name=esc(artIndex[id].x.shot||artIndex[id].x.name),url=artState.get(id)
- return url?'<img src="'+url+'" alt="'+name+'">':'<span class="missingTitle">THIẾU ẢNH<br>'+name+'</span>'
+ return url?'<img src="'+url+'" alt="'+name+'">':url===false?'<span class="missingTitle">'+name+'</span>':''
 }
 function requestArt(id){
  if(artState.has(id))return
@@ -19,7 +19,10 @@ function requestArt(id){
  let index=0
  function next(){
   if(index<formats.length)probe.src=artIndex[id].path+'.'+formats[index++]
-  else artState.set(id,false)
+  else{
+   artState.set(id,false)
+   document.querySelectorAll('[data-art="'+id+'"]').forEach(node=>node.innerHTML=artContent(id))
+  }
  }
  probe.onload=()=>{
   artState.set(id,probe.getAttribute('src'))

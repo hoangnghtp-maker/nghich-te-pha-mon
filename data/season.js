@@ -2,17 +2,17 @@ const season={name:'Mùa 1',next:'mua2',ultimate:'b27'}
 const backs=classes.map(c=>({id:c.id+'_lung',name:c.name+' • Bóng lưng',motif:'Nhìn từ sau, chỉ thấy gáy, không lộ mặt. '+c.name}))
 const panoramas=['khai','hoi1','hoi2','hoi3','hoi4','ket'].map((s,i)=>({id:'canh_lon_'+s,name:['Khai thiên',...bible.acts.map(a=>a[0]),'Trái Đất được giải phóng'][i],motif:[bible.origin,...bible.acts.map(a=>a[1]),bible.acts[3][2]][i]}))
 const jewels=[
- ['Hoán Văn',120,32,'Đổi một dòng ngẫu nhiên'],
- ['Tẩy Văn',260,16,'Đổi mọi dòng chưa khóa'],
- ['Khai Linh',90,35,'Thường lên Ma Thuật'],
- ['Thăng Phẩm',460,7,'Ma Thuật lên Hiếm'],
- ['Xuyên Khổng',350,9,'Thêm một lỗ, tối đa ba'],
- ['Định Văn',550,5,'Giữ dòng chọn qua các lần đổi'],
- ['Tinh Luyện',220,20,'Sửa bền, tăng chất lượng tối đa ba bậc'],
- ['Tịnh Tâm',80,40,'Nhận diện hoặc làm sạch hư hại']
-].map(([name,cost,weight,use],i)=>({id:'ngoc_che_'+i,name:'Ngọc '+name,cost,weight,use,motif:'Tinh thạch khắc '+['vòng xoay','dòng nước','tia sao','bậc vàng','lỗ xuyên','ổ khóa','lò lửa','giọt sương'][i]}))
-const seals=split('Ngưu Giác|Giáp Phiến|Tàn Chỉ|Long Lân|Mộc Nôi').map((name,i)=>({id:'bau_'+i,name,motif:'Tín vật Dị Quân • '+name}))
-const specialItems=[...jewels,...seals,{id:'ban_do',name:'Bản Đồ',motif:'Địa đồ cuộn mở với xoáy sao'},{id:'hoi_chuong',name:'Cuộn trở về',motif:'Cuộn lụa niêm chuông đồng'}]
+ ['Hoán Văn',3,32,'Đổi một dòng ngẫu nhiên'],
+ ['Tẩy Văn',6,16,'Đổi mọi dòng chưa khóa'],
+ ['Khai Linh',2,35,'Phàm phẩm lên Linh phẩm'],
+ ['Thăng Phẩm',12,7,'Linh phẩm lên Trân phẩm'],
+ ['Xuyên Khổng',9,9,'Thêm một lỗ, tối đa ba'],
+ ['Định Văn',14,5,'Giữ dòng chọn qua các lần đổi'],
+ ['Tinh Luyện',5,20,'Sửa bền, tăng chất lượng tối đa ba bậc'],
+ ['Tịnh Tâm',2,40,'Nhận diện hoặc làm sạch hư hại']
+].map(([name,cost,weight,use],i)=>({id:'ngoc_che_'+i,name:name+' Ngọc',cost,weight,use,motif:'Tinh thạch khắc '+['vòng xoay','dòng nước','tia sao','bậc vàng','lỗ xuyên','ổ khóa','lò lửa','giọt sương'][i]}))
+const seals=split('Ngưu Giác|Giáp Phiến|Tàn Chỉ|Long Lân|Mộc Diêu Lam').map((name,i)=>({id:'bau_'+i,name,motif:'Tín vật Dị Quân • '+name}))
+const specialItems=[...jewels,...seals,{id:'ban_do',name:'Bản Đồ',motif:'Địa đồ cuộn mở với xoáy sao'},{id:'hoi_chuong',name:'Hồi Thành Quyển',motif:'Cuộn lụa buộc chỉ đỏ'}]
 for(const x of specialItems)materials[x.id]=x
 const rules=[['Tật Phong','Quái đánh thêm mỗi ba lượt',3],['Hàn Sương','Mất 20 kháng',2],['Quần Yêu','Thêm hai quái hộ vệ',3],['Tinh Tú','Hai quái tinh anh',2],['Hồi Xuân','Quái hồi 1% máu mỗi lượt',1],['Thiết Bì','Máu địch tăng 25%',2]].map(([name,desc,risk],i)=>({id:'luat_'+i,name,desc,risk}))
 const runners=[0,1,3,4,6,7,9,10,12,13].map(i=>bosses[i])
@@ -23,5 +23,5 @@ for(const [i,b] of bosses.entries()){
 }
 const shelves=[
  ['Độc Bản',uniques,'+10% tìm đồ'],['Bộ',sets.flatMap(s=>s.parts.map(id=>({id:s.id+'_'+id,name:s.name+' • '+bases[+id.slice(1)].name}))),'+12 ô kho chung'],
- ['Ấn ngữ',words,'+150 vàng khi bắt đầu vòng'],['Ấn',runes,'+8% tìm đồ'],['Ngọc',gems,'+8 ô kho chung'],['Ngọc chế',jewels,'+80 vàng khi bắt đầu vòng']
+ ['Bộ ấn',words,'+150 vàng khi bắt đầu vòng'],['Ấn',runes,'+8% tìm đồ'],['Ngọc',gems,'+8 ô kho chung'],['Ngọc chế',jewels,'+80 vàng khi bắt đầu vòng']
 ]

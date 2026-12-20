@@ -8,7 +8,7 @@ function arcRank(a,j){
  const b=arcBranch(a)
  if(!b)return 0
  const k=skills[secretStart+6*b.h+j]
- return a===p?(p.learn[k.i]?syncRank(p.learn[k.i],p.fight)+rankExtra(arcStats||calc(),k):0):a.lv<k.level?0:Math.min(20,Math.ceil(a.lv/3))
+ return a===p?(p.learn[k.i]?skillRank(k,arcStats||calc()):0):a.lv<k.level?0:Math.min(20,Math.ceil(a.lv/3))
 }
 const scaleRank=(lo,hi,r)=>lo+(hi-lo)*(r-1)/19
 const arcLife=a=>a===p?(arcStats||calc()).hp:maxAlly(a)
@@ -68,7 +68,7 @@ function castArc(a,f,k,e,atk){
  case 'shell':
   a.hp-=Math.ceil(max*.1);t.shell=3;z.shell=scale(.4,.6);break
  case 'bleed':e.fx['chảy máu']=3;e.fx.weaken=2;break
- case 'debt':t.debt=r>=15?3:2;z.bank=0;break
+ case 'debt':t.debt=r>=15?3:2;z.bank=0;z.repay=scale(1,1.3);break
  case 'raise':z.souls=Math.min(3,z.souls+1);t.souls=4;break
  case 'burst':mult+=z.souls*scale(.35,.65);z.souls=0;break
  case 'offering':
@@ -93,7 +93,10 @@ function arcBoost(a,f,x){
  return 1
 }
 function arcDodge(a,f){
- if(arcBranch(a)?.h===3&&arcRank(a,4))arc(f,a).crit=true
+ if(arcBranch(a)?.h===3&&arcRank(a,4)){
+  arc(f,a).crit=true
+  if(a===p&&f.trigger)f.trigger.hidden=true
+ }
 }
 function arcCrit(a,f){
  if(!arcBranch(a))return false
@@ -114,14 +117,17 @@ function arcGuard(a,f,x,dmg){
  if(!x)return dmg
  if(t.mirror&&!f.bigHit){x.hp-=dmg;return 0}
  if((t.step||t.glint)&&!f.bigHit){
-  if(Math.random()<(t.step?z.step:.15)){arcDodge(a,f);return 0}
+  if(Math.random()<(t.step?z.step:z.glint??.15)){arcDodge(a,f);return 0}
  }
  if(t.scatter)x.hp-=Math.ceil(dmg*z.scatter)
  if(t.shell){x.hp-=Math.ceil(dmg*.5);return Math.ceil(dmg*(1-z.shell))}
  if(t.shield){const n=Math.min(z.shield,dmg);z.shield-=n;return dmg-n}
  if(z.souls&&arcRank(a,4)){
+  const reduced=Math.ceil(dmg*(1-scaleRank(.35,.65,arcRank(a,4))))
+  if(reduced>=dmg)return dmg
+  if(a===p&&f.trigger)f.trigger.hidden=true
   z.souls--
-  return Math.ceil(dmg*(1-scaleRank(.35,.65,arcRank(a,4))))
+  return reduced
  }
  return dmg
 }
@@ -130,7 +136,7 @@ function arcEnd(a,f){
  const target=()=>f.es.find(x=>x.hp>0)
  if(t.souls&&z.souls&&target())target().hp-=Math.ceil(z.atk*.22*z.souls*(t.boost?1.5:1))
  if(t.giant&&target())target().hp-=Math.ceil(z.atk*z.giant*(t.boost?1.5:1))
- if(t.debt===1&&target()){target().hp-=z.bank;z.bank=0}
+ if(t.debt===1&&target()){target().hp-=Math.ceil(z.bank*(z.repay||1));z.bank=0}
  tick(t);tick(z.cd)
  if(!t.souls)z.souls=0
  delete z.drain
