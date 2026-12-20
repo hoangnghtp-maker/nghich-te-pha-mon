@@ -3,11 +3,11 @@ const ntText={
  "tasks": {
   "q40": {
    "name": "Đồng Hành Khế",
-   "desc": "Chọn một trong bốn thức tỉnh giả tại trấn."
+   "desc": "Ta có thể mời một trong bốn người đã thức tỉnh ở trấn đi cùng."
   },
   "q41": {
    "name": "Phong Bế Giới Môn",
-   "desc": "Phá đủ chín lõi tháp, đến điểm lưu ở vùng III và đánh bại Dị Quân Sứ Giả."
+   "desc": "Ta phải phá đủ chín lõi tháp rồi đối mặt Dị Quân Sứ Giả tại điểm lưu Mạt Thế Đê hoặc Khai Môn Đài."
   },
   "q42": {
    "name": "Đoạn Mạch Thí Luyện",

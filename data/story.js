@@ -1,64 +1,64 @@
 const bible={
- origin:'Ba hôm trước, chính tay ngươi vớt xác anh trai mình dưới chân cầu. Sáng nay, anh ấy lĩnh hai suất cơm ở bến Vô Ảnh Tân.',
- enemy:'Dị Quân dựng chín tháp trên chín khe nứt khắp ba miền. Mỗi mạng người mất đi lại góp sinh lực và ngoại lực cho Huyết Tế. Đủ sức, chúng sẽ mở cổng trên Khai Môn Đài.',
+ origin:'Chuông vỡ tiếng lúc gần sáng. Ta chạy đến đầu cầu thì thấy anh Túc chém gãy sừng con quái đi đầu. Nó húc anh qua lan can. Ta vớt anh ở bãi lau; những ngón tay đã lạnh vẫn ghì chặt chuôi đao.',
+ enemy:'Dị Quân dựng chín tháp trên chín khe nứt. Ta thấy máu người chết chảy ngược về chân tháp. Đó là Huyết Tế. Đủ máu, cổng ở Khai Môn Đài sẽ mở.',
  acts:[
-  ['Vô Ảnh Tân','Người phát cơm thề đã nghe giọng anh Túc sau tấm phên. Đứa bé xách cơm đi về phía rừng lau. Ôn Lam nhận ra con đường cha mình đã đi.','Trên xe tù ở Triều Khẩu, ngươi tìm được lệnh chở một bé gái đeo ống đồng tới Thái Dương Thị. Tên nó là A Lý.'],
-  ['Thái Dương Thị','Người trong chợ lấy giẻ nút hết vò nước. Đêm xuống, có tiếng người thân đã chết gọi họ từ đáy vò.','Dưới ngai Hoàng Sa Nữ Đế, một ống đồng còn gọi người về ăn cơm. Trên vành ống có dấu xưởng Vân Lô.'],
-  ['Vân Lô','Cả phố rèn nguội ngắt. Trong xưởng kín, bễ vẫn phập phồng. Cứ mỗi lần bễ thở, ngoài hiên lại có người giật mình quay đầu.','Tờ bản vẽ Ôn Lam đưa cha đã mở đường cho Dị Quân vào xưởng. Chuyến xe cuối đưa A Lý xuống Mạt Thế Đê.'],
-  ['Mạt Thế Đê','Tạ Hải buộc dây ngang lối xuống bãi. Bên kia dây, trong màn sương, tiếng trẻ gọi mẹ vọng lên từ dưới mặt đê.','Chín lõi tháp đã vỡ. Lượng Huyết Tế tích lại vẫn đủ cho một bàn tay khổng lồ thò qua khe nứt trên Khai Môn Đài.']
+  ['Vô Ảnh Tân','Ngày thứ năm, ta đứng nhìn Liệp Hồn Đường lấy ba xe lúa trong kho chung. Chúng đông gấp bốn đội canh; Vân Đằng giữ tay trên chuôi kiếm mà không rút. Đêm đó ta chôn đao mẻ cạnh mộ anh. Sáng hôm sau ta đi về phía bắc.','Ta phá lõi thứ ba ở Triều Khẩu. Liệp Hồn Đường chờ đến lúc ta không đứng thẳng nổi mới ra giành lõi. Qua bến này là đường đến Thái Dương Thị.'],
+  ['Thái Dương Thị','Ta đến thành giếng giữa trưa. Kim Hành Thương Hội đặt cân ngay trên thành giếng. Một nhà xếp hàng từ sáng chỉ mua nổi nửa gàu.','Hoàng Sa Nữ Đế ngã khỏi ngai. Ta vừa chạm tay vào lõi thì hai phe đã rút đao trong điện. Bên ngoài có xe của thương hội chờ lấy hàng về Vân Lô.'],
+  ['Vân Lô','Ta đếm được sáu lò còn đỏ lửa. Cả sáu treo biển của thương hội. Lục Dung xem kỹ lõi ta mang đến rồi trả lại: không có người bảo chứng, nàng không nhận rèn.','Lõi thứ bảy vỡ. Ta rời Thiên Công Phường với thần binh Phá Môn, xuống đê theo đoàn xe chở thương binh.'],
+  ['Mạt Thế Đê','Ta đi dọc mặt đê, bên nước lũ, bên dấu vuốt. Đồng Tế Minh dồn hết người còn cầm nổi vũ khí về đây.','Chín lõi đã vỡ. Ta tưởng cổng đã đóng hẳn thì một bàn tay khổng lồ thò qua khe nứt. Huyết Tế tích lại vẫn đủ cho nó bám vào mép đá.']
  ],
- ending:'Khỏi. Cứ chờ đấy, tao sẽ đến tìm mày.'
+ ending:'Ta kéo Phá Môn khỏi nền đá. Lần tới, ta sẽ chặt đứt cánh tay đó.'
 }
 
 // Theo đúng thứ tự bốn xuất thân đầu danh sách đặc tính.
 const backgrounds=[
  {
-  life:'Ngươi làm Chú Sư ở lò đúc ven sông. Anh Túc coi bễ cho ngươi. Hôm chôn anh, ngươi tự tay nung chảy đôi khuôn đúc chung.',
-  sign:'Mép ống có ba vết giũa. Hồi còn đứng lò, chính tay ta đã sửa cái khuôn này.',
-  recall:'Ta đã đập khuôn rồi. Chúng lấy mẫu từ những ống ta đúc cho bếp trấn.',
-  farewell:'Ngươi rót nốt mẻ đồng cuối cùng vào khuôn. Lần này, lò cho ra một đôi muôi xới cơm.'
+  life:'Ta đúc lưỡi đao ở lò ven sông, còn anh Túc coi bễ; đêm ấy, ta để cả mẻ sắt đông trong lò khi chạy ra cầu.',
+  sign:'Ta nhận ra trong bùn vụn sắt đen từng dính vào đao của anh Túc; con quái đã kéo chúng từ đầu cầu tới tận đây.',
+  recall:'Ta thấy một khúc gỗ ướt cạnh đe nhà Lục Dung. Anh Túc vẫn chém thử đao vào thứ gỗ ấy để xem lưỡi có mẻ không.',
+  farewell:'Ta nhóm lại lò ven sông, rèn chiếc chốt đầu tiên cho nhịp cầu anh giữ.'
  },
  {
-  life:'Ngươi là Ngư Dân xóm hạ. Hai anh em sống trên một chiếc thuyền. Từ hôm anh Túc mất, ngươi vẫn dậy lúc canh ba để thay anh cầm lái.',
-  sign:'Dây buộc ống thắt nút lưới đôi. Chỉ người ở xóm chài ta mới buộc ngược thế này.',
-  recall:'Dân xóm chài bị bắt bện dây cho xưởng. Ta nhận ra tay nghề của họ từ bến.',
-  farewell:'Ngươi tháo tấm ván ngăn khoang thuyền hai anh em. Gác thêm một mái chèo, vừa đủ chỗ đón ba nhà qua sông.'
+  life:'Ta làm nghề chài với anh Túc; đêm ấy ta dùng chính chiếc thuyền hai anh em vẫn thả lưới để vớt anh.',
+  sign:'Ta nhận ra nước rút dưới bia để lộ một doi bùn đủ cứng cho người đi bộ, chỗ anh Túc thường bảo ta tránh khi thả lưới.',
+  recall:'Ở Vân Lô ta xin một móc sắt dài như chiếc anh Túc dùng kéo thuyền; đoạn đê trước mặt chẳng có mấy chỗ đặt chân.',
+  farewell:'Ta tháo ván ngăn khoang, sửa mái chèo của anh và chở dân bến về nhà từng chuyến.'
  },
  {
-  life:'Ngươi làm Thư Lại, chép sổ gạo cho bến. Tên cuối cùng ngươi tự tay gạch khỏi sổ là tên anh Túc.',
-  sign:'Số trên vành ống trùng số thẻ gạo của nhà ta. Chính ta cấp thẻ ấy.',
-  recall:'Chúng lấy sổ ta chép để dò họ hàng. Từ một cái tên, tìm được cả nhà.',
-  farewell:'Về bến, ngươi mở sổ gạo, chấm mực. Bên cạnh tên A Lý, ngươi viết hai chữ “đã về”.'
+  life:'Ta chép sổ gạo cho bến; tên cuối cùng ta tự tay gạch khỏi sổ sau đêm ấy là tên anh Túc.',
+  sign:'Ta nhặt được một thẻ lĩnh lúa có nét gạch của chính mình, rơi cạnh dấu bánh xe chở phu.',
+  recall:'Ta thấy sổ gạo cũ trong túi một tên lính Thiết Lang, cạnh tên những người còn khỏe đều có dấu đòi bắt làm phu.',
+  farewell:'Ta mang sổ mới về bến, để nguyên tên anh Túc ở trang đầu rồi lật sang trang ghi người trở về.'
  },
  {
-  life:'Ngươi là Lữ Khách, cùng anh Túc đưa thư qua ba miền. Chuyến cuối, hai anh em hẹn trả hết nợ rồi mua căn nhà nhỏ cạnh cầu.',
-  sign:'Đó là dấu trạm thư. Đường chuyển ống đi trùng đường hai anh em ta vẫn đưa thư.',
-  recall:'Ta từng mang thư đặt hàng đến đây. Bọc nào cũng dặn đi đường vắng, tránh trạm canh.',
-  farewell:'Lần đầu ngươi đi hết ba miền mà chẳng lấy đồng công nào. Trong túi toàn thư báo bình an của người dưới đê.'
+  life:'Ta cùng anh Túc đưa thư qua ba miền; đêm quái tràn vào bến, túi thư chuyến cuối của anh còn treo trong nhà.',
+  sign:'Ta nhận ra dấu khe trên mốc đá mà anh Túc từng chỉ: lối ngắn từ rừng lau ra bãi sắt.',
+  recall:'Ta từng theo anh qua lối gửi thư sau phố rèn, vừa đủ rộng để dìu người bị thương tránh phố chính.',
+  farewell:'Ta đi lại đường thư cũ của hai anh em, lần này mang tin người dưới đê còn sống mà không lấy tiền công.'
  }
 ]
 function backgroundOf(v){return backgrounds[v.traits.find(i=>i<4)]||backgrounds[3]}
 
 const leads={
  pipe:{
-  result:'Ngươi bẻ gập ống đồng. Tiếng gọi đứt ngang. Bà Cúc dừng ngay trước thòng lọng giấu dưới bùn. Đứa bé xách cơm đã khuất sau xe.',
-  note:'Ngươi bẻ ống, cứu bà Cúc. Trên mảnh đồng còn dính sáp đen.',
-  lam:'Ta đưa bà Cúc về rồi. Bà cứ nắm tay ta, hỏi nếu con bà gọi lần nữa thì phải làm sao.',
-  scribe:'Bà Cúc đem nộp cả cái thòng lọng. Tiểu đệ treo nó ở cổng để ai qua cũng nhớ nhìn xuống chân.',
-  sand:'Bà Cúc gửi lời dặn bịt miệng ống. Đêm qua cả xóm giếng làm theo, chẳng ai bỏ nhà đi nữa.',
-  forge:'Bà Cúc gửi lên một đoạn ống bẹp. Nhờ vết gãy ấy, thợ ta biết phải cắt chỗ nào cho nó câm.',
-  levee:'Người bên bến mang kìm tới rồi. Học cách ngươi bẻ ống ở Liễu Bi, chúng ta đã bịt được cả dãy ống ven đê.',
-  rescue:'Bà Cúc đón A Lý ở chân cầu. Bà lấy khăn quấn quanh vết đai hằn trên cổ con bé. “Đứa nào bắt cháu thổi ống, chỉ cho bà xem.”'
+  result:'Ta chém con quái đang cắn gấu áo bà Cúc rồi dìu bà qua doi bùn. Đến khi cả hai lên được bờ, xe phu đã khuất sau rặng liễu.',
+  note:'Ta cứu bà Cúc ở Liễu Bi. Đoàn xe phu đã thoát.',
+  lam:'Bà Cúc nằm ở gian trong. Lúc ta rửa chân cho bà, bà chỉ lo bùn làm bẩn chăn.',
+  scribe:'Bà Cúc mang sang một rổ cá để trả ơn tiền bối. Tiểu đệ đành lấy bạc mình mua lại, bà mới chịu đem về.',
+  sand:'Bà Cúc gửi mấy bọc muối lên đây. Đoàn nước mang theo, đỡ phải đổi một vò lấy một nhúm.',
+  forge:'Bà Cúc gửi một gói cơm cho đám thợ. Bà ghi tên ngươi ngoài lá, ta nhận ra ngay.',
+  levee:'Bà Cúc đã sang trước. Bà đem nồi ra sân nấu cháo cho người mới tới; khói bên kia đê là bếp của bà.',
+  rescue:'Ta gặp bà Cúc bên cửa phụ. Bà xắn tay, đỡ từng người hụt chân qua mép cống.'
  },
  cart:{
-  result:'Ngươi lách qua đám lau, bám theo đứa bé. Một toán lính lùa bà Cúc lên xe. Ngươi rạch dấu lên thân liễu, dẫn đội canh tới tận bãi giấu xe.',
-  note:'Ngươi theo xe, đánh dấu bãi giam. Bà Cúc bị bắt cùng đoàn.',
-  lam:'Đội canh theo dấu ngươi, cắt dây trói cho sáu người. Bà Cúc bị đưa đi trên chiếc xe đầu. Ta nhớ mặt bà rồi.',
-  scribe:'Sáu người tiền bối chỉ lối cho đội canh cứu về đã điểm chỉ đây. Còn dòng của bà Cúc, tiểu đệ để trống.',
-  sand:'Trong sáu người được cứu ở bãi xe có một phu trạm. Chính anh ta chỉ cho ta cái giếng chúng giấu xe. Bà Cúc còn sống.',
-  forge:'Bà Cúc bị đưa qua đây. Thợ ta thấy bà rạch lên thùng xe đúng cái dấu ngươi để trên thân liễu.',
-  levee:'Ta lần theo những dấu rạch của bà Cúc tới tận đường cống. Có lối đưa tù nhân ra ngoài rồi.',
-  rescue:'Bà Cúc ra khỏi lồng sau cùng, cõng A Lý trên lưng. Bà chìa con dao cùn ra. “Ta rạch dấu dọc đường. Ngươi thấy chứ?”'
+  result:'Ta rạch thân liễu rồi bám theo xe phu đến trại. Khi đội canh tới, họ cắt dây cho sáu người. Chiếc xe chở bà Cúc đã rời trại.',
+  note:'Ta theo xe phu và chỉ đường cứu sáu người. Bà Cúc vẫn bị giữ.',
+  lam:'Sáu người đã được đưa lên đò. Ta hỏi từng người; bà Cúc bị giải đi trên xe đầu.',
+  scribe:'Sáu người từ trại phu đã điểm chỉ vào sổ. Dòng của bà Cúc, tiểu đệ vẫn chừa lại.',
+  sand:'Anh phu trạm được ngươi cứu nhận ra xe của chúng ở giếng cạn. Anh ấy thấy bà Cúc còn đi được.',
+  forge:'Bà Cúc đi qua phố rèn trên một xe tù. Thợ ta nhặt được mảnh gỗ bà cạy từ thành xe, có cùng dấu ngươi rạch ở Liễu Bi.',
+  levee:'Ta thấy dấu của bà Cúc ở miệng cống. Các xe tù hẳn đã xuống dưới đê.',
+  rescue:'Ta mở xích ở cuối hàng. Bà Cúc đẩy người đi trước rồi mới chìa hai cổ tay sưng tấy ra cho ta.'
  }
 }
 function leadOf(v){
@@ -70,20 +70,20 @@ function storyDetail(beat,v){
  const lead=leadOf(v)
  switch(beat){
   case 'hoi0_thuc_o3':return backgroundOf(v).life
-  case 'tra_q0_o1':return lead&&'Lúc đầu ta nghe giọng anh Túc. Rồi có đứa bé gọi mẹ ngay dưới bia. Cả hai tiếng cùng từ một ống đồng.'
+  case 'tra_q0_o1':return lead&&'Ta thấy vết sừng gãy lúc con quái hất người lính cuối cùng lên bia. Là con đã giết anh Túc. Ta nấp trong bùn đến khi nó đi khuất.'
   case 'tra_q0_o2':return lead?.lam
-  case 'tra_q0_o3':return 'Vệt sáng chạy về bãi sắt. '+backgroundOf(v).sign
-  case 'hoi_a1_o6':return lead&&lead.sand+' Theo ta, trước khi gió lấp mất đường.'
-  case 'hoi_a2_o5':return 'Anh Túc của ta. '+backgroundOf(v).recall
+  case 'tra_q0_o3':return backgroundOf(v).sign
+  case 'hoi_a1_o6':return lead?.sand
+  case 'hoi_a2_o5':return backgroundOf(v).recall
   case 'tra_q22_o1':return lead?.rescue
  }
 }
 function storyGoal(v){
  if(v.nt.closed)return backgroundOf(v).farewell
- if(v.quests[23]===3)return 'Đối mặt Dị Quân Sứ Giả ở cọc mốc Mạt Thế Đê hoặc Khai Môn Đài. Khép cổng trước khi chủ nhân hắn bước qua.'
- if(v.quests[22]===3)return 'Ôn Trầm giữ cửa cho Dị Quân vì tin rằng Ôn Miên sẽ trở về. Phá lõi cuối cùng trên Khai Môn Đài.'
- if(v.quests[17]===3)return 'Cứu A Lý và những người bị đưa xuống đê làm vật hiến tế. Tìm Ôn Trầm trước khi cổng mở.'
- if(v.quests[11]===3)return 'Tìm xưởng đúc giọng người chết ở Vân Lô. Xe chở A Lý cũng lên núi.'
- if(v.quests[5]===3)return 'Tìm A Lý ở Thái Dương Thị. Em bị ép đeo chiếc ống gọi người bằng giọng anh Túc.'
- return 'Tìm đứa bé lấy cơm ở bến. Ai đang mượn giọng anh Túc để dụ người sống ra khỏi trấn?'
+ if(v.quests[23]===3)return 'Ta đã phá đủ chín lõi, nhưng Dị Quân Sứ Giả vẫn chặn lối. Ta phải gặp hắn ở Mạt Thế Đê hoặc Khai Môn Đài.'
+ if(v.quests[22]===3)return 'Cừu Liệt giữ lõi cuối cho Dị Quân. Ta phải tới Khai Môn Đài trước khi cổng mở.'
+ if(v.quests[17]===3)return 'Ta mang Phá Môn xuống Mạt Thế Đê. Tạ Hải còn giữ lối vào Thủy Táng Địa Cung.'
+ if(v.quests[11]===3)return 'Ta lên Vân Lô tìm lõi thứ bảy. Lục Dung biết đường vào Thiên Công Phường.'
+ if(v.quests[5]===3)return 'Ta tới Thái Dương Thị tìm tháp kế. Đoàn nước qua Hổ Phách Khâu đang cần người mở đường.'
+ return 'Ta phải tìm đường tới tháp phía bắc. Ôn Lam đang đợi tin từ Liễu Bi.'
 }

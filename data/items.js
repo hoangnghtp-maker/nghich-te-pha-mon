@@ -13,7 +13,7 @@ const stockNames=split('Thanh Đồng|Thú Giác|San Hô|Thanh Cương|Hắc Th�
 const bases=seq(192,i=>{let t=i%16,tier=Math.floor(i/16),slot=t<8?0:t-7
 return {id:'i'+i,name:stockNames[tier]+' '+gearNames[t],t,tier,slot,lv:1+tier*5,stat:[0,0,0,1,3,3,1,1,0,2,0,1,1,3,3,2][t],req:7+tier*3,w:[1,2,1,1,1,1,2,1,2,2,2,2,2,1,1,1][t],h:t<9?3:t<13?2:1}})
 const sets=split('Triều Dực|Hồng Thủy Chi Tử|Sa Vương|Xích Dạ|Đồng Thiên|Kình Ca|Tàn Âm|Lạc Tinh').map((name,i)=>({id:'s'+i,name,parts:[i,8,9,11].map(t=>'i'+(i*16+t))}))
-const uniques=seq(66,i=>({id:'u'+i,name:split('Ôn Miên|Á Kình|Sa Hậu|Lô Giám|Đê Thần|Thiên Hải')[Math.floor(i/11)]+' '+split('Lệ|Dao Khúc|Thệ Ước|Di Ngôn|Bí Ấn|Di Tích|Linh Âm|Tâm Mạch|Khí Tức|Tàn Hôi|Mộng')[i%11],base:'i'+((i*17)%192),bonus:6+i%9}))
+const uniques=seq(66,i=>({id:'u'+i,name:split('Đoạn Kiều|Á Kình|Sa Hậu|Lô Giám|Đê Thần|Thiên Hải')[Math.floor(i/11)]+' '+split('Lệ|Dao Khúc|Thệ Ước|Di Ngôn|Bí Ấn|Di Tích|Linh Âm|Tâm Mạch|Khí Tức|Tàn Hôi|Mộng')[i%11],base:'i'+((i*17)%192),bonus:6+i%9}))
 const affixes=split('Dũng Mãnh|Thần Tốc|Bất Khuất|Huyền Bí|Ẩm Huyết|Nguyệt Hoa|Phúc Vận|Trấn Sơn').map((name,i)=>({name,i,min:1+i%3,max:6+i%4}))
 const gems=seq(25,i=>({id:'g'+i,name:split('Hồng Ngọc|Lam Ngọc|Hoàng Ngọc|Lục Ngọc|Kim Cương')[Math.floor(i/5)]+' · '+split('Toái|Thô|Tinh|Minh|Thuần')[i%5]}))
 
