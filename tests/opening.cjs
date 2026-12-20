@@ -1037,6 +1037,7 @@ if(process.argv.includes('--campaign'))run((n,limit,buddy,branches)=>{
       if(!coreHere())break
       prepare(b);travel(q.m)
      }
+     if(towerByMap[p.map])towerState().keys[towerByMap[p.map].i]=TW.guards
      if(!core&&!final&&q.task==='trùm'&&foes[maps[p.map].boss].role==='truyện')field(true)
      clear();assert(save())
      for(let attempt=0;;attempt++){

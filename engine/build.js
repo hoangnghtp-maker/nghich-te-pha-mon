@@ -197,7 +197,7 @@ function responseCost(s,reduction=s.mods[M.cost]){
 }
 function responseTrait(x){
  const b=baseOf(x)
- if(b.t===10)return responseGear[x.unique]||responseGear[x.word]||responseGear[x.id]
+ if(b.t===10)return responseGear[x.unique]||responseGear[x.word]||responseGear[x.id]||responseGear[b.art]
  return ({17:focusResponses,18:offeringResponses,19:quiverResponses})[b.t]?.[b.tier/3]
 }
 function responseItem(action,tech=classResponse()){

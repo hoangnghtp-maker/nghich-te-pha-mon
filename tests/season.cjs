@@ -37,7 +37,7 @@ run(()=>{
  goBack()
  click(show(),'>Hành trang<')
  const bagView=show()
- assert.equal((bagView.match(/class="viTri"/g)||[]).length,9)
+ assert.equal((bagView.match(/class="viTri"/g)||[]).length,12)
  assert.equal((bagView.match(/grid-area:/g)||[]).length,p.bag.length)
  assert.match(bagView,/\/40 ô/)
  assert.match(bagView,/Tay phải · Phủ/)

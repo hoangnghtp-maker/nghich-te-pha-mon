@@ -84,7 +84,7 @@ function factionReady(id){
  case 22:return m===16&&q[18]>=1
  case 23:return core(8)
  case 24:return m===19&&q[23]===1&&!core(9)
- case 25:return m===19&&e[24]&&q[23]===1&&!p.clear.includes(19)&&!core(9)
+ case 25:return m===19&&e[24]&&q[23]===1&&!p.clear.includes(19)&&!core(9)&&towerReady(19)
  case 26:return p.nt.cores.length===9&&p.quests[41]===1&&[15,19].includes(m)&&atBell()
  case 27:return p.nt.closed
  case 32:return n.camp>=2
