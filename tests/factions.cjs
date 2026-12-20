@@ -95,6 +95,14 @@ function factionsTests(){
  assert(!p.clear.includes(19));assert.equal(p.nt.guard,null)
  field(true);field(true);assert.equal(p.fight.kind,'trùm');win()
  assert.equal(p.nt.guard,23);breakCore();win();assert(p.nt.cores.includes(23))
+ for(const [i,id,map,choice] of [[1,6,3,'fight'],[2,14,8,'rescue']]){
+  fresh();recruit(i);p.queue=[]
+  const a=companion(),item=make(bases[0]);a.lv=7;a.eq[0]=item
+  p.map=map;p.quests[id===6?3:9]=1
+  assert.equal(factionNext().id,id);scene(id,choice)
+  if(id===6)win()
+  assert.equal(companion(),a);assert.equal(a.lv,7);assert.equal(a.eq[0],item)
+ }
  fresh();factionRecruit('n0');assert(save());p.map=1;scene(2,'fight')
  p.hp=0;die()
  assert(loss);assert.equal(p.factions.events[2],'thua');assert.equal(p.factions.allies.n0.status,'bị bắt')

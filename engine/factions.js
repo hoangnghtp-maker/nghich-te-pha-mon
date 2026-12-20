@@ -108,6 +108,7 @@ function factionNext(){
 }
 function factionRecruit(id,heir=false){
  const n=factionInit(),c=allies.find(([i])=>'n'+i===id)[1]
+ if(!heir&&p.nt.partner?.id===id)return
  if(p.nt.partner?.id!==id&&p.nt.partner)p.nt.partner.hp>0&&p.box.push(...Object.values(p.nt.partner.eq))
  const a=p.nt.partner={id,c,lv:p.lv,xp:0,eq:{},mp:NT.mana,trip:0,record:recordNT()}
  a.hp=maxAlly(a);p.quests[40]=3
