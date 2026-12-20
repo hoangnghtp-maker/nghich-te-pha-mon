@@ -315,6 +315,6 @@ run(()=>{
  assert(!thuKe.some(line=>line.t.includes('sắp tung Đoạt Thế')))
  const counterWarning=thuTranDanh().chinh
  assert(counterWarning.includes(thuTenQuai(counterUnit)+' sắp tung Đoạt Thế: đánh thường trúng nó để phá'))
- assert.match(counterWarning,/Nếu không phá được: ta mất \d+ máu \(\d+ nếu đang phòng thủ\), các chiêu của ta phải đợi thêm 1 lượt/)
+ assert.match(counterWarning,/Nếu không phá được: ta mất \d+ máu \(\d+ nếu đang phòng thủ\), các chiêu của ta phải đợi thêm 1 lượt\.<\/div>/)
  console.log('Rendered menus, towns, dialogues, equipment and boss rotations')
 })

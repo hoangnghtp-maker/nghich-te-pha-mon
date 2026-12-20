@@ -422,7 +422,7 @@ function forecastHit(x,f,s){
   const move=mechs[x.tell],dmg=moveDamage(move,f,s)
   const answer=moveAnswer(move,m),plain=answer.charAt(0).toLowerCase()+answer.slice(1)
   const guarded=['guard','rest'].includes(move.counter)?0:ward(Math.ceil(dmg/2))
-  return move.name+': '+plain+' để phá'+(move===mechs.b4_0?' và xóa cuồng nộ':'')+'. Nếu không phá được: ta mất '+ward(dmg)+' máu ('+guarded+' nếu đang phòng thủ), '+movePrice[move.effect]+passive
+  return move.name+': '+plain+' để phá'+(move===mechs.b4_0?' và xóa cuồng nộ':'')+'. Nếu không phá được: ta mất '+ward(dmg)+' máu ('+guarded+' nếu đang phòng thủ), '+movePrice[move.effect]+passive+'.'
  }else if(x.tell==='reflect'){
   return 'Phản kích • đánh trúng sẽ mất thêm '+reflectDamage(x,f,s)+' máu • phòng thủ để tránh phản kích'+passive
  }else if(x.tell==='heavy'){
