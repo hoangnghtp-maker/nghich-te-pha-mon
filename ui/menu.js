@@ -117,10 +117,10 @@ function screenContent(){
   line('Muốn đổi hướng, đến điểm lưu, chọn chiêu rồi bấm Hoàn điểm. Chiêu đó sẽ mất kinh nghiệm chiêu. Nhớ lưu game trước.')+
   line('Khi mở lớp ẩn, đến điểm lưu để chọn chuyển hẳn sang lớp đó, dùng cả hai lớp hoặc hợp chiêu. Nếu hợp chiêu, game giữ lớp gốc và trả điểm kỹ năng, nhưng chiêu đã hợp về bậc 1 và phải luyện lại.')+
   line('Một số chiêu ghép thành chuỗi khi cùng mang vào trận. Đánh đúng thứ tự tốn thêm năng lượng nhưng đòn kết mạnh hơn. Phòng thủ không làm đứt chuỗi.')+
-  H('Chiến đấu')+line('Khi trùm chuẩn bị ra chiêu, đọc dòng chữ vàng rồi chọn Ứng chiêu hoặc tiếp tục đánh. Đỡ đòn giúp giảm sát thương và hồi năng lượng. Nếu né không kịp, đòn đánh sẽ gây đủ sát thương. Ứng chiêu riêng tốn năng lượng ngay cả khi thất bại. Nếu thành công, chỉ chiêu được báo trước bị chặn; độc đang ngấm và sát thương thụ động vẫn có tác dụng.')+
+  H('Chiến đấu')+line('Khi trùm chuẩn bị ra chiêu, đọc dòng chữ vàng rồi chọn Chống đòn hoặc tiếp tục đánh. Đỡ đòn giúp giảm sát thương và hồi năng lượng. Nếu né không kịp, đòn đánh sẽ gây đủ sát thương. Chiêu chống đòn riêng của lớp tốn năng lượng ngay cả khi thất bại. Nếu thành công, chỉ chiêu được báo trước bị chặn; độc đang ngấm và sát thương thụ động vẫn có tác dụng.')+
   line('Nhanh nhẹn giúp né đòn trực tiếp, còn khiên giúp đỡ đòn tốt hơn. Tỉ lệ trên nút chỉ áp dụng cho chiêu của con địch đang chọn, game tính riêng cho từng con. Từ cấp 3, dùng ấn cùng hệ mà địch yếu để phá khiên hoặc chặn hút máu.')+
-  H('Ứng chiêu theo lớp nhân vật')+join(classResponses,(r,i)=>line(classes[i].name+' · '+r.name+': '+r.desc))+
-  line('Nếu chuyển hẳn sang lớp ẩn, ứng chiêu sẽ đổi. Nếu dùng cả hai lớp hoặc hợp chiêu, ứng chiêu của lớp gốc vẫn giữ nguyên.')+
+  H('Chống đòn theo lớp nhân vật')+join(classResponses,(r,i)=>line(classes[i].name+' · '+r.name+': '+r.desc))+
+  line('Nếu chuyển hẳn sang lớp ẩn, chiêu chống đòn sẽ đổi. Nếu dùng cả hai lớp hoặc hợp chiêu, chiêu chống đòn của lớp gốc vẫn giữ nguyên.')+
   H('Tin về ngươi')+line('Trùm ghi nhớ vũ khí và chiêu mà người chơi hay dùng. Trùm có Mưu Trí cao sẽ xem lại nhiều trận hơn. Trên mốc '+BB.intelBase+' sức đánh, cứ thêm 5 điểm thì địch được thêm 1 điểm kháng hoặc né. Phần tăng này không cộng dồn giữa các trận. Xem thông tin địch để biết chúng đã chuẩn bị gì.')+
   line('Sau khi né thành công, có thể chọn Đánh trả. Khi địch bị Yếu hệ, phần kháng nguyên tố mà nó học được từ những trận trước tạm thời mất tác dụng.')+
   line('Nếu địch miễn Độc nhưng yếu Băng, dùng ấn Băng trước. Trong '+BB.bare+' lượt Yếu hệ, địch nhận thêm '+BB.bareBonus+'% sát thương Độc thay vì miễn nhiễm.')+

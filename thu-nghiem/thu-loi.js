@@ -26,6 +26,7 @@ const thuThuTin={
 function thuTenTrum(x){
  return (typeof thoaiTrum!=='undefined'&&thoaiTrum[x.id]?.ten)||foes[x.id].name
 }
+function thuGanTen(ten,cau){return /^[“"]/.test(cau)?ten+' · '+cau:cau}
 function thuMuu(x){
  if(thuThuTin[x.id])return thuThuTin[x.id]
  if(x.id==='b4')return '“Ta chẳng cần nhìn. Ta đã nghe ngươi rút vũ khí lần trước, giờ nghe lại là biết ngươi sắp đánh.”'
@@ -43,12 +44,12 @@ function thuMoTrum(x){
  const tungThuaTa=Boolean(typeof p!=='undefined'&&p?.slain?.includes(x.id))
  const tinhHuong=tungThangTa?'gapLaiThang':tungThuaTa?'gapLaiThua':'mo'
  const cau=chonThoaiTrum(x.id,tinhHuong,{daDung:typeof thuLan!=='undefined'?thuLan:null})
- return cau?thuTenTrum(x)+' · '+cau:''
+ return cau?thuGanTen(thuTenTrum(x),cau):''
 }
 function thuTrumHaTa(x){
  if(!x||!foes[x.id]?.boss||typeof chonThoaiTrum!=='function')return ''
  const cau=chonThoaiTrum(x.id,'thang',{daDung:typeof thuLan!=='undefined'?thuLan:null})
- return cau?thuTenTrum(x)+' · '+cau:''
+ return cau?thuGanTen(thuTenTrum(x),cau):''
 }
 
 // Lời đáp khi trúng, khi tránh được và lúc gục. Không quay số của trận đánh để chọn lời.
@@ -108,9 +109,9 @@ function thuKetTran(x){
  const m=foes[x.id]
  if(m.boss&&typeof chonThoaiTrum==='function'){
   const cau=chonThoaiTrum(x.id,'chet',{daDung:typeof thuLan!=='undefined'?thuLan:null})
-  if(cau)return thuTenTrum(x)+' · '+cau
+  if(cau)return thuGanTen(thuTenTrum(x),cau)
  }
- return m.name+' · '+thuDap(x,2)
+ return thuGanTen(m.name,thuDap(x,2))
 }
 function thuDoiDap(f,x,hit,miss,wounded){
  if(x.hp<=0||!hit&&!miss&&!wounded)return ''
@@ -123,21 +124,21 @@ function thuDoiDap(f,x,hit,miss,wounded){
  if(bo){
   const maxHp=typeof calc==='function'?calc().hp:0
   if(x.max&&x.hp<x.max*.2&&!seen._d20){
-   for(const c of bo.duoi20)replies.push(ten+' · '+c)
+   for(const c of bo.duoi20)replies.push(thuGanTen(ten,c))
    seen._d20=true
   }else if(x.max&&x.hp<x.max*.5&&!seen._d50){
-   for(const c of bo.duoi50)replies.push(ten+' · '+c)
+   for(const c of bo.duoi50)replies.push(thuGanTen(ten,c))
    seen._d50=true
   }else if(wounded&&maxHp&&p.hp<=maxHp*.35&&!seen._taThap){
-   for(const c of bo.taThap)replies.push(ten+' · '+c)
+   for(const c of bo.taThap)replies.push(thuGanTen(ten,c))
    seen._taThap=true
   }
   if(event!==2){
    const nhom=event===1?bo.ne:bo.trung
-   for(const c of nhom)replies.push(ten+' · '+c)
+   for(const c of nhom)replies.push(thuGanTen(ten,c))
   }
  }else if(event!==2){
-  replies.push(ten+' · '+thuDap(x,event))
+  replies.push(thuGanTen(ten,thuDap(x,event)))
  }
  if(event!==2)replies.push('Ta: '+thuLoiMinh[p.c][event])
  if(wounded)replies.push('Ta: '+thuLoiMinh[p.c][2])

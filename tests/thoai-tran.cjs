@@ -22,6 +22,8 @@ for(const [,file] of fs.readFileSync(root+'index.html','utf8').matchAll(/<script
  vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx,{filename:file})
 }
 vm.runInContext(`(()=>{
+ assert.equal(thuGanTen('Đồng Ngưu','Đồng Ngưu kéo lê sợi xích neo đứt sau chân.'),'Đồng Ngưu kéo lê sợi xích neo đứt sau chân.')
+ assert.equal(thuGanTen('Đồng Ngưu','“Ta đã chờ ngươi.”'),'Đồng Ngưu · “Ta đã chờ ngươi.”')
  const bossSit=['mo','trung','ne','taThap','duoi50','duoi20','thang','chet','gapLaiThang','gapLaiThua']
  for(let i=0;i<28;i++){
   const id='b'+i
