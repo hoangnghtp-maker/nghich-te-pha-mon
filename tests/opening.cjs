@@ -253,7 +253,8 @@ if(process.argv.includes('--verify'))run(()=>{
   assert(trait?.text,b.name)
   rest();start(['b0'],'cày',30)
   const f=p.fight,x=f.es[0],s=calc()
-  x.tell='b0_0';f.cd[0]=4;p.hp=120;p.mp=responseCost(s)
+  const hp=Math.floor(s.hp/2)
+  x.tell='b0_0';f.cd[0]=4;p.hp=hp;p.mp=responseCost(s)
   if(trait.clean)f.fx[trait.clean]=3
   Math.random=()=>0
   turn('react')
@@ -262,7 +263,11 @@ if(process.argv.includes('--verify'))run(()=>{
   if(trait.status)assert.equal(x.fx[trait.status],trait.turns,b.name)
   if(trait.ward)assert.equal(f.guardWard,trait.ward)
   if(trait.mana)assert.equal(p.mp,manaRegen(s)+trait.mana)
-  if(trait.heal)assert.equal(p.hp,120+s.regen+Math.ceil(s.hp*trait.heal/100))
+  if(trait.heal){
+   const healing=Math.ceil(s.hp*trait.heal/100)
+   const tickDamage=trait.clean==='cháy'?2+f.L:0
+   assert.equal(p.hp,hp+s.regen-tickDamage+healing,b.name)
+  }
   if(trait.hit)assert.equal(x.max-x.hp,Math.ceil(s.atk*trait.hit/100))
   if(trait.cool)assert.equal(f.cd[0],2)
   if(trait.riposte)assert(f.riposte)
