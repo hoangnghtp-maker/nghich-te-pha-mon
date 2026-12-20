@@ -144,6 +144,15 @@ function storyTests(){
      person=6
      assert.match(talk(),/Lính giữ bến/)
      assert.match(talk(),/Thuê lính/)
+     assert.match(talk(),key==='cart'?/gạch tên mình khỏi sổ mất tích/:/mặc áo lính cũ/)
+     const current=p,legacy=snapshot()
+     delete legacy.p.lead
+     try{
+      p=decodeSave(JSON.stringify(legacy)).p
+      assert.equal(leadOf(p),null)
+      assert.match(talk(),/Đội canh đang đếm người/)
+      assert.doesNotMatch(talk(),/Bà Cúc/)
+     }finally{p=current}
      p.map=previousMap
      thuVe('ben')
     }

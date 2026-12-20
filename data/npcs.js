@@ -59,7 +59,10 @@ function dockMemory(id){
  if(lead&&p.quests[22]===3){
   if(id==='n7'&&p.choices[0]==null)return 'Bà Cúc đòi tiểu đệ ghi cả tên người bà dìu qua đê. Bà sợ nhà họ tới tìm mà không có trong sổ.'
  }
- if(dockRelief(id,p))return p.lead==='cart'?'Bà Cúc tự tay gạch tên mình khỏi sổ mất tích. Ta vừa xem lại sổ lúc đổi gác.':'Bà Cúc mặc áo lính cũ ra đê. Đội canh chúng ta còn tưởng bà đi thay phiên gác.'
+ if(dockRelief(id,p)){
+  if(!lead)return 'Ta vừa thay phiên gác. Đội canh đang đếm người từ đê về để dọn chỗ ngủ trong kho.'
+  return p.lead==='cart'?'Bà Cúc tự tay gạch tên mình khỏi sổ mất tích. Ta vừa xem lại sổ lúc đổi gác.':'Bà Cúc mặc áo lính cũ ra đê. Đội canh chúng ta còn tưởng bà đi thay phiên gác.'
+ }
  if(id==='n7')return remembered[0][p.choices[0]]||lead?.scribe
  if(id==='n0'){
   if(p.quests[23]>=2)return 'Ta còn một túi băng khô. Trận này ngươi cứ mang hết theo.'
