@@ -247,13 +247,13 @@ run(()=>{
   const response=thuDoiDap(talk,enemy0,true,false,true)
   if(response)lines.push(response)
  }
- assert.equal(lines.length,3)
+ assert.equal(lines.length,4)
  assert.equal(new Set(lines).size,lines.length)
  p.fight=null;thuKe=[];thuAction='';p.nt.intel=[{id:'b0',weapon:1,actions:['hit','hit'],strikes:[{el:-1,power:30}]}]
  start(['b1'],'cày',3)
  assert.match(thuTranDanh().chinh,/lũ cá dưới đầm/)
  thuXem=true
- assert.match(thuTranDanh().chinh,/Mưu Trí 3 • Tin về ngươi từ Đồng Ngưu/)
+ assert.match(thuTranDanh().chinh,/Mưu Trí 3 • Tin về ta từ Đồng Ngưu/)
  assert.match(thuTranDanh().chinh,/Phủ → Giảm sát thương vật lý \+2%/)
  p.fight=null;thuKe=[];thuXem=false;p.lv=25;rest()
  p.nt.intel=['b10','b11'].map(id=>({id,weapon:4,actions:['skill'],strikes:[{el:1,spell:27,power:50}]}))
