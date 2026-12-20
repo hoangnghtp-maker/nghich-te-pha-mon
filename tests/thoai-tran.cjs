@@ -71,6 +71,24 @@ vm.runInContext(`(()=>{
  const decoded=decodeSave(oldSaveRaw)
  assert.equal(decoded.p.name,'Thử')
 
+ // Lời nhắc khi gặp lại và dự báo đòn lớn: chỉ lời nói có nhãn.
+ start(['b4','e0'],'trùm',12)
+ const batAm=p.fight.es[0]
+ batAm.intel={}
+ thuVaoTran()
+ const tenBatAm=thuTenQuai(batAm)
+ assert.equal(thuKe[0].t,tenBatAm+' · '+thuMuu(batAm))
+ batAm.tell='heavy'
+ assert.equal(thuDauHieu(batAm,'heavy'),tenBatAm+' · '+thuTrongKich.b4)
+ assert.match(thuTranDanh().chinh,new RegExp('class="duBao">'+tenBatAm+' · “[^”]+” Hắn đã rút kiếm'))
+ assert.equal(thuDauHieu({id:'b0'},'heavy'),thuTrongKich.b0)
+ p.fight=null
+ start(['b0'],'trùm',12)
+ p.fight.es[0].intel={}
+ thuVaoTran()
+ assert.equal(thuKe[0].t,thuThuTin.b0)
+ p.fight=null
+
  // b11 hiển thị Cừu Liệt + mở trận theo lần đầu / từng thua / từng thắng
  start(['b11'],'trùm',12)
  thuVaoTran()
