@@ -275,7 +275,7 @@ const statuses=[
  ['khang_khoa','resolve','Kháng khống chế','KK','#9aa0b0'],['huyet_chu','curse','Nguyền máu','HC','#8a1030'],['cuong_no','frenzy','Cuồng nộ','CN','#ff5a2a'],
  ['bao_don','warn','Đòn nặng','!','#ff3030'],['trieu_hoi','triệu hồi','Triệu hồi','TH','#4ab08a'],['binh_khang','flask','Kháng thuốc','KD','#3a9ad0'],
  ['combo','combo','Liên chiêu','LC','#ffd24a'],['ho_than','ward','Chắn đòn','HN','#b0c8e0'],['mien_he','immune','Miễn hệ','MH','#e8e8e8'],
- ['ket_tinh','crystal','Kết tinh','KT','#9ad8e8'],['tang_toc','haste','Tăng tốc','TC','#f0c040'],['hut_nang','drainer','Hút năng lượng','HL','#3a60d0'],
+ ['ket_tinh','crystal','Máu dày','KT','#9ad8e8'],['tang_toc','haste','Tăng tốc','TC','#f0c040'],['hut_nang','drainer','Hút năng lượng','HL','#3a60d0'],
  ['trong_thuong','maim','Trọng thương','TR','#b02020'],['phan_the','riposte','Đánh trả','PT','#ffe08a'],['lo_he','bare','Yếu hệ','LO','#f0f0a0'],['he_khi','aura','Hào quang nguyên tố','HK','#e08a4a'],
  ['cham','chậm','Chậm','TH','#8fb4c8'],['vo_giap','rend','Phá giáp','PG','#b08a5a'],['day_lui','pushed','Đẩy lùi','KT','#a0a0a0']
 ].map(([id,key,name,tag,color])=>({id,key,name,tag,color,desc:pendingText}))

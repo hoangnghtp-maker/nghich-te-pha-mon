@@ -182,11 +182,11 @@ screenView=function(){
 // ───────── H. Tạo nhân vật ─────────
 // Mỗi kiểu thức tỉnh một đoạn riêng, bám mục 3 của LORE_MUA1_v2 (cách cơ thể dẫn ngoại lực).
 const thuLop=[
- 'Ngoại lực ngấm vào bắp thịt ta. Cây rìu hôm qua phải hai tay mới nhấc nổi, giờ ta xách một tay, tay kia ngứa ngáy muốn cầm thêm cây nữa.',
- 'Ngoại lực trong ta không chịu nằm yên, nó đòi ra ngoài thành lửa, thành băng, thành sét. Ta chỉ việc trỏ trượng, phần còn lại là mùi khét bay trong gió.',
- 'Ta nghe được thứ còn sót lại trong những cái xác, một hơi lạnh mỏng, gọi thì nó dậy. Dân trấn dạt sang hai bên khi ta đi qua, dù ta chưa hại ai.',
- 'Ngoại lực kết thành một lớp sáng mỏng trên da ta, dao chém vào chỉ để lại vệt trắng. Ta đứng chắn phía trước, và vết thương của người sau lưng khép lại dưới bàn tay ta.',
- 'Ta dồn ngoại lực vào đầu mũi tên, nín thở, buông dây. Thứ gì ta nhìn thấy thì ta bắn tới, miễn đừng để nó lại gần.'
+ 'Ngoại lực làm ta khỏe hơn. Hôm qua ta phải dùng cả hai tay mới nhấc nổi cây rìu, giờ mỗi tay ta cầm được một cây.',
+ 'Ta dùng ngoại lực để tạo lửa, băng và sét. Ta chĩa trượng về phía địch rồi phóng phép từ xa.',
+ 'Ta có thể gọi xác chết đứng dậy đánh giúp mình. Dân trấn dạt sang hai bên khi ta đi qua, dù ta chưa hại ai.',
+ 'Ta dùng ngoại lực phủ một lớp sáng lên da, dao chém vào chỉ để lại vệt trắng. Ta đứng trước đỡ đòn, còn ai bị thương thì ta đặt tay lên chữa cho họ.',
+ 'Ta dồn ngoại lực vào đầu mũi tên, nín thở rồi buông dây. Thấy địch từ xa là ta bắn ngay, không để nó đến gần.'
 ]
 creation=function(){
  const c=classes[chosen]
@@ -195,7 +195,7 @@ creation=function(){
  let chinh
  if(thuTao===0)chinh='<div class="lop">'+join(classes,(v,i)=>B(v.name,()=>chosen=i,i===chosen?'active':''))+'</div>'+
   '<div class="hinh">'+art(c.id,'lung')+'</div>'+
-  thuVan('tao',[thuLop[chosen],{t:'Ứng chiêu · '+classResponses[chosen].name+': '+classResponses[chosen].hint+'.',cl:'bao'}])+
+  thuVan('tao',[thuLop[chosen],{t:'Chống đòn · '+classResponses[chosen].name+': '+classResponses[chosen].hint+'.',cl:'bao'}])+
   '<p class="chiSo">'+stats.map((s,i)=>s+' '+c.base[i]).join(' · ')+' · quen dùng '+c.fav.map(i=>types[i].toLowerCase()).join(', ')+'<br>Ba nhánh: '+trees.slice(chosen*3,chosen*3+3).join(', ')+'</p>'+
   '<label class="ten">Tên nhân vật <input maxlength="24" id="hero" aria-label="Tên" value="'+esc(hero)+'"></label>'
  else if(thuTao===1)chinh='<p class="nhan">Trước đêm bến thất thủ, ta làm nghề gì?</p><div class="luoiChu" data-lat="xt">'+join(traits.slice(0,4),(t,i)=>o(t,i,i===origin,()=>origin=i))+'</div>'+thuLat('xt')+thuVan('xuat-than',[backgrounds[origin].life])
@@ -534,11 +534,11 @@ turn=function(action='hit',i){
   return
  }
  if(thieu&&f.turn===t0){
-  thuKe=[{t:action==='seal'?'Ta kết ấn, đầu ngón tay chỉ lóe một đốm sáng rồi tắt, trong ngực trống rỗng.':'Ta gọi '+skills[i].name+', luồng lực vừa dâng tới khuỷu tay thì cạn.'},{t:'Ta cần thở lấy một nhịp sau vũ khí, hoặc một ngụm thuốc xanh.'}];return
+  thuKe=[{t:action==='seal'?'Ta không đủ năng lượng để kết ấn.':'Ta không đủ năng lượng để dùng '+skills[i].name+'.'},{t:'Ta cần phòng thủ để lấy lại sức hoặc uống Hồi Khí Đan.'}];return
  }
  if(f.turn===t0){ // không mất lượt
   if(action==='run')thuKe=[{t:'Ta định quay đầu chạy, nhưng chân đã mềm nhũn, không nhấc nổi.'}]
-  else if(action==='skill')thuKe=[{t:skills[i].name+' chưa dùng lại được, lực trong tay ta còn tản mát.'}]
+  else if(action==='skill')thuKe=[{t:'Ta chưa dùng lại được '+skills[i].name+'.'}]
   else if(action==='pot')thuKe=[{t:p.belt[i]?'Ta đã uống quá nhiều trong trận này, dạ dày quặn lên, không nuốt thêm được.':'Ta sờ thắt lưng, ô thuốc ấy đã trống.'}]
   return
  }
@@ -547,8 +547,8 @@ turn=function(action='hit',i){
  const loai=thuLoai[e.id]||'quy',D=thuDon[p.c],native=weapon===[1,4,5,0,6][p.c]&&(p.c!==3||p.eq[3]?.dur&&baseOf(p.eq[3]).t===10)
  let a
  if(choang&&action!=='guard'&&action!=='pot')a=thuBoc('cung',thuCung)
- else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào mặt khiên, chân sau đạp mạnh xuống đất.':'Ta ghì chặt binh khí, cắn răng đón đòn.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
- else if(action==='evade')a='Ta dồn sức xuống chân, nghiêng người né đòn.'
+ else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào khiên, chống chân sau để đỡ đòn.':'Ta nắm chặt vũ khí và giơ lên đỡ.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
+ else if(action==='evade')a='Ta nghiêng người để tránh đòn.'
  else if(action==='react')a=classResponse().pose
  else if(action==='pot')a=thuBoc('thuoc'+i,thuThuoc[i])
  else if(action==='bomb')a=thuDien(thuBoc('bom',thuBom),e)
@@ -594,15 +594,15 @@ function thuChiTietQuai(x,f){
  if(x.fx['choáng']||x.fx['đóng băng'])ds.push(thuDong('Địch mất lượt'))
  else if(bossThreat(x)){
   const id=bossThreat(x),move=mechs[id]
-  ds.push(thuDong(({line:'Trực kích',wave:'Diện rộng',magic:'Chú thuật'})[bossTells[id][0]]+' · '+(move?.name||tellText(id)),'bao'))
+  ds.push(thuDong(({line:'Đánh thẳng',wave:'Đánh diện rộng',magic:'Phép'})[bossTells[id][0]]+' · '+(move?.name||tellText(id)),'bao'))
   if(move?.counter&&!['guard','rest'].includes(move.counter))ds.push(thuDong(moveAnswer(move,m)+' • '+breakChance(move)+'% phá chiêu khi trúng.'))
-  if(id==='b4_0')ds.push(thuDong('Đỡ vững sẽ xóa cuồng nộ. Dùng đan cũng có thể khiến hắn mất dấu.'))
+  if(id==='b4_0')ds.push(thuDong('Nếu ta đỡ vững, hắn sẽ mất hết cuồng nộ. Uống thuốc cũng có thể khiến hắn mất dấu ta.'))
  }
  else if(w.length)for(const id of w)ds.push(thuDong('Lượt tới: '+tellText(id)+' → '+(mechs[id]?.answer||'Phòng thủ'),'bao'))
  else ds.push(thuDong('Lượt tới: '+forecastAttack(x,f,calc())))
  ds.push(thuDong('Chiêu riêng: '+(m.mech||[]).map(id=>mechs[id].name+(m.boss?'':' ('+mechs[id].answer.toLowerCase()+')')).join(' • ')))
  ds.push(thuDong(resistanceInfo(m,x)))
- if(x.elite)ds.push(thuDong('Tinh anh: '+x.elite.map(n=>n==='Hấp năng'?'Hút năng lượng':n).join(' / ')))
+ if(x.elite)ds.push(thuDong('Tinh anh: '+x.elite.map(eliteLabel).join(' / ')))
  if(x.shield)ds.push(thuDong('Khiên '+elements[m.weak]+' • dùng ấn '+elements[m.weak]+' để phá'))
  if(x.bulwark>0)ds.push(thuDong('Khiên máu '+Math.ceil(x.bulwark)+' • nổ sau '+x.fuse+' lượt'))
  if(x.stacks)ds.push(thuDong('Tích lực ×'+x.stacks))
@@ -661,7 +661,7 @@ function thuUngChieu(tech,caster,f,s){
  if(tech.id==='barrier'&&p.learn[49]&&skillGear(skills[49]))parts.push('Lôi Luân giảm phí kết ấn.')
  if(tech.id==='revenant'&&s.pas.petheal)parts.push('Hắc Nha hồi '+s.pas.petheal+' máu khi linh thú đánh trúng mục tiêu không có khiên.')
  if(tech.id==='pin'&&s.pas.guardmp)parts.push('Hoành Thương hồi '+s.pas.guardmp+'% năng lượng khi ngắt chiêu.')
- if(!tech.failScale)parts.push('Thất bại: mất năng lượng, chịu trọn chiêu.')
+ if(!tech.failScale)parts.push('Nếu không thành công, ta vẫn mất năng lượng và phải chịu cả đòn.')
  return parts
 }
 function thuTranDanh(){
@@ -687,15 +687,15 @@ function thuTranDanh(){
  else if(f.faction?.forced)ds.push(thuPheBoTron(f))
  else if(!thuAction){
   ds.push(B('Đánh',()=>turn(),nenThu||caster?'':'main'),hoc.length?B('Kỹ năng',()=>thuAction='kn'):p.lv>=3?B('Ấn hệ',()=>thuAction='an'):null,
-   B('Vật phẩm',()=>thuAction='vp'),caster?B('Ứng chiêu<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang'):B('Phòng thủ',()=>turn('guard'),nenThu?'main':''),
+   B('Vật phẩm',()=>thuAction='vp'),caster?B('Chống đòn<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang'):B('Phòng thủ',()=>turn('guard'),nenThu?'main':''),
    thuPheBoTron(f),B(thuXem?'Xem trận':'Xem địch',()=>thuXem=!thuXem))
  }else if(thuAction==='def'&&caster){
   const odds=defenseOdds(bossThreat(caster),f,s),cost=responseCost(s),stiff=f.fx['choáng']||f.fx['đóng băng']
   const option=(name,action,hint,disabled)=>disabled?'<button disabled class="mo thuocKhang">'+name+'<small>'+disabled+'</small></button>':
    B(name+' '+odds[action]+'%<small>'+hint+'</small>',()=>turn(action),'thuocKhang')
-  ds.push(option(s.block?'Đỡ bằng khiên':'Đỡ','guard','Giảm lực · hồi năng lượng'),
-   option('Né','evade','Đánh trả · hụt ăn trọn',stiff&&'Tê cứng'),
-   option(tech.name,'react',cost+' Năng lượng · '+(tech.failScale?tech.id==='sanctuary'?'Hụt giảm 35%':tech.hint:'Hụt ăn trọn'),stiff?'Tê cứng':p.mp<cost?'Cần '+cost+' Năng lượng':''))
+  ds.push(option(s.block?'Đỡ bằng khiên':'Đỡ','guard','Giảm sát thương và hồi năng lượng'),
+   option('Né','evade','Né được thì đánh trả. Né hụt thì chịu cả đòn.',stiff&&'Tê cứng'),
+   option(tech.name,'react',cost+' Năng lượng · '+(tech.failScale?tech.id==='sanctuary'?'Giảm 35% sát thương nếu đỡ hụt':tech.hint:'Không chặn được thì chịu cả đòn'),stiff?'Tê cứng':p.mp<cost?'Cần '+cost+' Năng lượng':''))
  }else if(thuAction==='vp'){
   for(const [i,t] of beltNames.entries())if(p.belt[i]){
    const label=(i===3?'Giải độc':t)+' ×'+p.belt[i]
@@ -729,7 +729,7 @@ function thuTranDanh(){
   const id=bossThreat(e)
   const counter=!!mechs[e.tell]?.counter
   const cue=id&&!counter?thuDauHieu(e,id)+' ':''
-  const direction=id&&!counter?{line:'Trực kích',wave:'Hoành tảo',magic:'Thuật pháp'}[bossTells[id][0]]:''
+  const direction=id&&!counter?{line:'Đánh thẳng',wave:'Đánh diện rộng',magic:'Phép'}[bossTells[id][0]]:''
   const text=cue+forecastHit(e,f,s)+(direction?' · '+direction:'')
   if(!text)return ''
   return counter?thuTenQuai(e)+' sắp tung '+text:alive.length>1?thuTenQuai(e)+': '+text:text
@@ -741,7 +741,7 @@ function thuTranDanh(){
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
 let thuMacLoi=''
-const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Đầu khôi'],[7,'Hạng liên'],[1,'Thân giáp'],[6,'Giới chỉ'],[5,'Hộ thủ'],[4,'Chiến ngoa'],[8,'Yêu đai']]
+const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Mũ'],[7,'Vòng cổ'],[1,'Áo giáp'],[6,'Nhẫn'],[5,'Găng tay'],[4,'Giày'],[8,'Đai lưng']]
 const thuViTri=i=>thuO9.find(([j])=>j===Number(i))?.[1]
 const thuNetDo=[
  'M5 16 17 4l4-1-1 4L8 19M4 13l7 7m-8 1 4-4',
@@ -898,7 +898,7 @@ function thuBangKyNang(){
  const cancel=B('Hủy',()=>pickSkill(i),'lui')
  let chon=[]
  if(p.fight){
-  if(pos>=0)chon.push(B('Thi triển',()=>{panel='';turn('skill',i)},'main'))
+  if(pos>=0)chon.push(B('Dùng chiêu',()=>{panel='';turn('skill',i)},'main'))
  }else if(thuSel.swap){
   chon=p.loadout.map((id,j)=>B('Thay '+skillName(id),()=>{slotSkill(i,j);pickSkill(i)}))
   chon.push(cancel)
@@ -907,8 +907,8 @@ function thuBangKyNang(){
  }else{
   if(canLearn(i))chon.push(B(n?'Nâng lên '+(n+1):'Học · 1 điểm',()=>learn(i),'main'))
   if(n&&!k.passive){
-   if(pos>=0)chon.push(B('Cất chiêu',()=>slotSkill(null,pos)))
-   else if(p.loadout.length<skillSlots)chon.push(B('Mang theo',()=>slotSkill(i)))
+   if(pos>=0)chon.push(B('Bỏ khỏi ô chiêu',()=>slotSkill(null,pos)))
+   else if(p.loadout.length<skillSlots)chon.push(B('Đưa vào ô chiêu',()=>slotSkill(i)))
    else chon.push(B('Thay chiêu',()=>thuSel.swap=true))
   }
   if(n>Number(!!fusionOf(i))&&atBell())chon.push(B('Hoàn điểm',()=>thuSel.refund=true))
@@ -1038,7 +1038,7 @@ function thuBangLo(){
 }
 function thuVang(){
  const a=companion()
- if(a?.trip)return actorNames[a.id]+' đang đi việc riêng, còn '+a.trip+' trận.'
+ if(a?.trip)return actorNames[a.id]+' đang đi việc riêng, sẽ về sau '+a.trip+' trận.'
  if(a?.dead)return actorNames[a.id]+' đã ngã xuống, đang chờ hồi sinh.'
  return p.nt.lost?actorNames[p.nt.lost]+' đã tử trận.':''
 }
@@ -1114,7 +1114,7 @@ function thuGucNga(){
  sky(maps[p.map].id)
  return thuKhung({cl:'nga',noi:'Ta đã chết',khoa:'nga',chinh:thuVan('nga',[
   'Ta đã chết. Quay về điểm lưu ở '+noi+'.',
-  mat.length?'Mất từ lần lưu trước: '+mat.join(', ')+'.':'Không mất gì từ lần lưu trước.',
+  mat.length?'So với lần lưu trước, ta mất '+mat.join(', ')+'.':'Không mất gì từ lần lưu trước.',
   p.nt.closed?'':'Huyết Tế: '+Math.floor(blood())+'. Quái mạnh thêm '+Number((danger()*100).toFixed(1))+'% máu và sức đánh.',
   g.loiTrum||null,
   thuDien(x?thuGuc[thuLoai[x.id]||'khac']:thuGuc.khac,x)]),

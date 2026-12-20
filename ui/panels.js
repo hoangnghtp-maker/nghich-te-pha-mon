@@ -129,9 +129,9 @@ function skillPanel(){
    const refund=n-Number(!!fusionOf(i))
    if(atBell()&&refund>0)buttons+=B('Hoàn '+refund+' điểm',()=>{if(confirm('Hoàn điểm '+skillName(i)+'?'))refundSkill(i)})
    if(n&&!k.passive){
-    if(p.fight){if(pos>=0)buttons+=B('Thi triển',()=>{panel='';turn('skill',i)})}
-    else if(pos>=0)buttons+=B('Cất chiêu',()=>slotSkill(null,pos))
-    else if(p.loadout.length<skillSlots)buttons+=B('Mang theo',()=>slotSkill(i))
+    if(p.fight){if(pos>=0)buttons+=B('Dùng chiêu',()=>{panel='';turn('skill',i)})}
+    else if(pos>=0)buttons+=B('Bỏ khỏi ô chiêu',()=>slotSkill(null,pos))
+    else if(p.loadout.length<skillSlots)buttons+=B('Đưa vào ô chiêu',()=>slotSkill(i))
     else buttons+=join(p.loadout,(id,j)=>B('Thay '+skills[id].name,()=>slotSkill(i,j)))
    }
    return row(art(k.id,'icon')+join(skillInfo(k,sheet),([t])=>line(t))+buttons)
