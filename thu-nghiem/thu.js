@@ -1108,7 +1108,7 @@ choiceView=function(){
  sky(maps[p.map].id)
  return thuKhung({noi:q.name,khoaDay:true,khoa:'nhanh',
   chinh:'<div class="gap">'+art(q.npc,'chanDung')+'<div class="ten"><b>'+n.name+'</b></div></div>'+thuVan('nhanh',[dilemmas[q.a]]),
-  chon:[0,1].map(j=>B(choices[q.a][j]+' <small>'+(j?fights(6)+' vàng':stats[q.a]+' +4')+'</small>',()=>chooseBranch(j),j?'':'main'))})
+  chon:[0,1].map(j=>B(choices[q.a][j]+' <small>'+(j?fights(6,maps[q.m].level)+' vàng':stats[q.a]+' +4')+'</small>',()=>chooseBranch(j),j?'':'main'))})
 }
 // d) Gục ngã: ta gục thế nào, tỉnh lại ở đâu, mất gì.
 function thuGucNga(){

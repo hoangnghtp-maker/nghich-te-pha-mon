@@ -174,7 +174,7 @@ function factionCanEscape(f=p.fight){
  return !!f?.faction&&(f.faction.escape||f.faction.power>=factionPace()+2)
 }
 function factionEscapeOptions(){
- const minimum=(15+p.lv*3)*2
+ const minimum=fights(2)
  return [
   ...p.bag.map((x,i)=>({x,i,where:'bag'})),
   ...Object.entries(p.eq).map(([i,x])=>({x,i,where:'eq'}))

@@ -32,6 +32,8 @@ assert.equal(run('potionPrice()'),8)
 run('p.lv=40')
 assert.equal(run('potionPrice()'),70)
 assert.equal(run(`(()=>{const q=quests[0],z=q.m%5;return q.gold-Math.round(goldUnit(maps[q.m].level)*(2.5+.5*z))})()`),0)
+const choiceReward=run(`(()=>{create(0,'Thử nghiệm kinh tế',[]);const q=quests[24];p.map=q.a*5;p.quests[q.i]=2;p.xp=needed()-q.xp+1;p.gold=0;quest(q.i,1);assert(p.lv>1);return p.gold-q.gold})()`)
+assert.equal(choiceReward,run(`fights(6,maps[quests[24].m].level)`))
 
 function awardedGold(id,level){
  return run(`(()=>{create(0,'Thử nghiệm kinh tế',[]);p.lv=${level};p.gold=0;battleLoot=()=>{};bonusVictory=()=>{};shareReport=()=>{};factionAfterVictory=()=>{};trigger=()=>{};start([${JSON.stringify(id)}],'phe',${level});p.gold=0;victory();return p.gold})()`)
