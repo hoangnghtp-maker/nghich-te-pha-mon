@@ -16,16 +16,17 @@ function eliteRoll(x){
  if(x.elite.includes('Cường lực'))x.atk=Math.ceil(x.atk*BT.force)
  if(x.elite.includes('Kết tinh'))x.hp=x.max=Math.ceil(x.max*BT.crystal)
 }
+const eliteLabel=name=>name==='Kết tinh'?'Máu dày':name==='Hấp năng'?'Hút năng lượng':name
 function resistanceInfo(m,x){
  const state=x?.fx?.bare?'Yếu hệ '+elements[m.res]+' • nhận thêm '+BB.bareBonus+'% sát thương hệ này trong '+x.fx.bare+' lượt':
   (m.immune||x?.elite?.includes('Miễn hệ')?'Miễn ':'Kháng '+BT.resist+'% ')+elements[m.res]
- return state+' • Yếu '+elements[m.weak]+(m.boss?' • Dưới 50% đổi sang '+elements[m.weak]:'')
+ return state+' • Yếu hệ '+elements[m.weak]+(m.boss?' • Đổi sang hệ '+elements[m.weak]+' khi còn dưới 50% máu':'')
 }
 function intent(x,f){
  const m=foes[x.id],brain=m.boss?(m.brain+x.phase-1)%5:m.brain,next=incoming(x,f)
  const plan=next.length?next.map(id=>tellText(id)+' · '+(m.boss&&bossTells[id]?.[1]||mechs[id]?.answer||'Phòng thủ')).join(' • '):x.fx.lock?'Đánh thường':brain===4?'Chữa đồng đội bị thương':ai[brain]
- return 'Lượt tới • '+plan+' • '+resistanceInfo(m,x)+(x.elite?' • '+x.elite.map(n=>n==='Hấp năng'?'Hút năng lượng':n).join(' / '):'')+
- (x.shield?' • Khiên '+elements[m.weak]+' • Dùng ấn phá khiên':'')+(x.bulwark>0?' • Khiên máu '+Math.ceil(x.bulwark)+' • nổ sau '+x.fuse+' lượt':'')+
+ return 'Lượt tới: '+plan+' • '+resistanceInfo(m,x)+(x.elite?' • '+x.elite.map(eliteLabel).join(' / '):'')+
+ (x.shield?' • Dùng ấn '+elements[m.weak]+' để phá khiên':'')+(x.bulwark>0?' • Khiên máu '+Math.ceil(x.bulwark)+' sẽ nổ sau '+x.fuse+' lượt':'')+
  (x.stacks?' • Tích lực ×'+x.stacks:'')+(x.frenzy?' • Cuồng nộ ×'+x.frenzy:'')+(x.warn?' • '+elements[x.phase>1?m.weak:m.res]:'')+
  (m.passive?.includes('curse')?' • Nguyền máu':'')
 }

@@ -4,7 +4,7 @@ function bloodHud(){
 function ntControls(){
  return (coreHere()?B('Phá lõi tháp',breakCore,'main'):'')+
  (p.quests[41]===1?B(foes.b27.name+' • '+maps[19].name,realGate,atBell()&&[15,19].includes(p.map)?'main':'disabled'):'')+
- (atMark()?B('Dấu sinh lực',collectMark):'')+B('Đồng hành',()=>openPanel('Đồng hành'))
+ (atMark()?B('Lấy dấu hồi sinh đồng hành',collectMark):'')+B('Đồng hành',()=>openPanel('Đồng hành'))
 }
 function ntBranch(r,npc){
  if(!npc&&fusionSource()!=null)return hiddenChoices(r)
@@ -41,7 +41,7 @@ function ntPanel(){
  if(!a)return html+(p.nt.lost?line(actorNames[p.nt.lost]+' • Sinh tử'):inTown()?H(ntTasks[0].name)+join(allies,([n,c],i)=>B(npcs[n].name+' • '+classes[c].name,()=>recruit(i))):'')
  html+=H(actorNames[a.id]+' • '+(a.record.branch?.replace?secretNames[a.record.branch.h]:classes[a.c].name)+' • Cấp '+a.lv)+line('Kinh nghiệm '+a.xp+' • Máu '+a.hp+'/'+maxAlly(a)+' • Năng lượng '+a.mp+'/'+NT.mana)
  if(a.dead)return html+line(ntTasks[11].text)+line('Dấu sinh lực '+Number(a.mark)+'/1 • '+maps[a.site[1]].name+' • '+p.nt.materials+'/'+NT.need)+(atBell()&&p.map===0&&a.mark&&p.nt.materials>=NT.need?B('Hồi sinh',treat):'')
- if(a.trip)return html+line('Đi việc riêng • '+a.trip+' trận nữa sẽ về')
+ if(a.trip)return html+line('Đồng hành đang đi việc riêng, sẽ về sau '+a.trip+' trận.')
  html+=line('Kỹ năng • '+(a.record.branch?.replace?'':allyTech[a.c].join(' • '))+(a.record.branch?' • '+secretNames[a.record.branch.h]+' ×6':''))
  if(atBell())html+=(a.wound||a.hp<maxAlly(a)||a.mp<NT.mana?B('Chăm sóc đồng hành',treat):'')+B('Điều đi • '+ntTasks[10].name,dispatch)
  html+=ntBranch(a.record,true)

@@ -62,7 +62,7 @@ const s=calc();p.hp=Math.min(p.hp,s.hp);p.mp=Math.min(p.mp,s.mp)
 if(s.pas.open)p.fight.guardWard=Math.floor(s.pas.open)
 if(kind==='q41')factionGate(p.fight)
 fxq=[]
-log((elite?leader.grade+' • ':'')+['Đất mồ ẩm sực lên mùi tanh.','Lửa diêm sinh bò sát gấu áo.','Cành khô rụng rào rào theo tiếng gầm.','Từng đốt giáp cọ nhau nghe rợn cả răng.','Chưa thấy mặt đã nghe tiếng rút đao.','Một quầng sáng đốt lóa mắt người.','Vảy cứng quệt vào đá tóe lửa.','Xương vụn rơi lạo xạo dưới bánh răng.'][e.f]+' '+e.name+' chặn đường.','#ffb375')
+log((elite?leader.grade+' • ':'')+['Ta ngửi thấy mùi tanh của đất mồ mới lật.','Lửa cháy sát gấu áo ta, có mùi lưu huỳnh.','Cành khô rụng rào rào theo tiếng gầm.','Ta nghe tiếng các đốt giáp cọ vào nhau.','Ta nghe tiếng rút đao trước khi thấy mặt hắn.','Ánh sáng lóe lên làm ta lóa mắt.','Vảy cứng quệt vào đá tóe lửa.','Xương vụn rơi lạo xạo dưới bánh răng.'][e.f]+' '+e.name+' chặn đường.','#ffb375')
 }
 function field(boss){let m=maps[p.map]
 if(p.realm||p.fight||!m.z)return
@@ -181,7 +181,7 @@ function turnBody(action,i,s){
 let f=p.fight
 if(!f){if(action==='pot')potion(i);return}
 if(f.faction?.forced||action==='run'&&factionCanEscape(f))return
-if(action==='skill'&&!equippedSkill(i))return log('Chiêu này chưa được mang vào trận.')
+if(action==='skill'&&!equippedSkill(i))return log('Chiêu này chưa có trong ô chiêu.')
 let L=f.L,E=f.es,e=E[f.target],k=action==='skill'?skills[i]:null,rank=p.learn[i]||0,fx=f.fx,guard=false,power=null,chain=null,finish=null,N=null,sub=null
 const pas=s.pas
 const manaBefore=p.mp
@@ -193,7 +193,7 @@ if(['guard','evade','react'].includes(action))for(const x of E){
 }
 if(['evade','react'].includes(action)){
  if(!odds.size||fx['choáng']||fx['đóng băng'])return
- if(action==='react'&&p.mp<responseCost(s))return log('Thiếu năng lượng dùng '+classResponse().name+'.')
+ if(action==='react'&&p.mp<responseCost(s))return log('Ta không đủ năng lượng để dùng '+classResponse().name+'.')
 }
 const link=k&&linkReady(f,i)
 f.trigger={};f.practice='';f.moveResult='';f.sealElement=action==='seal'?i:null
@@ -206,7 +206,7 @@ if(k?.secret!=null&&!arcReady(p,f,k)){if(f.combo&&comboAfter(f,s,k)?.at>0&&p.mp<
 if(action==='run'){if(p.sp>=5){p.sp-=5;shareReport(f);p.fight=null;return log('Đã thoát khỏi trận.')}return log('Cần 5 thể lực. Dùng thuốc ô 4 hoặc phòng thủ.')}
 const lostTurn=action!=='guard'&&action!=='pot'&&(fx['choáng']||fx['đóng băng'])
 f.lostTurn=!!lostTurn
-if(lostTurn){log('Tê cứng, mất lượt.');fxPush({t:'text',unit:'p',text:'Choáng'})}
+if(lostTurn){log('Ta cứng người, không ra đòn được lượt này.');fxPush({t:'text',unit:'p',text:'Choáng'})}
 else if(action==='pot'){if(!potion(i))return;s=arcStats=calc()}
 else if(action==='react'||action==='evade'){
  if(action==='react'){
@@ -217,7 +217,7 @@ else if(action==='react'||action==='evade'){
  f.riposte=false
 }
 else if(action==='bomb'){if(p.lv<3||!p.bombs)return;f.npcSolo=false;p.bombs--;E.forEach(x=>{if(x.hp>0&&!x.shield){const n=Math.ceil(refDamage(Math.min(p.lv,L))*.8*f.gap.attack);x.hp-=n;fxPush({t:'hit',unit:x.uid,n,el:0})}});log('Bom đồng nổ tung.')}
-else if(action==='guard'){guard=true;if(f.combo)f.combo.end++;p.sp+=10;p.mp+=Math.ceil(s.mp*(BB.manaGuard+pas.guardmp/100));log('Thu mình sau vũ khí.');if(E.some(x=>x.hp>0&&x.tell)){f.riposte=true;p.hp+=Math.ceil(s.hp*BB.guardHeal)}fxPush({t:'text',unit:'p',text:'Phòng thủ'})}
+else if(action==='guard'){guard=true;if(f.combo)f.combo.end++;p.sp+=10;p.mp+=Math.ceil(s.mp*(BB.manaGuard+pas.guardmp/100));log('Ta giơ vũ khí lên đỡ.');if(E.some(x=>x.hp>0&&x.tell)){f.riposte=true;p.hp+=Math.ceil(s.hp*BB.guardHeal)}fxPush({t:'text',unit:'p',text:'Phòng thủ'})}
 else{
 f.npcSolo=false
 if(k){
@@ -299,13 +299,13 @@ f.echo=false
 let base=power??1
 if(cut){
  x.tell=null;x.warn=false;x.rot++;x.stagger=true
- f.response='Đòn quét móc trúng khuỷu chân. Đồng Ngưu khuỵu xuống, hở sườn.'
+ f.response='Ta quét trúng khuỷu chân Đồng Ngưu. Nó khuỵu xuống, để lộ sườn.'
 }else if(shout){
  x.falter=true
  base*=1.65
 }else if(counter){
  base*=1.45
- f.response='Ngươi tì vai sau mặt khiên, hất ngược sức húc vào ngực nó.'
+ f.response='Ta tì vai vào khiên rồi đẩy mạnh, hất Đồng Ngưu lùi lại.'
  log(f.response)
 }
 // Hiệu ứng phụ làm đổi sức đòn, theo đúng luật ghi trên từng chiêu.
@@ -330,7 +330,7 @@ const boost=arcBoost(p,f,x)
 let dmg=Math.ceil(s.atk*boost*base*(crit?1.65:deadly?BB.deadly:1)*(x.fx['nguyền']?1.4:1)*(x.fx.shred?BB.shred:1)*(f.riposte&&!finish?BB.riposte:1)*splash*(fx['hào quang']?1.3:1)*(1+clamp(s.mods[M.damage],-60,BB.damageCap)/100)*strikeScale(f,s,x,k,el,crit))
 f.finishing=false
 if(finish&&(m.immune||x.elite?.includes('Miễn hệ')))x.fx.bare=BB.bare+1
-if(!dmg){log('Miễn nhiễm hoặc còn khiên.');fxPush({t:'text',unit:x.uid,text:x.shield?'Chặn':'Miễn'});continue}
+if(!dmg){log(x.shield?'Khiên đã chặn đòn của ta.':'Đòn của ta không làm nó mất máu.');fxPush({t:'text',unit:x.uid,text:x.shield?'Chặn':'Miễn'});continue}
 if(boost>1)f.trigger.hidden=true
 if(action==='seal'&&el===m.weak){x.fx.wound=BT.wound;x.fx.bare=BB.bare+1}
 if(x.frenzy&&Math.random()<shedChance(s,f))x.frenzy=0
@@ -439,7 +439,7 @@ if(!acted&&x.tell){
  if(locked){x.tell=null;x.rot++;x.fx.resolve||=BB.resolve}
  else if(x.defense?.stop){if(x.tell==='stack')x.stacks=0;x.tell=null;x.rot++;x.protectedCast=false;acted=true}
  else if(x.tell==='heavy'){big=true;x.tell=null;x.rot++}
- else if(x.tell==='stack'){x.tell=null;x.rot++;if(x.stacks){big=true;scale=x.stacks/BB.stackMax;x.stacks=0}else{acted=true;log('Tầng tích lực đã tan.')}}
+ else if(x.tell==='stack'){x.tell=null;x.rot++;if(x.stacks){big=true;scale=x.stacks/BB.stackMax;x.stacks=0}else{acted=true;log(m.name+' không còn đủ sức để tung đòn.')}}
  else acted=special(x,f,s,guard,skillHurt)
 }
 x.warn=false;x.clock++
@@ -455,7 +455,7 @@ if(!big&&brain===3&&!m.boss&&!x.reinforcement&&!f.called&&E.length<4&&f.turn%3==
  y.max=y.hp=Math.ceil(y.max*BB.pack[2]);y.atk=Math.ceil(y.atk*BB.packAtk[2])
  E.push(y);log('Địch gọi viện binh.');break attack
 }
-if(!big&&brain===5&&!m.boss&&!x.primed){x.primed=true;log('Thân địch căng phồng, sắp nổ! Phòng thủ!');break attack}
+if(!big&&brain===5&&!m.boss&&!x.primed){x.primed=true;log(m.name+' phồng lên, sắp nổ! Phòng thủ!');break attack}
 let el=x.phase>1?m.weak:brain===1||big?m.res:-1,boom=brain===5&&!m.boss&&x.primed
 if(boom){x.shield=false;x.hp=0}
 if(slow&&!big&&!boom&&roll(100)<BB.slowMiss){log(m.name+' chậm chân, không kịp ra đòn.');fxPush({t:'text',unit:x.uid,text:'Chậm'});break attack}
@@ -469,7 +469,7 @@ if(big)dmg=Math.ceil(dmg*scale*scaleDefense)
 if(big&&x.pinned){dmg=Math.ceil(dmg*(1-NT.redirect));delete x.pinned}
 if(big&&falter&&!guard){
  dmg=Math.ceil(dmg*BT.guard)
- f.response='Tiếng gầm làm nó chùn bước. Cú húc chỉ sượt qua vai ngươi.'
+ f.response='Ta gầm lên làm nó chùn bước. Cú húc chỉ sượt qua vai ta.'
  log(f.response)
 }
 if(f.trial?.h===1&&f.turn%NT.escortTurns===0&&!guard&&--f.trial.escort<=0)f.escortLost=true
@@ -488,7 +488,7 @@ if(!big&&Math.random()<NT.focus&&activePartner()){
  const a=activePartner(),n=arcGuard(a,f,x,dmg)
  hurtAlly(a,n);fxPush({t:'hit',unit:'a',n,el})
 }
-else if(p.merc?.hp>0&&!p.merc.rest&&!big&&roll(3)===0){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Lính nhận thay '+dmg+' sát thương.')}
+else if(p.merc?.hp>0&&!p.merc.rest&&!big&&roll(3)===0){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
 else{f.bigHit=big;dmg=arcGuard(p,f,x,wardDamage(f,dmg));f.bigHit=false;if(!dmg)break attack
 f.trigger[M.life]=true
 f.trigger[el<0?M.armor:12]=true
@@ -500,11 +500,11 @@ if(!x.shield){
 if(f.counter&&fx[f.counter.on]&&!x.fx.resolve){x.fx[f.counter.st]=Math.max(x.fx[f.counter.st]||0,f.counter.dur+1);if(m.boss&&f.counter.st==='choáng')x.fx.resolve=BB.resolve+1}
 p.hp-=dmg;log(m.name+' gây '+dmg+' sát thương.'+(big?' Đòn lớn!':''),'#ff8774');fxPush({t:'hit',unit:'p',n:dmg,el,crit:big||hard});sound('hurt')
 if(big&&!guard&&!falter){fx.maim=BB.maimTurns+1;f.maim=BB.maim[x.tier||0]}
-if(big&&!guard&&!falter&&!wounded){x.hp=Math.min(x.max,x.hp+Math.ceil(x.max*BB.feed[x.tier||0]));log(m.name+' thị huyết, hồi lại sinh lực.','#ff8774');fxPush({t:'heal',unit:x.uid})}
+if(big&&!guard&&!falter&&!wounded){x.hp=Math.min(x.max,x.hp+Math.ceil(x.max*BB.feed[x.tier||0]));log(m.name+' hút máu ta để hồi sức.','#ff8774');fxPush({t:'heal',unit:x.uid})}
 if(!guard&&(x.aff==='Nguyền băng'||roll(100)<18)){let k=x.aff==='Nguyền băng'?'đóng băng':['cháy','đóng băng','choáng','độc','nguyền'][m.f%5];fx[k]=['choáng','đóng băng'].includes(k)?1:2}}
 }
 planTell(x,f)
-if(x.warn)log(m.boss?'Địch đã lấy đà!':'Đỏ rực rồi! Lượt sau mau phòng thủ.','#ff5353')
+if(x.warn)log(m.boss?'Địch đã lấy đà!':m.name+' đỏ rực lên! Lượt sau mau phòng thủ.','#ff5353')
 }
 if(f.guardWard)f.guardWard--
 if(f.flask)f.flask--
@@ -521,7 +521,7 @@ for(const x of E)if(x.shield&&x.wasShield&&x.before>0)x.hp=Math.max(x.hp,x.befor
 practicePassives(f)
 for(let x of Object.values(p.eq))if(x.dur&&roll(5)===0&&!--x.dur)log(title(x)+' đã hỏng!',itemColor(x))
 p.mp=clamp(p.mp,0,s.mp)
-if(p.hp<=0&&pas.laststand&&!f.stood){f.stood=true;p.hp=1+Math.ceil(s.hp*pas.laststand/100);log('Ngươi gượng đứng dậy lần cuối.','#9affbd')}
+if(p.hp<=0&&pas.laststand&&!f.stood){f.stood=true;p.hp=1+Math.ceil(s.hp*pas.laststand/100);log('Ta gượng đứng dậy lần cuối.','#9affbd')}
 if(p.hp<=0)return die()
 if(!E.some(x=>x.hp>0))return victory()
 if(e.hp<=0)f.target=E.findIndex(x=>x.hp>0)

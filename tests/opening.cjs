@@ -532,7 +532,7 @@ if(process.argv.includes('--verify'))run(()=>{
   assert.deepEqual(p.nt.record.done,[])
   assert.equal(p.nt.record.pending,null)
  }
- for(const duration of [0,1,2])for(const [tell,expected] of Object.entries({heavy:'Đòn lớn',breath:'Hơi thở',heal:'Hút sinh lực',stack:'phòng thủ giải tầng',drain:'Rút'})){
+ for(const duration of [0,1,2])for(const [tell,expected] of Object.entries({heavy:'Đòn lớn',breath:'Hơi thở',heal:'Hút sinh lực',stack:'Tích lực',drain:'sắp rút'})){
   begin(83)
   start(['b10'],'trùm',12)
   const f=p.fight,x=f.es[0],s=calc()
@@ -542,7 +542,7 @@ if(process.argv.includes('--verify'))run(()=>{
   Math.random=()=>0
   turn('guard')
   const n=fxq.filter(e=>e.t==='hit'&&e.unit==='p').reduce((sum,e)=>sum+e.n,0)
-  assert.equal(+text.match(/phòng thủ (?:giải tầng, mất )?(\d+)/)[1],n,text)
+  assert.equal(+text.match(/\((\d+) nếu phòng thủ/)[1],n,text)
   assert.equal(f.guardWard,Math.max(0,duration-1))
  }
  for(const level of [4,BB.early[1]]){
@@ -592,7 +592,7 @@ if(process.argv.includes('--verify'))run(()=>{
  start([monsters.find(m=>m.brain===5).id],'săn',1)
  const bomber=p.fight.es[0]
  bomber.primed=true;planTell(bomber,p.fight)
- assert.match(forecastHit(bomber,p.fight,calc()),/Tự nổ.*phòng thủ \d+/)
+ assert.match(forecastHit(bomber,p.fight,calc()),/Tự nổ.*\(\d+–\d+ nếu phòng thủ\)/)
  for(const id of ['b6','b9','b10']){
   begin(77);start([id],'trùm',12)
   const f=p.fight,x=f.es[0]
@@ -601,7 +601,7 @@ if(process.argv.includes('--verify'))run(()=>{
   Math.random=()=>0
   turn('guard')
   const total=fxq.filter(e=>e.t==='hit'&&e.unit==='p').reduce((sum,e)=>sum+e.n,0)
-  assert.equal(+text.match(/phòng thủ (\d+)/)[1],total,id+': '+text)
+  assert.equal(+text.match(/\((\d+) nếu phòng thủ/)[1],total,id+': '+text)
  }
  for(const crit of [false,true]){
   begin(28);start(['b1'],'trùm',12)
@@ -618,10 +618,10 @@ if(process.argv.includes('--verify'))run(()=>{
   f.guardWard=ward
   x.frenzy=BB.frenzyMax
   const text=forecastHit(x,f,s)
-  assert.match(text,/Bạo nộ.*phòng thủ \d+/)
+  assert.match(text,/Bạo nộ.*\(\d+ nếu phòng thủ/)
   Math.random=()=>0
   turn('guard')
-  assert.equal(fxq.find(e=>e.t==='hit'&&e.unit==='p').n,+text.match(/phòng thủ (\d+)/)[1])
+  assert.equal(fxq.find(e=>e.t==='hit'&&e.unit==='p').n,+text.match(/\((\d+) nếu phòng thủ/)[1])
   assert.equal(x.frenzy,0)
   x.tell='reflect';f.guardWard=ward;fxq=[];Math.random=()=>.5
   const reflect=forecastHit(x,f,s)
@@ -641,7 +641,7 @@ if(process.argv.includes('--verify'))run(()=>{
    const text=forecastHit(x,f,s)
    let amount
    passives(x,f,s,true,n=>amount=n)
-   assert(text.includes('phòng thủ '+amount),text)
+   assert(text.includes('('+amount+' nếu phòng thủ'),text)
   }
  }
  for(const tree of trees){

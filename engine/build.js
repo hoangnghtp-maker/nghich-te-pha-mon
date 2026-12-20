@@ -127,7 +127,7 @@ function shareReport(f){
  const intel=p.nt.intel
  // A fresh report replaces the same scout's previous account.
  p.nt.intel=[report,...intel.filter(r=>r.id!==report.id)].slice(0,reportLimit)
- log('Tin về ngươi • '+foes[report.id].name+' đã ghi lại cách đánh của ngươi.')
+ log(foes[report.id].name+' đã ghi lại cách ta đánh.')
 }
 function readReports(x,f){
  const wit=bossWit(x,f),depth=Math.min(reportLimit,1+Math.floor(wit/6))
@@ -233,7 +233,7 @@ function resolveDefense(x,f,s,odds){
  const action=f.previous,chance=(odds||defenseOdds(id,f,s))[action]
  if(!chance)return
  const success=roll(100)<chance,tech=classResponse()
- const text={guard:['Phòng thủ lung lay','Đỡ vững'],evade:['Né hụt','Né thoát'],react:[tech.miss,tech.win]}[action][+success]
+ const text={guard:['Ta không đỡ vững','Đỡ vững'],evade:['Né hụt','Né được'],react:[tech.miss,tech.win]}[action][+success]
  const result=(id==='heavy'&&x.id==='b0'?'Húc':mechs[id]?.name||tellText(id))+' · '+text
  log(result)
  if(!mechs[id]?.counter||success&&action!=='guard')f.moveResult=[f.moveResult,result].filter(Boolean).join(' • ')
@@ -410,21 +410,21 @@ function forecastHit(x,f,s){
   label='Khiên sắp nổ • '+(p.lv>=3?'phá bằng ấn '+elements[m.weak]:'phòng thủ')
   hit=g=>Math.ceil(s.hp*BB.blast[x.tier]*(g?.5:1))
  }else if(x.bulwark){
-  if(x.fuse>1)return 'Khiên máu '+Math.ceil(x.bulwark)+' • còn '+x.fuse+' lượt để phá • địch vẫn đánh'
+  if(x.fuse>1)return 'Còn '+x.fuse+' lượt để phá khiên máu ('+Math.ceil(x.bulwark)+'). Địch vẫn ra đòn.'
   label='Khiên máu sắp nổ'
   hit=g=>Math.ceil(s.hp*BB.bulwarkBlast*(g?BB.breathGuard:1))
  }else if(x.frenzy>=BB.frenzyMax){
   label='Bạo nộ'
   hit=g=>Math.ceil(s.hp*BB.frenzyBurst*early(f)*(g?BB.frenzyGuard:1))
  }else if(castLocked(x)){
-  return 'Khóa chiêu • đòn thường'+passive
+  return 'Địch đang bị khóa chiêu nên chỉ đánh thường'+passive
  }else if(mechs[x.tell]?.counter){
   const move=mechs[x.tell],dmg=moveDamage(move,f,s)
   const answer=moveAnswer(move,m),plain=answer.charAt(0).toLowerCase()+answer.slice(1)
   const guarded=['guard','rest'].includes(move.counter)?0:ward(Math.ceil(dmg/2))
   return move.name+': '+plain+' để phá'+(move===mechs.b4_0?' và xóa cuồng nộ':'')+'. Nếu không phá được: ta mất '+ward(dmg)+' máu ('+guarded+' nếu đang phòng thủ), '+movePrice[move.effect]+passive+'.'
  }else if(x.tell==='reflect'){
-  return 'Phản kích • đánh trúng sẽ mất thêm '+reflectDamage(x,f,s)+' máu • phòng thủ để tránh phản kích'+passive
+  return 'Nếu đánh trúng, ta sẽ bị phản đòn và mất thêm '+reflectDamage(x,f,s)+' máu. Phòng thủ để tránh phản đòn'+passive
  }else if(x.tell==='heavy'){
   label=(m.id==='b0'?'Húc':'Đòn lớn')+' • '+elements[el]
   hit=g=>{
@@ -441,10 +441,10 @@ function forecastHit(x,f,s){
  }else if(x.tell==='stack'){
   const next=Math.min(BB.stackMax,(x.stacks||0)+1)
   const n=incomingHit({...x,stacks:0},{...f,ward:false},s,el,true,false,0)
-  return 'Tích lực • ước mất '+(ward(Math.ceil(n*next/BB.stackMax))+extra)+' máu • phòng thủ giải tầng, mất '+extra+(m.boss?' nếu đỡ vững':'')
+  return 'Tích lực: ta mất khoảng '+(ward(Math.ceil(n*next/BB.stackMax))+extra)+' máu ('+extra+' nếu phòng thủ'+(m.boss?' và đỡ vững':'')+'). Đỡ đòn để làm nó mất phần sức đã dồn.'
  }else if(x.tell==='drain'){
   const need=drainNeed(x,s)
-  label='Rút '+need+' năng lượng • còn '+p.mp
+  label='Địch sắp rút '+need+' năng lượng, ta còn '+p.mp
   hit=g=>{
    const cost=drainNeed(x,s,g)
    return drainLoss(x,s,cost-Math.min(s.mp,p.mp+manaRegen(s)+Math.ceil(s.mp*(g?BB.manaGuard+s.pas.guardmp/100:BB.manaHit))))
@@ -454,12 +454,12 @@ function forecastHit(x,f,s){
    const amount=(swing,crit)=>ward(incomingHit(x,{...f,ward:false},s,-1,false,g,attackPower(x,f.fx,x.fx.weaken,true,swing,crit,1)))
    return amount(1-BB.swing,false)+'–'+amount(1+BB.swing,true)
   }
-  return 'Tự nổ • không né hoặc chặn • mất '+range(false)+' máu, phòng thủ '+range(true)
+  return 'Tự nổ: không thể né hay chặn. Ta mất khoảng '+range(false)+' máu ('+range(true)+' nếu phòng thủ).'
  }else if(x.tell)return tellText(x.tell)+' • '+mechs[x.tell].answer+passive
- else if(m.immune&&!x.fx.bare&&p.lv>=3)return 'Miễn '+elements[m.res]+' • dùng ấn '+elements[m.weak]+' phá miễn'+passive
+ else if(m.immune&&!x.fx.bare&&p.lv>=3)return 'Địch không nhận sát thương hệ '+elements[m.res]+'. Dùng ấn '+elements[m.weak]+' để phá lớp bảo vệ'+passive
  else return extra?'Đòn thường'+passive:''
  const total=g=>ward(hit(g))+extra
- return label+(m.boss?'':' • không né')+' • ước mất '+total(false)+' máu, phòng thủ '+total(true)+(m.boss?' nếu đỡ vững':'')+(extra?' (gồm '+extra+' thụ động)':'')
+ return label+(m.boss?'':' • Không thể né')+' • Ta mất khoảng '+total(false)+' máu ('+total(true)+' nếu phòng thủ'+(m.boss?' và đỡ vững':'')+')'+(extra?' (đã tính '+extra+' máu mất thêm)':'')
 }
 function special(x,f,s,guard,hurt){
  const id=x.tell,m=foes[x.id],g=x.tier||0
@@ -467,15 +467,15 @@ function special(x,f,s,guard,hurt){
  if(mechs[id]?.counter)return signatureMove(mechs[id],x,f,s,guard,hurt)
  switch(id){
  case 'heal':
-  if(x.fx.wound){log(m.name+' không hút được vì vết thương.');return true}
+  if(x.fx.wound){log(m.name+' đang bị thương nên không hút được máu.');return true}
   hurt(Math.ceil(s.hp*BB.siphon[g]*(guard?.5:1)),-1,'Hút sinh lực')
   x.hp=Math.min(x.max,x.hp+Math.ceil(x.max*BB.siphonHeal[g]));fxPush({t:'heal',unit:x.uid});return true
  case 'shield':x.shield=true;x.fuse=1;log(m.name+' dựng khiên '+elements[m.weak]+'. Phá ngay kẻo nổ.','#8fc7ff');return true
- case 'bulwark':x.bulwark=Math.ceil(x.max*BB.bulwark[g]*early(f));x.fuse=BB.bulwarkTurns;log(m.name+' dựng khiên máu '+x.bulwark+'. Dồn sát thương!','#ff8fa8');return true
+ case 'bulwark':x.bulwark=Math.ceil(x.max*BB.bulwark[g]*early(f));x.fuse=BB.bulwarkTurns;log(m.name+' dựng khiên máu '+x.bulwark+'. Đánh mạnh để phá khiên!','#ff8fa8');return true
  case 'drain':{
   const need=drainNeed(x,s,x.defense?.brace),short=Math.max(0,need-p.mp)
   p.mp=Math.max(0,p.mp-need)
-  if(short)hurt(drainLoss(x,s,short),-1,'Phản phệ cạn năng lượng')
+  if(short)hurt(drainLoss(x,s,short),-1,'Đòn rút năng lượng khi ta đã cạn sức')
   else log(m.name+' rút '+need+' năng lượng.')
   return true}
  case 'breath':hurt(breathDamage(x,f,s,guard),m.res,'Hơi thở '+elements[m.res]);return true
@@ -553,7 +553,7 @@ function statusList(who,f){
 // Thông tin Bách Khoa: chỉ có sau lần gặp đầu.
 function foeLore(m){
  return (m.immune?'Miễn ':'Kháng '+BT.resist+'% ')+elements[m.res]+' • Yếu '+elements[m.weak]+' • Cơ chế: '+m.mech.map(id=>mechs[id].name+' ('+mechs[id].answer+')').join('; ')+
- (m.boss?' • Đối sách: '+checkNames[m.check]+' • Dưới 50% đổi sang '+elements[m.weak]+' • Rơi riêng: '+m.table.unique.map(id=>uniques[+id.slice(1)].name).join(', ')+', bộ '+setById[m.table.set].name+(m.table.essence?', '+materials[m.table.essence].name:''):'')
+ (m.boss?' • Cách đánh: '+checkNames[m.check]+' • Đổi sang hệ '+elements[m.weak]+' khi còn dưới 50% máu • Đồ chỉ trùm này rơi: '+m.table.unique.map(id=>uniques[+id.slice(1)].name).join(', ')+', bộ '+setById[m.table.set].name+(m.table.essence?', '+materials[m.table.essence].name:''):'')
 }
 
 // --- Kỹ năng thường: số đang có hiệu lực, đọc thẳng từ data/skills.js ---
@@ -583,7 +583,7 @@ function skillCooldown(k,s){
 function skillUse(k,rank,s){
  if(k.passive)return 'Nội tại'+(!skillGear(k)?' • thiếu trang bị':p.learn[k.i]?' • đang dùng':' • tự kích hoạt')
  const cd=skillCooldown(k,s)
- return (elements[k.el]||'Vật lý')+' • '+manaCost(k,p.fight,s)+' năng lượng • '+(cd?'hồi '+cd+' lượt':'không cần hồi')+(k.dual?' • cần hai vũ khí':'')
+ return (elements[k.el]||'Vật lý')+' • '+manaCost(k,p.fight,s)+' năng lượng • '+(cd?'chờ '+cd+' lượt để dùng lại':'dùng lại được ngay')+(k.dual?' • cần hai vũ khí':'')
 }
 function skillRank(k,s,n=p.learn[k.i]||1){
  if(k.passive&&k.secret==null||k.cap===1)return n
@@ -616,7 +616,7 @@ function skillInfo(k,s){
  }
  const l=skillLinks.find(l=>l.from===k.i||l.to.includes(k.i))
  if(l){
-  const route=l.from===k.i?'Mở thế cho '+l.to.map(skillName).join(' hoặc '):'Sau '+skillName(l.from)
+  const route=l.from===k.i?'Có thể đánh tiếp bằng '+l.to.map(skillName).join(' hoặc '):'Dùng sau '+skillName(l.from)
   lines.push([route+' trong 2 lượt: '+l.text,linkReady(p.fight,k.i)?'on':'ty'])
  }
  if(!k.passive)for(const c of comboPool(s).filter(c=>c.seq.includes(k.i))){

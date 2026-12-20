@@ -234,7 +234,7 @@ run(()=>{
  enemy0.tell='b0_0';enemy0.warn=false
  assert.equal(thuBao(p.fight),'')
  assert.match(thuTranDanh().chinh,/Đồng Ngưu sắp tung Liệt Địa: phòng thủ để phá/)
- click(thuTranDanh().chon.join(''),'Ứng chiêu')
+ click(thuTranDanh().chon.join(''),'Chống đòn')
  const options=thuTranDanh().chon.join('')
  for(const name of ['Đỡ','Né','Nghịch Trảm'])assert.match(options,new RegExp(name+' [1-9][0-9]%'))
  assert.doesNotMatch(options,/Kết giới/)
@@ -251,7 +251,7 @@ run(()=>{
  assert.equal(new Set(lines).size,lines.length)
  p.fight=null;thuKe=[];thuAction='';p.nt.intel=[{id:'b0',weapon:1,actions:['hit','hit'],strikes:[{el:-1,power:30}]}]
  start(['b1'],'cày',3)
- assert.match(thuTranDanh().chinh,/lũ cá dưới đầm/)
+ assert.match(thuTranDanh().chinh,/kể cho lão phu nghe ngươi đánh thế nào/)
  thuXem=true
  assert.match(thuTranDanh().chinh,/Mưu Trí 3 • Tin về ta từ Đồng Ngưu/)
  assert.match(thuTranDanh().chinh,/Phủ → Giảm sát thương vật lý \+2%/)
@@ -260,11 +260,11 @@ run(()=>{
  start(['b27'],'cày',25)
  const gate=p.fight,sender=gate.es[0]
  sender.tell='b27_0'
- assert.match(thuTranDanh().chinh,/Nhân loại hèn mọn/)
+ assert.match(thuTranDanh().chinh,/Loài người các ngươi yếu thật/)
  assert.match(thuTranDanh().chinh,/Dị Quân Sứ Giả sắp tung Đoạt Danh: đánh thường trúng nó để phá/)
  thuXem=true
  assert.match(thuTranDanh().chinh,/Kháng Băng \+6%/)
- click(thuTranDanh().chon.join(''),'Ứng chiêu')
+ click(thuTranDanh().chon.join(''),'Chống đòn')
  click(thuTranDanh().chon.join(''),'Nghịch Trảm')
  assert(thuKe.some(o=>o.t.includes('Phản kích')))
  for(const [i,tech] of classResponses.entries()){
@@ -272,7 +272,7 @@ run(()=>{
   start(['b5'],'cày',20)
   const f=p.fight
   f.es[0].tell='b5_0'
-  click(thuTranDanh().chon.join(''),'Ứng chiêu')
+  click(thuTranDanh().chon.join(''),'Chống đòn')
   const ui=thuTranDanh(),buttons=ui.chon.join('')
   assert(ui.chinh.replace(/<[^>]*>/g,'').includes(tech.desc),tech.name)
   assert(buttons.includes(tech.name+' '+defenseOdds('b5_0',f,calc()).react+'%'))
@@ -285,9 +285,9 @@ run(()=>{
  p.eq[3]=make(bases[26]);p.learn={83:1,85:1}
  assert(itemCard(p.eq[3]).includes('Húc trả 35% công'))
  start(['b0'],'cày',20);p.fight.es[0].tell='heavy'
- click(thuTranDanh().chon.join(''),'Ứng chiêu')
+ click(thuTranDanh().chon.join(''),'Chống đòn')
  const defense=thuTranDanh()
- assert.match(defense.chinh,/Trực kích/)
+ assert.match(defense.chinh,/Đánh thẳng/)
  assert.match(defense.chinh,/Thú Giác Thuẫn · Húc trả 35% công · Thánh Thuẫn .*Thánh Kiếm/)
  assert.match(defense.chon.join(''),/Đỡ bằng khiên/)
  p.eq[3].dur=0
