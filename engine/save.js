@@ -69,7 +69,7 @@ function decodeSave(raw){
   requireValid(Array.isArray(f.es)&&index(f.target,f.es)&&f.es[f.target].hp>0&&count(f.turn)&&count(f.L)&&f.fx&&f.cd)
   for(let e of f.es)requireValid(Object.hasOwn(foes,e.id)&&Number.isFinite(e.hp)&&count(e.max)&&count(e.atk)&&e.fx)
  }
- if(v.tw)requireValid(Array.isArray(v.tw.got)&&v.tw.got.every(id=>typeof id==='string')&&typeof v.tw.keys==='object'&&typeof v.tw.wait==='object')
+ if(v.tw)requireValid(Array.isArray(v.tw.got)&&v.tw.got.every(id=>typeof id==='string')&&[v.tw.keys,v.tw.wait].every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.values(o).every(n=>Number.isSafeInteger(n)&&n>=0)))
  if(v.nt){
   const n=v.nt
   requireValid(n.intel==null||validReports(n.intel))

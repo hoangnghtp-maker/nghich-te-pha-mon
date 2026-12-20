@@ -99,6 +99,8 @@ function thapTests(){
  p.bag=[];go(towers[2]);towerState().keys[2]=2;towerState().got.push(s.parts[0])
  const back=decodeSave(JSON.stringify({version:1,p:JSON.parse(JSON.stringify(p)),stash:[]}))
  assert.deepEqual(back.p.tw,JSON.parse(JSON.stringify(p.tw)));assert.equal(Object.keys(back.p.eq).length,Object.keys(p.eq).length)
+ for(const bad of [{keys:null,wait:{},got:[]},{keys:{},wait:{0:null},got:[]},{keys:{},wait:{},got:[1]}])
+  assert.throws(()=>decodeSave(JSON.stringify({version:1,p:{...JSON.parse(JSON.stringify(p)),tw:bad},stash:[]})))
  // Bản lưu cũ chưa có dữ liệu tháp vẫn tải được.
  const old=JSON.parse(JSON.stringify(p));delete old.tw;for(const i of [9,10,11])delete old.eq[i]
  const moved=decodeSave(JSON.stringify({version:1,p:old,stash:[]}))
