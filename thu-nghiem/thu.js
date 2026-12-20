@@ -419,7 +419,7 @@ function thuVaoTran(mo){
  const boss=p.fight.es.find(e=>foes[e.id]?.boss)
  const loi=p.fight.faction&&factionSpeech(x.id,'mo')
  const moTrum=boss&&!loi?thuMoTrum(boss):''
- thuKe=[{t:mo||(x.intel&&thuMuu(x))||moTrum||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
+ thuKe=[{t:mo||(x.intel&&thuGanTen(thuTenQuai(x),thuMuu(x)))||moTrum||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
  if(boss&&moTrum&&thuKe[0].t!==moTrum)thuKe.push({t:moTrum})
  if(loi)thuKe.push({t:esc(loi)})
  if(!p.fight.es.some(bossThreat)){
@@ -482,7 +482,7 @@ function thuBoc(nhom,ro){
  return thuLan[nhom]=s
 }
 function thuDauHieu(x,id){
- return id==='heavy'&&thuTrongKich[x.id]||bossTells[id][1]
+ return thuGanTen(thuTenQuai(x),id==='heavy'&&thuTrongKich[x.id]||bossTells[id][1])
 }
 function thuChieuSap(f){
  const boss=f.es.find(bossThreat)
@@ -732,7 +732,7 @@ function thuTranDanh(){
   const direction=id&&!counter?{line:'Đánh thẳng',wave:'Đánh diện rộng',magic:'Phép'}[bossTells[id][0]]:''
   const text=cue+forecastHit(e,f,s)+(direction?' · '+direction:'')
   if(!text)return ''
-  return counter?thuTenQuai(e)+' sắp tung '+text:alive.length>1?thuTenQuai(e)+': '+text:text
+  return counter?thuTenQuai(e)+' sắp tung '+text:!cue&&alive.length>1?thuTenQuai(e)+': '+text:text
  }).filter(Boolean).join(' • ')
  const next=forecast?'<div class="duBao">'+forecast+'</div>':!thuXem&&alive.length===1?'<div class="donThuong">'+forecastAttack(x,f,s)+'</div>':''
  const chuoi=chain?'<div class="chuoi">Tiếp: '+skills[chain.next].name+' · '+chain.left+' lượt · '+chain.effect+'</div>':''
