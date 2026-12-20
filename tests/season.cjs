@@ -343,12 +343,20 @@ run(()=>{
  click(forge.chon.join(''),'Tay trái • Phủ')
  assert.equal(p.eq[3],undefined)
  assert(thuBang().chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ for(const label of ['Tay trái • Phủ','Khiên'])
+  assert(forge.chon.join('').includes(label+' • '+fights(2)+' vàng</button>'))
  p.merc={eq:{},hp:0};thuNoi='ben'
  actions.length=0
  let merc=thuGap('n6','ben','Về')
- click(merc.chon.join(''),'Chuộc thuốc cứu lính')
+ assert.match(service(npcs.find(n=>n.id==='n6')), /Mua thuốc cứu lính • \d+<\/button>/)
+ thuTin=[]
+ click(merc.chon.join(''),'Mua thuốc cứu lính')
  assert.equal(p.merc.hp,0)
  assert(thuGap('n6','ben','Về').chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ assert.equal(thuGap('n6','ben','Về').chinh.split('Ta dốc túi ra đếm, không đủ vàng.').length-1,1)
+ assert.equal(p.log[0][0],'Thiếu vàng.')
+ assert.equal(p.gold,0)
+ assert.equal(JSON.stringify(p.bag),bag0)
  p.merc=null;actions.length=0
  merc=thuGap('n6','ben','Về')
  click(merc.chon.join(''),'Mượn một lính')

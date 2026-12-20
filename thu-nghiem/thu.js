@@ -41,8 +41,8 @@ function thuSach(s){
  const q=quests.find(q=>q.name===s);if(q)return 'Nhận việc: '+q.name
  return s
 }
-function thuTinMoi(){
- const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu |Thắng trận, ta )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c}))
+function thuTinMoi(daHien){
+ const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu |Thắng trận, ta )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c})).filter(o=>o.t!==daHien)
  const sent=thuTin.filter(([s])=>s.startsWith('Hành trang đầy')).length
  if(sent)items.push({t:'Hành trang đầy, '+sent+' món được gửi về rương riêng.',cl:'tin'})
  return items
@@ -367,14 +367,14 @@ function thuGap(id,ve,tenVe){
  if(id==='n4'){const cost=fights(5);chon.push(B('Mua một cái bọc • '+cost+' vàng',()=>{const g0=p.gold;service(n);pay(cost,()=>give(loot(25,95)));thuLoi='';thuNhac=p.gold<g0?'Tiêu Dật đẩy cái bọc sang, rụt tay về ngay. Ta cởi dây gai, bên trong có một món đồ.':'Tiêu Dật liếc túi tiền của ta rồi kéo cái bọc về phía mình.'}))}
  if(id==='n5')chon.push(B('Mở kho gửi đồ',()=>{panel='Hành trang';thuTab.tui='kho';thuSel=null}))
  if(id==='n6'){const hire=fights(5),revive=fights(3);chon.push(!p.merc?B('Mượn một lính • '+hire+' vàng',()=>{const g0=p.gold;pay(hire,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=doiCanh?(p.gold<g0?'Người giữ bến điểm tên một lính vừa hết phiên. Anh ta xách giáo bước về phía ta.':'Người giữ bến đẩy lại mấy đồng lẻ. Ta chưa trả đủ tiền cho một phiên gác.'):(p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ta.':'Vân Đằng nhìn túi tiền của ta, lắc đầu.')}):
-  p.merc.hp?null:B('Chuộc thuốc cứu lính • '+revive+' vàng',()=>{const g0=p.gold;pay(revive,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.gold<g0?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ta.':thuSach('Thiếu vàng.')}))}
+  p.merc.hp?null:B('Mua thuốc cứu lính • '+revive+' vàng',()=>{const g0=p.gold;pay(revive,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.gold<g0?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ta.':thuSach('Thiếu vàng.')}))}
  chon.push(B('Hỏi chuyện',()=>doiCanh?thuLoi=dockMemory(id):phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
  const moi=viec?.v===0?viec.t.moi:''
  const nho=phu&&activePartner()?.id!==id?'':dockMemory(id)
  const dau='<div class="gap">'+(phu?'':art(id,'chanDung'))+'<div class="ten"><b>'+(phu?phu[0]:n.name)+'</b><em>'+(phu?'Trông thay '+n.name:g.vai)+'</em></div></div>'
  if(thuRu&&id==='n0')return {chinh:dau+thuVan('ru',['Ôn Lam hất hàm về phía bến, nơi mấy người đang giúp đội canh dỡ hàng. Bốn người ở đây đã thức tỉnh, kể cả cô. Ta chỉ rủ được một.',...thuBan.map(b=>({t:b[0]+': '+b[1]+'.',cl:'them1'}))]),
   chon:[...allies.map(([n],i)=>B('Rủ '+thuBan[i][0],()=>{recruit(i);thuRu=false;if(companion())thuNhac=thuBan[i][0]+' gật đầu: “'+thuBan[i][2]+'”'})),B('Thôi, để sau',()=>thuRu=false,'lui')],khoa:'ru'}
- return {chinh:dau+thuVan('gap',[phu?phu[1]:thuTa(n),thuNhac,thuLoi||nho?{t:thuLoi||nho,cl:'noi'}:null,!thuLoi&&moi?{t:moi,cl:'noi'}:null,...thuTinMoi()]),chon,khoa:'gap'+id}
+ return {chinh:dau+thuVan('gap',[phu?phu[1]:thuTa(n),thuNhac,thuLoi||nho?{t:thuLoi||nho,cl:'noi'}:null,!thuLoi&&moi?{t:moi,cl:'noi'}:null,...thuTinMoi(thuNhac)]),chon,khoa:'gap'+id}
 }
 // Bốn người có thể đi cùng (mục 8 của lore): mỗi người một câu, theo tính cách và lý do đã duyệt.
 const thuBan=[
@@ -1052,7 +1052,7 @@ function thuBangLo(){
  const html='<div class="bang bLo"><div class="tabCon"><b>Chú Khí Phường</b><em>Ngươi có '+p.gold+' vàng '+thuLat('lo')+'</em></div><div class="luoi" data-lat="lo">'+(join(eq,([i,a])=>thuONut(art(a.unique||a.word||a.id,''),()=>thuSel={k:'lo',i},thuSel&&String(thuSel.i)===String(i),itemColor(a)))||'<p data-o class="mo">Ngươi không mặc món nào để sửa.</p>')+'</div>'+
   thuChiTiet(x?thuDongDo(x):thuDong('Chỉ sửa và rèn đồ đang mặc.','mo'))+(thuNhac?thuVan('loLoi',[thuNhac]):'')+'</div>'
  return {chinh:html,khoa:'lo',chon:[v?B('Sửa hết đồ đang mặc <small>'+v+' vàng</small>',()=>thuBangThanhToan(v,()=>eq.forEach(([,x])=>x.dur=40)),'main'):null,
-  x&&x.power<30?B('Rèn +1 công <small>'+forgePrice(x)+' vàng</small>',()=>thuBangThanhToan(forgePrice(x),()=>x.power++)):null,...(p.c===0?[B('Tay trái • Phủ • '+offhand,()=>thuBangMuaTay(1)),B('Khiên • '+offhand,()=>thuBangMuaTay(10))]:[]),B('Chế tác',()=>{thuDv='';openPanel('Chế tác')}),B('Thôi không sửa nữa',()=>{thuDv='';thuSel=null},'lui')]}
+ x&&x.power<30?B('Rèn +1 công <small>'+forgePrice(x)+' vàng</small>',()=>thuBangThanhToan(forgePrice(x),()=>x.power++)):null,...(p.c===0?[B('Tay trái • Phủ • '+offhand+' vàng',()=>thuBangMuaTay(1)),B('Khiên • '+offhand+' vàng',()=>thuBangMuaTay(10))]:[]),B('Chế tác',()=>{thuDv='';openPanel('Chế tác')}),B('Thôi không sửa nữa',()=>{thuDv='';thuSel=null},'lui')]}
 }
 function thuVang(){
  const a=companion()
