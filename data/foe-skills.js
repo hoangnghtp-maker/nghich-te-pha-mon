@@ -66,7 +66,7 @@ const bossTells={
  b9_0:['wave','Đuôi rồng quét vỡ đê. Sóng đục ập xuống.'],
  b9_1:['magic','Vảy rồng mở ra, hút ngược cả dòng triều.'],
  b10_0:['magic','Ngón tay khô gõ lên từng cỗ quan tài.'],
- b11_0:['magic','Nhịp tim Ôn Trầm trùng với nhịp tim ngươi.'],
+ b11_0:['magic','Cừu Liệt hạ mũi đao, dồn ngoại lực vào lòng bàn tay.'],
  b11_1:['magic','Hai đường sinh mệnh trên trận đồ sắp giao nhau.'],
  b12_0:['line','Một mũi độc châm nhô lên khỏi bóng tối.'],
  b12_1:['magic','Dưới đáy giếng có tiếng gọi hồn.'],

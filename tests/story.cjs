@@ -12,6 +12,10 @@ for(const [,file] of fs.readFileSync(root+'index.html','utf8').matchAll(/<script
 function storyTests(){
  Math.random=seeded(2026)
  screen=''
+ assert.equal(foes.b11.name,'Cừu Liệt')
+ assert.equal(maps[19].boss,'b11')
+ assert.equal(uniques[0].id,'u0')
+ assert.match(uniques[0].name,/^Đoạn Kiều /)
  const click=label=>{
   actions.length=0
   const html=route()
@@ -25,7 +29,7 @@ function storyTests(){
    resume(0,null)
    create(0,'An',[i,4,5])
    thuVe('ben')
-   assert.match(route(),/Vong Giả Quy Lai/)
+   assert.match(route(),/Đoạn Kiều/)
    endReading(p)
    click('Tiếp tục')
    click('Tiếp tục')
@@ -44,7 +48,7 @@ function storyTests(){
    assert.equal(p.quests[0],1)
    click('Lùi lại')
    click('Tìm tới bia Liễu Bi')
-   click(key==='pipe'?'Bẻ ống cứu bà Cúc':'Bám theo xe tù')
+   click(key==='pipe'?'Cứu bà Cúc':'Bám theo xe phu')
    if(p.fight)victory()
    skip()
    click('>Nhiệm vụ<')
@@ -80,7 +84,10 @@ function storyTests(){
    assert.equal(storyDetail('hoi_a2_o5',p).includes(backgrounds[i].recall),true)
    for(const a of dialogues.filter(a=>!a.disabled)){
     for(const o of loadLines(a,p.c)){
-     for(const d of spoken(o,p))assert(speechLength(d.text)<=speechCaps[d.type],o.id)
+     for(const d of spoken(o,p)){
+      assert(speechLength(d.text)<=speechCaps[d.type],o.id)
+      if(d.speakerId===narr)assert(!/\bngươi\b/i.test(d.text),o.id)
+     }
     }
    }
    const old=snapshot()
