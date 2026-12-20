@@ -15,7 +15,7 @@ const backgrounds=[
  {
   life:'Ta đúc lưỡi đao ở lò ven sông, còn anh Túc coi bễ; đêm ấy, ta để cả mẻ sắt đông trong lò khi chạy ra cầu.',
   sign:'Ta nhận ra trong bùn vụn sắt đen từng dính vào đao của anh Túc; con quái đã kéo chúng từ đầu cầu tới tận đây.',
-  recall:'Ta nhớ anh Túc thử đao bằng cách chém vào gỗ ướt, nên ta thử Phá Môn trên cột gỗ cạnh đe.',
+  recall:'Ta thấy một khúc gỗ ướt cạnh đe nhà Lục Dung. Anh Túc vẫn chém thử đao vào thứ gỗ ấy để xem lưỡi có mẻ không.',
   farewell:'Ta nhóm lại lò ven sông, rèn chiếc chốt đầu tiên cho nhịp cầu anh giữ.'
  },
  {

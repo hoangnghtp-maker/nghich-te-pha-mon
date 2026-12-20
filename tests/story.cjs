@@ -82,6 +82,10 @@ function storyTests(){
    assert.equal(townLine(npcs[24],0,false,false),lead.levee)
    assert.equal(storyDetail('tra_q22_o1',p),lead.rescue)
    assert.equal(storyDetail('hoi_a2_o5',p).includes(backgrounds[i].recall),true)
+   if(i===0){
+    assert.match(storyDetail('hoi_a2_o5',p),/Anh Túc vẫn chém thử đao/)
+    assert.doesNotMatch(storyDetail('hoi_a2_o5',p),/Phá Môn/)
+   }
    for(const a of dialogues.filter(a=>!a.disabled)){
     for(const o of loadLines(a,p.c)){
      for(const d of spoken(o,p)){
