@@ -33,7 +33,7 @@ function thuMuu(x){
 }
 function thuMoTrum(x){
  if(!foes[x.id]?.boss||typeof chonThoaiTrum!=='function')return ''
- const tungThangTa=thuTrumThangTa.has(x.id)||Boolean(typeof p!=='undefined'&&p?.nt?.intel?.some(r=>r.id===x.id))
+ const tungThangTa=thuTrumThangTa.has(x.id)
  const tungThuaTa=Boolean(typeof p!=='undefined'&&p?.slain?.includes(x.id))
  const tinhHuong=tungThangTa?'gapLaiThang':tungThuaTa?'gapLaiThua':'mo'
  const cau=chonThoaiTrum(x.id,tinhHuong,{daDung:typeof thuLan!=='undefined'?thuLan:null})

@@ -81,8 +81,9 @@ vm.runInContext(`(()=>{
  thuVaoTran()
  assert(thoaiTrum.b11.loi.gapLaiThang.some(c=>thuKe.some(l=>l.t.includes(c))))
 
- // Từng thua ta -> gapLaiThua
+ // Từng thua ta (kể cả khi đã có báo cáo intel từ trận thắng) -> gapLaiThua
  thuTrumThangTa.delete('b11')
+ p.nt.intel=[{id:'b11',weapon:1,actions:['hit'],strikes:[{el:-1,power:30}]}]
  p.slain.push('b11')
  thuVaoTran()
  assert(thoaiTrum.b11.loi.gapLaiThua.some(c=>thuKe.some(l=>l.t.includes(c))))

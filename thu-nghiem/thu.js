@@ -518,6 +518,7 @@ turn=function(action='hit',i){
   }
   if(action==='run'&&f.es.some(x=>x.hp>0)){thuSau={ke:'Ta quay lưng chạy, lau quất vào mặt rát bỏng, tới khi không còn nghe tiếng đuổi sau lưng mới dám dừng.'};return}
   const defeated=f.es.find(x=>foes[x.id].boss)||e||dau
+  if(defeated&&foes[defeated.id]?.boss)thuTrumThangTa.delete(defeated.id)
   thuSau={ke:thuKetTran(defeated),them:f.earnedXP+' kinh nghiệm • '+(p.gold-gold0)+' vàng'+(p.lv>lv0?' • Lên cấp '+p.lv:'')+(p.lv>=3&&lv0<3?' • Tay ta đã đủ vững để kết ấn và ném bom đồng':'')}
   thuSau.loot=thuTinMoi()
   if(f.practice)thuSau.loot.unshift({t:f.practice,cl:'tin'})
