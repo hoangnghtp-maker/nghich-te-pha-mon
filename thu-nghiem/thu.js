@@ -476,6 +476,7 @@ function thuRung(){
 // ═════════ G. TRẬN ĐÁNH ═════════
 function thuTenQuai(x){return foes[x.id]?.boss?thuTenTrum(x):foes[x.id].name}
 function thuDien(s,x,k){const t=x?thuTenQuai(x):'nó';return s.replaceAll('{q}',t).replaceAll('{Q}',hoa(t)).replaceAll('{k}',k||'')}
+function thuDonQuai(loai,D){return [...(D[loai]||[]),...D.chung]}
 // Bốc một câu trong rổ, không trùng câu vừa dùng của cùng nhóm.
 function thuBoc(nhom,ro){
  const a=ro.filter(s=>s!==thuLan[nhom]),s=(a.length?a:ro)[Math.floor(Math.random()*(a.length||ro.length))]
@@ -544,7 +545,7 @@ turn=function(action='hit',i){
  }
  // Câu 1: việc ta làm.
  const trung=ev.find(v=>v.t==='hit'&&!v.ally&&v.unit===e.uid),ne=!trung&&ev.some(v=>v.t==='text'&&v.unit===e.uid&&v.text==='Né'),chan=ev.some(v=>v.t==='text'&&v.unit===e.uid&&(v.text==='Chặn'||v.text==='Miễn'))
- const loai=thuLoai[e.id]||'quy',D=thuDon[p.c],native=weapon===[1,4,5,0,6][p.c]&&(p.c!==3||p.eq[3]?.dur&&baseOf(p.eq[3]).t===10)
+ const loai=thuLoai[e.id],D=thuDon[p.c],native=weapon===[1,4,5,0,6][p.c]&&(p.c!==3||p.eq[3]?.dur&&baseOf(p.eq[3]).t===10)
  let a
  if(choang&&action!=='guard'&&action!=='pot')a=thuBoc('cung',thuCung)
  else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào khiên, chống chân sau để đỡ đòn.':'Ta nắm chặt vũ khí và giơ lên đỡ.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
@@ -558,7 +559,7 @@ turn=function(action='hit',i){
   a=thuDien(chan&&!trung?thuBoc('doi',thuDoi):ne?thuBoc('chieuhut',thuChieuHut):thuBoc('chieu'+i,specific||thuChieuChung[skillKind(k)]||thuChieuChung['đơn']),e,skillName(i))
  }
  else if(!native)a=thuDien(chan?thuBoc('doi',thuDoi):thuVuKhi(weapon,ne||!trung),e)
- else a=chan?thuDien(thuBoc('doi',thuDoi),e):thuDien(thuBoc('don',ne||!trung?D.hut:trung.crit?D.chi:[...D[loai],...D.chung]),e)
+ else a=chan?thuDien(thuBoc('doi',thuDoi),e):thuDien(thuBoc('don',ne||!trung?D.hut:trung.crit?D.chi:thuDonQuai(loai,D)),e)
  if(e.hp<=0)a=(action==='hit'||action==='skill'||action==='seal'||action==='bomb'?a+' ':'')+thuKetTran(e)
  // Câu 2: báo đòn lớn nếu có, không thì việc địch làm.
  const warning=thuChieuSap(nay)

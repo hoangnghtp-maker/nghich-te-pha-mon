@@ -404,7 +404,7 @@ function forecastHit(x,f,s){
  const el=m.boss&&x.hp<x.max*BT.phase?m.weak:m.res
  const ward=n=>capMonsterHit(f,x,s,wardDamage(f,n))
  const extra=x.shield||x.bulwark?0:ward(aura)+ward(curse)
- const passive=extra?' • '+extra+' máu từ '+(aura?'hào quang nguyên tố':'nguyền máu'):''
+ const passive=extra?' • ta mất thêm '+extra+' máu do '+(aura?'hào quang nguyên tố':'nguyền máu'):''
  let label='',hit
  if(x.shield){
   label='Khiên sắp nổ • '+(p.lv>=3?'phá bằng ấn '+elements[m.weak]:'phòng thủ')

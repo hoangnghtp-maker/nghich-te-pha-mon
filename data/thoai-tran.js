@@ -457,7 +457,7 @@ const thoaiTrum={
   loi:{
    mo:[
     '“Một, hai, ba… Ồ, ngươi còn sống mà đã tự mò vào Thủy Táng Địa Cung à! Đứng vào hàng đi!”',
-    '“Bản sứ còn thiếu đúng một người nữa cho đủ trăm cỗ. Ngươi tới thật đúng lúc!”'
+    '“Bản sứ còn thiếu đúng một người nữa là đủ một trăm cái quan tài. Ngươi tới thật đúng lúc!”'
    ],
    trung:[
     '“Khốn kiếp! Ngươi làm bản sứ đếm nhầm rồi!”',
@@ -829,7 +829,7 @@ const thoaiTrum={
    ],
    taThap:[
     'Thủ Tháp Kiêu liếm mỏ, ta vừa lảo đảo là nó sà xuống.',
-    'Nó đậu im trên xà, ta thấy bóng nó phủ xuống vai mình.'
+    'Nó đậu im trên xà, ta thấy bóng nó phủ xuống vai ta.'
    ],
    duoi50:[
     'Nó kêu lên một tràng chói tai, quạt cánh cuốn bụi mù kín cả mặt sàn tầng 10.',
@@ -1144,7 +1144,7 @@ const thoaiTrum={
    ],
    taThap:[
     'Gió ép vào ngực làm ta khó thở, đá vụn bay vèo qua tai.',
-    'Gió xoáy khép vòng hẹp dần, kéo theo từng mảnh đá sắc cào rách mặt ta.'
+    'Gió xoáy siết lại quanh ta, đá vụn bay theo gió cứa rách mặt ta.'
    ],
    duoi50:[
     'Mắt bão đổi chiều quay, gió tạt mạnh đến mức mỗi lần ta hít vào đều thấy đau rát.',
@@ -2795,5 +2795,4 @@ function chonThoaiPhe(maNpc,tinhHuong,quanHe='thuong',tuyChon={}){
  }
  return ''
 }
-
 

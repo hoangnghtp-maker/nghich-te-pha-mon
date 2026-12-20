@@ -132,5 +132,11 @@ vm.runInContext(`(()=>{
  start(['b11'],'trùm',12)
  thuVaoTran()
  assert(thoaiTrum.b11.loi.mo.some(c=>thuKe.some(l=>l.t.includes(c))))
+
+ for(const id of ['b8','liep0']){
+  assert.equal(thuLoai[id],undefined)
+  for(let c=0;c<thuDon.length;c++)
+   assert.deepEqual(thuDonQuai(thuLoai[id],thuDon[c]),thuDon[c].chung,id+' lớp '+c)
+ }
 })()`,ctx)
 console.log('OK: 28 bosses, 12 faction NPCs, first-person narration, old save compatibility')
