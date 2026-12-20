@@ -117,7 +117,7 @@ function storyTests(){
    victory()
    assert(p.queue.includes('ha_su_gia'))
    skip()
-   assert(route().replace(/<[^>]*>/g,'').includes(bible.ending))
+   assert(route().replace(/<[^>]*>/g,'').includes(factionEndings[factionEnding()]))
    assert.equal(storyGoal(p),backgrounds[i].farewell)
    resume(0,decodeSave(JSON.stringify(old)).p)
    assert.equal(leadOf(p),null)

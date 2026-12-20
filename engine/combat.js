@@ -60,6 +60,7 @@ for(const x of p.fight.es){
 }
 const s=calc();p.hp=Math.min(p.hp,s.hp);p.mp=Math.min(p.mp,s.mp)
 if(s.pas.open)p.fight.guardWard=Math.floor(s.pas.open)
+if(kind==='q41')factionGate(p.fight)
 fxq=[]
 log((elite?leader.grade+' • ':'')+['Đất mồ ẩm sực lên mùi tanh.','Lửa diêm sinh bò sát gấu áo.','Cành khô rụng rào rào theo tiếng gầm.','Từng đốt giáp cọ nhau nghe rợn cả răng.','Chưa thấy mặt đã nghe tiếng rút đao.','Một quầng sáng đốt lóa mắt người.','Vảy cứng quệt vào đá tóe lửa.','Xương vụn rơi lạo xạo dưới bánh răng.'][e.f]+' '+e.name+' chặn đường.','#ffb375')
 }
@@ -69,6 +70,7 @@ if(boss&&foes[m.boss]?.role==='truyện'){
  if(p.clear.includes(p.map)||p.quests[m.act*6+5]!==1)return
  if(p.at!=='trước'){p.at='trước';return}
 }
+if(boss&&m.boss==='b11'&&!p.nt.cores.includes(23))return factionFinalBoss()
 start(boss?[m.boss]:forestLesson()?[pick(m.mobs.slice(0,3))]:seq(roll(4)?1:2+roll(2),()=>pick(m.mobs)),boss?'trùm':'săn')}
 function tower(){if(p.floor<100){let f=floorData(p.floor+1,p.seed);start(f.mobs,'tháp',f.level)}}
 function victory(){
@@ -86,6 +88,7 @@ else if(f.kind==='hầm'){foundItem(unique(uniques.find(x=>x.id===dungeons[p.den
 else if(f.kind==='phòng'){p.room++;p.scene=3}
 else if(!['giới','cày','tối thượng','q41','lõi','ẩn'].includes(f.kind)){if(!(f.kind==='trùm'&&coreQuests.some(i=>quests[i].m===p.map&&!p.nt.cores.includes(i))))mark(f.kind);if(b&&!p.clear.includes(p.map))p.clear.push(p.map)}
 bonusVictory(f,b);sound('loot')
+factionAfterVictory(f)
 log('Thắng trận • '+f.earnedXP+' kinh nghiệm • '+(p.gold-gold)+' vàng.','#9affbd')
 }
 function battleLoot(f,boss){
@@ -122,6 +125,7 @@ function potionHeal(s,f){
 function potion(i){
 if(!p.belt[i])return false
 const f=p.fight
+if(f?.faction?.ambush&&!f.turn)return false
 if(f&&f.pots>=BB.potFight){log('Đã uống đủ '+BB.potFight+' bình trong trận này.');return false}
 let s=calc();p.belt[i]--
 if(f)f.pots=(f.pots||0)+1
@@ -176,6 +180,7 @@ function offhandStrike(e,f,s,last){
 function turnBody(action,i,s){
 let f=p.fight
 if(!f){if(action==='pot')potion(i);return}
+if(f.faction?.forced||action==='run'&&factionCanEscape(f))return
 if(action==='skill'&&!equippedSkill(i))return log('Chiêu này chưa được mang vào trận.')
 let L=f.L,E=f.es,e=E[f.target],k=action==='skill'?skills[i]:null,rank=p.learn[i]||0,fx=f.fx,guard=false,power=null,chain=null,finish=null,N=null,sub=null
 const pas=s.pas
