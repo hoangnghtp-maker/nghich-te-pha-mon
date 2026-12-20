@@ -28,7 +28,7 @@ if(p.quests[i]!==2)return
 if(q.side&&i%4===0&&ch==null){p.pendingChoice=i;return}
 p.quests[i]=3;trigger("tra",q.id);if(i===17)trigger("lat",q.id);if(i===23){p.quests[41]=1;ntEvent('nhan_q41');trigger("noi","hoi4_ket")}xp(q.xp*(p.diff+1));p.gold+=q.gold;p.tp++;log(q.text)
 if(q.side){p.ap+=2;foundItem({id:pick(gems).id})
-if(i%4===0){p.choices[a]=ch;trigger("chon",q.id+"_"+ch);if(ch)p.gold+=fights(6);else p.stats[a]+=4}}
+if(i%4===0){p.choices[a]=ch;trigger("chon",q.id+"_"+ch);if(ch)p.gold+=fights(6,maps[q.m].level);else p.stats[a]+=4}}
 else{
 p.kp++;foundItem(loot(3,50))
 let d=dungeons.find(d=>d.key===i)
