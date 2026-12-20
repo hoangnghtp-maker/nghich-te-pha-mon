@@ -254,7 +254,7 @@ const itemText={
   "u60": "Đôi găng được ốp đá lấy từ một cây cột đen đã gãy trên Khai Môn Đài.",
   "u61": "Chiếc nhẫn được uốn từ vòng thép mảnh tháo ở khung giữ lõi tháp cuối.",
   "u62": "Dây chuyền được tết quanh một sợi đá trong suốt tách từ nền Khai Môn Đài.",
-  "u63": "Túi bùa đựng bụi trắng quét trên mặt Khai Môn Đài sau khi khe nứt khép lại.",
+  "u63": "Túi bùa đựng bụi trắng quét trên mặt Khai Môn Đài sau khi Sứ Giả ngã xuống.",
   "u64": "Chuôi kiếm quấn mảnh vải đen cháy dở của Dị Quân Sứ Giả. Mảnh vải được tìm thấy cạnh vết móng cào trên đá.",
   "u65": "Lưỡi rìu khảm một viên ngọc đã nứt, lấy ở chỗ Huyết Tế trong tháp cuối.",
   "u66": "Thợ rèn làm thanh kiếm này từ lưỡi đao của một chỉ huy Dị Quân bị hạ ở Cẩm Lĩnh. Cán kiếm quấn da bò thô.",

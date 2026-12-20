@@ -63,8 +63,10 @@ function thapTests(){
  field(true);assert.equal(p.fight.kind,'đỉnh');win();assert.equal(p.quests[t0.q],2);assert(p.clear.includes(t0.m))
  // Tháp đã phá làm tháp chưa phá mạnh lên, tháp đã phá thì không.
  const t1=towers[1]
+ const rnd=Math.random;Math.random=()=>.5
  go(t1);towerGuard();const strong=p.fight.es[0].max;p.fight=null
  const cores=p.nt.cores;p.nt.cores=[];towerGuard();const base=p.fight.es[0].max;p.fight=null;p.nt.cores=cores
+ Math.random=rnd
  assert(strong>base,strong+' > '+base);assert.equal(towerPower('săn'),1)
  // Món đã rơi thì không rơi lại; gom đủ thì hòm ra đồ thường.
  const total=towerSets.filter(s=>s.c==null||s.c===p.c).reduce((n,s)=>n+s.parts.length,0)

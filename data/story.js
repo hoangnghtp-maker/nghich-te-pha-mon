@@ -7,7 +7,7 @@ const bible={
   ['Vân Lô','Ta đếm được sáu lò còn đỏ lửa. Cả sáu treo biển của thương hội. Lục Dung xem kỹ lõi rồi trả lại cho ta, vì nàng chỉ nhận rèn khi có người trong hội đứng ra bảo đảm.','Lõi thứ bảy vỡ. Ta mang thần binh Phá Môn rời Thiên Công Phường và theo đoàn xe chở người bị thương xuống đê.'],
   ['Mạt Thế Đê','Ta đi dọc mặt đê, một bên là nước lũ, một bên còn đầy vết móng quái. Đồng Tế Minh dồn hết người còn cầm nổi vũ khí về đây.','Chín lõi đã vỡ. Ta tưởng cổng đã đóng hẳn thì một bàn tay khổng lồ thò qua khe nứt. Số máu tháp đã hút vẫn đủ để cổng mở hé cho bàn tay đó thò qua.']
  ],
- ending:'Ta kéo Phá Môn khỏi nền đá. Lần tới, ta sẽ chặt đứt cánh tay đó.'
+ ending:'Ta kéo Phá Môn khỏi nền đá. Chín tháp đã sập, quái không còn tràn sang đây nữa. Giờ tới lượt ta sang bên đó tìm Dị Quân.'
 }
 
 // Theo đúng thứ tự bốn xuất thân đầu danh sách đặc tính.
