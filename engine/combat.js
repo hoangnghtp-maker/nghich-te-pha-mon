@@ -14,6 +14,11 @@ if(!g){
 return {id,max,hp:max,aff,atk,fx:{},phase:1,warn:false,tier:g,clock:0,rot:0}
 }
 function forestLesson(){return p.map===1&&p.lv<3&&!p.diff&&!p.realm&&p.den===null}
+function earlyHunt(f){return f.kind==='săn'&&(p.map===0||p.map===1)}
+function normalMonster(x){return x.tier===0&&!foes[x.id].boss}
+function capMonsterHit(f,x,s,n){
+return earlyHunt(f)&&normalMonster(x)?Math.min(n,Math.floor(s.hp*.4)):n
+}
 function start(ids,kind,l=maps[p.map].level){
 if(p.fight||p.dead||loss)return
 p.battles++
@@ -90,6 +95,11 @@ else if(!['giới','cày','tối thượng','q41','lõi','ẩn','phe'].includes(
 bonusVictory(f,b);sound('loot')
 factionAfterVictory(f)
 log('Thắng trận • '+f.earnedXP+' kinh nghiệm • '+(p.gold-gold)+' vàng.','#9affbd')
+if(earlyHunt(f)&&f.es.every(normalMonster)){
+ const max=calc().hp,gain=Math.max(0,Math.min(max-p.hp,Math.floor(max*.15)))
+ p.hp+=gain
+ log(gain?'Thắng trận, ta nghỉ lấy sức, hồi '+gain+' máu.':'Thắng trận, ta vẫn còn đầy máu.','#9affbd')
+}
 }
 function battleLoot(f,boss){
  const x=f.es[0],elite=x.aff||x.elite?.length||x.grade==='Độc tôn'
@@ -342,7 +352,7 @@ const siphoned=Math.min(Math.floor(dmg*s.mana/100),Math.ceil(s.mp*BB.manaLeechTu
 f.manaLeeched+=siphoned;p.mp+=siphoned
 float(dmg,crit);fxPush({t:'hit',unit:x.uid,n:dmg,el,crit,deadly,echo:f.echo})
 log((k?k.name:action==='seal'?'Ấn '+elements[i]:'Đòn thường')+' −'+dmg+(crit?' chí mạng':'')+(deadly?' hiểm':'')+(f.echo?' • đánh kép':'')+(el===m.weak?' • trúng điểm yếu':''),'#ffdb61')
-if(x.tell==='reflect'&&!f.reflected){f.reflected=true;const n=arcGuard(p,f,x,reflectDamage(x,f,s));p.hp-=n;log(m.name+' phản kích '+n+'.','#ff8774');fxPush({t:'hit',unit:'p',n,el:-1})}
+if(x.tell==='reflect'&&!f.reflected){f.reflected=true;const n=capMonsterHit(f,x,s,arcGuard(p,f,x,reflectDamage(x,f,s)));p.hp-=n;log(m.name+' phản kích '+n+'.','#ff8774');fxPush({t:'hit',unit:'p',n,el:-1})}
 if(k&&!last){
  practice(i,f);openLink(f,k)
  if(fusionOf(i))fusionHit(f,x,dmg,s)
@@ -407,9 +417,9 @@ if(pas.clean&&roll(100)<pas.clean){const h=selfHarm.find(h=>fx[h]);if(h)delete f
 if(fx.maim){if(guard||action==='pot')delete fx.maim;else{const n=Math.ceil(s.hp*f.maim);p.hp-=n;fxPush({t:'hit',unit:'p',n,el:-1})}}
 tick(fx)
 if(!fx['hộ thể'])delete f.thorn
-const hurt=(n,el,label,x)=>{n=arcGuard(p,f,x||null,wardDamage(f,n));if(!n)return;p.hp-=n;f.trigger[M.life]=true;if(el>=0)f.trigger[12]=true;log(label+' gây '+n+' sát thương.','#ff8774');fxPush({t:'hit',unit:'p',n,el:el<0?-1:el});sound('hurt')}
 for(let x of E.slice()){
 if(x.hp<=0){x.warn=false;x.tell=null;continue}
+const hurt=(n,el,label,source)=>{n=capMonsterHit(f,x,s,arcGuard(p,f,source||null,wardDamage(f,n)));if(!n)return;p.hp-=n;f.trigger[M.life]=true;if(el>=0)f.trigger[12]=true;log(label+' gây '+n+' sát thương.','#ff8774');fxPush({t:'hit',unit:'p',n,el:el<0?-1:el});sound('hurt')}
 const locked=castLocked(x)
 const decoy=x.fx.decoy,weaken=x.fx.weaken,slow=x.fx['chậm'],falter=x.falter
 delete x.falter
@@ -489,7 +499,7 @@ if(!big&&Math.random()<NT.focus&&activePartner()){
  hurtAlly(a,n);fxPush({t:'hit',unit:'a',n,el})
 }
 else if(p.merc?.hp>0&&!p.merc.rest&&!big&&roll(3)===0){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
-else{f.bigHit=big;dmg=arcGuard(p,f,x,wardDamage(f,dmg));f.bigHit=false;if(!dmg)break attack
+else{f.bigHit=big;dmg=capMonsterHit(f,x,s,arcGuard(p,f,x,wardDamage(f,dmg)));f.bigHit=false;if(!dmg)break attack
 f.trigger[M.life]=true
 f.trigger[el<0?M.armor:12]=true
 if(!x.shield){

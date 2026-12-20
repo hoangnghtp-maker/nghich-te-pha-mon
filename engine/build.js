@@ -392,7 +392,7 @@ function forecastAttack(x,f,s){
   const next={...x}
   if(charging)next.stacks=g?0:Math.min(BB.stackMax,(x.stacks||0)+1)
   if(rage)next.frenzy=(x.frenzy||0)+1
-  const amount=(swing,crit)=>wardDamage(f,incomingHit(next,{...f,ward:false},s,el,false,g,attackPower(next,fx,x.fx.weaken,false,swing,crit,1)))
+  const amount=(swing,crit)=>capMonsterHit(f,x,s,wardDamage(f,incomingHit(next,{...f,ward:false},s,el,false,g,attackPower(next,fx,x.fx.weaken,false,swing,crit,1))))
   return amount(1-BB.swing,false)+'–'+amount(1+BB.swing,true)
  }
  return 'Đòn '+(el<0?'vật lý':'hệ '+elements[el])+': trúng thì mất khoảng '+range(false)+' máu ('+range(true)+' nếu phòng thủ, đã tính chí mạng) • tỉ lệ né '+dodge(s,f.L,brain===2)+'% • tỉ lệ chặn '+s.block+'%'
@@ -402,7 +402,7 @@ function forecastHit(x,f,s){
  if(x.fx['choáng']||x.fx['đóng băng'])return 'Địch mất lượt'
  const m=foes[x.id],{aura,curse}=passiveDamage(x,f,s,1)
  const el=m.boss&&x.hp<x.max*BT.phase?m.weak:m.res
- const ward=n=>wardDamage(f,n)
+ const ward=n=>capMonsterHit(f,x,s,wardDamage(f,n))
  const extra=x.shield||x.bulwark?0:ward(aura)+ward(curse)
  const passive=extra?' • '+extra+' máu từ '+(aura?'hào quang nguyên tố':'nguyền máu'):''
  let label='',hit
@@ -424,7 +424,7 @@ function forecastHit(x,f,s){
   const guarded=['guard','rest'].includes(move.counter)?0:ward(Math.ceil(dmg/2))
   return move.name+': '+plain+' để phá'+(move===mechs.b4_0?' và xóa cuồng nộ':'')+'. Nếu không phá được: ta mất '+ward(dmg)+' máu ('+guarded+' nếu đang phòng thủ), '+movePrice[move.effect]+passive+'.'
  }else if(x.tell==='reflect'){
-  return 'Nếu đánh trúng, ta sẽ bị phản đòn và mất thêm '+reflectDamage(x,f,s)+' máu. Phòng thủ để tránh phản đòn'+passive
+  return 'Nếu đánh trúng, ta sẽ bị phản đòn và mất thêm '+capMonsterHit(f,x,s,reflectDamage(x,f,s))+' máu. Phòng thủ để tránh phản đòn'+passive
  }else if(x.tell==='heavy'){
   label=(m.id==='b0'?'Húc':'Đòn lớn')+' • '+elements[el]
   hit=g=>{

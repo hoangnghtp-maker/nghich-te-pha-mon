@@ -42,7 +42,7 @@ function thuSach(s){
  return s
 }
 function thuTinMoi(){
- const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c}))
+ const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu |Thắng trận, ta )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c}))
  const sent=thuTin.filter(([s])=>s.startsWith('Hành trang đầy')).length
  if(sent)items.push({t:'Hành trang đầy, '+sent+' món được gửi về rương riêng.',cl:'tin'})
  return items
