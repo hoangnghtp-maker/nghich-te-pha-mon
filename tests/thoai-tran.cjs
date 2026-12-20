@@ -103,5 +103,14 @@ vm.runInContext(`(()=>{
  assert(thoaiTrum.b11.loi.chet.some(c=>rDie.includes(c)))
  const rWin=thuTrumHaTa(b)
  assert(thoaiTrum.b11.loi.thang.some(c=>rWin.includes(c)))
+
+ // Đổi nhân vật / bản lưu khác không mang theo vết thua trùm từ bản lưu cũ
+ thuTrumThangTa.add('b11')
+ slot=1
+ create(1,'Nhân Vật Hai',[0,4,5])
+ p.lv=12;rest()
+ start(['b11'],'trùm',12)
+ thuVaoTran()
+ assert(thoaiTrum.b11.loi.mo.some(c=>thuKe.some(l=>l.t.includes(c))))
 })()`,ctx)
 console.log('OK: 28 bosses, 12 faction NPCs, first-person narration, old save compatibility')

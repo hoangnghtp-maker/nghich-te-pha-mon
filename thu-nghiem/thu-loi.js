@@ -3,6 +3,11 @@
 // Loại quái: thu (thú), xac (xác), quy (quỷ), nguoi (người).
 const thuLoai={e0:'xac',e1:'quy',e2:'thu',e3:'thu',e4:'nguoi'}
 const thuTrumThangTa=new Set()
+let thuTrumSaveId=''
+function thuDongBoTrumSave(){
+ const sid=(typeof p!=='undefined'&&p?.nt?.id)||''
+ if(sid&&sid!==thuTrumSaveId){thuTrumThangTa.clear();thuTrumSaveId=sid}
+}
 const thuThuTin={
  b0:'Trong bụng Đồng Ngưu vang lên ba tiếng gõ. Từ dưới đất, ba tiếng gõ đáp lại.',
  b2:'Dưới lớp nước đen, những hàng chữ bò dọc sống lưng Á Kình.',
@@ -33,6 +38,7 @@ function thuMuu(x){
 }
 function thuMoTrum(x){
  if(!foes[x.id]?.boss||typeof chonThoaiTrum!=='function')return ''
+ thuDongBoTrumSave()
  const tungThangTa=thuTrumThangTa.has(x.id)
  const tungThuaTa=Boolean(typeof p!=='undefined'&&p?.slain?.includes(x.id))
  const tinhHuong=tungThangTa?'gapLaiThang':tungThuaTa?'gapLaiThua':'mo'

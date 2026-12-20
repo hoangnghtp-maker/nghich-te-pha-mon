@@ -5,7 +5,7 @@ let thuTab={},thuSel=null,thuKham=false,thuXem=false,thuNga=null,thuTao=0,thuTrC
 const thuTrang={},thuKy={},thuSoTr={},thuLan={}
 const thuGoc={turn,log,dialogueView,choiceView,loadGame}
 loadGame=function(i,v){
- thuVe('ben');thuTab={};thuTin=[];thuKe=[];thuNga=null;thuAction=''
+ thuVe('ben');thuTab={};thuTin=[];thuKe=[];thuNga=null;thuAction='';thuTrumThangTa.clear();thuTrumSaveId=''
  thuGoc.loadGame(i,v)
 }
 const P=s=>'<p>'+s+'</p>'
@@ -512,7 +512,7 @@ turn=function(action='hit',i){
   else fxFinish(ev)
  if(loss||p.dead){ // d) gục ngã: ghi lại con hạ ta và những gì mất so với lần lưu
    const trumHa=f.es.find(u=>foes[u.id]?.boss)||truoc.boi
-   if(trumHa&&foes[trumHa.id]?.boss)thuTrumThangTa.add(trumHa.id)
+   if(trumHa&&foes[trumHa.id]?.boss){thuDongBoTrumSave();thuTrumThangTa.add(trumHa.id)}
    thuNga={boi:truoc.boi,loiTrum:thuTrumHaTa(trumHa),tran:truoc.tran,vang:Math.max(0,truoc.gold-(p?.gold??0)),cap:Math.max(0,truoc.lv-(p?.lv??0)),do:Math.max(0,truoc.do-((p?.bag.length??0)+(p?.box.length??0)))}
    return
   }
