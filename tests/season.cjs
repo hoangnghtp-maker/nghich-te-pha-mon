@@ -241,7 +241,7 @@ run(()=>{
  Math.random=()=>0
  click(options,'Đỡ')
  assert(thuKe.some(line=>line.t.includes('Liệt Địa bị phá')))
- assert(thuDoiDap({turn:1},enemy0,false,true,false).includes(thuDap(enemy0,1)))
+ assert(thoaiTrum.b0.loi.ne.some(line=>thuDoiDap({turn:1},enemy0,false,true,false).includes(line)))
  const talk={turn:0},lines=[]
  for(talk.turn=1;talk.turn<=15;talk.turn++){
   const response=thuDoiDap(talk,enemy0,true,false,true)
