@@ -87,6 +87,14 @@ function factionsTests(){
  fresh();factionRecruit('n0');p.map=1;scene(3);companion().lv=p.lv+3
  assert(factionEscape('ally'));assert.equal(p.factions.allies.n0.status,'bị bắt')
  assert.equal(factionNext().id,28);scene(28,'fight','n0');win();assert.equal(companion().id,'n0')
+ fresh();factionRecruit('n0');p.map=14;p.factions.weapon=true;scene(19)
+ companion().lv=p.lv+3
+ assert(factionEscape('ally'));assert.equal(p.factions.allies.n0.foe,'b11')
+ p.way.push(19);travel(19);p.queue=[];p.quests[23]=1
+ scene(28,'fight','n0');win()
+ assert(!p.clear.includes(19));assert.equal(p.nt.guard,null)
+ field(true);field(true);assert.equal(p.fight.kind,'trùm');win()
+ assert.equal(p.nt.guard,23);breakCore();win();assert(p.nt.cores.includes(23))
  fresh();factionRecruit('n0');assert(save());p.map=1;scene(2,'fight')
  p.hp=0;die()
  assert(loss);assert.equal(p.factions.events[2],'thua');assert.equal(p.factions.allies.n0.status,'bị bắt')
