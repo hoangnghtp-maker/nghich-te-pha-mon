@@ -2,7 +2,7 @@ function bloodHud(){
  return '<div>'+bloodText()+' • '+p.nt.cores.length+'/9 lõi <meter min="0" max="'+NT.maxPower+'" value="'+danger()+'"></meter></div>'
 }
 function ntControls(){
- return (coreHere()?B('Phá lõi tháp',breakCore,'main'):'')+
+ return (towerHere()?line(towerText(towerHere()))+(towerCanGuard()?B('Đánh toán canh tháp',towerGuard,'main'):''):'')+(coreHere()?B('Phá lõi tháp',breakCore,'main'):'')+
  (p.quests[41]===1?B(foes.b27.name+' • '+maps[19].name,realGate,atBell()&&[15,19].includes(p.map)?'main':'disabled'):'')+
  (atMark()?B('Lấy dấu hồi sinh đồng hành',collectMark):'')+B('Đồng hành',()=>openPanel('Đồng hành'))
 }

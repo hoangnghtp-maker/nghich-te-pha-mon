@@ -6,7 +6,7 @@ const ntText={
    "desc": "Ta có thể mời một trong bốn người đã thức tỉnh ở trấn đi cùng."
   },
   "q41": {
-   "name": "Phong Bế Giới Môn",
+   "name": "Mở Cổng Tinh Không",
    "desc": "Ta phải phá đủ chín lõi tháp rồi đối mặt Dị Quân Sứ Giả tại điểm lưu Mạt Thế Đê hoặc Khai Môn Đài."
   },
   "q42": {

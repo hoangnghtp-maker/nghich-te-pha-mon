@@ -107,6 +107,7 @@ function factionsTests(){
  p.way.push(19);travel(19);p.queue=[];p.quests[23]=1
  scene(28,'fight','n0');win()
  assert(!p.clear.includes(19));assert.equal(p.nt.guard,null)
+ field(true);assert(!p.fight);towerState().keys[8]=TW.guards
  field(true);field(true);assert.equal(p.fight.kind,'trùm');win()
  assert.equal(p.nt.guard,23);breakCore();win();assert(p.nt.cores.includes(23))
  for(const [i,id,map,choice] of [[1,6,3,'fight'],[2,14,8,'rescue']]){

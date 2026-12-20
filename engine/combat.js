@@ -29,11 +29,11 @@ let L=Math.ceil(l)+(['tháp','q41','tối thượng'].includes(kind)?0:p.diff*BT
 L=Math.min(L,BB.foeCap)
 const floor=p.floor+1,towerTier=kind!=='tháp'?0:floor>=BB.towerStrong?3:floor>=BB.towerElite?1:0
 p.fight={kind,L,turn:0,target:0,fx:{},cd:{},pet:0,guard:0,pots:0,es:ids.map((id,i)=>{
- const boss=foes[id].boss,tier=boss?(strongFight(kind,id)?3:2):towerTier||(elite&&!i?1:0)
+ const boss=foes[id].boss,tier=boss?(strongFight(kind,id)?3:2):towerTier||((elite||kind==='canh')&&!i?1:0)
  return enemy(id,L,elite&&!i?pick(['Nhanh','Cường tráng','Nguyền băng']):'',tier)})}
 const a=activePartner()
 Object.assign(p.fight,{solo:!a&&(!p.merc?.hp||!!p.merc.rest),npcSolo:!!a&&(!p.merc?.hp||!!p.merc.rest),partner:a?.id||null})
-for(let id of ids){discover(id);if(foes[id].boss&&!['giới','cày','tối thượng','q41'].includes(kind))trigger("gap",id)}
+for(let id of ids){discover(id);if(foes[id].boss&&!['giới','cày','tối thượng','q41','đỉnh'].includes(kind))trigger("gap",id)}
 const mobs=ids.filter(id=>!foes[id].boss).length
 for(const [i,x] of p.fight.es.entries()){
  x.uid=i;x.clock=foes[x.id].boss?BB.period[x.tier]-1:BB.period[x.tier]-1-roll(BB.jitter+1)
@@ -45,14 +45,14 @@ for(const [i,x] of p.fight.es.entries()){
  if(law(5))life*=1.25
  if(kind==='tối thượng'){life*=1.25;force*=1.1}
  if(towerTier&&!foes[x.id].boss)x.grade=towerTier===3?'Trấn tháp':'Tinh anh'
- const factor=1+danger()
+ const factor=(1+danger())*towerPower(kind)
  x.max=Math.ceil(x.max*life*factor*(kind==='q41'?NT.gateHp:1))
  x.atk=Math.ceil(x.atk*force*factor*(kind==='q41'?NT.gateAtk:1))
  x.hp=x.max
 }
 p.fight.gap=gapEffects(L)
 let e=foes[ids[0]]
-let leader=p.fight.es[0]
+let leader=p.fight.es[0];if(kind==='canh')leader.grade='Tinh anh'
 leader.grade=leader.grade||(elite?pick(['Tinh anh','Độc tôn']):'')
 if(leader.grade==='Độc tôn'){leader.max=leader.hp=Math.ceil(leader.max*1.2);leader.atk=Math.ceil(leader.atk*1.1)}
 for(const x of p.fight.es){
@@ -75,13 +75,18 @@ if(boss&&foes[m.boss]?.role==='truyện'){
  if(p.clear.includes(p.map)||p.quests[m.act*6+5]!==1)return
  if(p.at!=='trước'){p.at='trước';return}
 }
+const t=towerByMap[p.map]
+if(boss&&t){
+ if(towerBroken(t))return towerBoss()
+ if(!towerReady())return log('Ta phải hạ đủ '+TW.guards+' toán canh thì mới lên được chỗ trùm tháp.')
+}
 if(boss&&m.boss==='b11'&&!p.nt.cores.includes(23))return factionFinalBoss()
 start(boss?[m.boss]:forestLesson()?[pick(m.mobs.slice(0,3))]:seq(roll(4)?1:2+roll(2),()=>pick(m.mobs)),boss?'trùm':'săn')}
 function tower(){if(p.floor<100){let f=floorData(p.floor+1,p.seed);start(f.mobs,'tháp',f.level)}}
 function victory(){
 let f=p.fight,b=f.es.some(x=>foes[x.id].boss),L=f.L
 shareReport(f)
-for(let x of f.es)if(foes[x.id].boss){addOnce(p.slain,x.id);if(!['giới','cày','tối thượng','q41','lõi','ẩn'].includes(f.kind))trigger("ha",x.id)}
+for(let x of f.es)if(foes[x.id].boss){addOnce(p.slain,x.id);if(!['giới','cày','tối thượng','q41','lõi','ẩn','đỉnh'].includes(f.kind))trigger("ha",x.id)}
 f.remaining=p.hp;f.maxLife=calc().hp;p.fight=null;p.kills+=f.es.length
 f.earnedXP=p.lv===60?0:Math.floor(((30+L*7)*(b?2:1)+f.es.length*6)*gapEffects(L).xp)
 const gold=p.gold
@@ -91,6 +96,7 @@ if(!roll(3))p.scroll++
 if(f.kind==='tháp'){p.floor++;p.best=Math.max(p.floor,p.best);if(p.floor%10===0){trigger("thap","f"+p.floor);p.tp++;p.gold+=p.floor*10;foundItem(unique(pick(uniques.slice(0,60))))}}
 else if(f.kind==='hầm'){foundItem(unique(uniques.find(x=>x.id===dungeons[p.den].reward)));p.den=null;p.room=0}
 else if(f.kind==='phòng'){p.room++;p.scene=3}
+else if(f.kind==='canh'||f.kind==='đỉnh')towerVictory(f)
 else if(!['giới','cày','tối thượng','q41','lõi','ẩn','phe'].includes(f.kind)){if(!(f.kind==='trùm'&&coreQuests.some(i=>quests[i].m===p.map&&!p.nt.cores.includes(i))))mark(f.kind);if(b&&!p.clear.includes(p.map))p.clear.push(p.map)}
 bonusVictory(f,b);sound('loot')
 factionAfterVictory(f)

@@ -742,7 +742,7 @@ function thuTranDanh(){
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
 let thuMacLoi=''
-const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Mũ'],[7,'Vòng cổ'],[1,'Áo giáp'],[6,'Nhẫn'],[5,'Găng tay'],[4,'Giày'],[8,'Đai lưng']]
+const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Mũ'],[7,'Vòng cổ'],[1,'Áo giáp'],[6,'Nhẫn'],[5,'Găng tay'],[9,'Quần'],[4,'Giày'],[10,'Áo choàng'],[8,'Đai lưng'],[11,'Nhẫn thứ hai']]
 const thuViTri=i=>thuO9.find(([j])=>j===Number(i))?.[1]
 const thuNetDo=[
  'M5 16 17 4l4-1-1 4L8 19M4 13l7 7m-8 1 4-4',
@@ -753,7 +753,10 @@ const thuNetDo=[
  'M6 20v-4L3 9l2-1 3 4V5l2-1 1 5V3h3v6l2-5 2 1-1 7 2-3 2 1-4 6v4ZM6 16h11',
  'M8 5l2-2h4l2 2-4 4zM9 8a7 7 0 1 0 6 0',
  'M3 4q0 10 9 12 9-2 9-12m-9 10 3 4-3 4-3-4z',
- 'M8 9H2v6h6m8 0h6V9h-6M8 7h8v10H8zM12 12h4'
+ 'M8 9H2v6h6m8 0h6V9h-6M8 7h8v10H8zM12 12h4',
+ 'M6 3h12l1 18h-5l-2-11-2 11H5zM6 7h12',
+ 'M8 3h8l4 18H4zM8 3q4 5 8 0M12 7v14',
+ 'M8 5l2-2h4l2 2-4 4zM9 8a7 7 0 1 0 6 0'
 ]
 const thuTenDo=a=>esc(isGear(a)&&!a.known?baseOf(a).name:itemName(a))
 function thuTrangBi(o){
@@ -769,9 +772,9 @@ function thuTrangBi(o){
  const stats=[['Công',s.atk],['Giáp',s.def],['Chí mạng',s.crit+'%'],['Thân pháp',dodge(s,p.fight?.L||p.lv)+'%']]
  const sent=thuTin.filter(([s])=>s.startsWith('Hành trang đầy')).length
  const header=sent&&p.box.length?'<div class="guiRuong" role="status">Không đủ ô liền. Đã gửi vào rương riêng: '+p.box.slice(-sent).map(thuTenDo).join(', ')+'.</div>':
-  '<div class="chuNhan"><b>'+esc(p.name)+'</b> · '+(p.activeClass||classes[p.c].name)+'</div>'
+  '<div class="chuNhan"><b>'+esc(p.name)+'</b> · '+(p.activeClass||classes[p.c].name)+' · Đang dùng '+Object.keys(p.eq).length+'/'+thuO9.length+' món</div>'
  return '<div class="trangBi">'+header+
-  '<div class="bupBe">'+dolls+'<span class="soMon">Đang dùng · '+Object.keys(p.eq).length+'/9</span></div>'+
+  '<div class="bupBe">'+dolls+'</div>'+
   '<div class="tomTat">'+join(stats,([k,v])=>'<span>'+k+'<b>'+v+'</b></span>')+'</div></div>'
 }
 function thuDongDo(x){
@@ -1163,8 +1166,12 @@ function thuMien(m){
   const b=foes[m.boss]
   parts.push('Ta dừng lại bên '+m.point+'. '+(coreHere()?'Lõi tháp vẫn sáng dưới lớp đá vỡ.':b&&!p.clear.includes(p.map)?'Phía trước là nơi '+b.name+' giữ đường.':'Vẫn còn dấu chân ma vật trên lối đi.'))
   if(q?.m===m.i&&p.quests[q.i]===2&&q.task==='tìm')parts.push(q.text)
+  const tw=towerHere()
+  if(tw)parts.push(towerText(tw))
+  if(tw&&towerCanGuard(tw))ds.push(B('Đánh toán canh tháp ('+(towerKeys(tw)+1)+'/'+TW.guards+')',towerGuard,'main'))
   if(coreHere())ds.push(B('Phá lõi tháp',breakCore,'main'))
-  else if(b&&(b.role!=='truyện'||!p.clear.includes(p.map)&&p.quests[m.act*6+5]===1))
+  else if(tw&&towerBroken(tw)){if(towerReady()&&!towerWait(tw))ds.push(B('Lên đánh '+b.name,towerBoss,'main'))}
+  else if(b&&(!tw||towerReady())&&(b.role!=='truyện'||!p.clear.includes(p.map)&&p.quests[m.act*6+5]===1))
    ds.push(B((b.role==='truyện'&&p.at!=='trước'?'Tới điểm lưu trước ':'Thách đấu ')+b.name,()=>field(true),'main'))
   ds.push(B('Khảo sát '+m.point,()=>explore(false)),B('Săn quái',()=>field(false)))
   if(!chestOpened())ds.push(B('Mở rương',()=>explore(true)))
@@ -1173,7 +1180,7 @@ function thuMien(m){
  }
  if(atBell())ds.unshift(B('Lưu • ô '+(slot+1),()=>{thuSau={ke:save()?'Đã lưu.':'Không lưu được. Kiểm tra bộ nhớ máy.'}}))
  if(atMark())ds.unshift(B('Thu dấu sinh lực',collectMark))
- if(p.quests[41]===1&&[15,19].includes(p.map)&&atBell())ds.unshift(B('Đối mặt Dị Quân Sứ Giả',realGate,'main'))
+ if(p.quests[41]===1&&[15,19].includes(p.map)&&atBell()){parts.push('Chín tháp đã sập. Cổng tới Tinh Không đã hiện ra trên Khai Môn Đài. Khi nào sẵn sàng thì ta gọi Sứ Giả ra đánh.');ds.unshift(B('Gọi Dị Quân Sứ Giả ra cổng Tinh Không',realGate,'main'))}
  ds.push(B('Đường xa và thử luyện',()=>openPanel('Đường xa')))
  return {noi:m.name,khoa:m.id,chinh:thuVan('mien',parts),chon:ds}
 }

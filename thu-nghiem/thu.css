@@ -225,7 +225,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chuNhan b{font-size:14px;color:var(--vang)}
 .guiRuong{color:var(--vang);font-size:12px;line-height:1.35;text-align:center}
 .bupBe{
- display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(2,minmax(0,1fr));
+ display:grid;grid-template:repeat(6,minmax(0,1fr))/repeat(2,minmax(0,1fr));
  width:100%;gap:3px 7px;max-height:334px;align-self:center;height:100%
 }
 .soMon{align-self:center;justify-self:center;color:var(--mo);font-size:12px}

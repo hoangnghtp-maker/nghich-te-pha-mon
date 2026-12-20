@@ -48,7 +48,7 @@ function setPiece(s){
 function loot(tc,boost=0,battle=false){
 let tier=clamp(Math.floor((p.lv+roll(5)-1)/5),0,11),b=rollBase(tier),v=roll(1000)-Math.min(120,calc().mf)-p.diff*35-boost-Math.min(tc,35)
 if(v<15)return unique(pick([...uniques.slice(0,60),...uniques.slice(firstRelic)].filter(u=>{const b=baseOf({id:u.base});return !b.eventOnly&&b.tier<=tier})))
-if(v<50)return setPiece(pick(sets.filter(s=>s.parts.every(id=>baseOf({id}).tier<=Math.max(tier,3)))))
+if(v<50)return setPiece(pick(sets.filter(s=>!s.tower&&s.parts.every(id=>baseOf({id}).tier<=Math.max(tier,3)))))
 if(!battle)return make(b,v<160?2:v<480?1:0)
 if(b.slot===0&&!classes[p.c].fav.includes(b.t)&&!roll(2)){
  const preferred=bases.filter(y=>!y.eventOnly&&y.tier===tier&&classes[p.c].fav.includes(y.t))
@@ -87,7 +87,7 @@ for(let x of [...Object.values(eq),...p.bag.filter(x=>isGear(x)&&baseOf(x).t===1
 if(!x.dur)continue
 let b=baseOf(x)
 if(b.slot===0){if(x!==eq[3])atk+=5+b.tier*5+(classes[p.c].fav.includes(b.t)?5:0)}
-else if(b.t<13||b.t===16)def+=5+3*b.tier
+else if(b.t<13||b.t===16||b.t>=20)def+=5+3*b.tier
 if(b.t===10)block=22
 x.mods.forEach((v,i)=>{if(v)mods[affixes[i].stat]+=affixes[i].flat?Math.min(v,BB.leechItem):v})
 add(b.imp)
@@ -120,6 +120,7 @@ else if(left||b.slot===3){
  if(why)return log(why)
  slot=3
 }
+if(slot===6&&eq[6]&&!eq[11]&&!merc)slot=11
 p.bag.splice(i,1);if(eq[slot])give(eq[slot]);eq[slot]=x
 // Đổi vũ khí tay phải: món tay trái không còn hợp lệ thì tự về túi.
 if(slot===0&&eq[3]&&offhandWhy(merc?null:p.c,baseOf(eq[3]),b)){const y=eq[3];delete eq[3];give(y);log('Tay trái buông '+title(y)+'.')}

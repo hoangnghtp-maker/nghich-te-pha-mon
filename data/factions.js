@@ -37,7 +37,7 @@ const factionEvents=[
  ['Cừu Liệt bán đứng loài người','Trước Khai Môn Đài, ta thấy Cừu Liệt chỉ đường cho quân giữ cổng. Dị Quân đã dành cho hắn một bệ để đặt lõi tháp. Hắn quay lại rồi nhích sang một bên, ra hiệu cho ta đứng cạnh bệ.'],
  ['Khai Môn Đài','Cừu Liệt tuốt đao trước bậc đá cuối. Sau lưng hắn, khe nứt đã rộng bằng một cánh cổng. Muốn tới lõi, ta phải bước qua chỗ hắn đứng.'],
  ['Dị Quân Sứ Giả','Lõi thứ chín đã vỡ. Dị Quân Sứ Giả đứng ngay trước khe nứt. Sau lưng hắn, bàn tay khổng lồ siết lấy mép khe, làm những viên đá lát bật lên.'],
- ['Kết','Cổng đã khép. Ta bước qua mấy vết móng cào sâu trên đá. Dưới chân đài, những người sống sót đã bắt đầu cắm cờ.'],
+ ['Kết','Cổng Tinh Không đã mở và đứng yên trên đài. Ta bước qua mấy vết móng cào sâu trên đá. Dưới chân đài, những người sống sót đã bắt đầu cắm cờ.'],
  ['Cứu người bị bắt','Ta lần theo vết xe đến chỗ địch giam người. Ta thấy dây trói trên tay họ vẫn còn ướt. Đổi ca gác xong, chúng sẽ đưa tù đi.'],
  ['Di vật','Ta nhặt được một mảnh vũ khí còn nguyên dưới bùn. Miếng thép không bị nứt. Thợ rèn có thể dùng nó để rèn lại món vũ khí.'],
  ['Người kế tục','Một người tìm tới lúc ta đang lau di vật. Kẻ đó đặt vũ khí xuống, đứng đợi ta nhìn lên rồi xin đi cùng.'],

@@ -316,6 +316,7 @@ function ntVictory(f){
  }
  if(f.kind==='lõi'){
   addOnce(n.cores,f.core);n.guard=null;p.quests[f.core]=2
+  towerClear(towers[coreQuests.indexOf(f.core)],f.L)
  }
  if(f.kind==='q41')closeGate()
  if(f.L>=NT.high&&freeBosses.includes(id)&&Math.random()<NT.rare){n.materials++;log('Nhận vật liệu hồi sinh • '+n.materials+'/'+NT.need)}

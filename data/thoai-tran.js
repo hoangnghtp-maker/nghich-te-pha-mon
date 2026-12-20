@@ -1250,7 +1250,7 @@ const thoaiTrum={
    ],
    chet:[
     'Sứ giả cúi nhìn vết thương. Lần đầu tiên, hắn thôi cười.',
-    '“Chưa xong đâu… Huyết Tế đã đủ để bọn ta mở được một khe cửa rồi…”'
+    '“Chưa xong đâu… Ngươi mở được cổng thì cứ bước qua đi. Chủ nhân ta đang chờ ngươi ở bên đó…”'
    ],
    gapLaiThang:[
     '“Ồ, ngươi thua bản quân rồi mà vẫn bò lên Khai Môn Đài à? Lì thật!”',

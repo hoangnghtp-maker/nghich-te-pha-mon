@@ -76,7 +76,7 @@ Lõi tháp: q2, q4, q5, q8, q10, q11, q17, q22, q23. Số trong ngoặc vuông l
 - **q19 săn, q20 trùm Trấn Đê Long, q21 tìm Thủy Táng Địa Cung.**
 - **q22 trùm Điểm Thi Sứ · lõi 8:** đê vỡ, Vân Đằng ở lại giữ và chết, ta nhận kiếm của ông [23].
 - **q23 trùm Cừu Liệt ở Khai Môn Đài · lõi 9:** hắn bắt tay Dị Quân [24], trận lớn [25].
-- **q41 Dị Quân Sứ Giả** [26], **kết** [27]. Giữ câu móc sang mùa sau: chín lõi đã vỡ nhưng Huyết Tế tích lại vẫn đủ cho một bàn tay khổng lồ thò qua khe nứt.
+- **q41 Dị Quân Sứ Giả** [26], **kết** [27]. Đủ chín tháp thì cổng Tinh Không hiện ra, ta tự chọn lúc gọi Sứ Giả. Hạ Sứ Giả thì cổng mở, ta nhìn thấy Tinh Không ở bên kia và quyết định sang đó tìm Dị Quân. Giữ câu móc sang mùa sau: chín lõi đã vỡ nhưng Huyết Tế tích lại vẫn đủ cho một bàn tay khổng lồ thò qua khe nứt.
 - **Việc phụ Văn Sử (q36–39):** giữ lựa chọn mở cửa đê miễn phí hay thu phí.
 
 ## 5. Bốn xuất thân

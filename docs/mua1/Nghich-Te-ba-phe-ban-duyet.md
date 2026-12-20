@@ -8,7 +8,7 @@ Bản này để anh duyệt, em chưa sửa game. Đã bỏ hẳn ống đồng
 - **Nhân vật chính:** quái tràn vào bến Vô Ảnh Tân, anh trai ta là Túc chết khi chặn đầu cầu cho dân chạy.
 - **Mục tiêu:** phá đủ chín tháp trước khi cổng mở.
 - **Lõi tháp:** tháp vỡ để lại lõi, nguyên liệu quý để rèn và khảm đồ. Ba phe tranh nhau lõi tháp và vùng đất vừa sạch quái.
-- **Kết mùa:** tháp thứ chín vỡ, cổng đóng. Quái đã hết nhưng ba phe quay sang tranh nhau vùng đất vừa giành lại. Đây là chỗ nối sang mùa sau.
+- **Kết mùa:** tháp thứ chín vỡ, Sứ Giả bị hạ, cổng mở tới Tinh Không. Quái đã hết nhưng ba phe quay sang tranh nhau vùng đất vừa giành lại. Đây là chỗ nối sang mùa sau.
 
 Bốn vùng giữ nguyên: Vô Ảnh Tân → Thái Dương Thị → Vân Lô → Mạt Thế Đê, đánh trận cuối ở Khai Môn Đài.
 

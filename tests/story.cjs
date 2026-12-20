@@ -113,6 +113,7 @@ function storyTests(){
     }
     else if(q.task==='tìm')explore(false)
     else{
+     if(towerByMap[p.map])towerState().keys[towerByMap[p.map].i]=TW.guards
      field(q.task==='trùm')
      if(p.at==='trước'&&!p.fight)field(true)
     }
