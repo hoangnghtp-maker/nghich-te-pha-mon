@@ -684,9 +684,10 @@ if(process.argv.includes('--verify'))run(()=>{
   bad.p.loadout=invalid;assert.throws(()=>decodeSave(JSON.stringify(bad)))
  }
  learn(3);assert.equal(calc().pas.offmana,0)
- buyOffhand(1);assert.equal(calc().pas.offmana,1)
+ const offhandCost=fights(2);p.gold=offhandCost*2
+ buyOffhand(1);assert.equal(p.gold,offhandCost);assert.equal(calc().pas.offmana,1)
  assert.equal(calc({0:p.eq[0]}).pas.offmana,0)
- buyOffhand(10);assert.equal(calc().pas.offmana,0)
+ buyOffhand(10);assert.equal(p.gold,0);assert.equal(calc().pas.offmana,0)
  learn(19);learn(24);learn(9)
  assert.deepEqual(p.loadout,[0,19,24])
  start(['b0'],'trùm',35)
@@ -722,7 +723,7 @@ if(process.argv.includes('--verify'))run(()=>{
    assert(skills[i].level>skills[l.from].level&&!skills[i].passive)
    learn(i);assert(equippedSkill(i))
   }
-  if(!c)buyOffhand(1)
+  if(!c){p.gold=fights(2);buyOffhand(1);assert.equal(p.gold,0)}
   rest();start(['e0'],'phòng',40)
   const f=p.fight,x=f.es[0]
   x.hp=x.max=1e6;x.atk=1;x.tell=null;x.warn=false
