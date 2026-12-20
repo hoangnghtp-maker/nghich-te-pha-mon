@@ -35,7 +35,7 @@ function thuPheEvent(event){
  const parts=[body]
  let choices
  switch(id){
- case 2:choices=[fight('Chặn xe lúa'),toggle('Đứng nhìn','pass')];break
+ case 2:choices=[fight('Đuổi theo xe lúa'),toggle('Để xe đi','pass')];break
  case 3:case 19:choices=[fight('Đối mặt')];break
  case 5:choices=[p.gold>=60?toggle('Trả thay · 60 vàng','pay'):'<button disabled>Trả thay · Thiếu vàng</button>',toggle('Đứng ra làm chứng','witness'),toggle('Mặc kệ','pass')];break
  case 6:choices=[fight('Che cho Đỉnh Vũ'),toggle('Giao Đỉnh Vũ cho họ','hand')];break

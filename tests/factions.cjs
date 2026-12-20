@@ -117,6 +117,30 @@ function factionsTests(){
  const fight=p.fight;turn('guard');assert.equal(fight.turn,1)
  fresh();scene(21,'fight')
  assert.equal(factionSpeech('van_dang','mo'),chonThoaiPhe('n6','mo',2,{cheDo:'thachDau',uuTienDau:true}))
+ fresh();p.map=10;p.lv=16;factionLock()
+ assert(factionReady(21))
+ assert(!factionReady(18))
+ p.nt.cores=coreQuests.slice(0,8)
+ assert(factionReady(18));assert(!factionReady(21))
+ scene(23)
+ assert(p.factions.vanDead);assert(!scene(21,'fight'))
+ assert.match(factionEvents[16][1],/Qua vai nàng/)
+ const damage=x=>{
+  x.mods.fill(0)
+  const s=calc({0:x})
+  return Math.ceil(s.atk*(1+clamp(s.mods[M.damage],-60,BB.damageCap)/100)*(1+Math.min(BT.bonusCap,s.mods[31])/100))
+ }
+ const weapons=bases.filter(b=>b.slot===0&&b.lv<=16&&!b.eventOnly)
+ const uniquesInSeason=uniques.filter(u=>weapons.includes(baseOf({id:u.base})))
+ for(const [c,[id]] of factionWeapons.entries()){
+  fresh(c);p.lv=16;p.bag=[]
+  const best=Math.max(...uniquesInSeason.map(u=>damage(unique(u))))
+  const weapon=unique(uniques[+id.slice(1)]),score=damage(weapon)
+  assert.equal(baseOf(weapon).lv,16)
+  assert(score>=best*1.1&&score<=best*1.2)
+  assert(score>Math.max(...weapons.map(b=>damage(make(b))),...factionKeepsakes.map(([keep])=>damage(unique(uniques[+keep.slice(1)])))))
+  assert(score<damage(unique(uniques[84])))
+ }
  for(const previouslyMigrated of [false,true]){
   fresh()
   const legacy=snapshot()

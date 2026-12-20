@@ -80,7 +80,7 @@ function factionReady(id){
  case 18:return core(7)
  case 19:return n.weapon&&n.rel.liep<3&&!e[24]
  case 20:return m>=10&&n.lam>=2&&companion()?.id==='n0'&&activePartner()
- case 21:return m>=10&&m<15&&!e[23]&&factionPace()>n.fixed.van_dang
+ case 21:return m>=10&&m<15&&!core(8)&&!n.vanDead&&factionPace()>n.fixed.van_dang
  case 22:return m===16&&q[18]>=1
  case 23:return core(8)
  case 24:return m===19&&q[23]===1&&!core(9)
@@ -255,7 +255,7 @@ function factionAfterBattle(f,outcome){
  if(id===10){n.delivery=win?'xong':'hỏng';if(win)factionShift('kim',1)}
  if(id===14&&win){factionRecruit('n3');factionShift('kim',1)}
  if(id===14&&!win&&n.allies.n3?.status==='theo')factionShift('kim',1)
- if(id===17){n.regions[10]=win?'minh':'liep';n.tanSa=win?'sống':'chết';factionShift('liep',win?-1:1)}
+ if(id===17){n.regions[10]=win?'minh':'liep';n.tanSa='chết';factionShift('liep',win?-1:1)}
  if(id===18&&win)factionWeapon()
  if(id===21&&win)factionShift('minh',1)
  if(id===22&&win)factionForge('u96')
@@ -390,6 +390,7 @@ function factionChoose({id,ally},choice){
  case 19:return battle(['b11'],{forced:true})
  case 20:n.promise=choice==='promise';return finish()
  case 21:
+  if(n.vanDead||p.nt.cores.includes(22))return
   if(choice==='fight')return battle(['van_dang'])
   return finish()
  case 22:return battle(['doc_giac'])

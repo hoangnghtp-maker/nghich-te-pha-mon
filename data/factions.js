@@ -12,7 +12,7 @@ const factionStanding=[
 const factionEvents=[
  null,
  ['Đầu cầu','Nước đã đỏ khi ta chạy tới cầu. Anh Túc chém gãy một sừng con quái đầu đàn trước khi nó húc anh xuống sông. Ta vớt anh ở bãi lau; tay anh vẫn nắm chặt chuôi đao. Từ đó ta gọi nó là Độc Giác.'],
- ['Kho lúa','Ngày thứ năm, ba xe lúa lăn khỏi kho chung. Đao thủ Liệp Hồn Đường đi hai bên xe. Vân Đằng đặt tay lên chuôi kiếm rồi buông; người giữ kho chỉ còn một cánh tay lành.'],
+ ['Kho lúa','Ba xe lúa đã qua cổng kho. Xe cuối lún một bánh ở dốc. Sát Bá xuống xe, hất đao về phía ta; đám phu ngừng đẩy.'],
  ['Vết sừng gãy','Ở Lô Hoa Lâm, một toán lính ngã rạp giữa lau. Con quái ngoảnh lại. Chỗ sừng gãy còn trắng, nhưng cổ nó đã dày gấp đôi đêm ở đầu cầu.'],
  ['Lõi đầu tiên','Dưới chân tháp gãy, ta nhấc lõi còn ấm khỏi bụi vôi. Người của ba phe cùng tới. Một bên mang gạo cứu dân, một bên đặt đao lên đá, bên còn lại mở hòm bạc. Cả ba đều mời ta về dưới cờ họ.'],
  ['Món nợ gạo','Lúc ta đem lõi thứ hai về, người đòi nợ đã niêm cửa kho thuốc. Ôn Lam xếp những bọc thuốc còn sót lên thềm. Chừng ấy chỉ đủ phát hết buổi sáng.'],
@@ -26,18 +26,18 @@ const factionEvents=[
  ['Vết thương','Ôn Lam thay băng cho ta dưới ngọn đèn cạn dầu. Nàng kể nhà mình từng phơi lá thuốc trên mái thấp. Đêm nước lên, nàng chỉ kịp vơ một nắm hạt giống.'],
  ['Đoàn xe mất tích','Nước trong chum cuối cùng đã rỉ hết. Ta thấy Thanh Liên kẹt dưới càng xe, một tay vẫn ôm vận đơn. Độc Giác đang lật từng cỗ xe ở phía trước.'],
  ['Nữ Đế sụp ngai','Ngai đá đổ xuống bậc cuối. Qua lớp bụi, ta thấy giáp đỏ Liệp Hồn Đường ép sát đoàn tiêu sư. Ghế trống chưa nguội, họ đã đánh nhau vì lõi.'],
- ['Lò của Lục Dung','Ở Vân Lô, lò đỏ suốt một dãy phố. Lục Dung chống kìm bên cửa, không nhận lõi của khách lạ. Qua vai hắn, ta thấy thợ cả đang tôi những thanh thép mua bằng bạc thương hội.'],
- ['Vân Lô thất thủ','Ta vừa rời Hỏa Uyên thì tro từ phố rèn đã tạt tới mặt. Thiết Lang đạp cửa lò. Tần Sa giữ ngõ với vài hương binh; lính thương hội kéo then, bỏ mặc hắn ngoài phố.'],
- ['Phá Môn','Trong Thiên Công Phường, ta tìm thấy một thần binh rèn dở. Phôi lấy từ lõi tháp; nắm lên vừa tay ta. Khi cửa lò bật mở, ta nghe tiếng ba toán người tới giành nó.'],
+ ['Lò của Lục Dung','Ở Vân Lô, lò đỏ suốt một dãy phố. Lục Dung đặt mảnh lõi xuống, chờ người của hội đứng ra bảo chứng. Qua vai nàng, ta thấy thợ cả đang tôi những thanh thép mua bằng bạc thương hội.'],
+ ['Vân Lô thất thủ','Ta vừa đưa cáng Tần Sa qua cửa hậu thì Thiết Lang kéo lính xuống phố. Vài hương binh còn mắc lại bên lò. Lính thương hội đã cài then kho; muốn đưa người ra, ta phải giữ được ngõ.'],
+ ['Phá Môn','Lõi thứ bảy đã vỡ. Ta vừa nhấc Phá Môn khỏi đe thì Hắc Tiêu đứng chắn cửa lò. Hắn nhìn xuống tay ta và đưa tay ra hiệu cho lính chặn lối xe than.'],
  ['Chính tay hắn','Vết chém bổ đôi cái đe. Ta lùi một bước mới thấy Cừu Liệt ở cửa lò. Hắn không đem theo quân.'],
  ['Lời hẹn bên lò','Ôn Lam hong dải băng trên miệng lò đã tắt. Nàng hỏi ta sau trận cuối có về bến cùng nàng không. Ngoài cửa, trời vừa đủ sáng để thấy tro rơi.'],
  ['Ngang tay','Vân Đằng tháo bao vải khỏi kiếm, vạch một đường ngang nền gạch. Ông đặt mũi kiếm qua vạch và chờ ta đứng đối diện. Đây không phải trận lấy mạng.'],
  ['Sừng gãy','Trên Tinh Sa Than, Độc Giác cúi đầu lấy đà. Ta nhận ra ngay vết đao của anh Túc. Lần này ta bước tới trước khi nó kịp lao.'],
- ['Đê vỡ','Vân Đằng giúi kiếm vào tay ta rồi ôm dây kéo cửa chắn. Nước cuốn cả lan can; ông vẫn ghì dây cho tới khi dân qua hết. Lúc Tạ Hải kéo ta lên bờ, chỗ ông đứng chỉ còn bọt trắng.'],
+ ['Đê vỡ','Tạ Hải gọi ta lên mặt đê. Dưới chỗ vỡ, nước đã phủ kín bậc đá nơi Vân Đằng ở lại. Ta lau bùn trên thanh kiếm ông ném sang rồi tra nó vào vỏ.'],
  ['Cừu Liệt bán đứng loài người','Trước Khai Môn Đài, ta thấy Cừu Liệt chỉ đường cho quân giữ cổng. Dị Quân để riêng cho hắn một bệ đặt lõi. Hắn quay lại, chừa một chỗ bên bệ.'],
  ['Khai Môn Đài','Cừu Liệt tuốt đao trước bậc đá cuối. Sau lưng hắn, khe nứt đã rộng bằng một cánh cổng. Muốn tới lõi, ta phải bước qua chỗ hắn đứng.'],
- ['Dị Quân Sứ Giả','Lõi thứ chín đã vỡ. Ta vừa rời đống đá thì Dị Quân Sứ Giả chen nửa thân qua cổng, móng cào bật từng viên đá lát. Ta quay lại.'],
- ['Kết','Cổng khép, quái trên đài thôi cựa. Lúc ta quay đi, một bàn tay lớn vẫn thò qua khe nứt, cào một rãnh sâu rồi mới rút. Dưới chân đài, người sống đã bắt đầu cắm cờ.'],
+ ['Dị Quân Sứ Giả','Lõi thứ chín đã vỡ. Dị Quân Sứ Giả đứng ngay trước khe. Sau lưng hắn, bàn tay bám mép đá siết lại; ta nghe từng viên đá lát bật lên.'],
+ ['Kết','Cổng đã khép. Ta bước qua những rãnh móng còn hằn trên đá. Dưới chân đài, người sống đã bắt đầu cắm cờ.'],
  ['Cứu người bị bắt','Ta lần theo vết xe đến chỗ địch giam người. Dây trói còn ướt. Đổi ca gác xong, chúng sẽ đưa tù đi.'],
  ['Di vật','Ta nhặt phần binh khí còn nguyên dưới bùn. Thép không nứt. Một người thợ có thể rèn lại nó.'],
  ['Người kế tục','Một người tìm tới lúc ta đang lau di vật. Kẻ đó đặt vũ khí xuống, đứng đợi ta nhìn lên rồi xin đi cùng.'],
@@ -74,9 +74,9 @@ const factionKeepsakes=[
 shelves[0][1]=uniques.slice()
 for(const [id,name,t,flavor] of [...factionWeapons,...factionKeepsakes]){
  const sacred=factionWeapons.some(a=>a[0]===id)
- const base={...bases[176+t],id:'i'+bases.length,tier:12,lv:sacred?16:1,req:0,imp:[]}
+ const base={...bases[176+t],id:'i'+bases.length,tier:sacred?1:2,lv:sacred?16:1,req:0,imp:[],eventOnly:true}
  bases.push(base)
- const plus=sacred?[[41,48],[34,15],[35,15]]:[[41,10],[34,8]]
+ const plus=sacred?[[41,15]]:[[41,10],[34,8]]
  uniques.push({id,name,base:base.id,flavor,plus,bonus:sacred?16:2,when:-1,reward:-1,
   rule:plus.map(([stat,value])=>modNames[stat]+' +'+value).join(' • ')})
 }
