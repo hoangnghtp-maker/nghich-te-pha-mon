@@ -41,8 +41,8 @@ function thuSach(s){
  const q=quests.find(q=>q.name===s);if(q)return 'Nhận việc: '+q.name
  return s
 }
-function thuTinMoi(){
- const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu |Thắng trận, ta )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c}))
+function thuTinMoi(daHien){
+ const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu |Thắng trận, ta )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c})).filter(o=>o.t!==daHien)
  const sent=thuTin.filter(([s])=>s.startsWith('Hành trang đầy')).length
  if(sent)items.push({t:'Hành trang đầy, '+sent+' món được gửi về rương riêng.',cl:'tin'})
  return items
@@ -374,7 +374,7 @@ function thuGap(id,ve,tenVe){
  const dau='<div class="gap">'+(phu?'':art(id,'chanDung'))+'<div class="ten"><b>'+(phu?phu[0]:n.name)+'</b><em>'+(phu?'Trông thay '+n.name:g.vai)+'</em></div></div>'
  if(thuRu&&id==='n0')return {chinh:dau+thuVan('ru',['Ôn Lam hất hàm về phía bến, nơi mấy người đang giúp đội canh dỡ hàng. Bốn người ở đây đã thức tỉnh, kể cả cô. Ta chỉ rủ được một.',...thuBan.map(b=>({t:b[0]+': '+b[1]+'.',cl:'them1'}))]),
   chon:[...allies.map(([n],i)=>B('Rủ '+thuBan[i][0],()=>{recruit(i);thuRu=false;if(companion())thuNhac=thuBan[i][0]+' gật đầu: “'+thuBan[i][2]+'”'})),B('Thôi, để sau',()=>thuRu=false,'lui')],khoa:'ru'}
- return {chinh:dau+thuVan('gap',[phu?phu[1]:thuTa(n),thuNhac,thuLoi||nho?{t:thuLoi||nho,cl:'noi'}:null,!thuLoi&&moi?{t:moi,cl:'noi'}:null,...thuTinMoi()]),chon,khoa:'gap'+id}
+ return {chinh:dau+thuVan('gap',[phu?phu[1]:thuTa(n),thuNhac,thuLoi||nho?{t:thuLoi||nho,cl:'noi'}:null,!thuLoi&&moi?{t:moi,cl:'noi'}:null,...thuTinMoi(thuNhac)]),chon,khoa:'gap'+id}
 }
 // Bốn người có thể đi cùng (mục 8 của lore): mỗi người một câu, theo tính cách và lý do đã duyệt.
 const thuBan=[
@@ -1049,7 +1049,7 @@ function thuBangLo(){
  const html='<div class="bang bLo"><div class="tabCon"><b>Chú Khí Phường</b><em>Ngươi có '+p.gold+' vàng '+thuLat('lo')+'</em></div><div class="luoi" data-lat="lo">'+(join(eq,([i,a])=>thuONut(art(a.unique||a.word||a.id,''),()=>thuSel={k:'lo',i},thuSel&&String(thuSel.i)===String(i),itemColor(a)))||'<p data-o class="mo">Ngươi không mặc món nào để sửa.</p>')+'</div>'+
   thuChiTiet(x?thuDongDo(x):thuDong('Chỉ sửa và rèn đồ đang mặc.','mo'))+(thuNhac?thuVan('loLoi',[thuNhac]):'')+'</div>'
  return {chinh:html,khoa:'lo',chon:[v?B('Sửa hết đồ đang mặc <small>'+v+' vàng</small>',()=>thuBangThanhToan(v,()=>eq.forEach(([,x])=>x.dur=40)),'main'):null,
-  x&&x.power<30?B('Rèn +1 công <small>'+forgePrice(x)+' vàng</small>',()=>thuBangThanhToan(forgePrice(x),()=>x.power++)):null,...(p.c===0?[B('Tay trái • Phủ • '+offhand,()=>thuBangMuaTay(1)),B('Khiên • '+offhand,()=>thuBangMuaTay(10))]:[]),B('Chế tác',()=>{thuDv='';openPanel('Chế tác')}),B('Thôi không sửa nữa',()=>{thuDv='';thuSel=null},'lui')]}
+ x&&x.power<30?B('Rèn +1 công <small>'+forgePrice(x)+' vàng</small>',()=>thuBangThanhToan(forgePrice(x),()=>x.power++)):null,...(p.c===0?[B('Tay trái • Phủ • '+offhand+' vàng',()=>thuBangMuaTay(1)),B('Khiên • '+offhand+' vàng',()=>thuBangMuaTay(10))]:[]),B('Chế tác',()=>{thuDv='';openPanel('Chế tác')}),B('Thôi không sửa nữa',()=>{thuDv='';thuSel=null},'lui')]}
 }
 function thuVang(){
  const a=companion()
