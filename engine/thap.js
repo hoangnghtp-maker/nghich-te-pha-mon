@@ -82,3 +82,4 @@ function towerText(t){
 }
 for(const b of towerBases)if(artIndex[b.id]&&artIndex[b.art])artIndex[b.id].path=artIndex[b.art].path
 for(const [i,u] of towerRelics.entries())if(artIndex[u.id])artIndex[u.id].path=artIndex[uniques[61+i].id].path
+for(const [i,s] of towerSets.entries())if(artIndex[s.id])artIndex[s.id].path=artIndex[sets[8+i%8].id].path

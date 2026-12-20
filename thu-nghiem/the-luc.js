@@ -72,7 +72,7 @@ function thuPheOpening(o){
  if(!next)return o
  const key=next.core!=null?'loi'+next.core:'phe'+next.id
  const target=next.core!=null?quests[next.core].m:({4:2,5:3,7:4,15:9,18:14,19:14,23:18})[next.id]
- if(thuPheMo===key||target===p.map||[19,22,24,25,26].includes(next.id)&&!p.scene&&p.at!=='đường'){
+ if(thuPheMo===key||target===p.map||[19,22,24,25].includes(next.id)&&!p.scene&&p.at!=='đường'){
   return next.core!=null?thuPheCore(next.core):thuPheEvent(next)
  }
  const name=next.core!=null?'Giao lõi tháp':factionEvents[next.id][0]

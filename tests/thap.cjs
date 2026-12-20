@@ -24,6 +24,7 @@ function thapTests(){
  assert.equal(arms.length,classes.length)
  for(const s of arms)assert.deepEqual(s.parts.map(id=>baseOf({id}).slot),[0,3])
  for(const s of towerSets){assert(s.flavor&&s.build&&s.flavor!==pendingText);for(const id of s.parts)assert(artIndex[id].path!=='assets/items/'+id,id)}
+ for(const s of towerSets)assert(artIndex[s.id].path!=='assets/items/'+s.id,s.id)
  // Đồ tháp và báu vật Tinh Không không rơi ngoài tháp.
  fresh()
  for(let i=0;i<3000;i++){const x=loot(30,200);assert(!baseOf(x).tower,x.name)}
