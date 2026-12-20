@@ -348,8 +348,9 @@ run(()=>{
  p.merc={eq:{},hp:0};thuNoi='ben'
  actions.length=0
  let merc=thuGap('n6','ben','Về')
+ assert.match(service(npcs.find(n=>n.id==='n6')), /Mua thuốc cứu lính • \d+<\/button>/)
  thuTin=[]
- click(merc.chon.join(''),'Chuộc thuốc cứu lính')
+ click(merc.chon.join(''),'Mua thuốc cứu lính')
  assert.equal(p.merc.hp,0)
  assert(thuGap('n6','ben','Về').chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
  assert.equal(thuGap('n6','ben','Về').chinh.split('Ta dốc túi ra đếm, không đủ vàng.').length-1,1)

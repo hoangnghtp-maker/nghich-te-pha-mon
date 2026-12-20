@@ -367,7 +367,7 @@ function thuGap(id,ve,tenVe){
  if(id==='n4'){const cost=fights(5);chon.push(B('Mua một cái bọc • '+cost+' vàng',()=>{const g0=p.gold;service(n);pay(cost,()=>give(loot(25,95)));thuLoi='';thuNhac=p.gold<g0?'Tiêu Dật đẩy cái bọc sang, rụt tay về ngay. Ta cởi dây gai, bên trong có một món đồ.':'Tiêu Dật liếc túi tiền của ta rồi kéo cái bọc về phía mình.'}))}
  if(id==='n5')chon.push(B('Mở kho gửi đồ',()=>{panel='Hành trang';thuTab.tui='kho';thuSel=null}))
  if(id==='n6'){const hire=fights(5),revive=fights(3);chon.push(!p.merc?B('Mượn một lính • '+hire+' vàng',()=>{const g0=p.gold;pay(hire,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=doiCanh?(p.gold<g0?'Người giữ bến điểm tên một lính vừa hết phiên. Anh ta xách giáo bước về phía ta.':'Người giữ bến đẩy lại mấy đồng lẻ. Ta chưa trả đủ tiền cho một phiên gác.'):(p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ta.':'Vân Đằng nhìn túi tiền của ta, lắc đầu.')}):
-  p.merc.hp?null:B('Chuộc thuốc cứu lính • '+revive+' vàng',()=>{const g0=p.gold;pay(revive,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.gold<g0?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ta.':thuSach('Thiếu vàng.')}))}
+  p.merc.hp?null:B('Mua thuốc cứu lính • '+revive+' vàng',()=>{const g0=p.gold;pay(revive,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.gold<g0?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ta.':thuSach('Thiếu vàng.')}))}
  chon.push(B('Hỏi chuyện',()=>doiCanh?thuLoi=dockMemory(id):phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
  const moi=viec?.v===0?viec.t.moi:''
  const nho=phu&&activePartner()?.id!==id?'':dockMemory(id)

@@ -156,7 +156,7 @@ return B('Sửa toàn bộ • '+v,()=>pay(v,()=>eq.forEach(x=>x.dur=40)))+B('L�
 case 3:return B('Hồi phục miễn phí',()=>{rest();log('Y Sư đã hồi sức cho ngươi.')})
 case 4:{const cost=fights(5);return B('Mua đồ bí ẩn • '+cost,()=>pay(cost,()=>give(loot(25,95))))}
 case 5:return warehouse()
-case 6:{const hire=fights(5),revive=fights(3);return !p.merc?B('Thuê lính • '+hire,()=>pay(hire,()=>{p.merc={eq:{},hp:1};rest()})):p.merc.hp?line('Máu lính '+p.merc.hp+'/'+mercMax()+' • Trang bị từ túi.'):B('Hồi sinh • '+revive,()=>pay(revive,()=>p.merc.hp=mercMax()))}
+case 6:{const hire=fights(5),revive=fights(3);return !p.merc?B('Thuê lính • '+hire,()=>pay(hire,()=>{p.merc={eq:{},hp:1};rest()})):p.merc.hp?line('Máu lính '+p.merc.hp+'/'+mercMax()+' • Trang bị từ túi.'):B('Mua thuốc cứu lính • '+revive,()=>pay(revive,()=>p.merc.hp=mercMax()))}
 }}
 function warehouse(){return join([stash,p.box],(list,i)=>H((i?'Rương riêng':'Kho chung')+' • '+list.length+(i?'':'/'+capacity()))+join(list,(x,j)=>row(item(x)+B('Lấy',()=>give(list.splice(j,1)[0])))))+B('Gửi từ hành trang',()=>openPanel('Hành trang'))}
 function talk(){
