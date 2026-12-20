@@ -1,17 +1,18 @@
-// BẢN THỬ GIAO DIỆN (lần 2) — chỉ phủ lên chuỗi: tạo nhân vật → trấn Vô Ảnh Tân → Lô Hoa Lâm → một trận → về trấn.
-// Tệp này nạp SAU mọi tệp của game và chỉ thay cách TRÌNH BÀY. Không đổi dữ liệu, bản lưu, hệ số cân bằng.
-// Ngoài phạm vi (bản đồ khác, hầm, tháp, giới) game tự quay về giao diện cũ.
-// LUẬT: một khung cao đúng màn hình, 4 vùng cố định, KHÔNG cuộn ở đâu cả; dài thì lật trang. Xem BAN_THU_GIAO_DIEN.md.
+// Khung chung cho các vùng: nơi chốn, nội dung, lựa chọn và thanh dưới.
 // Lời kể trong trận nằm ở thu-loi.js.
-let thuNoi='ben',thuLoi='',thuKe=[],thuTin=[],thuCu=false,thuMuc=null,thuNhac='',thuHoi=false,thuDv='',thuSau=null,thuLuot={},thuRu=false
+let thuNoi='ben',thuLoi='',thuKe=[],thuTin=[],thuMuc=null,thuNhac='',thuHoi=false,thuDv='',thuSau=null,thuLuot={},thuRu=false
 let thuTab={},thuSel=null,thuKham=false,thuXem=false,thuNga=null,thuTao=0,thuTrChon=0,thuKhoaChon='',thuTranTr=0
 const thuTrang={},thuKy={},thuSoTr={},thuLan={}
-const thuGoc={game,creation,rootMenu,turn,log,field,dialogueView,choiceView}
+const thuGoc={turn,log,dialogueView,choiceView,loadGame}
+loadGame=function(i,v){
+ thuVe('ben');thuTab={};thuTin=[];thuKe=[];thuNga=null;thuAction=''
+ thuGoc.loadGame(i,v)
+}
 const P=s=>'<p>'+s+'</p>'
 const hoa=s=>s[0].toUpperCase()+s.slice(1)
 
 // ───────── Phạm vi ─────────
-function thuTrong(){return !!p&&!thuCu&&!p.realm&&p.den===null&&p.map<=1&&!p.finale&&p.fight?.kind!=='tháp'}
+function thuTrong(){return !!p}
 // Giờ trong ngày: tính từ thời gian đã chơi và số trận, không thêm trường nào vào bản lưu.
 function thuGio(){return Math.floor(p.seconds/180+p.battles*.5)%4}
 // Nấc Huyết Tế: cứ 10 điểm một nấc (cùng mốc engine dùng để tăng sức quái).
@@ -31,21 +32,28 @@ document.addEventListener('click',e=>{if(e.target.closest('button'))thuTin=[]},t
 function thuSach(s){
  if(s.startsWith('Hoàn tất • ')){const q=quests.find(q=>s.includes(q.name));return q?'Việc '+npcs.find(n=>n.id===q.npc).name+' nhờ đã xong.':'Việc nhận làm đã xong.'}
  if(s==='Thiếu vàng.')return 'Ngươi dốc túi ra đếm, không đủ vàng.'
- if(s==='Y Sư đã hồi sức cho bạn.')return 'Thanh Liên chữa thương cho ngươi.'
- if(s==='Bạn thoát thân.')return 'Ngươi thoát thân.'
- if(s==='Túi đầy, gửi về rương riêng.')return 'Túi đầy, món ấy được gửi về rương riêng.'
- const q=quests.find(q=>q.name===s);if(q)return 'Nhận việc: '+q.name.replace(' • ',' ở ').replace(' tại ',' ở ')
+ if(s==='Y Sư đã hồi sức cho ngươi.')return 'Thầy thuốc chữa thương cho ngươi.'
+ if(s==='Ngươi thoát thân.')return 'Ngươi thoát thân.'
+ if(s==='Hành trang đầy, gửi về rương riêng.')return 'Hành trang đầy, món ấy được gửi về rương riêng.'
+ const q=quests.find(q=>q.name===s);if(q)return 'Nhận việc: '+q.name
  return s
 }
 function thuTinMoi(){
- return thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Túi đầy|Thiếu vàng|Hoàn tất|Nhận chìa)/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c}))
+ const items=thuTin.filter(([s])=>!(p.map===1&&s.startsWith('Hoàn tất'))&&/^(Nhận |Lên cấp|Thiếu vàng|Hoàn tất|Kinh nghiệm chiêu )/.test(s)).map(([s,c])=>({t:thuSach(s),cl:'tin',mau:c}))
+ const sent=thuTin.filter(([s])=>s.startsWith('Hành trang đầy')).length
+ if(sent)items.push({t:'Hành trang đầy, '+sent+' món được gửi về rương riêng.',cl:'tin'})
+ return items
 }
 
 // ═════════ KHUNG 4 VÙNG ═════════
 // Mọi màn của bản thử đều đi qua hàm này: thanh trên • vùng chính • vùng lựa chọn (≤6 nút) • thanh dưới.
 function thuKhung(o){
- return '<div class="thuKhung '+(o.cl||'')+'"><div class="thuTop"><b>'+o.noi+'</b>'+(p&&!o.tran?'<span>Cấp '+p.lv+'</span><span>'+p.gold+' vàng</span>':'')+'</div>'+
- '<div class="thuChinh">'+o.chinh+'</div>'+thuVungChon(o.chon||[],o.khoa||o.noi,o.them)+thuDay(o.khoaDay)+'</div>'
+ const canh=!o.cl&&!o.khoaDay
+ const scene=(canh||o.cl==='doc')&&!o.chinh.includes('phanTrang')?art(skyId,'phongCanh'):''
+ const top=p&&!o.tran&&!o.khoaDay?'<span>Cấp '+p.lv+'</span><span>'+p.gold+' vàng</span>':''
+ const pause=canh?B(thuIcon('pause'),goBack,'tamDung').replace('<button','<button aria-label="Tạm dừng"'):''
+ return '<div class="thuKhung '+(canh?'canh':o.cl||'')+'"><div class="thuTop"><b>'+o.noi+'</b>'+top+pause+'</div>'+
+ '<div class="thuChinh">'+scene+o.chinh+'</div>'+thuVungChon(o.chon||[],o.khoa||o.noi,o.them)+(o.khoaDay?'':thuDay(canh||o.binh))+'</div>'
 }
 // Vùng lựa chọn: tối đa 6 nút. Nhiều hơn thì 5 nút + một ô lật trang (‹ 1/2 ›), hoặc nút "Thêm" ở trận đánh.
 function thuVungChon(ds,khoa,them){
@@ -60,23 +68,38 @@ function thuVungChon(ds,khoa,them){
  }
  return '<div class="thuChon">'+html+'</div>'
 }
-const thuTabs=['Túi','Nhân vật','Kỹ năng','Nhiệm vụ','Bản đồ','Nhật ký']
+const thuTabs=['Hành trang','Nhân vật','Kỹ năng','Nhiệm vụ','Bản đồ','Nhật ký']
 function thuMoBang(v){panel=panel===v?'':v;thuDv='';thuSel=null;thuKham=false;thuXem=false}
 function thuUong(i){if(p.fight)turn('pot',i);else potion(i)}
-// Thanh dưới: hai quả cầu + bốn bình thuốc ở hàng trên, sáu tab ở hàng dưới. khoa=true: đang đọc truyện hoặc chưa có nhân vật.
-function thuDay(khoa){
- const s=p?calc():null
- const cau=(n,v,max)=>'<div class="cau '+n+'"><div style="height:'+(max?clamp(v/max*100,0,100):0)+'%"></div><b>'+(max?Math.max(0,v)+'<br>'+max:'')+'</b></div>'
- const ten=['Máu','Năng lượng','Toàn hồi','Giải độc']
- return '<div class="thuDay'+(khoa?' khoa':'')+'"><div class="hang1">'+cau('do',p?.hp,s?.hp)+
- '<div class="binh">'+join([0,1,2,3],i=>B('<i></i>×'+(p?p.belt[i]:0),()=>{if(p&&!khoa)thuUong(i)},'b'+i).replace('<button','<button title="Bình '+ten[i].toLowerCase()+'"'))+'</div>'+
- cau('xanh',p?.mp,s?.mp)+'</div><div class="hang2">'+join(thuTabs,v=>B(v,()=>{if(p&&!khoa)thuMoBang(v)},panel===v&&!khoa?'active':''))+'</div></div>'
+const thuNet={
+ 'Hành trang':'M5 7h14l2 14H3L5 7Zm4 0V5a3 3 0 0 1 6 0v2M8 12h8v5H8z',
+ 'Nhân vật':'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 8 0 0 1 16 0Z',
+ 'Kỹ năng':'M14 2 4 14h7l-1 8 10-13h-7z',
+ 'Nhiệm vụ':'M8 5H5v16h14V5h-3M9 3h6v4H9zM8 13l3 3 5-6',
+ 'Bản đồ':'M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3ZM9 2v17m6-14v17',
+ 'Nhật ký':'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+ pause:'M8 5v14m8-14v14'
+}
+function thuIcon(k){
+ return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+thuNet[k]+'"/></svg>'
+}
+function thuBinh(){
+ return '<div class="binh">'+join(['Hồi Huyết','Hồi Khí','Toàn Hồi','Giải Độc'],(t,i)=>B('<i></i>'+t+' ×'+p.belt[i],()=>thuUong(i),'b'+i))+'</div>'
+}
+function thuDay(canh){
+ const s=canh?calc():null
+ const vitals=canh?'<div class="sinhLuc">'+join([['Huyết','hp'],['Năng lượng','mp'],['Thể lực','sp']],([name,k])=>
+  '<span>'+name+' <b>'+p[k]+'/'+s[k]+'</b><i style="width:'+clamp(100*p[k]/s[k],0,100)+'%"></i></span>')+'</div>':''
+ return '<div class="thuDay">'+vitals+'<div class="hang2">'+join(thuTabs,v=>{
+  const point=v==='Nhân vật'&&(p.ap||p.tp)||v==='Kỹ năng'&&p.kp
+  return B(thuIcon(v)+v+(point?'<strong class="point">!</strong>':''),()=>thuMoBang(v),panel===v?'active':'')
+ })+'</div></div>'
 }
 // ───────── Lật trang thay cho cuộn ─────────
 // Hộp [data-lat] chứa các mục [data-o]. Sau mỗi lần vẽ, thuXep() đo thật: mục nào không vừa thì sang trang sau.
 function thuLat(key){return '<span class="latNut an" data-nut="'+key+'">'+B('‹',()=>thuLatToi(key,-1))+'<i>1/1</i>'+B('›',()=>thuLatToi(key,1))+'</span>'}
 function thuLatToi(key,d){const n=thuSoTr[key]||1;thuTrang[key]=((thuTrang[key]||0)+d+n)%n}
-const thuCau=s=>s.match(/[^.!?…]+[.!?…]+[”"]?\s*|[^.!?…]+$/g)||[s]
+const thuCau=s=>s.match(/.+?(?:[.!?…]+[”"]?(?=\s|$)|$)/gs)||[s]
 // Đoạn kể: mỗi câu là một mục, để trang nào cũng ngắt ở cuối câu. parts: chuỗi hoặc {t, cl, mau}.
 function thuVan(key,parts,cl=''){
  let html='',dau=true
@@ -113,6 +136,9 @@ function thuXep(){
  }
 }
 function thuSauVe(){
+ for(const box of document.querySelectorAll('.phanTrang')){
+  for(const e of box.children)e.dataset.o=''
+ }
  const mot=!!document.querySelector('.thuKhung')
  document.documentElement.classList.toggle('thuMot',mot)
  if(mot){window.scrollTo(0,0);thuXep()}
@@ -142,9 +168,11 @@ function thuTabCon(k,ds,phai=''){
  return '<div class="tabCon">'+join(ds,([id,t])=>B(t,()=>{thuTab[k]=id;thuSel=null;thuKham=false},thuTab[k]===id?'active':''))+'<em>'+phai+'</em></div>'
 }
 
-// ───────── Màn hình chính ─────────
-rootMenu=function(){
- return thuGoc.rootMenu().replace('<p>Mỗi tên người giữ một tấc đất khỏi chìm.</p>','<p>Chín khe nứt mở ra trên ba miền, ma vật tràn qua, và ngươi vừa tỉnh dậy với bàn tay nóng đỏ.</p>').replace('<p class="ver">','<p class="ver">Bản thử giao diện • ')
+function thuTrangDai(key,html){
+ return '<div class="phanTrang" data-lat="'+key+'">'+html+'</div>'+thuLat(key)
+}
+screenView=function(){
+ return '<section class="thuKhung menuTrang"><div class="thuTop">'+B('Quay lại',goBack)+'<b>'+screen+'</b></div><div class="thuChinh">'+(notice?line(esc(notice)):'')+thuTrangDai('menu',screenContent())+'</div></section>'
 }
 
 // ───────── H. Tạo nhân vật ─────────
@@ -159,19 +187,19 @@ const thuLop=[
 creation=function(){
  const c=classes[chosen]
  const o=(t,i,on,fn)=>thuONut('<b>'+t.name+'</b><small>'+stats[t.up]+' +'+t.amount+' · '+stats[t.down]+' −2</small>',fn,on,'','chu')
- const tabs='<div class="tabCon">'+join(['Kiểu thức tỉnh','Xuất thân','Đặc tính '+pair.length+'/2'],(t,i)=>B(t,()=>thuTao=i,thuTao===i?'active':''))+'</div>'
+ const tabs='<div class="tabCon">'+join(['Lớp nhân vật','Xuất thân','Đặc tính '+pair.length+'/2'],(t,i)=>B(t,()=>thuTao=i,thuTao===i?'active':''))+'</div>'
  let chinh
  if(thuTao===0)chinh='<div class="lop">'+join(classes,(v,i)=>B(v.name,()=>chosen=i,i===chosen?'active':''))+'</div>'+
-  '<div class="hinh">'+art(c.id+'_lung','lung')+'</div>'+
-  thuVan('tao',[thuLop[chosen]])+
+  '<div class="hinh">'+art(c.id,'lung')+'</div>'+
+  thuVan('tao',[thuLop[chosen],{t:'Ứng chiêu · '+classResponses[chosen].name+': '+classResponses[chosen].hint+'.',cl:'bao'}])+
   '<p class="chiSo">'+stats.map((s,i)=>s+' '+c.base[i]).join(' · ')+' · quen dùng '+c.fav.map(i=>types[i].toLowerCase()).join(', ')+'<br>Ba nhánh: '+trees.slice(chosen*3,chosen*3+3).join(', ')+'</p>'+
   '<label class="ten">Tên ngươi <input maxlength="24" id="hero" aria-label="Tên" value="'+esc(hero)+'"></label>'
  else if(thuTao===1)chinh='<p class="nhan">Trước ngày khe nứt mở, ngươi là ai? Chọn một.</p><div class="luoiChu" data-lat="xt">'+join(traits.slice(0,4),(t,i)=>o(t,i,i===origin,()=>origin=i))+'</div>'+thuLat('xt')
  else chinh='<p class="nhan">Hai nết sẵn có trong người. Đang chọn '+pair.length+'/2.</p><div class="luoiChu" data-lat="dt">'+join(traits.slice(4,16),(t,j)=>{const i=j+4;return o(t,i,pair.includes(i),()=>{if(pair.includes(i))pair=pair.filter(n=>n!==i);else{if(pair.length===2)pair.shift();pair.push(i)}})})+'</div>'+thuLat('dt')
- const di=()=>{if(pair.length===2){resume(slot,null);create(chosen,hero.trim().replace(/[<>]/g,'')||'Lữ khách',[origin,...pair],hard);p.log=p.log.filter(([s])=>!thuLoreCu(s));let queue=p.queue;p.queue=[];if(!save()){p=null;alert('Không ghi được ô lưu');return}p.queue=queue;creating=false;branch=0;panel='';thuVe('ben')}}
+ const di=()=>{if(pair.length===2){thuTab={};thuKe=[];thuAction='';resume(slot,null);create(chosen,hero.trim().replace(/[<>]/g,'')||'Lữ khách',[origin,...pair],hard);p.log=p.log.filter(([s])=>!thuLoreCu(s));let queue=p.queue;p.queue=[];if(!save()){p=null;alert('Không ghi được ô lưu');return}p.queue=queue;creating=false;branch=0;panel='';thuVe('ben')}}
  sky('m0')
- return thuKhung({cl:'tao',noi:'Ngươi thức tỉnh theo kiểu nào?',chinh:'<div class="bang">'+tabs+chinh+'</div>',khoaDay:true,khoa:'tao',chon:[
-  pair.length===2?B('Lên đường',di,'main'):B('Cần chọn đủ hai đặc tính',()=>thuTao=2),
+ return thuKhung({cl:'tao',noi:'Chọn lớp nhân vật',chinh:'<div class="bang">'+tabs+chinh+'</div>',khoaDay:true,khoa:'tao',chon:[
+  pair.length===2?B('Bắt đầu',di,'main'):B('Cần chọn đủ hai đặc tính',()=>thuTao=2),
   B(hard?'Sinh tử: đang bật':'Sinh tử: đang tắt',()=>hard=!hard,hard?'active':''),
   B('‹ Quay về',home,'lui')]})
 }
@@ -223,15 +251,20 @@ function thuHuyetTe(){
  if(k>thuMuc.k){thuMuc.k=k;thuMuc.tin=tinHuyetTe[Math.min(k,tinHuyetTe.length)-1]}
  return thuMuc.tin
 }
-function thuChuaLuu(){const [n,m]=elapsed();return !checkpoint||n>0||m>=3}
+function thuChuaLuu(){
+ const [n,m]=elapsed(),v=checkpoint?.p
+ return !v||n>0||m>=3||v.map!==p.map||v.gold!==p.gold||v.nt.partner?.id!==companion()?.id||
+  v.ap!==p.ap||v.kp!==p.kp||v.tp!==p.tp||v.found!==p.found||v.bag.length!==p.bag.length||
+  p.quests.some((value,i)=>v.quests[i]!==value)
+}
 function thuLuu(){return save()}
 
 // Từng người: tả bằng việc họ đang làm; lời nói ngắn, có thứ bậc xưng hô.
 // vai: chữ dưới tên. ta: [ngày, đêm] hoặc hàm. noi: các câu, bấm "Hỏi chuyện" lần lượt.
 const thuNguoi={
- n0:{vai:'người rủ ngươi về bến',
+ n0:{vai:'Ủy Thác Sứ • ái nữ Ôn Trầm',
   ta:()=>[
-   'Ôn Lam dịch cây cung sang bên, lấy cùi tay miết phẳng một nếp gấp trên bản đồ. Về sau ngươi mới biết, người cô tìm không còn ở phía con sông này.',
+   'Dưới khuỷu tay Ôn Lam là tấm bản đồ ố nước. Cô đã khoanh đậm một chỗ trên đường ngươi đuổi theo đứa bé xách cơm.',
    'Ôn Lam đang đếm lại bó tên, đếm tới nửa chừng thì quên, lại đếm từ đầu.',
    'Ôn Lam chùi vội bàn tay dính nhựa cây vào vạt áo, mắt dò một lượt từ vai xuống chân ngươi.',
    'Ôn Lam đẩy bát nước về phía ngươi, tay kia vẫn giữ một góc bản đồ.',
@@ -243,61 +276,61 @@ const thuNguoi={
    ['Ngồi đi. Cha ta đi chuyến đò cuối rồi không thấy về, ta hỏi khắp bến, mỗi người chỉ một hướng.','Ngươi mới tỉnh, đừng gồng. Hôm đầu ta bắn ba mũi tên là lăn ra ngủ giữa đường đấy.'],
    ['Còn đứng đây à? Liễu Bi ở ngay bìa rừng lau, xuống đò một quãng là tới. Hay ngươi sợ ướt giày?','Ra bến đò, bảo người lái cho sang Lô Hoa Lâm. Ta giữ chỗ này chờ ngươi.'],
    ['Về rồi! Tay chân còn đủ cả chứ, đưa ta đếm thử.'],
-   ['Ngươi nghỉ được nửa buổi rồi đấy. Ta thì chưa chợp mắt, cứ nhắm lại là nghe tiếng chèo.'],
-   ['Mấy thứ lảng vảng ngoài rừng lau không nghe tiếng người đâu. Thấy thì đừng gọi, cứ đánh.','Lần theo vết kéo trên bùn là gặp chúng. Đánh không lại thì chạy, ta không cười đâu. Cười ít thôi.'],
+   ['Lúc ngươi nghe anh gọi, ngươi có định trả lời không? Ta hỏi vì… ta đã trả lời chị ta.'],
+   ['Bọn giăng lưới ngủ trên cây. Nhớ ngước lên nhìn cả trên đầu.','Lần theo vết kéo trên bùn là gặp chúng. Đánh không lại thì chạy, ta không cười đâu. Cười ít thôi.'],
    ['Ngươi về mà áo không rách miếng nào, ta bắt đầu ngờ ngươi trốn sau bụi lau đấy.'],
    ['Thiết Miêu Than xa hơn rừng lau nhiều. Lần này ta không trêu nữa, ngươi đi cẩn thận.']
   ][thuChang()]},
- n1:{vai:'chủ quầy tạp hóa',
+ n1:{vai:'Chưởng Quỹ',
   ta:['Bắc Thần không rời mắt khỏi cuốn sổ, ngón tay gảy bàn tính nhanh tới mức hạt gỗ kêu liền một tràng. Thấy bóng ngươi đổ lên quầy mới gập sổ lại, đẩy cái khay thuốc ra trước.',
       'Bắc Thần đếm tiền dưới ngọn đèn dầu, xếp thành từng cọc mười đồng. Thấy ngươi, chủ quầy lấy khuỷu tay che mấy cọc tiền rồi mới ngẩng lên.'],
   noi:['Khách cứ xem, giá ghi cả rồi. Mua chịu thì không, ta còn chưa biết mai có đò hàng nào về.','Nhìn tay khách là biết mới cầm vũ khí. Lấy thêm bình thuốc đỏ đi, ta không nói chơi đâu.']},
- n2:{vai:'thợ rèn',
+ n2:{vai:'Thiết Tượng',
   ta:['Đỉnh Vũ quay lưng ra cửa, nện búa xuống một lưỡi giáo còn đỏ, tàn lửa bắn lên tạp dề da. Anh không ngẩng lên, chỉ hất cằm về cái ghế đẩu.',
       'Lò đã ủ than. Đỉnh Vũ ngồi mài một lưỡi rìu dưới ngọn đèn dầu, đá mài rít từng hồi, mồ hôi trên cổ anh còn chưa khô.'],
   noi:['Lò này lò mượn, bễ hở, than ẩm. Lò của ta nằm bên kia rừng lau, giờ ma vật nó ngủ trong ấy.','Đưa đồ đây thì đưa, đừng đứng ngó. Ngươi cầm vũ khí kiểu đó, ba hôm nữa lại vác tới cho ta sửa.']},
- n3:{vai:'Hiệp Sĩ Thánh',
+ n3:{vai:'Y Sư • Thánh Kỵ Sĩ',
   ta:['Thanh Liên quỳ một gối bên chiếu, hai bàn tay úp trên vết rách ở bắp chân một người gác bến, kẽ ngón tay rịn ra ánh sáng nhạt. Tấm khiên dựng ở góc quán, cạnh mấy sọt thuốc đã buộc dây chờ chuyển đi.',
       'Quán thuốc chỉ thắp một ngọn đèn. Thanh Liên ngồi chia thuốc vào từng gói giấy, người bệnh nằm quanh đã ngủ, cô đặt ngón tay lên môi ra hiệu cho ngươi nhẹ chân.'],
   noi:['Ngồi xuống đã, thở cho đều. Vết thương nào ta cũng xem, kể cả vết ngươi định giấu.','Mấy sọt thuốc kia phải tới được các làng mé dưới. Đường mà thông, ta sẽ tự gánh đi.']},
- n4:{vai:'người bán hàng không rõ gốc',
+ n4:{vai:'Huyền Thương',
   ta:['Tiêu Dật ngồi xổm sau tấm vải dầu, mũ trùm sụp xuống tận mày, trước mặt là mấy cái bọc buộc kín bằng dây gai. Ngươi vừa cúi xuống, gã đã lấy bàn tay che cái bọc gần nhất.',
       'Tiêu Dật đã cuốn gần hết tấm vải dầu, chỉ để lại ba cái bọc dưới ngọn đèn treo trên gậy. Gã ngó trước ngó sau rồi mới vẫy ngươi lại gần.'],
   noi:['Hàng ta nhặt ở mấy làng bỏ hoang, không hỏi của ai. Mở bọc ra là của tiểu hữu, hay dở gì cũng không trả lại.','Tiểu hữu đừng nhìn mặt ta kỹ thế. Nhìn hàng thôi.']},
- n5:{vai:'người giữ kho',
+ n5:{vai:'Khố Quan',
   ta:['Huyền Mặc ngồi trên bậc cửa kho, chùm chìa khóa gài ở thắt lưng, tay xoay chậm một viên ngọc tím. Thấy ngươi, chỉ gật đầu một cái rồi nhích sang bên, chừa lối vào.',
       'Cửa kho khép hờ. Huyền Mặc ngồi bên trong với một ngọn nến, lật từng trang sổ, môi mấp máy đọc không thành tiếng.'],
   noi:['Gửi thì gửi. Lấy thì lấy.','Sổ người mất tích ta để trong kho. Ngươi ra rừng lau, gặp ai còn sống thì hỏi tên, về nói ta.']},
- n6:{vai:'đội trưởng đội canh',
+ n6:{vai:'Đội Trưởng',
   ta:['Vân Đằng không rời tay khỏi cán giáo, mắt lướt từ vũ khí xuống đôi giày ngươi rồi mới gật đầu. Sau lưng anh, mấy tân binh đang tập đâm vào bao cát.',
       'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ngươi, anh giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
   noi:['Đứng thẳng lên. Ra khỏi cổng là hết người đỡ lưng, tân binh ạ.','Ta cho mượn một lính thì ngươi liệu mà mang nó về. Nó mà nằm lại ngoài ấy, ta tính sổ với ngươi trước.']},
- n7:{vai:'ký sử của trấn',
+ n7:{vai:'Ký Sử Quan',
   ta:['Tử Vân ngồi bệt dưới hiên kho, sổ đặt trên đầu gối, lá cờ hiệu dựng sau lưng cứ chực đổ. Cậu thấy ngươi thì lóng ngóng đứng dậy, làm sánh cả mực ra tay.',
-      'Tử Vân chép sổ dưới ngọn đèn lồng, ngáp một cái dài rồi giật mình khi bóng ngươi đổ lên trang giấy.'],
+      'Tử Vân chép sổ dưới ngọn đèn lồng, lấy tay che một vết mực còn ướt.'],
   noi:['Tiền bối cho tiểu đệ xin cái tên, sổ trấn phải ghi đủ người ra kẻ vào. Chữ tiểu đệ xấu, tiền bối đừng cười.','Ai ra khỏi cổng tiểu đệ cũng ghi giờ. Tiền bối nhớ về để tiểu đệ còn gạch tên khỏi cột chưa về.']}
 }
 function thuTa(n){const t=thuNguoi[n.id].ta;return typeof t==='function'?t():t[thuGio()===3?1:0]}
 function thuNoiChuyen(n){
- const t=thuNguoi[n.id].noi,a=typeof t==='function'?t():t,k=n.id+thuChang()
- thuLuot[k]=((thuLuot[k]??-1)+1)%a.length;thuLoi=a[thuLuot[k]]
+ const t=thuNguoi[n.id].noi,ds=typeof t==='function'?t():t
+ const k=n.id+thuChang()
+ thuLuot[k]=((thuLuot[k]??-1)+1)%ds.length;thuLoi=ds[thuLuot[k]]
 }
-// Việc trong phạm vi bản thử: lời mời, nút nhận, nút báo, lời lúc vừa nhận, và dòng ghi trong bảng Nhiệm vụ. Viết riêng từng việc.
 const thuViec={
- 0:{ten:'Xem tấm bia Liễu Bi',moi:'Liễu Bi là tấm bia đá ở bìa rừng lau, người ta bảo mấy hôm nay mặt bia cứ rịn nước. Ngươi ra xem giúp ta, tiện làm quen tay chân luôn.',nhan:'Nhận lời ra Liễu Bi',tra:'Kể chuyện tấm bia',
-    da:'Men theo bờ đê cũ mà đi. Thấy cột sáng lạ thì đứng xa mà nhìn, đừng chạm tay vào.',
-    ghi:['Ôn Lam nhờ ngươi ra xem tấm bia Liễu Bi ở bìa rừng lau.','Xuống đò sang Lô Hoa Lâm, tìm tới tấm bia Liễu Bi.','Ngươi đã thấy tấm bia rịn nước mặn. Về bến kể cho Ôn Lam.','Đã kể cho Ôn Lam chuyện tấm bia.']},
- 1:{ten:'Dẹp lối rừng lau',moi:'Ngoài rừng lau có mấy thứ cứ chặn lối ra bến, đò chở người chạy nạn không dám cập. Ngươi dẹp một trận cho chúng dạt đi.',nhan:'Nhận lời dẹp lối rừng lau',tra:'Báo đã dẹp xong',
-    da:'Chúng đi lẻ thôi. Con nào chùng người lấy đà thì ngươi thủ cho kỹ, đừng ham đánh.',
-    ghi:['Ôn Lam muốn nhờ ngươi dẹp mấy thứ chặn lối ra bến.','Sang Lô Hoa Lâm, lần theo vết kéo và hạ một con chặn lối.','Lối rừng lau đã thông. Về bến báo cho Ôn Lam.','Đã báo cho Ôn Lam, đò chạy nạn cập bến được rồi.']},
- 24:{ten:'Tìm hòm trong bụi lau',moi:'Mấy nhà chạy khỏi Lô Hoa Lâm còn giấu hòm trong bụi lau. Tiền bối tiện đường thì mở giúp một cái, xem còn gì, tiểu đệ ghi vào sổ.',nhan:'Nhận lời tìm hòm',tra:'Báo đã mở được hòm',
-    da:'Tiểu đệ ghi tên tiền bối vào cột người đi tìm rồi đấy. Hòm nào còn niêm sáp là hòm chưa ai động tới.',
-    ghi:['Tử Vân nhờ ngươi mở giúp một cái hòm giấu trong bụi lau.','Sang Lô Hoa Lâm, lục bụi lau tìm một cái hòm.','Ngươi đã mở được hòm. Về dãy chợ báo cho Tử Vân.','Tử Vân đã ghi cái hòm vào sổ.']}
+ 0:{moi:'Dì bán cơm vừa chỉ cho ta lối đứa bé ấy đi. Cũng là lối cha ta đi trước khi mất tích. Qua Lô Hoa Lâm với ta nhé?',nhan:'Nhận lời ra Liễu Bi',tra:'Kể chuyện tấm bia',
+    da:'Xuống đò sang Lô Hoa Lâm. Tìm tới bia Liễu Bi. Nghe anh ngươi gọi cũng đừng đáp lời.',
+    ghi:['Hỏi Ôn Lam về đứa bé xách cơm.','Xuống đò sang Lô Hoa Lâm, tìm tới bia Liễu Bi.','Giọng anh Túc vọng ra từ ống đồng. Về bến kể cho Ôn Lam.','Dưới bia có ống dẫn về bãi sắt.']},
+ 1:{moi:'Có kẻ mang lưới bắt người vào rừng. Theo vết kéo trên bùn, dẹp bọn chặn lối rồi tìm tờ lệnh chúng mang theo nhé.',nhan:'Nhận lời dẹp lối rừng lau',tra:'Đưa Ôn Lam tờ lệnh',
+    da:'Thấy vết kéo ở Lô Hoa Lâm thì đi dọc mép bùn. Đừng bước vào chính giữa.',
+    ghi:['Ôn Lam cần tìm lệnh bắt người.','Ở Lô Hoa Lâm, lần theo vết kéo và hạ một toán chặn lối.','Về bến đưa tờ lệnh cho Ôn Lam.','Tên trên lệnh áp giải được ghi thành từng đôi.']},
+ 24:{moi:'Đò trôi về mà lão Độ Phu thì mất. Tiền bối tìm hộ tiểu đệ tấm vé trong hòm ở rừng lau nhé. Có vé là biết lão đi luồng nào.',nhan:'Nhận lời tìm hòm',tra:'Đưa Tử Vân tấm vé',
+    da:'Hòm còn niêm sáp, giấu trong bụi lau cạnh bãi đò.',
+    ghi:['Tử Vân đang tìm lão Độ Phu.','Lục bụi lau ở Lô Hoa Lâm lấy vé đò.','Mang tấm vé về hiên kho cho Tử Vân.','Tử Vân đã nhận vé đò.']}
 }
 function thuViecCua(n){
- const q=campaignQuests.find(q=>q.npc===n.id&&q.a===0&&p.quests[q.i]!==3&&available(q))
+ const q=campaignQuests.find(q=>q.npc===n.id&&q.a===0&&p.quests[q.i]!==3&&available(q)&&canGo(q.m))
  if(!q)return null
- const v=p.quests[q.i],t=thuViec[q.i]||{moi:thuCam.test(q.name)?'':'Ta còn một việc: '+q.name.split(' • ')[0].toLowerCase()+'.',nhan:'Nhận việc mới',tra:'Báo việc đã xong'}
+ const v=p.quests[q.i],t=thuViec[q.i]||{moi:dockJobs[q.i],nhan:q.objective,tra:'Kể chuyện ở '+maps[q.m].name}
  return {q,v,t}
 }
 // a) Nhận việc: lời giao việc đã hiện theo kiểu mới, nên bỏ trang thoại "nhận việc" kiểu cũ của chính việc ấy (đánh dấu đã đọc).
@@ -305,27 +338,38 @@ function thuNhanViec(i){
  quest(i)
  const t=thuViec[i],id='nhan_'+quests[i].id
  if(t&&p.queue.includes(id)){p.queue=p.queue.filter(x=>x!==id);addOnce(p.seen,id)}
- thuLoi=t?.da||''
+ thuLoi=p.quests[i]===2?'Ngươi đã mang về rồi à? Cho ta xem với.':t?.da||''
 }
 function thuGap(id,ve,tenVe){
  const n=npcs.find(n=>n.id===id),g=thuNguoi[id],viec=thuViecCua(n);discover(id)
+ const phu=(companion()?.id===id||p.nt.lost===id)&&{
+  n2:['Thợ phụ','Ngươi gặp người thợ phụ đang gắp than. Đỉnh Vũ đã giao lò cho anh trước khi rời trấn.'],
+  n3:['Cô học việc','Cô học việc của Thanh Liên gỡ mấy thang thuốc khỏi xà nhà. “Sư phụ dặn ta trông quán. Ngồi xuống đây, để ta xem vết thương.”'],
+  n5:['Thư lại','Huyền Mặc đã gửi chùm chìa cho người thư lại. Thấy ngươi, ông kéo sổ ra khỏi ngăn bàn.'],
+  n0:['Bàn đội canh',activePartner()?.id==='n0'?'Ôn Lam mở bản đồ bên cạnh ngươi, trỏ vào con đường đội canh vừa đánh dấu.':'Viên đội trưởng mở sổ của Ôn Lam, cùng ngươi xem những đoạn đường còn tắc.']
+ }[id]
  const chon=[]
  if(viec&&viec.v===0)chon.push(B(viec.t.nhan,()=>thuNhanViec(viec.q.i),'main'))
  if(viec&&viec.v===2)chon.push(B(viec.t.tra,()=>{quest(viec.q.i);thuLoi=''},'main'))
  if(id==='n0'&&!companion()&&p.quests[40]!==3&&!p.nt.lost)chon.push(B('Rủ một người đi cùng',()=>thuRu=true))
- if(id==='n3')chon.push(B('Nhờ chữa thương',()=>{rest();thuLoi='';thuNhac='Thanh Liên áp bàn tay lên vai ngươi, hơi ấm chạy dọc sống lưng, chỗ đau dịu dần rồi mất hẳn.'}))
+ if(id==='n3')chon.push(B('Nhờ chữa thương',()=>{
+  const hurt=p.hp<calc().hp
+  rest();thuLoi=''
+  thuNhac=!hurt?'Ngươi nghỉ một lát ở hiên quán rồi uống một bát nước ấm.':phu?'Cô học việc thay băng rồi rót cho ngươi một bát thuốc ấm.':'Thanh Liên áp bàn tay lên vai ngươi, chỗ đau dịu dần.'
+ }))
  if(id==='n1')chon.push(B('Xem hàng',()=>{thuDv='hang';thuSel=null;panel=''}))
  if(id==='n2')chon.push(B('Nhờ sửa và rèn đồ',()=>{thuDv='lo';thuSel=null;panel=''}))
  if(id==='n4')chon.push(B('Mua một cái bọc • 95 vàng',()=>{const g0=p.gold;service(n);pay(95,()=>give(loot(25,95)));thuLoi='';thuNhac=p.gold<g0?'Tiêu Dật đẩy cái bọc sang, rụt tay về ngay. Ngươi cởi dây gai, bên trong có một món đồ.':'Tiêu Dật liếc túi tiền của ngươi rồi kéo cái bọc về phía mình.'}))
- if(id==='n5')chon.push(B('Mở kho gửi đồ',()=>{panel='Túi';thuTab.tui='kho';thuSel=null}))
+ if(id==='n5')chon.push(B('Mở kho gửi đồ',()=>{panel='Hành trang';thuTab.tui='kho';thuSel=null}))
  if(id==='n6')chon.push(!p.merc?B('Mượn một lính • 100 vàng',()=>{const g0=p.gold;pay(100,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ngươi.':'Vân Đằng nhìn túi tiền của ngươi, lắc đầu.'}):
   p.merc.hp?null:B('Chuộc thuốc cứu lính • 60 vàng',()=>{pay(60,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.merc.hp?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ngươi.':''}))
- chon.push(B('Hỏi chuyện',()=>thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
- const moi=viec&&viec.v===0&&viec.t.moi&&!thuLoi?viec.t.moi:''
- const dau='<div class="gap">'+art(id,'chanDung')+'<div class="ten"><b>'+n.name+'</b><em>'+g.vai+'</em></div></div>'
+ chon.push(B('Hỏi chuyện',()=>phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
+ const moi=viec?.v===0?viec.t.moi:''
+ const nho=phu&&activePartner()?.id!==id?'':dockMemory(id)
+ const dau='<div class="gap">'+(phu?'':art(id,'chanDung'))+'<div class="ten"><b>'+(phu?phu[0]:n.name)+'</b><em>'+(phu?'Trông thay '+n.name:g.vai)+'</em></div></div>'
  if(thuRu&&id==='n0')return {chinh:dau+thuVan('ru',['Ôn Lam hất hàm về phía bến, nơi mấy người đang giúp đội canh dỡ hàng. Bốn người ở đây đã thức tỉnh, kể cả cô. Ngươi chỉ rủ được một.',...thuBan.map(b=>({t:b[0]+': '+b[1]+'.',cl:'them1'}))]),
   chon:[...allies.map(([n],i)=>B('Rủ '+thuBan[i][0],()=>{recruit(i);thuRu=false;if(companion())thuNhac=thuBan[i][0]+' gật đầu: “'+thuBan[i][2]+'”'})),B('Thôi, để sau',()=>thuRu=false,'lui')],khoa:'ru'}
- return {chinh:dau+thuVan('gap',[thuTa(n),thuNhac,thuLoi||moi?{t:thuLoi||moi,cl:'noi'}:null,...thuTinMoi()]),chon,khoa:'gap'+id}
+ return {chinh:dau+thuVan('gap',[phu?phu[1]:thuTa(n),thuNhac,thuLoi||nho?{t:thuLoi||nho,cl:'noi'}:null,!thuLoi&&moi?{t:moi,cl:'noi'}:null,...thuTinMoi()]),chon,khoa:'gap'+id}
 }
 // Bốn người có thể đi cùng (mục 8 của lore): mỗi người một câu, theo tính cách và lý do đã duyệt.
 const thuBan=[
@@ -340,95 +384,105 @@ function thuTran(){
  const gap={onlam:['n0','ben','Quay ra bến'],lo:['n2','ben','Rời lò rèn'],thuoc:['n3','ben','Rời quán thuốc'],bacthan:['n1','cho','Quay ra dãy chợ'],tieudat:['n4','cho','Quay ra dãy chợ'],kho:['n5','cho','Quay ra dãy chợ'],tuvan:['n7','cho','Quay ra dãy chợ'],vandang:['n6','do','Quay lại cầu đò']}[thuNoi]
  if(gap)return thuGap(...gap)
  if(thuNoi==='cho')return {chinh:thuVan('cho',[dem?
-  'Dãy chợ về đêm chỉ còn vài ngọn đèn. Bắc Thần vẫn ngồi sau quầy tạp hóa đếm tiền, cách đó hai sạp, Tiêu Dật đang cuốn dở tấm vải dầu. Cuối dãy, cửa kho của Huyền Mặc khép hờ, hắt ra ánh nến, và cậu ký sử Tử Vân còn chép sổ dưới hiên.':
-  'Dãy chợ chỉ còn một nửa số sạp mở, lối đi vương vỏ sò với rơm ướt. Bắc Thần ngồi sau quầy tạp hóa gảy bàn tính, cách đó hai sạp, Tiêu Dật trùm mũ kín đầu bày hàng trên một tấm vải dầu. Cuối dãy là cửa kho, Huyền Mặc ngồi giữ chùm chìa, bên hiên cậu ký sử Tử Vân cắm cúi chép sổ.']),
-  chon:[nut('Tới quầy Bắc Thần',()=>thuVe('bacthan')),nut('Xem hàng của Tiêu Dật',()=>thuVe('tieudat')),nut('Vào kho gặp Huyền Mặc',()=>thuVe('kho')),nut('Lại hiên chỗ Tử Vân',()=>thuVe('tuvan'),p.quests[24]===2),B('Quay ra bến',()=>thuVe('ben'),'lui')]}
+  'Dãy chợ về đêm chỉ còn vài ngọn đèn. Bắc Thần vẫn ngồi sau quầy tạp hóa đếm tiền, cách đó hai sạp, Tiêu Dật đang cuốn dở tấm vải dầu. Cuối dãy, cửa kho khép hờ, hắt ra ánh nến, và cậu ký sử Tử Vân còn chép sổ dưới hiên.':
+  'Dãy chợ chỉ còn một nửa số sạp mở, lối đi vương vỏ sò với rơm ướt. Bắc Thần ngồi sau quầy tạp hóa gảy bàn tính, cách đó hai sạp, Tiêu Dật trùm mũ kín đầu bày hàng trên một tấm vải dầu. Cuối dãy là cửa kho, chùm chìa treo trên cột, bên hiên cậu ký sử Tử Vân cắm cúi chép sổ.']),
+  chon:[nut('Tới quầy Bắc Thần',()=>thuVe('bacthan')),nut('Xem hàng của Tiêu Dật',()=>thuVe('tieudat')),nut('Vào kho',()=>thuVe('kho')),nut('Lại hiên chỗ Tử Vân',()=>thuVe('tuvan'),p.quests[24]===2),B('Quay ra bến',()=>thuVe('ben'),'lui')]}
  if(thuNoi==='do'){
   const chua=thuChuaLuu()
   return {chinh:thuVan('do',[dem?
    'Cuối cầu ván, con đò của trấn dập dềnh bên cọc mốc, người lái ngồi co ro dưới ngọn đuốc. Vân Đằng chống giáo chắn ngang lối xuống, soi mặt từng người.':
    'Cuối cầu ván, con đò của trấn dập dềnh bên cọc mốc, người lái ngồi vá lưới chờ khách. Vân Đằng chống giáo chắn ngang lối xuống, soát từng người một.',
-   thuNhac||(thuHoi?'Ngươi vừa đặt một chân xuống đò thì người lái hất hàm về phía cọc mốc. Chưa buộc vải mà đi, ngã ngoài ấy là mất trắng quãng vừa rồi.':chua?'Trên cọc mốc chưa có dải vải nào của ngươi.':'')]),
+   thuNhac||(thuHoi?'Ngươi vừa đặt một chân xuống đò thì người lái hất hàm về phía điểm lưu. Chưa lưu game mà đi, ngã ngoài ấy là mất trắng quãng vừa rồi.':chua?'Chưa lưu game. Chết sẽ mất hết tiến độ từ đầu.':'')]),
   khoa:'do'+thuHoi,chon:thuHoi?
-   [nut('Buộc vải rồi xuống đò',()=>{thuLuu();thuVe('ben');travel(1)},true),nut('Cứ thế mà đi',()=>{thuVe('ben');travel(1)}),B('Thôi, quay lại',()=>thuHoi=false,'lui')]:
+   [nut('Lưu rồi xuống đò',()=>{if(!thuLuu()){thuNhac='Không lưu được. Kiểm tra bộ nhớ máy.';return}thuVe('ben');travel(1)},true),nut('Cứ thế mà đi',()=>{thuVe('ben');travel(1)}),B('Thôi, quay lại',()=>thuHoi=false,'lui')]:
    [nut('Xuống đò đi Lô Hoa Lâm',()=>{if(thuChuaLuu()){thuHoi=true;thuNhac=''}else{thuVe('ben');travel(1)}},c===1||c===4),
-    B('Buộc vải vào cọc mốc <small>lưu</small>',()=>{thuNhac=thuLuu()?'Ngươi buộc một dải vải vào cọc mốc, thắt hai vòng. Từ giờ có ngã ở đâu, ngươi cũng tỉnh lại từ chỗ này.':'Dải vải tuột khỏi cọc, không buộc được. Thử lại lần nữa, hoặc xem máy còn chỗ ghi không.'}),
+    B('Lưu game',()=>{thuNhac=thuLuu()?'Đã lưu.':'Không lưu được. Kiểm tra bộ nhớ máy.'}),
     nut('Lại nói với Vân Đằng',()=>thuVe('vandang')),B('Quay lại bến',()=>thuVe('ben'),'lui')]}
  }
  const tin=thuHuyetTe(),k=thuNac()
- return {chinh:thuVan('ben',[benGio[g]+' '+benDan[k<1?0:k<3?1:2],benOnLam[c]+' '+benCho[g],tin,...thuTinMoi()]),
-  chon:[nut('Lại chỗ Ôn Lam',()=>thuVe('onlam'),[0,2,3,5,6].includes(c)),nut('Ghé lò rèn',()=>thuVe('lo')),nut('Vào quán thuốc',()=>thuVe('thuoc')),nut('Đi dọc dãy chợ',()=>thuVe('cho')),nut('Ra cầu đò',()=>thuVe('do'),c===1||c===4)]}
+ return {chinh:thuVan('ben',[benGio[g]+' '+benDan[k<1?0:k<3?1:2],p.nt.closed?backgroundOf(p).farewell:(companion()?.id==='n0'||p.nt.lost==='n0'||c===6?'':benOnLam[c])+' '+benCho[g],tin,...thuTinMoi()]),
+  chon:[nut(companion()?.id==='n0'?'Bàn việc ở bến':'Lại chỗ Ôn Lam',()=>thuVe('onlam'),[0,2,3,5,6].includes(c)),nut('Ghé lò rèn',()=>thuVe('lo')),nut('Vào quán thuốc',()=>thuVe('thuoc')),nut('Đi dọc dãy chợ',()=>thuVe('cho')),nut('Ra cầu đò',()=>thuVe('do'),c===1||c===4),nut('Đường xa và thử luyện',()=>openPanel('Đường xa'))]}
 }
 
 // ───────── F. Lô Hoa Lâm ─────────
-// c) Vùng đầu: trước cấp 3 mỗi trận chỉ MỘT quái thường, lấy trong ba loài dạy thủ thế (đòn lớn, phản kích, tích lực), không tinh anh.
-//    Từ cấp 3: một con, đôi khi hai; tinh anh theo luật sẵn có của engine. Chỉ áp ở Lô Hoa Lâm của bản thử.
-field=function(boss){
- if(!thuTrong()||p.map!==1||boss||p.fight)return thuGoc.field(boss)
- const m=maps[1]
- if(p.lv>=3)return start(seq(roll(4)?1:2,()=>pick(m.mobs)),'săn')
- const id=pick(m.mobs.slice(0,3))
- for(let i=0;i<40;i++){
-  if(p.fight){p.fight=null;p.battles--}
-  start([id],'săn')
-  if(!p.fight.es.some(x=>x.aff||x.grade||x.tier>0))break
- }
-}
+let thuAction=''
 function thuVaoTran(mo){
  if(!p.fight)return
  const x=p.fight.es[0];thuXem=false;thuTranTr=0
- thuKe=[{t:mo||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
- const w=thuBao(p.fight);if(w)thuKe.push({t:w,cl:'bao'})
+ thuKe=[{t:mo||(x.intel&&thuMuu(x))||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
+ if(!p.fight.es.some(bossThreat)){
+  const w=thuBao(p.fight);if(w)thuKe.push({t:w,cl:'bao'})
+ }
 }
 function thuLanVet(){thuSau=null;field(false);thuVaoTran()}
-function thuTimBia(){
- const gold=p.gold,q0=p.quests[0]
+function thuTimBia(lead){
+ const gold=p.gold,q0=p.quests[0],hurt=p.hp<calc().hp
  if(p.sp<3){thuSau={ke:'Chân ngươi nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
+ if(q0===1&&!lead){
+  thuSau={dieuTra:true,ke:'Dưới bia Liễu Bi, một ống đồng bỗng cất tiếng gọi “U ơi”. Bà Cúc lần theo giọng con, chân sắp xỏ vào thòng lọng. Xa hơn, đứa bé xách cơm đang trèo lên xe tù. Ngươi chỉ kịp làm một việc.'}
+  return
+ }
  explore(false);const s=p.scene;p.scene=null
- const thay=q0===1&&p.quests[0]===2?'Cuối lối mòn là tấm bia Liễu Bi, mặt đá ướt đẫm dù trời không mưa. Ngươi quệt một ngón tay lên, đưa vào lưỡi, mặn chát. ':''
- if(p.fight){thuSau=null;thuVaoTran((thay?'Ngươi vừa chạm tay vào tấm bia Liễu Bi thì sau gáy có tiếng lau gãy. ':'Sau gáy ngươi có tiếng lau gãy. ')+'Ngươi xoay người lại, nó đã ở đó.');return}
+ let thay=''
+ if(q0===1&&p.quests[0]===2){
+  p.lead=lead
+  log(leads[lead].note)
+  thay=leads[lead].result+' '
+ }
+ if(p.fight){thuSau=null;thuVaoTran(thay+'Sau gáy có tiếng lau gãy. Ngươi xoay người lại, nó đã ở đó.');return}
  thuSau={ke:thay+(s===0?'Một ông lão ôm tay nải chui ra từ bụi lau, níu tay áo ngươi, dúi vào đó một túi bạc rồi chỉ về phía bãi đò, môi run không thành tiếng.':
-  'Dưới chân bia có một mạch nước trong, lạnh buốt răng. Ngươi vốc mấy ngụm, chỗ rách trên tay se miệng lại.'),them:s===0?'Được '+(p.gold-gold)+' vàng':'Máu và năng lượng đầy lại'}
+  'Dưới chân bia có một mạch nước trong, lạnh buốt răng. '+(hurt?'Ngươi rửa vết thương, chỗ rách trên tay se miệng lại.':'Ngươi vốc nước uống rồi ngồi nghỉ dưới bóng cây.')),them:s===0?'Được '+(p.gold-gold)+' vàng':'Máu và năng lượng đã đầy'}
 }
 function thuLucLau(){
+ if(chestOpened())return
  if(p.sp<3){thuSau={ke:'Chân ngươi nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
  explore(true);p.scene=null
  thuSau={ke:'Ngươi vạch bụi lau, mũi giày đá phải một cái hòm gỗ phủ vải dầu. Chốt đồng bật ra đánh tách, bên trong còn nguyên.'}
 }
 function thuRung(){
  const g=thuGio(),dem=g===3,c=thuChang(),sau=p.at==='đường',[n]=elapsed(),parts=[]
+ if(c===1&&thuSau?.dieuTra)return {
+  chinh:thuVan('bia',[thuSau.ke]),khoa:'bia',
+  chon:[B('Bẻ ống cứu bà Cúc',()=>thuTimBia('pipe'),'main'),B('Bám theo xe tù',()=>thuTimBia('cart')),B('Lùi lại',()=>thuSau=null,'lui')]
+ }
  if(thuSau)parts.push(thuSau.ke,thuSau.them?{t:thuSau.them,cl:'them1'}:null)
  else if(sau)parts.push(dem?'Ngươi đã vào sâu trong rừng lau, bốn phía tối đặc, chỉ nghe lau cọ vào nhau và tiếng thứ gì đó lội bùn ở xa.':'Ngươi đã vào sâu trong rừng lau, ngoái lại không còn thấy bãi đò. Bùn dưới chân lép nhép, đâu đó có mùi thịt ôi.')
  else parts.push(dem?
   'Đò chạm bãi trong bóng tối. Rừng lau Lô Hoa Lâm rì rào bốn phía, ngươi chỉ thấy được một khoảng bằng cái nong dưới ngọn đuốc của người lái đò.':
   'Đò chạm bãi. Rừng lau Lô Hoa Lâm cao quá đầu người, bông lau trắng rụng lấm tấm xuống mặt bùn, đâu đó có tiếng nước nhỏ giọt.',
   'Giữa lối mòn, một vệt kéo in sâu xuống bùn, to bằng thân người, chạy mất hút vào trong.'+(c===1?' Tấm bia Liễu Bi mà Ôn Lam dặn nằm ở cuối lối rẽ bên trái.':c===4?' Bùn hai bên vệt kéo còn chưa kịp se mặt.':''))
- if(c===2||c===5)parts.push('Việc Ôn Lam nhờ đã xong, cô đang chờ ở bến.')
+ if(c===2||c===5)parts.push((c===2?leadOf(p)?.note||clues[0]:clues[1])+' Về bến báo cho Ôn Lam.')
  if(p.quests[24]===2)parts.push('Cái hòm Tử Vân nhờ tìm đã mở được.')
- if(sau&&n>=2&&thuChuaLuu())parts.push('Ngươi đã đi khá xa cọc mốc. Ngã ở đây thì mất hết quãng vừa rồi.')
- parts.push(...thuTinMoi())
- const coc=!sau&&atBell()&&thuChuaLuu()
- return {chinh:thuVan('rung',parts),khoa:'rung',chon:[B('Lần theo vết kéo',thuLanVet,c===4?'main':''),B('Tìm tới bia Liễu Bi',thuTimBia,c===1?'main':''),B('Lục bụi lau',thuLucLau,p.quests[24]===1?'main':''),
-  coc?B('Buộc vải vào cọc bãi đò <small>lưu</small>',()=>{thuSau={ke:thuLuu()?'Ngươi buộc một dải vải vào cái cọc ở bãi đò. Có ngã trong rừng lau, ngươi sẽ tỉnh lại ở đây.':'Dải vải tuột khỏi cọc, không buộc được.'}}):null,
+ if(sau&&n>=2&&thuChuaLuu())parts.push('Đã lâu chưa lưu. Chết sẽ mất các trận từ lần lưu trước.')
+ parts.push(...(thuSau?.loot||thuTinMoi()))
+ const coc=!sau&&atBell()
+ return {chinh:thuVan('rung',parts),khoa:'rung',chon:[B('Lần theo vết kéo',thuLanVet,c===4?'main':''),B('Tìm tới bia Liễu Bi',()=>thuTimBia(),c===1?'main':''),!chestOpened()&&B('Lục bụi lau',thuLucLau,p.quests[24]===1?'main':''),
+  coc?B('Lưu game',()=>{thuSau={ke:thuLuu()?'Đã lưu.':'Không lưu được. Kiểm tra bộ nhớ máy.'}}):null,
   B('Quay về bến',()=>{portal();thuVe('ben')},c===2||c===5?'main':'lui')]}
 }
 
 // ═════════ G. TRẬN ĐÁNH ═════════
-function thuTenQuai(x){return thuTen[x.id]||foes[x.id].name}
+function thuTenQuai(x){return foes[x.id].name}
 function thuDien(s,x,k){const t=x?thuTenQuai(x):'nó';return s.replaceAll('{q}',t).replaceAll('{Q}',hoa(t)).replaceAll('{k}',k||'')}
 // Bốc một câu trong rổ, không trùng câu vừa dùng của cùng nhóm.
 function thuBoc(nhom,ro){
  const a=ro.filter(s=>s!==thuLan[nhom]),s=(a.length?a:ro)[Math.floor(Math.random()*(a.length||ro.length))]
  return thuLan[nhom]=s
 }
-// Báo đòn: chỉ là câu tả. Luật (tên chiêu, cách đỡ) nằm trong ô chi tiết khi bấm vào quái.
+function thuDauHieu(x,id){
+ return id==='heavy'&&thuTrongKich[x.id]||bossTells[id][1]
+}
 function thuChieuSap(f){
- const x=f.es.find(x=>x.hp>0&&incoming(x,f).length);if(!x)return null
+ const boss=f.es.find(bossThreat)
+ if(boss)return {x:boss,id:bossThreat(boss)}
+ const x=f.es.find(x=>x.hp>0&&!x.fx['choáng']&&!x.fx['đóng băng']&&incoming(x,f).length);if(!x)return null
  return {x,id:incoming(x,f)[0]}
 }
 function thuBao(f){
  const w=thuChieuSap(f);if(!w)return ''
  const {x,id}=w,m=foes[x.id]
+ if(m.boss&&bossTells[id])return thuDauHieu(x,id)
+ if(mechs[id]?.counter)return m.name+' sắp tung '+mechs[id].name+'.'
  if(x.tell&&thuBaoDon[x.id]&&m.mech?.includes(x.tell)&&id===x.tell)return thuBaoDon[x.id]
  return thuDien(thuBaoChung[id]||thuBaoChung.khac,x)
 }
@@ -438,8 +492,11 @@ function thuThieu(action,i,f,s){
  return false
 }
 turn=function(action='hit',i){
+ thuAction=''
  const f=p.fight
  if(!f||!thuTrong())return thuGoc.turn(action,i)
+ const weapon=p.eq[0]?.dur?baseOf(p.eq[0]).t:-1
+ const link=action==='skill'&&linkReady(f,i)
  const s=calc(),n0=fxq.length,t0=f.turn,e=f.es[f.target],hp0=p.hp,gold0=p.gold,lv0=p.lv,tell0=e?.tell,shield0=e?.shield
  const coBao=f.es.some(x=>x.hp>0&&x.tell),dau=f.es[0],choang=f.fx['choáng']||f.fx['đóng băng'],thieu=thuThieu(action,i,f,s)
  const truoc={gold:p.gold,lv:p.lv,do:p.bag.length+p.box.length,tran:elapsed()[0],boi:f.es.find(x=>x.hp>0)||e}
@@ -447,13 +504,18 @@ turn=function(action='hit',i){
  thuGoc.turn(action,i)
  const ev=fxq.slice(Math.min(n0,fxq.length)),nay=p.fight
  if(!nay){ // trận kết thúc
-  thuKe=[];thuTranTr=0;fxq.length=0 // hết trận thì không còn ai để số bay bám vào
-  if(loss||p.dead){ // d) gục ngã: ghi lại con hạ ngươi và những gì mất so với lần buộc vải
+  thuKe=[];thuTranTr=0
+  if(action==='run'||!document.createElement)fxq.length=0
+  else fxFinish(ev)
+ if(loss||p.dead){ // d) gục ngã: ghi lại con hạ ngươi và những gì mất so với lần lưu
    thuNga={boi:truoc.boi,tran:truoc.tran,vang:Math.max(0,truoc.gold-(p?.gold??0)),cap:Math.max(0,truoc.lv-(p?.lv??0)),do:Math.max(0,truoc.do-((p?.bag.length??0)+(p?.box.length??0)))}
    return
   }
   if(action==='run'&&f.es.some(x=>x.hp>0)){thuSau={ke:'Ngươi quay lưng chạy, lau quất vào mặt rát bỏng, tới khi không còn nghe tiếng đuổi sau lưng mới dám dừng.'};return}
-  thuSau={ke:thuHaQuai[dau.id]||hoa(thuTenQuai(dau))+' đổ xuống, không dậy nữa.',them:'Nhặt được '+(p.gold-gold0)+' vàng'+(p.lv>lv0?' • Lên cấp '+p.lv:'')+(p.lv>=3&&lv0<3?' • Tay ngươi đã đủ vững để kết ấn và ném bom đồng':'')}
+  const defeated=f.es.find(x=>foes[x.id].boss)||e||dau
+  thuSau={ke:thuKetTran(defeated),them:f.earnedXP+' kinh nghiệm • '+(p.gold-gold0)+' vàng'+(p.lv>lv0?' • Lên cấp '+p.lv:'')+(p.lv>=3&&lv0<3?' • Tay ngươi đã đủ vững để kết ấn và ném bom đồng':'')}
+  thuSau.loot=thuTinMoi()
+  if(f.practice)thuSau.loot.unshift({t:f.practice,cl:'tin'})
   return
  }
  if(thieu&&f.turn===t0){
@@ -466,26 +528,43 @@ turn=function(action='hit',i){
   return
  }
  // Câu 1: việc ngươi làm.
- const trung=ev.find(v=>v.t==='hit'&&v.unit===e.uid),ne=ev.some(v=>v.t==='text'&&v.unit===e.uid&&v.text==='Né'),chan=ev.some(v=>v.t==='text'&&v.unit===e.uid&&(v.text==='Chặn'||v.text==='Miễn'))
- const loai=thuLoai[e.id]||'quy',D=thuDon[p.c]
+ const trung=ev.find(v=>v.t==='hit'&&!v.ally&&v.unit===e.uid),ne=!trung&&ev.some(v=>v.t==='text'&&v.unit===e.uid&&v.text==='Né'),chan=ev.some(v=>v.t==='text'&&v.unit===e.uid&&(v.text==='Chặn'||v.text==='Miễn'))
+ const loai=thuLoai[e.id]||'quy',D=thuDon[p.c],native=weapon===[1,4,5,0,6][p.c]&&(p.c!==3||p.eq[3]?.dur&&baseOf(p.eq[3]).t===10)
  let a
  if(choang&&action!=='guard'&&action!=='pot')a=thuBoc('cung',thuCung)
- else if(action==='guard')a=thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
+ else if(action==='guard')a=f.moveResult?(s.block?'Ngươi ghì vai vào mặt thuẫn, chân sau đạp mạnh xuống đất.':'Ngươi ghì chặt binh khí, cắn răng đón đòn.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
+ else if(action==='evade')a='Ngươi dồn sức xuống chân, nghiêng người né đòn.'
+ else if(action==='react')a=classResponse().pose
  else if(action==='pot')a=thuBoc('thuoc'+i,thuThuoc[i])
  else if(action==='bomb')a=thuDien(thuBoc('bom',thuBom),e)
  else if(action==='seal')a=chan?thuDien(thuBoc('antan',thuAnTan),e):thuDien(thuBoc('an'+i,thuAn[i]),e)+(shield0&&!e.shield?' Lớp màng quanh nó vỡ vụn.':'')
- else if(action==='skill'){const k=skills[i];a=thuDien(ne?thuBoc('chieuhut',thuChieuHut):thuBoc('chieu'+i,thuChieu[i]||thuChieuChung[skillKind(k)]||thuChieuChung['đơn']),e,k.name)}
+ else if(action==='skill'){
+  const k=skills[i],specific=native&&!fusionOf(i)&&thuChieu[i]
+  a=thuDien(chan&&!trung?thuBoc('doi',thuDoi):ne?thuBoc('chieuhut',thuChieuHut):thuBoc('chieu'+i,specific||thuChieuChung[skillKind(k)]||thuChieuChung['đơn']),e,skillName(i))
+ }
+ else if(!native)a=thuDien(chan?thuBoc('doi',thuDoi):thuVuKhi(weapon,ne||!trung),e)
  else a=chan?thuDien(thuBoc('doi',thuDoi),e):thuDien(thuBoc('don',ne||!trung?D.hut:trung.crit?D.chi:[...D[loai],...D.chung]),e)
- if(e.hp<=0)a=(action==='hit'||action==='skill'||action==='seal'||action==='bomb'?a+' ':'')+(thuHaQuai[e.id]||hoa(thuTenQuai(e))+' đổ xuống, không dậy nữa.')
+ if(e.hp<=0)a=(action==='hit'||action==='skill'||action==='seal'||action==='bomb'?a+' ':'')+thuKetTran(e)
  // Câu 2: báo đòn lớn nếu có, không thì việc địch làm.
- const bao=thuBao(nay)
- thuKe=[{t:a}]
- if(bao)thuKe.push({t:bao,cl:'bao'})
+ const warning=thuChieuSap(nay)
+ const reply=thuDoiDap(f,e,trung,ne,ev.some(v=>v.t==='hit'&&v.unit==='p'))
+ thuKe=[{t:(f.response||a)+(reply?' '+reply:'')}]
+ const proc=[]
+ if(f.moveResult)proc.push(f.moveResult)
+ if(f.practice)proc.push(f.practice)
+ if(link&&!f.link)proc.push(link.tag)
+ for(const [key,name] of [['crit','Chí mạng'],['deadly','Đòn hiểm'],['echo','Đánh kép']])
+  if(ev.some(v=>v.unit===e.uid&&v[key]))proc.push(name)
+ if(f.allyMove&&f.partner)proc.push(actorNames[f.partner],f.allyMove)
+ if(proc.length)thuKe.push({t:proc.join(' • '),cl:'tin'})
+ if(warning){
+  if(!bossThreat(warning.x))thuKe.push({t:thuBao(nay),cl:'bao'})
+ }
  else{
   const x=nay.es.find(x=>x.hp>0)||e,d=thuDich[x.id]||thuDichChung,lon=coBao&&p.hp<hp0-s.hp*.15,biDanh=ev.some(v=>v.t==='hit'&&v.unit==='p'),tranh=ev.some(v=>v.t==='text'&&v.unit==='p'&&v.text!=='Thủ'&&v.text!=='Choáng')
   let b=''
   if(biDanh)b=lon?d.lon:thuBoc('dich',d.trung)
-  else if((tranh||p.hp>=hp0)&&action!=='guard')b=thuBoc('dich',d.hut)
+  else if(tranh&&action!=='guard')b=thuBoc('dich',d.hut)
   if(b)thuKe.push({t:thuDien(b,x)})
  }
 }
@@ -493,17 +572,80 @@ turn=function(action='hit',i){
 function thuChiTietQuai(x,f){
  const m=foes[x.id],w=incoming(x,f),brain=m.boss?(m.brain+x.phase-1)%5:m.brain
  const ds=[thuDong((x.grade?x.grade+' ':'')+(x.aff?x.aff+' ':'')+m.name+' • cấp '+f.L,'nm'),thuDong('Máu '+Math.max(0,x.hp)+'/'+x.max+' • '+ai[brain],'ty')]
- if(w.length)for(const id of w)ds.push(thuDong('Lượt tới: '+tellText(id)+' → '+(mechs[id]?.answer||'Thủ thế'),'bao'))
- else ds.push(thuDong('Lượt tới: đánh thường'))
- ds.push(thuDong('Chiêu riêng: '+(m.mech||[]).map(id=>mechs[id].name+' ('+mechs[id].answer.toLowerCase()+')').join(' • ')))
+ if(m.boss)ds.push(thuDong('Mưu Trí '+bossWit(x,f)+(x.intel?' • Tin về ngươi từ '+foes[x.intel.source].name:' • Chưa có tin về ngươi')))
+ if(x.intel)ds.push(thuDong(intelText(x.intel)+(x.intel.kind==='res'&&x.fx.bare?' (tạm mất)':''),'ty'))
+ if(x.fx['choáng']||x.fx['đóng băng'])ds.push(thuDong('Địch mất lượt'))
+ else if(bossThreat(x)){
+  const id=bossThreat(x),move=mechs[id]
+  ds.push(thuDong(({line:'Trực kích',wave:'Diện rộng',magic:'Chú thuật'})[bossTells[id][0]]+' · '+(move?.name||tellText(id)),'bao'))
+  if(move?.counter&&!['guard','rest'].includes(move.counter))ds.push(thuDong(moveAnswer(move,m)+' • '+breakChance(move)+'% phá chiêu khi trúng.'))
+  if(id==='b4_0')ds.push(thuDong('Đỡ vững sẽ xóa cuồng nộ. Dùng đan cũng có thể khiến hắn mất dấu.'))
+ }
+ else if(w.length)for(const id of w)ds.push(thuDong('Lượt tới: '+tellText(id)+' → '+(mechs[id]?.answer||'Thủ thế'),'bao'))
+ else ds.push(thuDong('Lượt tới: '+forecastAttack(x,f,calc())))
+ ds.push(thuDong('Chiêu riêng: '+(m.mech||[]).map(id=>mechs[id].name+(m.boss?'':' ('+mechs[id].answer.toLowerCase()+')')).join(' • ')))
  ds.push(thuDong(resistanceInfo(m,x)))
- if(x.elite)ds.push(thuDong('Tinh anh: '+x.elite.join(' / ')))
+ if(x.elite)ds.push(thuDong('Tinh anh: '+x.elite.map(n=>n==='Hấp năng'?'Hút năng lượng':n).join(' / ')))
  if(x.shield)ds.push(thuDong('Khiên '+elements[m.weak]+' • dùng ấn '+elements[m.weak]+' để phá'))
- if(x.bulwark>0)ds.push(thuDong('Khiên huyết '+Math.ceil(x.bulwark)+' • nổ sau '+x.fuse+' lượt'))
+ if(x.bulwark>0)ds.push(thuDong('Khiên máu '+Math.ceil(x.bulwark)+' • nổ sau '+x.fuse+' lượt'))
  if(x.stacks)ds.push(thuDong('Tích lực ×'+x.stacks))
  const fx=effects(x.fx).split(' • ').filter(Boolean);if(fx.length)ds.push(thuDong('Đang chịu: '+fx.join(' • ')))
  ds.push(thuDong('Chạm lại vào nó để quay về lời kể.','mo'))
  return ds.join('')
+}
+function thuGoiYChieu(k,x,f,s){
+ if(k.secret!=null)return k.role
+ const sub=k.sub,n=skillNow(k,skillRank(k,s)),m=foes[x.id]
+ if(x.id==='b0'&&x.tell==='heavy'){
+  if(k.i===1&&s.dual)return 'Cắt cú húc'
+  if(k.i===9)return 'Giảm lực húc'
+ }
+ if(k.i===19&&f.previous==='guard'&&f.riposte&&s.block)return 'Phản kích +45%'
+ if(k.pet)return 'Gọi quân '+n.bdur+' lượt'
+ if(k.heal||sub.t==='heal')return 'Hồi '+(n.heal||n.n)+'% máu'
+ switch(sub.t){
+  case 'choáng':return 'Choáng '+(x.fx.resolve?0:Math.round(n.chance*(m.boss?BB.hardBoss:1)))+'%'
+  case 'lock':return x.tell?(x.fx.resolve||x.protectedCast||x.fx.lock?'Chống ngắt':'Ngắt '+n.chance+'%'):'Khóa khi địch gồng'
+  case 'chậm':return 'Chậm '+n.dur+' lượt'
+  case 'weaken':return 'Giảm công địch'
+  case 'guard':return 'Hộ thể '+n.dur+' lượt'
+  case 'bulwark':return 'Phá khiên máu'
+  case 'splash':return 'Đánh lan '+n.n+'%'
+  case 'vs':return sub.st.some(st=>x.fx[st])?'Đang tăng '+n.n+'%':'Đánh địch chậm'
+  case 'detonate':return '+'+n.n*enemyHarm.filter(st=>x.fx[st]).length+'% từ hiệu ứng'
+  case 'mana':return 'Hồi '+n.n+'% năng lượng'
+  case 'chảy máu':return 'Chảy máu '+n.dur+' lượt'
+  case 'cháy':return 'Đốt '+n.dur+' lượt'
+  case 'nguyền':return 'Nguyền '+n.dur+' lượt'
+  case 'thorn':return 'Phản '+n.n+'%'
+  case 'exec':return x.hp<x.max*BB.execLife?'Kết liễu +'+n.n+'%':'Địch dưới 35% máu'
+  case 'sure':return 'Chắc trúng'
+  case 'ramp':return n.hits+' đòn liên tiếp'
+  case 'first':return x.hp>=x.max*BB.firstLife?'Mở đòn +'+n.n+'%':'Địch từ 90% máu'
+  case 'after':return f.previous==='guard'?'Phản đòn +'+n.n+'%':'Mạnh sau khi thủ'
+  case 'push':return m.boss?'Không đẩy trùm':'Đẩy lùi '+n.chance+'%'
+ }
+ return elements[k.el]||'Vật lý'
+}
+function thuUngChieu(tech,caster,f,s){
+ const kind=bossTells[bossThreat(caster)][0]
+ const shield=responseItem('guard'),item=responseItem('react')
+ const parts=[thuDocThe[tech.id]?.[kind]]
+ if(shield){
+  const traits=[responseTrait(shield).text]
+  if(s.pas.blockheal)traits.push('Thánh Thuẫn +'+s.pas.blockheal+'% máu')
+  if(s.pas.blockmp)traits.push('Thánh Kiếm +'+s.pas.blockmp+' Năng lượng')
+  if(shieldFocus(f))traits.push('Kim Quang Thuẫn +5 điểm %')
+  parts.push({t:item===shield?'Đỡ hoặc Thánh Hộ thành công:':'Đỡ thành công:',cl:'bao'},itemName(shield)+' · '+traits.join(' · ')+'.')
+ }
+ parts.push({t:tech.name+' · '+tech.desc,cl:'bao'})
+ if(item&&item!==shield)parts.push(itemName(item)+' · '+responseTrait(item).text+'.')
+ if(tech.id==='parry'&&s.dual)parts.push('Tay trái: '+(BB.offhand[0]+s.pas.offhand)+'% đánh bồi'+(s.pas.offmana?' · Hồi Phong +'+s.pas.offmana+' Năng lượng':'')+'.')
+ if(tech.id==='barrier'&&p.learn[49]&&skillGear(skills[49]))parts.push('Lôi Luân giảm phí kết ấn.')
+ if(tech.id==='revenant'&&s.pas.petheal)parts.push('Hắc Nha hồi '+s.pas.petheal+' máu khi linh thú đánh trúng mục tiêu không có khiên.')
+ if(tech.id==='pin'&&s.pas.guardmp)parts.push('Hoành Thương hồi '+s.pas.guardmp+'% năng lượng khi ngắt chiêu.')
+ if(!tech.failScale)parts.push('Thất bại: mất năng lượng, chịu trọn chiêu.')
+ return parts
 }
 function thuTranDanh(){
  const f=p.fight,s=calc(),a=activePartner()
@@ -512,94 +654,256 @@ function thuTranDanh(){
  const thanh=(v,max,cl)=>'<span class="hpbar '+cl+'"><span style="width:'+clamp(v/max*100,0,100)+'%"></span></span>'
  const dich='<div class="dich n'+f.es.filter(x=>x.hp>0).length+'">'+join(f.es,(x,i)=>x.hp<=0?'':B(art(x.id,'quai')+'<b>'+(x.grade?'<em>'+x.grade+'</em> ':'')+hoa(thuTenQuai(x))+'</b>'+thanh(x.hp,x.max,'hp')+'<small>'+x.hp+'/'+x.max+'</small>'+statusRow(i,f),
   ()=>{thuXem=f.target===i?!thuXem:true;f.target=i},(i===f.target?'target':'')+'" data-unit="'+x.uid))+'</div>'
- const phe='<div class="phe"><div class="unit" data-unit="p"><b>'+esc(p.name)+'</b>'+thanh(p.hp,s.hp,'hp')+thanh(p.mp,s.mp,'mp')+statusRow('p',f)+'</div>'+
-  (a?'<div class="unit" data-unit="a"><b>'+esc(actorNames[a.id])+'</b>'+thanh(a.hp,maxAlly(a),'hp')+statusRow('a',f)+'</div>':'')+'</div>'
- const cb=comboView(f,s).slice(0,2),chuoi=cb.length?'<div class="chuoi">'+join(cb,c=>'<p'+(c.on?' class="on"':'')+'><b>'+esc(c.name)+'</b> '+c.seq.map((id,i)=>'<span class="'+(i<c.step?'done':i===c.step?'next':'')+'">'+esc(skills[id].name)+'</span>').join(' → ')+'</p>')+'</div>':''
+ const phe='<div class="phe"><div class="unit" data-unit="p">'+art(classes[p.c].id,'fighter')+'<b>'+esc(p.name)+'</b><small>'+p.hp+'/'+s.hp+' • '+p.mp+'/'+s.mp+'</small>'+thanh(p.hp,s.hp,'hp')+thanh(p.mp,s.mp,'mp')+statusRow('p',f)+'</div>'+
+  (a?'<div class="unit" data-unit="a">'+art(a.id,'fighter')+'<b>'+esc(actorNames[a.id])+'</b><small> '+a.hp+'/'+maxAlly(a)+' • '+a.mp+'/'+NT.mana+'</small>'+thanh(a.hp,maxAlly(a),'hp')+thanh(a.mp,NT.mana,'mp')+statusRow('a',f)+'</div>':thuVang())+'</div>'
+ const chain=comboView(f,s).find(c=>c.on)
  const x=f.es[f.target]
- const ke=thuXem&&x?'<div class="van ct" data-lat="ke">'+thuChiTietQuai(x,f)+'</div>'+thuLat('ke'):thuVan('ke',thuKe.slice(0,3),'ke')
+ const tech=classResponse()
+ const caster=bossThreat(x)?x:f.es.find(bossThreat)
+ const story=thuAction==='def'&&caster?thuUngChieu(tech,caster,f,s):thuKe.slice(0,3)
+ const ke=thuXem&&x?'<div class="van ct" data-lat="ke">'+thuChiTietQuai(x,f)+'</div>'+thuLat('ke'):thuVan('ke',story,'ke')
  // Hành động: chỉ thứ ĐÃ CÓ. Ấn và bom mở từ cấp 3; kỹ năng phải đã học.
- const w=thuChieuSap(f),nenThu=w&&['heavy','stack','reflect','blast','frenzyBurst','boom'].includes(w.id)
- const ds=[B('Đòn thường',()=>turn(),nenThu?'':'main'),B('Thủ thế',()=>turn('guard'),nenThu?'main':'')]
- const hoc=skills.filter(k=>p.learn[k.i]&&!k.passive&&allowedSkill(k.i)).sort((a,b)=>(b.i===p.hot)-(a.i===p.hot))
- for(const k of hoc)ds.push(B(k.name+' <small>'+(f.cd[k.i]?'chờ '+f.cd[k.i]:manaCost(k,f,s)+' nl')+'</small>',()=>turn('skill',k.i),f.cd[k.i]||p.mp<manaCost(k,f,s)?'mo':''))
- if(p.lv>=3){
-  if(p.bombs>0)ds.push(B('Ném bom đồng <small>×'+p.bombs+'</small>',()=>turn('bomb')))
-  for(const [i,el] of elements.entries())ds.push(B('Ấn '+el+' <small>'+sealCost(s)+' nl</small>',()=>turn('seal',i),p.mp<sealCost(s)?'mo':''))
+ const nenThu=f.es.some(e=>incoming(e,f).some(id=>['heavy','stack','breath','reflect','blast','bulwarkBlast','frenzyBurst','boom'].includes(id)||['rest','guard'].includes(mechs[id]?.counter)))
+ const ds=[]
+ const hoc=p.loadout.filter(equippedSkill).map(i=>skills[i])
+ if(!thuAction){
+  ds.push(B('Đánh',()=>turn(),nenThu||caster?'':'main'),hoc.length?B('Kỹ năng',()=>thuAction='kn'):p.lv>=3?B('Ấn hệ',()=>thuAction='an'):null,
+   B('Vật phẩm',()=>thuAction='vp'),caster?B('Ứng chiêu<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang'):B('Thủ thế',()=>turn('guard'),nenThu?'main':''),
+   B('Bỏ chạy',()=>turn('run'),'lui'),B(thuXem?'Xem trận':'Xem địch',()=>thuXem=!thuXem))
+ }else if(thuAction==='def'&&caster){
+  const odds=defenseOdds(bossThreat(caster),f,s),cost=responseCost(s),stiff=f.fx['choáng']||f.fx['đóng băng']
+  const option=(name,action,hint,disabled)=>disabled?'<button disabled class="mo thuocKhang">'+name+'<small>'+disabled+'</small></button>':
+   B(name+' '+odds[action]+'%<small>'+hint+'</small>',()=>turn(action),'thuocKhang')
+  ds.push(option(s.block?'Đỡ bằng khiên':'Đỡ','guard','Giảm lực · hồi năng lượng'),
+   option('Né','evade','Phản thế · hụt ăn trọn',stiff&&'Tê cứng'),
+   option(tech.name,'react',cost+' Năng lượng · '+(tech.failScale?tech.id==='sanctuary'?'Hụt giảm 35%':tech.hint:'Hụt ăn trọn'),stiff?'Tê cứng':p.mp<cost?'Cần '+cost+' Năng lượng':''))
+ }else if(thuAction==='vp'){
+  for(const [i,t] of beltNames.entries())if(p.belt[i]){
+   const label=(i===3?'Giải độc':t)+' ×'+p.belt[i]
+   const heal='+'+potionHeal(s,f)+' máu',mp='+'+Math.ceil(s.mp*.6)+' Năng lượng'
+   const effect=[heal,mp,heal+' • '+mp,'Hồi sức • Kháng +'+BT.flask+'%'][i]
+   ds.push(B(label+'<small>'+(f.pots>=BB.potFight?'Hết lượt uống':effect)+'</small>',()=>turn('pot',i),'thuocKhang'))
+  }
+  if(p.lv>=3&&p.bombs>0)ds.push(B('Ném Hỏa Lôi <small>×'+p.bombs+'</small>',()=>turn('bomb')))
+ }else if(thuAction==='kn'){
+  const m=foes[x.id]
+  for(const k of hoc){
+   const cost=manaCost(k,f,s),el=converted(f,s,k,k.el)
+   const finish=chain?.next===k.i&&chain.step===chain.seq.length-1
+   const scale=elementScale(s,x,el,finish)
+   const hint=!(k.pow||k.min)?'':x.shield?(el===m.weak||finish&&comboEffect(comboById[chain.id],s)==='break'?'Phá khiên':'Bị chặn'):!scale?'Miễn':scale<1?'Kháng':el===m.weak?'Điểm yếu':scale>1?'Yếu hệ':''
+   const why=f.cd[k.i]?'Chờ '+f.cd[k.i]+' lượt':k.dual&&!s.dual?'Cần hai vũ khí':p.mp<cost?'Thiếu '+(cost-p.mp)+' Năng lượng':k.effect==='offering'&&!f.heroArc?.souls?'Chưa có hồn':k.effect==='shell'&&p.hp<=Math.ceil(s.hp*.1)?'Thiếu máu':''
+   const label=skillName(k.i)+'<small>'+(why||cost+' Năng lượng · '+(linkReady(f,k.i)?.tag||hint||thuGoiYChieu(k,x,f,s)))+'</small>'
+   ds.push(why?'<button disabled class="mo thuocKhang">'+label+'</button>':B(label,()=>turn('skill',k.i),'thuocKhang'+(chain?.next===k.i?' main':'')))
+  }
+  if(p.lv>=3)ds.push(B('Ấn hệ',()=>thuAction='an'))
+ }else if(thuAction==='an'){
+  const m=foes[x.id]
+  if(p.lv>=3)for(const [i,el] of elements.entries()){
+   const hint=i!==m.weak?'':mechs[x.tell]?.counter==='seal'?' • Có thể ngắt':x.tell==='heal'?' • Ngắt hút':x.shield?' • Phá khiên':' • Yếu hệ'
+   ds.push(B('Ấn '+el+' <small>'+sealCost(s)+' Năng lượng'+hint+'</small>',()=>turn('seal',i),p.mp<sealCost(s)?'mo':i===m.weak?'main':''))
+  }
  }
- ds.push(B('Bỏ chạy',()=>turn('run'),'lui'))
- return {tran:true,cl:'tran',noi:maps[p.map].name+' <small>lượt '+(f.turn+1)+'</small>',chinh:'<div class="tranThan">'+dich+phe+chuoi+ke+'</div>',chon:ds,khoa:'tran',them:true}
+ if(thuAction)ds.push(B('Quay lại',()=>thuAction='','lui'))
+ const alive=f.es.filter(e=>e.hp>0)
+ const forecast=alive.map(e=>{
+  const id=bossThreat(e)
+  const cue=id&&!mechs[id]?.counter?thuDauHieu(e,id)+' ':''
+  const direction=id?{line:'Trực kích',wave:'Hoành tảo',magic:'Thuật pháp'}[bossTells[id][0]]:''
+  const text=cue+forecastHit(e,f,s)+(direction?' · '+direction:'')
+  return text&&alive.length>1?thuTenQuai(e)+': '+text:text
+ }).filter(Boolean).join(' • ')
+ const next=forecast?'<div class="duBao">'+forecast+'</div>':!thuXem&&alive.length===1?'<div class="donThuong">'+forecastAttack(x,f,s)+'</div>':''
+ const chuoi=chain?'<div class="chuoi">Tiếp: '+skills[chain.next].name+' · '+chain.left+' lượt · '+chain.effect+'</div>':''
+ return {tran:true,cl:'tran',noi:maps[p.map].name+' <small>lượt '+(f.turn+1)+'</small>',chinh:'<div class="tranThan">'+dich+phe+next+chuoi+ke+'</div>',chon:ds,khoa:'tran'+thuAction,them:true}
 }
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
 let thuMacLoi=''
-const thuO9=[[7,'Dây'],[2,'Mũ'],[6,'Nhẫn'],[0,'Vũ khí'],[1,'Giáp'],[3,'Tay trái'],[5,'Găng'],[8,'Đai'],[4,'Giày']]
+const thuO9=[[0,'Hữu thủ'],[3,'Tay trái'],[2,'Đầu khôi'],[7,'Hạng liên'],[1,'Thân giáp'],[6,'Giới chỉ'],[5,'Hộ thủ'],[4,'Chiến ngoa'],[8,'Yêu đới']]
+const thuViTri=i=>thuO9.find(([j])=>j===Number(i))?.[1]
+const thuNetDo=[
+ 'M5 16 17 4l4-1-1 4L8 19M4 13l7 7m-8 1 4-4',
+ 'M8 3 2 7l3 5 2-1v10h10V11l2 1 3-5-6-4q-4 6-8 0Z',
+ 'M4 12a8 8 0 0 1 16 0v8l-5 1v-6l4-2H5l4 2v6l-5-1zM12 3v7',
+ 'M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM12 6v11',
+ 'M4 3h9v10l7 3 1 4H4zM4 7h9',
+ 'M6 20v-4L3 9l2-1 3 4V5l2-1 1 5V3h3v6l2-5 2 1-1 7 2-3 2 1-4 6v4ZM6 16h11',
+ 'M8 5l2-2h4l2 2-4 4zM9 8a7 7 0 1 0 6 0',
+ 'M3 4q0 10 9 12 9-2 9-12m-9 10 3 4-3 4-3-4z',
+ 'M8 9H2v6h6m8 0h6V9h-6M8 7h8v10H8zM12 12h4'
+]
+const thuTenDo=a=>esc(isGear(a)&&!a.known?baseOf(a).name:itemName(a))
+function thuTrangBi(o){
+ const s=calc()
+ const dolls=join(thuO9,([i,label])=>{
+  const item=p.eq[i],hands=i===3&&p.eq[0]&&isTwoHand(baseOf(p.eq[0]))
+  const empty=hands?(baseOf(p.eq[0]).t===6&&p.c===4?'Chờ tiễn nang':'Đang bận'):'Trống'
+  const kind=item&&(i===0||i===3)?' · '+types[baseOf(item).t]:''
+  const text='<span><small>'+label+(item&&!item.dur?' · Hỏng':kind)+'</small><b>'+(item?thuTenDo(item):empty)+'</b></span>'
+  const icon='<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="'+thuNetDo[i]+'"/></svg>'
+  return '<div class="viTri">'+(item?o(item,'mac',i).replace('</button>',text+'</button>'):'<div class="trong">'+icon+text+'</div>')+'</div>'
+ })
+ const stats=[['Công',s.atk],['Giáp',s.def],['Chí mạng',s.crit+'%'],['Thân pháp',dodge(s,p.fight?.L||p.lv)+'%']]
+ const sent=thuTin.filter(([s])=>s.startsWith('Hành trang đầy')).length
+ const header=sent&&p.box.length?'<div class="guiRuong" role="status">Không đủ ô liền. Đã gửi vào rương riêng: '+p.box.slice(-sent).map(thuTenDo).join(', ')+'.</div>':
+  '<div class="chuNhan"><b>'+esc(p.name)+'</b> · '+(p.activeClass||classes[p.c].name)+'</div>'
+ return '<div class="trangBi">'+header+
+  '<div class="bupBe">'+dolls+'<span class="soMon">Đang dùng · '+Object.keys(p.eq).length+'/9</span></div>'+
+  '<div class="tomTat">'+join(stats,([k,v])=>'<span>'+k+'<b>'+v+'</b></span>')+'</div></div>'
+}
 function thuDongDo(x){
  if(isGear(x))return itemCard(x).replace(/^<span class="card">/,'').replace(/<\/span>$/,'').replace(/<span class="/g,'<span data-o class="')
- const t=detail(x).replace(/Về Chuông đã lưu/,'Về cọc mốc đã buộc vải').split(' • ')
+ const t=detail(x).split(' • ')
  return thuDong(t[0],'nm',itemColor(x))+thuDong(t.slice(1).join(' • '))+(/^[gr]\d+$/.test(x.id)?thuDong('Khảm được vào món đồ còn lỗ trống. Đã khảm thì không gỡ ra được.','ty'):'')
+}
+function thuSoSanh(x,slot=baseOf(x).slot){
+ const b=baseOf(x)
+ if(b.t===15)return ''
+ if(slot===3){
+  const why=offhandWhy(p.c,b,p.eq[0]&&baseOf(p.eq[0]))
+  if(why)return thuDong(why,'no')
+ }
+ const eq={...p.eq,[slot]:x}
+ if(!slot&&eq[3]&&offhandWhy(p.c,baseOf(eq[3]),b))delete eq[3]
+ const a=calc(),z=calc(eq),level=p.fight?.L||p.lv
+ const compare=(label,v,w)=>v===w?'':thuDong(label+' '+v+' → '+w,w>v?'on':'no')
+ const shifts=join(Object.keys(p.learn),id=>{
+  const k=skills[id]
+  if(k.gear==null||skillGear(k)===skillGear(k,eq))return ''
+  return skillGear(k,eq)?thuDong('Bật '+k.name,'on'):thuDong('Mất '+k.name,'no')
+ })
+ const lost=p.eq[3]&&!eq[3]?thuDong('Phải tháo tay trái: '+thuTenDo(p.eq[3]),'no'):''
+ return lost+shifts+compare('Công',a.atk,z.atk)+join(p.loadout,i=>{
+  const k=skills[i]
+  if(k.dual&&a.dual!==z.dual)return thuDong((z.dual?'Dùng được ':'Không dùng được ')+k.name,z.dual?'on':'no')
+  if(k.dual&&!z.dual||!k.min&&!k.pow)return ''
+  return compare(skillName(i)+' (đòn đầu)',skillBase(k,a,skillRank(k,a)),skillBase(k,z,skillRank(k,z)))
+ })+compare('Máu',a.hp,z.hp)+compare('Chí mạng %',a.crit,z.crit)+
+  compare('Chặn %',a.block,z.block)+compare('Né %',dodge(a,level),dodge(z,level))+
+  compare('Giảm vật lý %',Math.round(100*armorReduction(a,level)),Math.round(100*armorReduction(z,level)))+
+  join(elements,(name,i)=>compare('Kháng '+name+' %',a.res[i],z.res[i]))
 }
 const thuDong1=()=>B('Đóng bảng',()=>{panel='';thuDv='';thuSel=null;thuKham=false},'lui')
 function thuBangTui(){
- const town=inTown(),tabs=[['tui','Túi '+p.bag.length],['kho','Kho '+stash.length+'/'+capacity()],['ruong','Rương '+p.box.length]]
- const head=thuTabCon('tui',tabs,thuLat('tui')),tab=thuTab.tui,ds=tab==='kho'?stash:tab==='ruong'?p.box:p.bag
+ const town=inTown(),tabs=[['tui','Hành trang '+p.bag.length],['kho','Kho chung '+stash.length+'/'+capacity()],['ruong','Rương riêng '+p.box.length]]
+ const head=thuTabCon('tui',tabs),tab=thuTab.tui,ds=tab==='kho'?stash:tab==='ruong'?p.box:p.bag
  let s=thuSel;if(s&&!(s.k==='mac'?p.eq[s.i]:s.k===tab&&ds[s.i])){s=thuSel=null;thuKham=false}
  const x=s?(s.k==='mac'?p.eq[s.i]:ds[s.i]):null
- const o=(a,k,i)=>thuONut(art(a.unique||a.word||a.id,''),()=>{thuSel={k,i};thuKham=false;thuMacLoi=''},s&&s.k===k&&String(s.i)===String(i),itemColor(a))
- const html='<div class="bang tui">'+head+'<div class="tuiThan"><div class="bupBe">'+join(thuO9,([i,t])=>p.eq[i]?o(p.eq[i],'mac',i):'<span class="trong">'+(i===3&&p.eq[0]&&isTwoHand(baseOf(p.eq[0]))&&baseOf(p.eq[0]).t!==6?'Khóa':t)+'</span>')+'</div>'+
-  '<div class="luoi" data-lat="tui">'+(join(ds,(a,i)=>o(a,tab,i))||'<p data-o class="mo">'+(tab==='tui'?'Túi trống.':tab==='kho'?'Kho chung trống. Đồ gửi ở đây, nhân vật nào của ngươi cũng lấy được.':'Rương riêng trống. Túi đầy thì đồ nhặt được tự về đây.')+'</p>')+'</div></div>'+
-  thuChiTiet(x?(thuMacLoi?thuDong(thuMacLoi,'no'):'')+thuDongDo(x)+(p.fight?thuDong('Hết trận mới thay đồ được.','mo'):''):thuDong('Chạm vào một món để xem.','mo')+thuDong('Ô bên trái là đồ đang mặc, lưới bên phải là '+(tab==='tui'?'túi':tab==='kho'?'kho chung':'rương riêng')+'.','mo'))+'</div>'
+ const o=(a,k,i)=>{
+  const on=s&&s.k===k&&String(s.i)===String(i)
+  return thuONut(art(a.unique||a.word||a.id,''),()=>{thuSel=on?null:{k,i};thuKham=false;thuMacLoi=''},on,itemColor(a))
+   .replace('<button','<button aria-label="'+(k==='mac'?thuViTri(i)+' · ':'')+thuTenDo(a)+'"')
+ }
+ const spots=tab==='tui'?layout(ds):[]
+ const grid=tab==='tui'&&!spots.some(t=>Math.floor(t.k/10)+t.h>4)
+ const items=join(ds,(a,i)=>{
+  const btn=o(a,tab,i)
+  if(!grid)return btn
+  const {k,w,h}=spots[i]
+  return btn.replace('style="','style="grid-area:'+(1+Math.floor(k/10))+'/'+(1+k%10)+'/span '+h+'/span '+w+';')
+ })
+ const occupied=spots.reduce((total,t)=>total+t.w*t.h,0)
+ const inventory='<div class="luoi '+(grid?'hanhTrang':'khoDo')+'" '+(grid?'':'data-lat="tui"')+'>'+
+  (items||(grid?'':'<p class="mo">Chưa có vật phẩm</p>'))+'</div>'
+ const compare=x&&s.k!=='mac'&&isGear(x)&&x.known&&baseOf(x).t!==15
+ const left=compare&&tab==='tui'&&baseOf(x).slot===0&&!offhandWhy(p.c,baseOf(x),p.eq[0]&&baseOf(p.eq[0]))
+ const slot=compare&&(left&&s.left?3:baseOf(x).slot),worn=compare&&p.eq[slot]
+ const doi=compare?thuSoSanh(x,slot):''
+ const state=s?.k==='mac'?'Đang dùng · '+thuViTri(s.i)+' · '+types[baseOf(x).t]:compare?thuViTri(slot)+' · '+(worn?'Thay '+thuTenDo(worn):'Ô trống'):isGear(x)&&!x.known?'Chưa nhận diện':'Vật phẩm'
+ const crest=x?.known&&x.set?art(x.set,'huyHieu'):''
+ const info=x?'<div class="monDaChon">'+art(x.unique||x.word||x.id,'mauDo')+crest+
+  '<div><b style="color:'+itemColor(x)+'">'+thuTenDo(x)+'</b>'+
+  '<small>'+state+'</small></div>'+
+  B('Quay lại',()=>{thuSel=null;thuKham=false},'lui')+'</div>'+
+  thuChiTiet((thuMacLoi?thuDong(thuMacLoi,'no'):'')+doi+thuDongDo(x).replace(/^<span data-o class="nm"[^>]*>.*?<\/span>/,'')+(p.fight?thuDong('Hết trận mới thay đồ được.','mo'):'')):''
+ const binh=!x&&tab==='tui'&&!p.fight
  const chon=[]
  if(x&&!p.fight){
   const i=s.i
-  if(s.k==='mac')chon.push(B('Tháo ra',()=>{delete p.eq[i];give(x);thuSel=null},'main'))
-  else if(tab!=='tui')chon.push(B('Lấy về túi',()=>{give(ds.splice(i,1)[0]);thuSel=null},'main'))
+  if(s.k==='mac')chon.push(B('Tháo ra',()=>{unequip(i);thuSel=null},'main'))
+  else if(tab!=='tui')chon.push(B('Lấy về hành trang',()=>{
+   if(!fitsBag(x)){thuMacLoi='Hành trang không đủ ô liền. Món này vẫn ở '+(tab==='kho'?'Kho chung.':'Rương riêng.');return}
+   give(ds.splice(i,1)[0]);thuSel=null
+  },'main'))
   else if(thuKham){
-   p.bag.forEach((y,j)=>{if(/^([gr])\d+$/.test(y.id))chon.push(B('Khảm '+(materials[y.id]?.name||y.id),()=>{socket(i,j);thuSel=null;thuKham=false}))})
+   p.bag.forEach((y,j)=>{if(/^([gr])\d+$/.test(y.id)&&p.bag.findIndex(a=>a.id===y.id)===j){
+    const result=socketPreview(x,y.id)
+    chon.push(B(materials[y.id].name+'<small>'+result+'</small>',()=>{
+     if(!confirm('Khảm '+materials[y.id].name+' vào '+itemName(x)+'? '+result+'. Không gỡ lại được.'))return
+     socket(i,j);thuSel=null;thuKham=false
+    }))
+   }})
    chon.push(B('Thôi không khảm',()=>thuKham=false,'lui'))
   }else{
    if(isGear(x)&&!x.known)chon.push(B('Nhận diện <small>còn '+p.scroll+' cuộn</small>',()=>{if(p.scroll){p.scroll--;x.known=true}},'main'))
    else if(isGear(x)&&baseOf(x).t!==15){
     // Lắp không được thì món ở nguyên trong túi và câu báo của engine hiện ngay đầu ô chi tiết.
     const mac=left=>{equip(i,false,left);if(p.bag[i]===x)thuMacLoi=p.log[0][0];else{thuSel=null;thuMacLoi=''}}
-    chon.push(B('Trang bị',()=>mac(false),'main'))
-    if(baseOf(x).slot===0)chon.push(B('Cầm tay trái',()=>mac(true)))
+    chon.push(B(left?'Cầm '+thuViTri(slot).toLowerCase():'Trang bị',()=>mac(!!(left&&s.left)),'main'))
+    if(left)chon.push(B('So '+(s.left?'hữu thủ':'tay trái'),()=>{s.left=!s.left;thuTrang.ct=0}))
     if(x.sockets.includes(null)&&p.bag.some(y=>/^([gr])\d+$/.test(y.id)))chon.push(B('Khảm',()=>thuKham=true))
     if(p.merc)chon.push(B('Giao cho lính',()=>{equip(i,true);thuSel=null}))
    }
-   if(town)chon.push(B('Bán <small>'+Math.floor(price(x)/3)+' vàng</small>',()=>{p.gold+=Math.floor(price(x)/3);p.bag.splice(i,1);thuSel=null}),
-    B('Gửi kho',()=>{if(stash.length>=capacity())return log('Kho chung đầy.');stash.push(...p.bag.splice(i,1));thuSel=null}))
-   else chon.push(B('Cất rương riêng',()=>{p.box.push(...p.bag.splice(i,1));thuSel=null}))
+   if(town)chon.push(B('Bán <small>'+sellPrice(x)+' vàng</small>',()=>{p.gold+=sellPrice(x);p.bag.splice(i,1);thuSel=null}),
+    B('Gửi vào kho chung',()=>{if(stash.length>=capacity()){thuMacLoi='Kho chung đã đầy.';return}stash.push(...p.bag.splice(i,1));thuSel=null}))
+   chon.push(B('Cất vào rương riêng',()=>{p.box.push(...p.bag.splice(i,1));thuSel=null}))
   }
  }
- if(!thuKham)chon.push(thuDong1())
- return {chinh:html,chon,khoa:'tui'+tab+(s?s.k+s.i:'')+thuKham}
+ const khoa='tui'+tab+(s?s.k+s.i:'')+thuKham
+ const html='<div class="bang tui'+(x?' dangXem':'')+'">'+
+  (x?info+thuVungChon(chon,khoa):tab==='tui'?thuTrangBi(o):'')+
+  '<div class="chonKho">'+head+(grid?'<small>'+occupied+'/40 ô</small>':thuLat('tui'))+'</div>'+inventory+
+  (binh?thuBinh():'')+'</div>'
+ return {chinh:html,chon:x?[]:[thuDong1()],binh,khoa}
 }
 function thuBangKyNang(){
- const sheet=calc(),b=p.nt.record.branch,tabs=b?.replace?[]:trees.slice(p.c*3,p.c*3+3).map((t,i)=>[i,t])
- if(b)tabs.push([3,secretNames[b.h]])
- const head=thuTabCon('kn',tabs,'Điểm '+p.kp),tab=thuTab.kn
- const ds=tab===3?skills.filter(k=>k.secret===b.h):skills.slice(p.c*27+tab*9,p.c*27+tab*9+9)
- if(thuSel?.k!=='kn'||!ds.some(k=>k.i===thuSel.i))thuSel={k:'kn',i:(ds.find(k=>k.i===p.hot)||ds[0]).i}
- const k=skills[thuSel.i],n=p.learn[k.i]||0,bonus=n?rankExtra(sheet,k):0,delay=Math.max(k.cd?1:0,k.cd-Math.min(BT.cdCap,sheet.mods[13]))
- const duoc=p.kp>0&&p.lv>=k.level&&(k.pre==null||p.learn[k.pre])&&n<20&&allowedSkill(k.i)
- const dong=[thuDong(k.name+' '+n+'/20'+(bonus?' +'+bonus:''),'nm'),thuDong('Học được từ cấp '+k.level+(k.pre!=null?' • cần 1 điểm ở '+skills[k.pre].name:''),p.lv<k.level||(k.pre!=null&&!p.learn[k.pre])?'no':'ty')]
- if(k.secret!=null)dong.push(thuDong(k.role+' • '+k.description),thuDong(k.passive?'Luôn có tác dụng':k.cost+' năng lượng • hồi '+delay+' lượt'))
- else{const t=skillLines(k,n+bonus);dong.push(thuDong(skillUse(k,n+bonus,sheet),'ty'),thuDong(t.main),thuDong(t.sub),...t.res.map(r=>thuDong(r,'ty')))}
- if(p.hot===k.i)dong.push(thuDong('Đang gán làm chiêu nhanh: đứng đầu hàng nút trong trận.','on'))
- const html='<div class="bang kn">'+head+'<div class="luoiKn">'+join(ds,x=>{const m=p.learn[x.i]||0;return B(art(x.id,'')+'<b>'+x.name+'</b><small>'+m+'/20</small>',()=>thuSel={k:'kn',i:x.i},'o chu'+(x.i===k.i?' active':'')+(m?'':' mo')+(p.hot===x.i?' ghim':''))})+'</div>'+thuChiTiet(dong.join(''))+'</div>'
- return {chinh:html,khoa:'kn'+k.i,chon:[duoc?B(n?'Nâng lên '+(n+1):'Học',()=>learn(k.i),'main'):null,
-  n&&!k.passive&&p.hot!==k.i?B('Gán phím',()=>p.hot=k.i):null,
-  n&&!k.passive&&p.fight?B('Thi triển',()=>{panel='';turn('skill',k.i)}):null,thuDong1()]}
+ const head=thuTabCon('kn',skillTabs()),ds=branchSkills(thuTab.kn)
+ const pickSkill=i=>{
+  thuTab.kn=skills[i].secret!=null?3:Math.floor(i/9)%3
+  thuSel={k:'kn',i};thuTrang.ct=0
+ }
+ if(thuSel?.k!=='kn'||!ds.some(k=>k.i===thuSel.i))pickSkill((ds.find(k=>equippedSkill(k.i))||ds[0]).i)
+ const i=thuSel.i,k=skills[i],n=p.learn[i]||0,pos=p.loadout.indexOf(i)
+ const kit='<div class="nhan">Mang vào trận · '+p.loadout.length+'/3 <b>'+p.kp+' điểm</b></div><div class="boChieu">'+
+  seq(skillSlots,j=>p.loadout[j]==null?'<span>Ô '+(j+1)+'</span>':B(skillName(p.loadout[j]),()=>pickSkill(p.loadout[j]),pos===j?'active':'')).join('')+'</div>'
+ const group=(passive,label)=>'<div class="nhan">'+label+'</div><div class="luoiKn">'+join(ds.filter(x=>!!x.passive===passive),x=>{
+  const m=p.learn[x.i],slot=p.loadout.indexOf(x.i)
+  const tag=m?(slot>=0?'Ô '+(slot+1)+' · ':'')+'Bậc '+m+(canLearn(x.i)?' ↑':''):p.lv<x.level?'Cấp '+x.level:'Chưa học'
+  return B('<b>'+skillName(x.i)+'</b><small>'+tag+'</small>',()=>pickSkill(x.i),(x.i===i?'active ':'')+(m?'daHoc':p.lv<x.level?'mo':''))
+ })+'</div>'
+ const details=join(skillInfo(k,calc()),([t,cl])=>thuDong(t+(t.startsWith('Kinh nghiệm chiêu')?'<progress aria-label="Kinh nghiệm chiêu" value="'+(p.mastery[i]||0)+'" max="'+masteryNeed(n)+'"></progress>':''),cl))
+ const html='<div class="bang kn">'+kit+head+group(false,'Chủ động')+group(true,'Nội tại · tự kích hoạt')+thuChiTiet(details)+'</div>'
+ const cancel=B('Hủy',()=>pickSkill(i),'lui')
+ let chon=[]
+ if(p.fight){
+  if(pos>=0)chon.push(B('Thi triển',()=>{panel='';turn('skill',i)},'main'))
+ }else if(thuSel.swap){
+  chon=p.loadout.map((id,j)=>B('Thay '+skillName(id),()=>{slotSkill(i,j);pickSkill(i)}))
+  chon.push(cancel)
+ }else if(thuSel.refund){
+  chon=[B((fusionOf(i)?'Về bậc 1 · +'+(n-1)+' điểm':'Quên '+k.name+' · +'+n+' điểm')+'<small>Mất kinh nghiệm chiêu</small>',()=>{refundSkill(i);pickSkill(i)}),cancel]
+ }else{
+  if(canLearn(i))chon.push(B(n?'Nâng lên '+(n+1):'Học · 1 điểm',()=>learn(i),'main'))
+  if(n&&!k.passive){
+   if(pos>=0)chon.push(B('Cất chiêu',()=>slotSkill(null,pos)))
+   else if(p.loadout.length<skillSlots)chon.push(B('Mang theo',()=>slotSkill(i)))
+   else chon.push(B('Thay chiêu',()=>thuSel.swap=true))
+  }
+  if(n>Number(!!fusionOf(i))&&atBell())chon.push(B('Hoàn điểm',()=>thuSel.refund=true))
+  if(fusionSource()!=null)chon.push(B(p.nt.record.branch?'Hợp chiêu':'Lớp ẩn',()=>{thuTrang.khac=0;openPanel('Đồng hành')}))
+ }
+ return {chinh:html,khoa:'kn'+i,chon:[...chon,thuDong1()]}
 }
 const thuChiSo=[
- 'Sức quyết định đòn đánh của Cuồng Chiến và Hiệp Sĩ Thánh: cứ 2 điểm thêm 1 công. Vũ khí và giáp nặng đòi đủ Sức gốc mới dùng được.',
- 'Nhanh giúp đánh trúng và chí mạng: mỗi điểm thêm 3 chính xác, 1 giáp, 1 thể lực; cứ 3 điểm thêm 1% chí mạng. Với Xạ Thủ, cứ 2 điểm còn thêm 1 công.',
+ 'Lực quyết định đòn đánh của Cuồng Chiến và Thánh Kỵ Sĩ: cứ 2 điểm thêm 1 công. Vũ khí và giáp nặng đòi đủ Lực gốc mới dùng được.',
+ 'Mẫn giúp né, đánh trúng và chí mạng: mỗi điểm thêm 3 chính xác, 1 thể lực; cứ 3 điểm thêm 1% chí mạng. Với Xạ Thủ, cứ 2 điểm còn thêm 1 công.',
  'Thể là sức chịu đựng: mỗi điểm thêm 4 máu và 1 thể lực; cứ 18 điểm thì mỗi lượt tự hồi thêm 1 máu.',
- 'Năng là bể năng lượng: mỗi điểm thêm 3 năng lượng. Với Pháp Sư và Tử Linh Sư, cứ 2 điểm còn thêm 1 công.'
+ 'Linh quyết định năng lượng tối đa: mỗi điểm thêm 3 năng lượng. Với Pháp Sư và Tử Linh Sư, cứ 2 điểm còn thêm 1 công.'
 ]
 function thuBangNhanVat(){
- const s=calc(),a=companion(),tabs=[['cs','Chỉ số'],['cd','Chiến đấu'],['dt','Đặc tính'],['ht','Huyết Tế']]
- if(a||p.merc)tabs.push(['dc','Đi cùng'])
+ const s=calc(),level=p.fight?.L||p.lv,a=companion(),tabs=[['cs','Chỉ số'],['cd','Chiến đấu'],['dt','Đặc tính'],['ht','Huyết Tế']]
+ tabs.push(['dc','Đi cùng'])
  const head=thuTabCon('nv',tabs),tab=thuTab.nv,chon=[]
  let than
  if(tab==='cs'){
@@ -611,7 +915,7 @@ function thuBangNhanVat(){
    thuChiTiet(thuDong(stats[i]+' '+s.a[i]+' (gốc '+p.stats[i]+')','nm')+thuDong(thuChiSo[i]))
   if(p.ap)chon.push(B('Cộng 1 điểm vào '+stats[i],()=>{p.ap--;p.stats[i]++},'main'))
  }else if(tab==='cd'){
-  than='<div class="dongs" data-lat="nv">'+[['Công',s.atk],['Giáp',s.def],['Chính xác',s.ar],['Chặn',s.block+'%'],['Chí mạng',Math.floor(s.crit)+'%'],['Máu tối đa',s.hp],['Năng lượng tối đa',s.mp],['Thể lực',p.sp+'/'+s.sp],['Hồi máu mỗi lượt',s.regen],['Hút máu',s.life+'%'],['Hút năng lượng',s.mana+'%'],['Tìm đồ',s.mf+'%'],...elements.map((v,i)=>['Kháng '+v,s.res[i]+'%'])].map(([a,b])=>'<p data-o class="cap"><span>'+a+'</span><b>'+b+'</b></p>').join('')+
+  than='<div class="dongs" data-lat="nv">'+[['Công',s.atk],['Giáp',s.def],['Đánh trúng • cấp '+level,accuracy(s,level)+'%'],['Né cận chiến • cấp '+level,dodge(s,level)+'%'],['Giảm sát thương vật lý',Math.round(armorReduction(s,level)*100)+'%'],['Đánh kép',Math.min(BT.echoCap,s.mods[22])+'%'],['Chặn',s.block+'%'],['Chí mạng',Math.floor(s.crit)+'%'],['Máu tối đa',s.hp],['Năng lượng tối đa',s.mp],['Thể lực',p.sp+'/'+s.sp],['Hồi máu mỗi lượt',s.regen],['Hút máu',s.life+'%'],['Hút năng lượng',s.mana+'%'],['Tìm đồ',s.mf+'%'],...elements.map((v,i)=>['Kháng '+v,s.res[i]+'%'])].map(([a,b])=>'<p data-o class="cap"><span>'+a+'</span><b>'+b+'</b></p>').join('')+
    join(Object.entries(s.groups),([id,n])=>'<p data-o class="cap"><span style="color:'+itemTones.set+'">'+esc(setById[id].name)+'</span><b>'+n+'/'+setById[id].parts.length+' món</b></p>')+'</div>'+thuLat('nv')
  }else if(tab==='dt'){
   const ds=[...p.traits,...traits.slice(16).map(t=>traits.indexOf(t)).filter(i=>!p.traits.includes(i))]
@@ -622,74 +926,115 @@ function thuBangNhanVat(){
   if(!co&&p.tp)chon.push(B('Học '+t.name,()=>train(i),'main'))
  }else if(tab==='ht'){
   const [n,m]=elapsed()
-  than=thuVan('nv',['Ma vật gom sinh lực của người chết về chín tòa tháp. Người ta gọi việc ấy là Huyết Tế. Nó càng đầy thì quái ngoài trấn càng mạnh.',
-   {t:'Mức đã tích: '+blood().toFixed(2)+' • tốc độ gom '+(p.nt.closed?0:bloodRate())+'% • đã phá '+p.nt.cores.length+'/9 lõi tháp',cl:'them1'},
-   {t:'Quái đang mạnh thêm '+(danger()*100).toFixed(1)+'% vì Huyết Tế.',cl:'them1'},
-   {t:checkpoint?'Từ lần buộc vải gần nhất ở '+bellName(checkpoint.p)+': '+n+' trận, '+m+' phút chưa được giữ lại.':'Ngươi chưa buộc vải vào cọc mốc lần nào.',cl:'them1'}])
+  than=thuVan('nv',['Quái gom sinh lực của người chết về chín tòa tháp. Người ta gọi việc ấy là Huyết Tế. Nó càng đầy thì quái ngoài trấn càng mạnh.',
+   {t:bloodText()+' • tốc độ gom '+(p.nt.closed?0:bloodRate())+'% • đã phá '+p.nt.cores.length+'/9 lõi tháp',cl:'them1'},
+   {t:'Mỗi lần ngươi chết cộng '+NT.death+' điểm. Mỗi '+NT.step+' điểm tăng '+NT.perStep*100+'% máu và công địch.',cl:'them1'},
+   {t:checkpoint?'Từ lần lưu gần nhất ở '+bellName(checkpoint.p)+': '+n+' trận, '+m+' phút chưa được giữ lại.':'Ngươi chưa lưu game lần nào.',cl:'them1'}])
  }else{
-  than=thuVan('nv',[a?actorNames[a.id]+' đi cùng ngươi, cấp '+a.lv+'. Máu '+a.hp+'/'+maxAlly(a)+', năng lượng '+a.mp+'/'+NT.mana+'.'+(a.dead?' Đang trọng thương, không ra trận được.':a.rest?' Đang nghỉ.':''):'',
-   p.merc?'Người lính mượn của Vân Đằng: máu '+p.merc.hp+'/'+mercMax()+'.'+(p.merc.hp?'':' Đã gục, về cầu đò gặp Vân Đằng.'):''])
+  than=thuTrangDai('dc',(p.fight?line(thuVang()||ntBattle(p.fight)):ntPanel())+(p.merc?line('Lính • '+p.merc.hp+'/'+mercMax()):''))
  }
  chon.push(thuDong1())
  return {chinh:'<div class="bang nv">'+head+than+'</div>',chon,khoa:'nv'+tab+(thuSel?.i??'')}
 }
+function thuDiLamViec(q){
+ if(!q||p.realm||p.fight||p.den!==null)return ''
+ const gap=p.quests[q.i]!==1,noi=gap?q.a*5:q.m
+ if(!canGo(noi))return ''
+ const n=npcs.find(n=>n.id===q.npc)
+ const label=gap?'Gặp '+n.name:noi===p.map?'Trở lại '+maps[noi].name:'Đi tới '+maps[noi].name
+ return B(label,()=>{
+  panel=''
+  if(p.map===0&&noi===1&&thuChuaLuu()){thuVe('do');thuHoi=true;return}
+  if(noi!==p.map){travel(noi);thuVe('ben')}
+  if(!gap||p.map!==noi)return
+  if(!q.a)thuVe('onlam')
+  else{person=n.i;dialog=0;openPanel('Đối thoại')}
+ },'main')
+}
 function thuBangNhiemVu(){
- const ds=campaignQuests.filter(q=>q.a===0&&(p.quests[q.i]>0||available(q)&&(q.i<6?q.i===campaignQuests.find(x=>x.a===0&&!x.side&&p.quests[x.i]!==3)?.i:q.i===24))).sort((a,b)=>(p.quests[a.i]===3)-(p.quests[b.i]===3))
- if(!ds.length)return {chinh:'<div class="bang">'+thuVan('qv',['Chưa có việc nào. Ôn Lam đang chờ ở bến.'])+'</div>',chon:[thuDong1()],khoa:'qv'}
- if(thuSel?.k!=='qv'||!ds.some(q=>q.i===thuSel.i))thuSel={k:'qv',i:ds[0].i}
- const q=quests[thuSel.i],v=p.quests[q.i],n=npcs.find(n=>n.id===q.npc).name,t=thuViec[q.i]
- const ten=q=>thuViec[q.i]?.ten||q.name.replace(' • ',' ở ').replace(' tại ',' ở ')
- const trangThai=['Chưa nhận','Đang làm','Xong, chờ báo','Đã báo xong']
- const html='<div class="bang qv"><div class="tabCon"><b>Việc ở Vô Ảnh Tân</b><em>'+thuLat('qv')+'</em></div><div class="dsViec" data-lat="qv">'+join(ds,x=>thuONut('<b>'+ten(x)+'</b><small>'+trangThai[p.quests[x.i]]+'</small>',()=>thuSel={k:'qv',i:x.i},x.i===q.i,'','hang'+(p.quests[x.i]===3?' mo':'')))+'</div>'+
-  thuChiTiet(thuDong(ten(q),'nm')+thuDong(t?t.ghi[v]:[n+' có việc muốn nhờ, tới gặp ở trấn.','Đang làm. Xong thì về gặp '+n+'.','Đã xong, về báo cho '+n+'.','Đã báo xong.'][v])+thuDong('Người nhờ: '+n+(q.side?' • việc phụ':''),'ty')+thuDong('Thưởng: '+q.xp*(p.diff+1)+' kinh nghiệm, '+q.gold+' vàng, '+(q.side?'2 điểm chỉ số và một viên ngọc':'1 điểm kỹ năng và một món đồ'),'ty'))+'</div>'
- return {chinh:html,chon:[thuDong1()],khoa:'qv'}
+ const ds=campaignQuests.filter(q=>p.quests[q.i]||available(q)&&canGo(q.m))
+ const tiep=ds.find(q=>!q.side&&p.quests[q.i]!==3)
+ ds.sort((a,b)=>[2,1,0,3][p.quests[a.i]]-[2,1,0,3][p.quests[b.i]])
+ const html=line(storyGoal(p))+join(ds,q=>{
+  const v=p.quests[q.i],n=npcs.find(n=>n.id===q.npc)
+  return row(H(q.name)+line(['Chưa nhận','Đang làm','Chờ báo','Đã xong'][v]+' • '+n.name+' • '+maps[q.a*5].name)+
+   line(choiceNote(q.i)||thuViec[q.i]?.ghi[v]||(v>=2?q.text:coreQuests.includes(q.i)?q.objective+' rồi phá lõi.':q.objective))+
+   line(q.xp*(p.diff+1)+' kinh nghiệm • '+q.gold+' vàng'))
+ })
+ return {chinh:thuTrangDai('qv',html+ntJournal()),chon:[thuDiLamViec(tiep),B('Bản đồ',()=>thuMoBang('Bản đồ')),thuDong1()],khoa:'qv'}
 }
-const thuNoiTa=['Trấn bến sông nơi dân chạy nạn dồn về. Có lò rèn, quán thuốc, dãy chợ, kho và cầu đò.','Rừng lau bên kia sông, cách bến một quãng đò. Có tấm bia Liễu Bi, vệt kéo của ma vật và những cái hòm dân chạy nạn giấu lại.',
- 'Bãi sắt phía dưới rừng lau, nơi một tòa tháp vừa dựng. Ngoài phạm vi bản thử.','Đầm dâu sau bãi sắt. Ngoài phạm vi bản thử.','Cửa sông, chặng cuối của vùng này. Ngoài phạm vi bản thử.']
 function thuBangBanDo(){
- const ds=maps.slice(0,5)
- if(thuSel?.k!=='bd')thuSel={k:'bd',i:p.map}
- const m=maps[thuSel.i],day=p.map===m.i,sau=p.at==='đường'
- const html='<div class="bang bd"><div class="tabCon"><b>Vùng I • quanh Vô Ảnh Tân</b></div><div class="dsViec">'+join(ds,x=>B('<b>'+(p.map===x.i?'● ':p.way.includes(x.i)?'◆ ':canGo(x.i)?'◇ ':'')+x.name+'</b><small>'+(p.map===x.i?'ngươi đang ở đây':x.i>1?'chưa tới được':x.z?'quái cấp '+(x.level+p.diff*18):'trấn')+'</small>',()=>thuSel={k:'bd',i:x.i},'o hang'+(x.i===m.i?' active':'')+(x.i>1?' mo':'')))+'</div>'+
-  thuChiTiet(thuDong(m.name,'nm')+thuDong(thuNoiTa[m.i])+(m.i<=1&&!day?thuDong(p.fight?'Đang giữa trận, không đi được.':sau?'Ngươi đang ở sâu trong rừng lau, phải quay ra bãi đò đã.':canGo(m.i)?'Đi đò một quãng là tới.':'Chưa có lối tới.','ty'):''))+'</div>'
- const di=m.i<=1&&!day&&!p.fight&&canGo(m.i)
- return {chinh:html,khoa:'bd'+m.i,chon:[di?B(m.i===0?'Quay về bến':'Đi đò sang '+m.name,()=>{panel='';if(m.i===0)portal();else travel(m.i);thuVe('ben')},'main'):null,thuDong1()]}
+ const m=maps[p.map],a=thuSel?.k==='bd'?thuSel.i:m.act
+ const tabs=join(bible.acts,([name],i)=>B(name,()=>thuSel={k:'bd',i},i===a?'active':''))
+ const di=!p.realm&&p.den===null&&!p.fight
+ const html=join(maps.slice(a*5,a*5+5),x=>{
+  const day=x.i===p.map,mo=canGo(x.i)
+  const text=day?'Đang ở đây':!mo?'Chưa mở':x.z?'Cấp '+(x.level+p.diff*BT.areaStep):'Trấn'
+  return B('<b>'+x.name+'</b><small>'+text+'</small>',()=>{
+   if(di&&mo&&!day){travel(x.i);panel='';thuVe('ben')}
+  },'o hang'+(day?' active':!mo||!di?' mo':''))
+ })
+ const chon=[thuDong1()]
+ if(di&&atBell())chon.unshift(B('Các hầm',()=>openPanel('Hầm')))
+ if(p.den!==null&&!p.fight)chon.unshift(B('Rời hầm',()=>{walk();panel=''}))
+ return {chinh:'<div class="bang bd"><div class="vung">'+tabs+'</div><div class="dsViec">'+html+'</div>'+
+  line(p.fight?'Không thể đi giữa trận.':p.realm?'Rời giới trước khi đổi vùng.':'Báo xong việc chính để mở đường. Chạm địa danh để đi.')+'</div>',chon,khoa:'bd'}
 }
+
 function thuBangNhatKy(){
  const head=thuTabCon('nk',[['ghi','Ghi chép'],['tc','Tuỳ chọn']],thuLat('nk'))
- if(thuTab.nk==='tc')return {chinh:'<div class="bang nk">'+head+thuVan('nk',['Tạm dừng để lưu ô, đổi phím, chỉnh âm. Giao diện cũ là bảng điều khiển của bản đang chạy ở link chính.'])+'</div>',khoa:'nktc',
-  chon:[B('Tạm dừng',()=>{panel='';navigate('Tạm dừng')}),B(muted?'Bật âm':'Tắt âm',toggleSound),B('Về giao diện cũ',()=>{panel='';thuCu=true}),thuDong1()]}
+ if(thuTab.nk==='tc')return {chinh:'<div class="bang nk">'+head+thuVan('nk',['Chỉ lưu game tại điểm lưu. Game không tự lưu; nếu rời đi trước khi lưu, ngươi sẽ mất quãng đường vừa qua.'])+'</div>',khoa:'nktc',
+  chon:[B('Tạm dừng',()=>{panel='';navigate('Tạm dừng')}),B(muted?'Bật âm':'Tắt âm',toggleSound),B('Hành trình',()=>openPanel('Hành trình')),thuDong1()]}
  const ds=p.log.filter(([s])=>!thuLoreCu(s)).slice(0,60)
  return {chinh:'<div class="bang nk">'+head+'<div class="dongs" data-lat="nk">'+(join(ds,([s,c])=>'<p data-o style="color:'+c+'">'+esc(thuSach(s))+'</p>')||'<p data-o class="mo">Chưa có gì để ghi.</p>')+'</div></div>',chon:[thuDong1()],khoa:'nk'}
 }
 // Quầy Bắc Thần: lưới hàng + ô chi tiết cố định, mua ngay tại chỗ.
 function thuBangHang(){
  if(Date.now()>p.until)refresh()
- const ten=['Bình máu','Bình năng lượng','Bình toàn hồi','Bình giải độc'],ta=['Uống vào hồi lại một phần máu.','Uống vào hồi lại sáu phần mười năng lượng.','Hồi cả máu lẫn năng lượng.','Giải mọi thứ đang bám trên người, hồi đầy thể lực, và tăng kháng bốn hệ trong vài lượt.']
+ const ten=['Hồi Huyết Đan','Hồi Khí Đan','Toàn Hồi Đan','Giải Độc Đan'],ta=['Hồi '+Math.round(BB.potHeal*100)+'% máu tối đa.','Hồi 60% năng lượng.','Hồi '+Math.round(BB.potHeal*100)+'% máu và 60% năng lượng.','Giải trạng thái có hại, hồi đầy thể lực. Trong trận, tăng '+BT.flask+'% kháng bốn hệ trong '+BT.duration+' lượt.']
  const ds=[...[0,1,2,3].map(i=>({o:'<i class="lo b'+i+'"></i>',ten:ten[i],ta:ta[i]+' Đang có '+p.belt[i]+'.',gia:8,mua:()=>p.belt[i]++})),
-  {o:'<i class="lo cuon"></i>',ten:'Cuộn nhận diện',ta:'Mở một món đồ chưa rõ dòng. Đang có '+p.scroll+'.',gia:6,mua:()=>p.scroll++},
-  ...(p.lv>=3?[{o:'<i class="lo bom"></i>',ten:'Bom đồng',ta:'Ném trong trận, nổ trúng mọi con quái. Đang có '+p.bombs+'.',gia:18,mua:()=>p.bombs++}]:[]),
+  {o:'<i class="lo cuon"></i>',ten:'Giám Định Phù',ta:'Mở một món đồ chưa rõ dòng. Đang có '+p.scroll+'.',gia:6,mua:()=>p.scroll++},
+  ...(p.lv>=3?[{o:'<i class="lo bom"></i>',ten:'Hỏa Lôi',ta:'Ném trong trận, nổ trúng mọi con quái. Đang có '+p.bombs+'.',gia:18,mua:()=>p.bombs++}]:[]),
   ...jewels.map(x=>({x:{id:x.id},gia:x.cost,mua:()=>give({id:x.id})})),
   ...p.shop.map((x,i)=>({x,gia:price(x),mua:()=>give(p.shop.splice(i,1)[0])}))]
  if(thuSel?.k!=='hang'||!ds[thuSel.i])thuSel={k:'hang',i:0}
  const d=ds[thuSel.i]
  const html='<div class="bang bHang"><div class="tabCon"><b>Quầy Bắc Thần</b><em>Ngươi có '+p.gold+' vàng '+thuLat('hang')+'</em></div><div class="luoi" data-lat="hang">'+join(ds,(a,i)=>thuONut(a.x?art(a.x.unique||a.x.word||a.x.id,''):a.o,()=>thuSel={k:'hang',i},i===thuSel.i,a.x?itemColor(a.x):'#b9ad98'))+'</div>'+
   thuChiTiet((d.x?thuDongDo(d.x):thuDong(d.ten,'nm')+thuDong(d.ta))+thuDong('Giá '+d.gia+' vàng',p.gold<d.gia?'no':'ty'))+'</div>'
- return {chinh:html,khoa:'hang',chon:[B('Mua <small>'+d.gia+' vàng</small>',()=>pay(d.gia,d.mua),'main'),B('Bán đồ trong túi',()=>{thuDv='';panel='Túi';thuTab.tui='tui';thuSel=null}),B('Thôi không mua nữa',()=>{thuDv='';thuSel=null},'lui')]}
+ return {chinh:html,khoa:'hang',chon:[B('Mua <small>'+d.gia+' vàng</small>',()=>pay(d.gia,d.mua),'main'),B('Bán đồ trong túi',()=>{thuDv='';panel='Hành trang';thuTab.tui='tui';thuSel=null}),B('Thôi không mua nữa',()=>{thuDv='';thuSel=null},'lui')]}
 }
 // Lò rèn: lưới đồ đang mặc + ô chi tiết cố định.
 function thuBangLo(){
  const eq=Object.entries(p.eq),v=eq.reduce((s,[,x])=>s+40-x.dur,0)
  if(thuSel?.k!=='lo'||!p.eq[thuSel.i])thuSel=eq.length?{k:'lo',i:eq[0][0]}:null
  const x=thuSel?p.eq[thuSel.i]:null
- const html='<div class="bang bLo"><div class="tabCon"><b>Lò rèn của Đỉnh Vũ</b><em>Ngươi có '+p.gold+' vàng '+thuLat('lo')+'</em></div><div class="luoi" data-lat="lo">'+(join(eq,([i,a])=>thuONut(art(a.unique||a.word||a.id,''),()=>thuSel={k:'lo',i},thuSel&&String(thuSel.i)===String(i),itemColor(a)))||'<p data-o class="mo">Ngươi không mặc món nào để sửa.</p>')+'</div>'+
-  thuChiTiet(x?thuDongDo(x):thuDong('Đỉnh Vũ chỉ sửa và rèn đồ ngươi đang mặc.','mo'))+'</div>'
+ const html='<div class="bang bLo"><div class="tabCon"><b>Chú Khí Phường</b><em>Ngươi có '+p.gold+' vàng '+thuLat('lo')+'</em></div><div class="luoi" data-lat="lo">'+(join(eq,([i,a])=>thuONut(art(a.unique||a.word||a.id,''),()=>thuSel={k:'lo',i},thuSel&&String(thuSel.i)===String(i),itemColor(a)))||'<p data-o class="mo">Ngươi không mặc món nào để sửa.</p>')+'</div>'+
+  thuChiTiet(x?thuDongDo(x):thuDong('Chỉ sửa và rèn đồ đang mặc.','mo'))+'</div>'
  return {chinh:html,khoa:'lo',chon:[v?B('Sửa hết đồ đang mặc <small>'+v+' vàng</small>',()=>pay(v,()=>eq.forEach(([,x])=>x.dur=40)),'main'):null,
-  x&&x.power<30?B('Rèn +1 công <small>120 vàng</small>',()=>pay(120,()=>x.power++)):null,B('Thôi không sửa nữa',()=>{thuDv='';thuSel=null},'lui')]}
+  x&&x.power<30?B('Rèn +1 công <small>120 vàng</small>',()=>pay(120,()=>x.power++)):null,...(p.c===0?[B('Tay trái • Phủ • 45',()=>buyOffhand(1)),B('Khiên • 45',()=>buyOffhand(10))]:[]),B('Chế tác',()=>{thuDv='';openPanel('Chế tác')}),B('Thôi không sửa nữa',()=>{thuDv='';thuSel=null},'lui')]}
+}
+function thuVang(){
+ const a=companion()
+ if(a?.trip)return actorNames[a.id]+' đang đi việc riêng, còn '+a.trip+' trận.'
+ if(a?.dead)return actorNames[a.id]+' đã ngã xuống, đang chờ hồi sinh.'
+ return p.nt.lost?actorNames[p.nt.lost]+' đã tử trận.':''
+}
+function thuDuongXa(){
+ return bellHud()+bellControls()+ntControls()+B('Thí Luyện Tháp',()=>openPanel('Thí Luyện Tháp'))+
+  B('Hành trình',()=>openPanel('Hành trình'))+B('Bản đồ',()=>openPanel('Bản đồ'))
 }
 function thuBang(){
- if(panel&&!thuTabs.includes(panel))panel=''
- if(panel)return ({'Túi':thuBangTui,'Nhân vật':thuBangNhanVat,'Kỹ năng':thuBangKyNang,'Nhiệm vụ':thuBangNhiemVu,'Bản đồ':thuBangBanDo,'Nhật ký':thuBangNhatKy})[panel]()
+ if(panel){
+  if(panel==='Chế tác'&&!p.fight){
+   const tabs=thuTabCon('ghep',[['lo','Chế tác'],['chi','Công thức'],['an','Ấn ngữ']])
+   const content={lo:craft,chi:craftGuide,an:wordGuide}[thuTab.ghep]()
+   return {chinh:tabs+thuTrangDai('ghep',content),khoa:panel,chon:[thuDong1()]}
+  }
+  const show={'Hành trang':thuBangTui,'Nhân vật':thuBangNhanVat,'Kỹ năng':thuBangKyNang,'Nhiệm vụ':thuBangNhiemVu,'Bản đồ':thuBangBanDo,'Nhật ký':thuBangNhatKy}[panel]
+  if(show)return show()
+  if(p.fight)panel=''
+  else return {chinh:thuTrangDai('khac',panel==='Đường xa'?thuDuongXa():panel==='Hầm'?atlas().split(H('Hầm')).at(-1):panelView()),khoa:panel,chon:[thuDong1()]}
+ }
  if(p.fight||p.map!==0)thuDv=''
  if(thuDv==='hang'&&thuNoi==='bacthan')return thuBangHang()
  if(thuDv==='lo'&&thuNoi==='lo')return thuBangLo()
@@ -697,8 +1042,20 @@ function thuBang(){
 }
 
 // ═════════ ĐỌC TRUYỆN, CHỌN NHÁNH, GỤC NGÃ — cùng một khung ═════════
+// Thư viện đọc theo nhân vật của ô lưu đã chọn, kể cả khi chưa vào trò chơi.
+const thuDocGoc={openReplay,spoken}
+openReplay=function(v,id){
+ thuDocGoc.openReplay(v,id)
+ Object.assign(archive,{traits:v.traits,quests:v.quests,lead:v.lead})
+}
+spoken=function(o,v){
+ const lines=thuDocGoc.spoken(o,v)
+ const text=v.traits&&v.quests&&storyDetail(o.id,v)
+ if(text&&lines.length)lines[0]={...lines[0],text}
+ return lines
+}
 // b) Tiêu đề theo lore mới; không lặp tên nơi.
-const thuTieuDe={hoi0_truoc:'Ngày khe nứt mở',hoi0_thuc:'Quán bỏ hoang ven đường',hoi_a0:'Bến Vô Ảnh Tân'}
+const thuTieuDe={hoi0_truoc:'Vong Giả Quy Lai',hoi0_thuc:'Hoang Điếm',hoi_a0:'Vô Ảnh Tân'}
 function thuTenTrang(a){
  if(thuTieuDe[a.id])return thuTieuDe[a.id]
  const t=a.title.replace(/^(Nhận việc|Trở về) • /,'').split(' • ')[0]
@@ -706,59 +1063,98 @@ function thuTenTrang(a){
 }
 function thuDocTiep(){
  const a=currentPage(),r=p.reading
+ if(a.id==='ha_su_gia'&&p.finale&&r.at===a.lines.length-3){finishSpeech(p);endReading(p);return}
  do{finishSpeech(p);if(r.at+1<a.lines.length){r.at++;r.done=false}else{endReading(p);return}}while(!spoken(a.lines[r.at],p).length)
 }
 dialogueView=function(a){
  if(replay||!thuTrong())return thuGoc.dialogueView(a)
  const r=startReading(p,a.id),said=spoken(a.lines[r.at],p),full=panoramaFor(a),guest=portraitFor(a)
  sky(full||maps[p.map].id)
- const chinh=(guest&&!full?'<div class="gap">'+art(guest,'chanDung')+'</div>':'')+
+ const chinh=(guest&&!full?'<div class="gap doi">'+art(classes[p.c].id,'chanDung')+art(guest,'chanDung')+'</div>':'')+
   '<div class="van doc" data-lat="doc">'+join(said,d=>'<p data-o class="'+(d.speakerId===narr?'dan':'thoai')+'">'+(d.speakerId===narr?'':'<b>'+(d.speakerId===heroId?'Ngươi':actorNames[d.speakerId])+'</b> ')+esc(d.text)+'</p>')+'</div>'+thuLat('doc')
  return thuKhung({cl:'doc',noi:thuTenTrang(a)+' <small>'+(r.at+1)+'/'+a.lines.length+'</small>',chinh,khoaDay:true,khoa:'doc',chon:[B('Tiếp tục',thuDocTiep,'main'),
   openingIds.includes(a.id)?B('Bỏ qua mở đầu',()=>skipOpening(p),'lui'):B('Bỏ qua đoạn này',()=>endReading(p),'lui')]})
 }
-// Chọn nhánh khi báo việc phụ. Việc của Tử Vân viết riêng; việc khác (ngoài bản thử) dùng chữ sẵn có nếu không dính lore cũ.
-const thuNhanh={24:{ke:'Tử Vân lật nắp hòm. Bên trong có một túi bạc cứu tế của trấn và tấm vé chuyến đò chưa về của lão Độ Phu. Cậu nhìn túi bạc, rồi nhìn ngươi, bút dừng trên trang sổ. Đem bạc thuê người đi tìm lão thì chính ngươi phải vác sào dẫn đường, tay chân cứng thêm. Giữ lại thì trấn chia cho ngươi một phần.',
- chon:['Thuê người đi tìm <small>Sức +4</small>','Giữ bạc cho trấn <small>180 vàng</small>']}}
+// Quyết định hiển thị trước các trang trả việc.
 choiceView=function(){
  if(!thuTrong())return thuGoc.choiceView()
- const q=quests[p.pendingChoice],t=thuNhanh[q.i],n=npcs.find(n=>n.id===q.npc)
+ const q=quests[p.pendingChoice],n=npcs.find(n=>n.id===q.npc)
  sky(maps[p.map].id)
- return thuKhung({noi:thuViec[q.i]?.ten||q.name.split(' • ')[0],khoaDay:true,khoa:'nhanh',
-  chinh:'<div class="gap">'+art(q.npc,'chanDung')+'<div class="ten"><b>'+n.name+'</b></div></div>'+thuVan('nhanh',[t?t.ke:thuCam.test(q.text)?n.name+' chờ ngươi quyết.':q.text,t?null:{t:'Cách thứ nhất: '+choices[q.a][0]+'. Cách thứ hai: '+choices[q.a][1]+'.',cl:'them1'}]),
-  chon:[0,1].map(j=>B(t?t.chon[j]:(j?'Cách thứ hai':'Cách thứ nhất')+' <small>'+(j?'180 vàng':stats[q.a]+' +4')+'</small>',()=>chooseBranch(j),j?'':'main'))})
+ return thuKhung({noi:q.name,khoaDay:true,khoa:'nhanh',
+  chinh:'<div class="gap">'+art(q.npc,'chanDung')+'<div class="ten"><b>'+n.name+'</b></div></div>'+thuVan('nhanh',[dilemmas[q.a]]),
+  chon:[0,1].map(j=>B(choices[q.a][j]+' <small>'+(j?'180 vàng':stats[q.a]+' +4')+'</small>',()=>chooseBranch(j),j?'':'main'))})
 }
 // d) Gục ngã: ngươi gục thế nào, tỉnh lại ở đâu, mất gì.
 function thuGucNga(){
- const g=thuNga||{},x=g.boi,noi=p.map===0?'bến Vô Ảnh Tân':'bãi đò Lô Hoa Lâm'
- const mat=[g.tran?g.tran+' trận vừa đánh':'',g.vang?g.vang+' vàng':'',g.cap?g.cap+' cấp vừa lên':'',g.do?g.do+' món nhặt dọc đường':''].filter(Boolean)
+ const g=thuNga||{},x=g.boi,noi=bellName()
+ const mat=[g.tran?g.tran+' trận':'',g.vang?g.vang+' vàng':'',g.cap?g.cap+' cấp':'',g.do?g.do+' món đồ':''].filter(Boolean)
  sky(maps[p.map].id)
- return thuKhung({cl:'nga',noi:'Ngươi gục ngã',khoa:'nga',chinh:thuVan('nga',[
-  thuDien(x?thuGuc[thuLoai[x.id]||'khac']:thuGuc.khac,x),
-  'Lúc mở mắt, ngươi nằm co cạnh cái cọc mốc ở '+noi+', dải vải ngươi buộc hôm trước phất phơ ngay trên đầu, người lái đò đang vẩy nước sông vào mặt ngươi.',
-  mat.length?'Những gì có sau lần buộc vải ấy đều không còn: '+mat.join(', ')+'.':'Ngươi sờ lại người, mọi thứ vẫn y nguyên lúc buộc vải.']),
-  chon:[B('Chống tay đứng dậy',()=>{loss='';panel='';thuNga=null;thuVe(p.map===0?'do':'ben')},'main')]})
+ return thuKhung({cl:'nga',noi:'Ngươi đã chết',khoa:'nga',chinh:thuVan('nga',[
+  'Ngươi đã chết. Quay về điểm lưu ở '+noi+'.',
+  mat.length?'Mất từ lần lưu trước: '+mat.join(', ')+'.':'Không mất gì từ lần lưu trước.',
+  p.nt.closed?'':'Huyết Tế: '+Math.floor(blood())+'. Quái mạnh thêm '+Number((danger()*100).toFixed(1))+'% máu và sức đánh.',
+  thuDien(x?thuGuc[thuLoai[x.id]||'khac']:thuGuc.khac,x)]),
+  chon:[B('Tiếp tục',()=>{loss='';panel='';thuNga=null;thuVe(p.map===0?'do':'ben')},'main')]})
 }
 function thuMatHan(){
  sky(maps[p.map].id)
  return thuKhung({cl:'nga',noi:'Hết đường',khoa:'mat',khoaDay:true,chinh:thuVan('nga',[
   thuDien(thuNga?.boi?thuGuc[thuLoai[thuNga.boi.id]||'khac']:thuGuc.khac,thuNga?.boi),
-  p.hc?'Ngươi đã chọn đường sinh tử. Không có dải vải nào kéo ngươi về.':'Ngươi chưa buộc dải vải nào vào cọc mốc, nên không có chỗ nào để tỉnh lại.',
+  p.hc?'Ngươi đã chết. Chế độ Sinh tử: ô lưu đã bị xóa.':'Ngươi đã chết. Chưa có điểm lưu nào để quay lại.',
   'Người lái đò vớt được cây vũ khí của ngươi mấy hôm sau, đem cắm ở đầu cầu ván.']),
   chon:[B('Trở về màn hình chính',home,'main')]})
 }
 
-const thuTenNoi={ben:'Bến Vô Ảnh Tân',onlam:'Bến Vô Ảnh Tân',lo:'Lò rèn',thuoc:'Quán thuốc',cho:'Dãy chợ',bacthan:'Quầy tạp hóa',tieudat:'Dãy chợ',kho:'Cửa kho',tuvan:'Hiên kho',do:'Cầu đò',vandang:'Cầu đò'}
+function thuMien(m){
+ const den=p.den!==null,ds=[],q=campaignQuests.find(q=>!q.side&&q.a===m.act&&p.quests[q.i]!==3)
+ const parts=[thuSau?.ke,thuSau?.them,...(thuSau?.loot||thuTinMoi())]
+ if(p.realm||den){
+  const result=thuSau?.loot?line(thuSau.them)+join(thuSau.loot,x=>line(esc(x.t))):line(esc(p.log[0]?.[0]||''))
+  return {noi:den?dungeons[p.den].name:'Giới Vô Tận',chinh:thuTrangDai('ham',locationView(m)+bellControls()+result),chon:[atMark()?B('Thu dấu sinh lực',collectMark):null]}
+ }
+ if(!m.z){
+  parts.push(q&&p.quests[m.act*6]===0?bible.acts[m.act][1]:storyGoal(p))
+  if(q)parts.push(p.quests[q.i]===2?q.text+' Gặp '+npcs[m.act*8].name+' để báo tin.':q.objective)
+  const area=npcs.slice(m.act*8,m.act*8+8)
+  for(const n of area)ds.push(B(n.name+' • '+n.job,()=>{person=n.i;dialog=0;openPanel('Đối thoại')},q?.npc===n.id?'main':''))
+  ds.push(B('Thí Luyện Tháp',()=>openPanel('Thí Luyện Tháp')))
+ }else{
+  const b=foes[m.boss]
+  parts.push('Ngươi dừng lại bên '+m.point+'. '+(coreHere()?'Lõi tháp vẫn sáng dưới lớp đá vỡ.':b&&!p.clear.includes(p.map)?'Phía trước là nơi '+b.name+' giữ đường.':'Vẫn còn dấu chân ma vật trên lối đi.'))
+  if(q?.m===m.i&&p.quests[q.i]===2&&q.task==='tìm')parts.push(q.text)
+  if(coreHere())ds.push(B('Phá lõi tháp',breakCore,'main'))
+  else if(b&&(b.role!=='truyện'||!p.clear.includes(p.map)&&p.quests[m.act*6+5]===1))
+   ds.push(B((b.role==='truyện'&&p.at!=='trước'?'Tới điểm lưu trước ':'Thách đấu ')+b.name,()=>field(true),'main'))
+  ds.push(B('Khảo sát '+m.point,()=>explore(false)),B('Săn quái',()=>field(false)))
+  if(!chestOpened())ds.push(B('Mở rương',()=>explore(true)))
+  ds.push(B('Về trấn',portal))
+  if(!atBell())ds.push(B('Đi về trạm',walk))
+ }
+ if(atBell())ds.unshift(B('Lưu • ô '+(slot+1),()=>{thuSau={ke:save()?'Đã lưu.':'Không lưu được. Kiểm tra bộ nhớ máy.'}}))
+ if(atMark())ds.unshift(B('Thu dấu sinh lực',collectMark))
+ if(p.quests[41]===1&&[15,19].includes(p.map)&&atBell())ds.unshift(B('Đối mặt Dị Quân Sứ Giả',realGate,'main'))
+ ds.push(B('Đường xa và thử luyện',()=>openPanel('Đường xa')))
+ return {noi:m.name,khoa:m.id,chinh:thuVan('mien',parts),chon:ds}
+}
+const thuTenNoi={ben:'Vô Ảnh Tân',onlam:'Vô Ảnh Tân',lo:'Chú Khí Phường',thuoc:'Thanh Liên Đường',cho:'Đông Thị',bacthan:'Bắc Thần Các',tieudat:'Đông Thị',kho:'Tàng Khố',tuvan:'Ký Sử Các',do:'Độ Khẩu',vandang:'Độ Khẩu'}
 game=function(){
- if(!p||!thuTrong())return thuGoc.game()
  if(p.dead)return thuMatHan()
  if(loss)return thuGucNga()
+ if(p.finale){
+  sky('canh_lon_ket')
+  return thuKhung({noi:'Khai Môn Đài • Hết Mùa 1',chinh:thuVan('ket',[thuSau?.ke,thuSau?.them,...(thuSau?.loot||[]),'Dị Quân Sứ Giả: “Chưa kết thúc đâu, ta sẽ quay lại…”','Ngươi: “'+bible.ending+'”']),khoaDay:true,chon:[B('Tiếp tục',()=>{delete p.finale;p.scene=null;thuSau=null})]})
+ }
+ if(p.scene!==null&&!p.fight&&p.scene!==3)thuSau={ke:p.scene>=7?bible.acts[maps[p.map].act][2]:p.log[0]?.[0]}
  if(p.scene!==null)p.scene=null
  const m=maps[p.map],s=calc(),f=p.fight
  for(let k of ['hp','mp','sp'])p[k]=Math.min(p[k],s[k])
- sky(m.id)
- const bang=thuBang(),nen=f?thuTranDanh():p.map===0?thuTran():thuRung()
- const o=bang?{...nen,chinh:bang.chinh,chon:bang.chon,khoa:bang.khoa,them:false,cl:(nen.cl||'')+' coBang'}:nen
+ sky(p.realm?maps[currentRealm().map].id:f?.kind==='tháp'?'f'+(p.floor+1):p.den!==null?dungeons[p.den].id:m.id)
+ const bang=thuBang()
+ const o=bang?{...bang,noi:panel||thuTenNoi[thuNoi],cl:'coBang'}:f?thuTranDanh():p.realm||p.den!==null||p.map>1?thuMien(m):p.map===0?thuTran():thuRung()
+ if(!bang&&!f){
+  if(p.map<=1&&atMark())o.chon.unshift(B('Thu dấu sinh lực',collectMark))
+  if(thuVang())o.chinh+=line(thuVang())
+ }
  o.noi??=p.map===0?thuTenNoi[thuNoi]:m.name
  return thuKhung(o)
 }

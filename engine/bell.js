@@ -31,7 +31,7 @@ function migrate(v){
  if(!v.at){v.at='cũ';v.clear=v.clear.filter(i=>!maps[i].boss||foes[maps[i].boss].role!=='truyện'||v.quests[maps[i].act*6+5]>=2);if(v.fight){v.fight=null;v.hp=Math.max(1,v.hp)}}
  for(let c of v.corpses||[])v.box.push(...c.items)
  delete v.corpses
- seasonInit(v);initNT(v);ntRecall(v);fixOffhand(v)
+ seasonInit(v);initNT(v);ntRecall(v)
  return v
 }
 function resume(i,v,shared){
@@ -50,7 +50,7 @@ function rollback(){
  if(!checkpoint){p.dead=true;p.fight=null;return}
  const old=JSON.parse(JSON.stringify(checkpoint))
  p=old.p;stash=old.stash;ntRecall(p)
- loss='Quay về Điểm Lưu ở '+bellName()+'. Mất tiến độ từ lúc lưu: '+n+' trận, '+m+' phút.'
+ loss='Ngươi đã chết. Quay về điểm lưu ở '+bellName()+'.'
 }
 function walk(){
  if(p.fight||p.realm)return
@@ -61,7 +61,7 @@ function recall(){
  if(p.fight||!checkpoint||p.queue.length||p.scene!==null)return
  let index=p.bag.findIndex(x=>x.id==='hoi_chuong')
  const dest=checkpoint.p
- if(index<0)return log('Cần Cuộn trở về trong túi.')
+ if(index<0)return log('Cần Hồi Thành Quyển trong túi.')
  if(dest.realm||dest.den!==null||p.diff!==dest.diff||p.cycle!==dest.cycle||!p.way.includes(dest.map))return log('Cổng đã khép. Đi bộ về trạm vùng.')
  p.bag.splice(index,1);p.map=dest.map;p.den=null;p.room=0;p.realm=null;p.at=dest.at
 }

@@ -2,9 +2,116 @@
 // {q} = tên con quái viết thường ("con lang"), {Q} = viết hoa đầu câu. Mỗi câu viết riêng cho một vũ khí và một loại quái.
 // Loại quái: thu (thú), xac (xác), quy (quỷ), nguoi (người).
 const thuLoai={e0:'xac',e1:'quy',e2:'thu',e3:'thu',e4:'nguoi'}
-const thuTen={e0:'cái xác',e1:'con quỷ sừng',e2:'con lang',e3:'con hạt',e4:'gã lưu đồ'}
+const thuThuTin={
+ b0:'Trong bụng Đồng Ngưu vang lên ba tiếng gõ. Từ dưới đất, ba tiếng gõ đáp lại.',
+ b2:'Dưới lớp nước đen, những hàng chữ bò dọc sống lưng Á Kình.',
+ b3:'Trùng Hậu nhả ra một mảnh da người chi chít chữ. Có tên ngươi.',
+ b7:'Ba cái đầu ngửi mảnh áo đẫm máu rồi cùng quay về phía ngươi.',
+ b9:'Trên vảy rồng, thủy văn kết thành nét chữ. Con rồng khép mắt đọc.',
+ b14:'Một vệt phấn vàng đọng trên cánh ong, xếp thành tên ngươi.',
+ b15:'Bụi rơi khỏi phiến đá trên ngực nó, để lộ một hàng mật tự.',
+ b16:'Bầy dơi quần một vòng rồi thả xuống một tờ mật báo rách.',
+ b18:'Con cú xé nát mảnh lụa buộc ở chân, mắt vẫn dõi theo ngươi.',
+ b19:'Một con nhện nhỏ bò đến truyền tin. Kim Chu nuốt chửng nó.',
+ b23:'Lôi Thú cúi đầu ngửi lá thư cháy dở giữa hai chân.',
+ b24:'Dưới móng rồng là một mảnh xương khắc tên ngươi.',
+ b25:'Gió đọc lại từng đường ngươi ra chiêu bằng chính giọng ngươi.'
+}
+function thuMuu(x){
+ if(thuThuTin[x.id])return thuThuTin[x.id]
+ if(x.id==='b4')return '“Ta chẳng cần nhìn. Tiếng ngươi rút binh khí, ta đã nghe trong viên lưu âm thạch này cả trăm lần.”'
+ if(x.id==='b1')return '“Tiểu tử, ngươi đánh thế nào, lũ cá dưới đầm kể hết cho lão phu rồi!”'
+ if(x.id==='b27')return '“Ha ha ha! Nhân loại hèn mọn, mỗi kẻ ngươi giết đều để lại cho bản quân một phần bản lĩnh của ngươi!”'
+ if(x.id==='b5')return '“Ngươi giết tướng của trẫm ngay trên cát. Không biết từng hạt cát ở đây đều là tai mắt của trẫm sao?”'
+ if(x.id==='b11')return '“Túc cũng từng dùng chiêu ấy trước mặt ta. Ngươi có muốn biết hắn thua ở đâu không?”'
+ if(x.intel.spell!=null)return '“Nghe đồn ngươi dựa vào '+skills[x.intel.spell].name+' mà giết bao nhiêu cao thủ. Hừ, có gan thì thi triển cho ta xem!”'
+ return thuGapQuai[x.id]||'Một mảnh mật thư cháy thành tro.'
+}
+
+// Lời đáp khi trúng, khi tránh được và lúc gục. Không quay số của trận đánh để chọn lời.
+const thuTiengTrum=[
+ ['Tiếng đồng rạn vang cả hai bờ.','Một bên sừng hất tung bùn đất.','Đồng Ngưu quỵ xuống. Trong bụng nó, tiếng gõ cửa vẫn còn.'],
+ ['“Tiểu tử! Dám đả thương lão phu!”','“Ha ha! Đến vạt áo lão phu ngươi còn chẳng chạm được!”','“Kéo ta lên với… Dưới này lạnh lắm.”'],
+ ['Một vòi máu đen phun lên từ lưng Á Kình.','Mặt nước khép lại trên cái lưng khổng lồ.','Á Kình dạt vào bờ. Từ miệng nó trôi ra một chiếc hài thêu.'],
+ ['Hàng trăm tiếng rít nhỏ đáp lại tiếng rít của mẹ.','Trùng Hậu co bụng, giấu bầy con vào kẽ đá.','Trùng Hậu cuộn mình quanh ổ. Đám trứng dưới bụng nó nguội dần.'],
+ ['“Hay! Cuối cùng cũng có kẻ buộc ta phải rút kiếm!”','“Hừ, chân trái giẫm cát ầm ầm, còn muốn đánh lén ta?”','“Cho ta hỏi… ngoài kia đã sáng chưa?”'],
+ ['“Phản tặc! Một giọt máu của trẫm, ngươi đem mấy cái đầu ra đền?”','“Cát vàng vạn dặm đều là tai mắt của trẫm!”','“Mở giếng đi. Để bọn trẻ uống trước.”'],
+ ['“Cứ đánh đi! Ta đang thiếu máu để họa phù đây!”','“Đồ ngu! Thứ ngươi vừa đánh là thế thân của ta!”','“Xóa hộ ta chữ trên trán. Ta mỏi quá rồi.”'],
+ ['Một cái đầu tru lên. Hai cái kia ngoạm lấy nó.','Ba cái mõm cùng nhe răng.','Cả ba cái đầu rúc vào nhau. Tiếng rên sau cùng nhỏ như tiếng chó con.'],
+ ['“Ha! Ngươi tưởng thân thể ta dễ đập nát hơn huyền thiết sao?”','“Chậm như thế thì chỉ xứng quạt lò cho ta!”','“Tắt lò… Thợ của ta còn ở trong!”'],
+ ['Một mảng vảy tróc ra. Nước rịn qua kẽ nứt.','Con rồng trườn đi dưới mặt đê.','Trấn Đê Long buông móng. Nước thôi dâng lần đầu sau bao đêm.'],
+ ['“Khốn kiếp! Ngươi làm bản sứ đếm nhầm rồi!”','“Chín mươi chín cỗ thi thể! Ha ha, vừa khéo còn thiếu ngươi!”','“Đủ rồi. Lần này tính cả ta.”'],
+ ['“Còn dám động đến danh sách ấy, ta giết cả ngươi!”','“Túc nhanh hơn ngươi nhiều. Kết cục của hắn, ngươi quên rồi sao?”','Ôn Trầm mấp máy môi. Lần này ngươi nghe rõ hai tiếng “Ôn Lam”.'],
+ ['“Nghiệt chướng! Dám làm rách áo liệm của bà!”','“Lại đây, bà chải tóc cho. Xuống âm phủ cũng phải cho tươm tất chứ!”','“Cháo trên bếp… nhớ bắc xuống con nhé.”'],
+ ['“Đánh hỏng viên ngọc này, ta lấy đôi mắt ngươi mà khảm vào!”','“Ngắm đủ chưa? Đến lượt ta trổ đao!”','“Viên trong túi áo… trả lại cho chủ cũ.”'],
+ ['Cánh ong quạt tung bụi phấn vàng.','Một bóng vàng rẽ qua tóc ngươi.','Hai cánh dính chặt vào giọt mật cuối cùng.'],
+ ['Đá rơi lộp bộp. Một bàn tay nhỏ thò ra rồi thụt vào.','Đầu đá rụt sâu giữa hai vai.','Từng tảng đá rời nhau. Giữa đống tro còn hằn một dấu người nằm.'],
+ ['Mùi tóc cháy xộc ra từ đôi cánh thủng.','Nhật Bức lộn ngược, sượt qua tai ngươi.','Nó cố bám lấy mái hiên thêm một lần rồi rơi hẳn.'],
+ ['“Câm miệng! Ngươi mà đánh thức nó, ta cho cả nhà ngươi ngủ mãi!”','“Ha ha, ngươi cứ việc giết ta trong mộng đi!”','“Đừng đánh thức ta nữa.”'],
+ ['Một chiếc lông đen ghim xuống chân ngươi.','Đôi mắt vàng vẫn nhìn ngươi từ trên cao.','Con cú gập cánh. Trên tháp không còn tiếng cào cửa.'],
+ ['Cả tấm lưới rung lên theo cái chân vừa gãy.','Sợi tơ kéo nó vụt lên cao.','Kim Chu rơi xuống, chân co dần. Những cái kén bắt đầu động đậy.'],
+ ['“Dám phá hài cốt của con ta! Bản vương bắt ngươi đền từng đốt một!”','“Một bộ xương đổi một mạng người. Ngươi có bao nhiêu mạng?”','“Đừng chôn chung. Chúng nó không ưa nhau.”'],
+ ['“Khá lắm! Giết ngươi rồi, đao này lão tử giữ lại!”','“Ha ha! Cổ ta ở trên vai, ngươi chém vào đâu đấy?”','“Một nhát thôi… Ta xin ngươi.”'],
+ ['“Đau! Ha ha ha, ta còn biết đau! Đánh nữa đi!”','“Muốn giết ta lần thứ hai? Đến đây!”','“Giờ thì… chẳng còn thấy gì nữa.”'],
+ ['Tia lửa xanh nổ lách tách trong kẽ răng nó.','Một tiếng sét đánh xuống sau lưng ngươi.','Lôi Thú nằm im. Một lúc lâu sau mới nghe tiếng sấm cuối.'],
+ ['Lửa lọt qua vết rách dưới cánh rồng.','Đuôi rồng quét qua, để lại một đường than đỏ.','Hỏa Long úp mõm xuống đất. Hơi thở sau cùng chỉ còn khói.'],
+ ['Gió ngừng bặt. Ngươi nghe rõ tim mình đập.','Tiếng cười của chính ngươi vọng ra từ mắt bão.','Gió tan. Những tiếng kêu cứu bị cuốn đi năm nào rơi xuống cùng mưa.'],
+ ['“Ngươi cứ phá! Đê vỡ thì kẻ chết trước là bách tính của ngươi!”','“Nực cười! Ngươi định dùng tay không mà ngăn đại hồng thủy sao?”','“Đêm nay… ai đi tuần đê?”'],
+ ['“Nhân loại! Ngươi dám khiến bản quân đổ máu?”','“Đánh cái bóng của bản quân cũng nhọc nhằn đến thế sao?”','Sứ giả cúi nhìn vết thương. Lần đầu tiên, hắn thôi cười.']
+]
+const thuTiengLoai=[
+ ['Miệng cái xác trào nước đục.','Cổ nó gập ngược ra sau.','Nó nằm yên. Bàn tay vẫn quờ tìm thứ gì dưới đất.'],
+ ['“Tiện nhân! Ta sẽ moi tim ngươi tế cặp sừng này!”','“Ha ha! Nhân loại chỉ có chút bản lĩnh ấy thôi sao?”','“Đừng kéo ta về tháp!”'],
+ ['Con thú nghiến răng, cổ họng gừ khẽ.','Nó ép sát bụng xuống đất.','Con thú thở hắt ra, mõm tì lên hai chân trước.'],
+ ['Vỏ cứng bật ra một tiếng tách.','Chân nó gạt sang bên, nhanh đến hoa mắt.','Cái đuôi duỗi thẳng, ngòi độc rỉ xuống đất.'],
+ ['“Mẹ kiếp! Lão tử chỉ muốn lấy tiền, ngươi lại ép ta giết người!”','“Mắt mũi để đâu thế, đại hiệp?”','“Trong tay nải… còn lá thư cho mẹ ta.”'],
+ ['Ánh sáng trong ngực nó tách làm đôi.','Nó tản ra thành một làn bụi sáng.','Đốm sáng cuối cùng tắt trong lòng bàn tay ngươi.'],
+ ['Vảy long ma văng lả tả.','Nó nghiêng mình, râu dài quất vào mặt ngươi.','Nó cố ngẩng đầu. Cái cổ nặng nề đổ vật xuống.'],
+ ['Tiếng răng cưa nghiến vào nhau ken két.','Khớp vai xoay hẳn một vòng.','Cái chốt sau gáy bung ra. Hai đầu gối sắt đập xuống đất.']
+]
+const thuLoiMinh=[
+ ['“Súc sinh! Hôm nay ta nhất định xẻ ngươi ra làm đôi!”','“Có gan thì đứng lại đỡ ta một đòn!”','“Ha ha! Đánh mạnh nữa đi, lão tử còn chưa nóng người!”'],
+ ['“Hộ thể đã vỡ, ngươi lấy gì cản ta?”','“Cứ chạy đi! Ta xem ngươi chạy khỏi pháp trận này thế nào!”','“Được lắm! Ta sẽ cho ngươi nếm mùi vạn pháp phệ thân!”'],
+ ['“Nghe thấy không? Những oan hồn kia đang đòi mạng ngươi đấy!”','“Trốn đi đâu? Hồn phách ngươi đã nằm trong tay ta!”','“Muốn lấy mạng ta? Xuống âm phủ hỏi xem ai dám nhận!”'],
+ ['“Tội nghiệt ngươi gây ra, hôm nay phải trả bằng máu!”','“Trốn sau lưng kẻ chết, ngươi không biết nhục sao?”','“Ta còn một hơi thở, ngươi đừng hòng bước qua đây!”'],
+ ['“Trúng rồi! Xem ngươi còn chạy được bao xa!”','“Được lắm! Ngươi cứ việc chạy, ta thích con mồi còn sức!”','“Món nợ này, ta sẽ đòi lại cả vốn lẫn lời!”']
+]
+function thuDap(x,event){
+ const m=foes[x.id]
+ return (m.boss?thuTiengTrum[+x.id.slice(1)]:thuTiengLoai[m.f])[event]
+}
+function thuKetTran(x){
+ return thuHaQuai[x.id]&&x.id!=='e4'?thuHaQuai[x.id]:foes[x.id].name+' · '+thuDap(x,2)
+}
+function thuDoiDap(f,x,hit,miss,wounded){
+ if(x.hp<=0||!hit&&!miss&&!wounded)return ''
+ const seen=f.voices??={}
+ if(seen.last!=null&&f.turn-seen.last<2)return ''
+ const event=miss?1:hit?0:2
+ const replies=[]
+ if(event!==2)replies.push(foes[x.id].name+' · '+thuDap(x,event))
+ if(event!==2)replies.push('Ngươi: '+thuLoiMinh[p.c][event])
+ if(wounded)replies.push('Ngươi: '+thuLoiMinh[p.c][2])
+ const line=replies.find(t=>!seen[t])
+ if(!line)return ''
+ seen[line]=true;seen.last=f.turn
+ return line
+}
 
 // ───────── Đòn thường của ngươi: mỗi lớp 2 câu hụt, 8 câu trúng theo loại quái (2 mỗi loại), 4 câu trúng dùng cho mọi loại, 2 câu chí mạng ─────────
+function thuVuKhi(t,miss){
+ const pair=[
+  ['Mũi kiếm lách qua thế đỡ, rạch một đường trên vai {q}.','{Q} nghiêng người. Mũi kiếm sượt qua, không dính máu.'],
+  ['Ngươi xoay cán, lưỡi rìu cắn vào sườn {q}.','Rìu bổ xuống khoảng đất nơi {q} vừa đứng.'],
+  ['Đầu chùy nện trúng {q}. Cả cánh tay ngươi tê đi.','{Q} lùi nửa bước. Đầu chùy đập xuống đất.'],
+  ['Ngươi áp sát, lật cổ tay. Dao đã rút ra mà {q} chưa kịp quay đầu.','{Q} giật lùi trước khi lưỡi dao kịp chạm tới.'],
+  ['Ngươi điểm đầu trượng vào ngực {q}. Một tiếng nứt khô khốc vang lên.','Đầu trượng quét qua chỗ trống. {Q} đã né sang bên.'],
+  ['Từ đầu đũa, một tia sáng mảnh ghim vào {q}.','Tia sáng ở đầu đũa vụt tắt sau lưng {q}.'],
+  ['Dây cung bật khẽ. Đuôi tên còn rung trên mình {q}.','Mũi tên bay qua vai {q} rồi mất hút.'],
+  ['Ngươi trượt tay dọc cán giáo, đâm trúng sườn {q}.','{Q} hất mũi giáo chệch sang bên.']
+ ][t]||['Ngươi thúc cùi chỏ vào {q}.','{Q} tránh được cú đấm của ngươi.']
+ return pair[Number(miss)]
+}
 const thuDon=[
  // Cuồng Chiến — rìu
  {hut:['Ngươi bổ rìu xuống, {q} lách sang bên, lưỡi rìu phạt đứt một vạt lau.',
@@ -57,7 +164,7 @@ const thuDon=[
          'Ngươi chĩa đoản trượng vào chỗ {q} đang chảy máu, khí xám chui vào đó, vết thương thâm lại.'],
   chi:['Ngươi lẩm nhẩm một tiếng, khí xám xuyên thẳng qua ngực {q}, để lại một mảng da tái nhợt.',
        'Khí xám tụ thành một mũi nhọn trên đầu đoản trượng, ngươi phóng nó vào giữa trán {q}, mắt nó trợn ngược.']},
- // Hiệp Sĩ Thánh — kiếm và khiên
+ // Thánh Kỵ Sĩ — kiếm và khiên
  {hut:['Ngươi chém ngang, {q} thụt đầu xuống, lưỡi kiếm chỉ tiện đứt mấy ngọn lau.',
        'Ngươi đâm tới, {q} nhảy lùi, mũi kiếm dừng cách nó một gang tay.'],
   thu:['Ngươi đưa khiên cho {q} ngoạm, rồi đâm kiếm từ dưới lên vào ức nó.',
@@ -158,21 +265,21 @@ const thuChieu={
      'Cốt Mâu bay đi kèm tiếng rít, cắm vào ngực {q} rồi vỡ thành mảnh vụn bên trong.'],
  74:['Ngươi giương cây Cốt Cung ghép bằng xương sườn, buông dây, một loạt mảnh xương vãi ra, ghim vào mọi thứ trước mặt.',
      'Dây Cốt Cung bật một tiếng khô, mưa xương vụn rơi xuống đầu {q} và cả khoảng lau quanh nó.'],
- // Hiệp Sĩ Thánh • Thánh Quang
+ // Thánh Kỵ Sĩ • Thánh Quang
  81:['Ngươi chĩa mũi kiếm, một tia Thánh Quang Tiễn bắn vào {q}, cùng lúc ấy vết rách trên tay ngươi se miệng lại.',
      'Thánh Quang Tiễn xuyên qua vai {q}, ánh sáng dội ngược về phủ lên người ngươi, chỗ đau dịu hẳn.'],
  82:['Ngươi giơ kiếm, Thần Quang đổ xuống thành một cột, {q} che mắt lùi lại, còn ngươi thấy hơi thở mình sâu thêm.',
      'Thần Quang lóe lên giữa ngươi và {q}, da nó bỏng rộp, vết bầm trên sườn ngươi tan đi.'],
  83:['Ngươi nện khiên xuống đất, Thánh Thuẫn tỏa một vòng sáng ra bốn phía, thứ gì đứng trong vòng ấy đều bị hất ngược lại, vết thương của ngươi khép dần.',
      'Thánh Thuẫn sáng lên trên mặt khiên, ngươi đẩy nó về phía trước, ánh sáng tràn qua {q} và cả khoảng lau sau lưng nó.'],
- // Hiệp Sĩ Thánh • Hào Quang
+ // Thánh Kỵ Sĩ • Hào Quang
  90:['Ngươi áp tay lên ngực, Hộ Mệnh Quang quây thành một vòng sáng quanh chân, rồi ngươi bước tới chém {q} trong vòng sáng ấy.',
      'Hộ Mệnh Quang bừng lên, tia sáng nhỏ nhảy lách tách từ giáp ngươi sang {q} khi lưỡi kiếm chạm vào nó.'],
  91:['Ngươi đọc Thánh Nguyện, giọng không lớn, mà lưỡi kiếm nặng thêm trong tay, nhát chém vào {q} kèm một tiếng nổ nhỏ.',
      'Thánh Nguyện vừa dứt, vầng sáng quanh ngươi đậm lại, ngươi chém {q} một nhát, tia sáng chạy dọc vết chém.'],
  92:['Sau lưng ngươi mở ra đôi Thiên Dực bằng ánh sáng, ngươi quạt một cái, luồng sáng quét qua mọi thứ đứng trước mặt.',
      'Thiên Dực xòe rộng, che kín người ngươi, những chiếc lông sáng rụng xuống, chạm vào {q} thì nổ lép bép.'],
- // Hiệp Sĩ Thánh • Phán Quyết
+ // Thánh Kỵ Sĩ • Phán Quyết
  99:['Ngươi giáng Thẩm Phán Chùy, một khối sáng hình búa rơi xuống đầu {q}, nó quỵ gối, mắt dại đi.',
      'Thẩm Phán Chùy nện vào vai {q} kèm tiếng sấm cụt, nó đứng sững, tay buông thõng.'],
  100:['Ngươi vạch một đường Phán Quyết Kiếm từ trên xuống, vệt sáng còn treo trong không khí khi {q} đã lảo đảo lùi ra.',
@@ -207,8 +314,8 @@ const thuChieuHut=['Ngươi tung {k}, {q} tránh kịp, đòn chỉ quệt qua.'
 const thuChieuChung={
  'đơn':['Ngươi dồn lực tung {k}, {q} hứng trọn, lảo đảo lùi ra.','{k} rời tay ngươi, lực chạy rần rật dọc cánh tay, {q} bị đẩy bật về sau.'],
  'diện rộng':['Ngươi tung {k}, lực tỏa ra thành một khoảng rộng, lau trước mặt đổ rạp.','{k} quét ngang, thứ gì đứng trước mặt ngươi đều dính đòn.'],
- 'buff':['Ngươi vận {k}, hơi nóng chạy dọc sống lưng, rồi ngươi bước tới đánh {q}.','{k} dâng lên trong người ngươi, tay chân chắc lại, đòn kế vào {q} nặng hơn.'],
- 'hồi':['Ngươi vận {k}, chỗ đau trên người dịu đi, đòn đánh ra vẫn trúng {q}.','{k} lan ấm khắp ngực ngươi, vết thương se lại trong lúc {q} lùi ra.']
+ 'buff':['Ngươi vận {k}. Hơi nóng chạy dọc sống lưng.','Đến nhịp thở thứ hai, ngươi đã dựng xong thế {k}.'],
+ 'hồi':['Ngươi vận {k}, chỗ đau trên người dịu đi.','{k} lan ấm khắp ngực ngươi, vết thương se lại.']
 }
 
 // ───────── Ấn, bom, thuốc, thủ thế ─────────
@@ -221,10 +328,10 @@ const thuAn=[
 const thuAnTan=['Ngươi kết ấn, nhưng nó tan ngay trên da {q}, không để lại dấu gì.','Ấn của ngươi chạm vào {q} rồi tắt, chỉ còn một sợi khói mỏng.']
 const thuBom=['Ngươi châm ngòi, ném quả bom đồng vào giữa chúng, tiếng nổ làm bùn bắn lên tận ngọn lau.','Quả bom đồng lăn tới chân {q} rồi nổ, mảnh đồng găm đầy vào bụi lau chung quanh.']
 const thuThuoc=[
- ['Ngươi cắn nút bình thuốc đỏ, dốc cạn, vị tanh ngọt trôi xuống cổ.','Ngươi ngửa cổ uống bình thuốc đỏ, hơi ấm lan từ dạ dày ra, vết rách thôi rỉ máu.'],
- ['Ngươi dốc bình thuốc xanh, đầu ngón tay hết tê, hơi thở dài ra.','Thuốc xanh mát lạnh trôi xuống, lực trong người ngươi đầy lên từng chút.'],
- ['Ngươi uống cạn bình toàn hồi, hơi nóng lan từ bụng ra tay chân.','Bình toàn hồi đắng mà hậu ngọt, ngươi thấy cả vết thương lẫn cơn mệt cùng lùi đi.'],
- ['Ngươi nhấp bình giải độc, đắng tới rụt lưỡi, nhưng chân đứng vững lại.','Ngươi nuốt ngụm thuốc giải, mồ hôi túa ra, thứ nặng nề trong người trôi theo.']
+ ['Ngươi cắn vỡ Hồi Huyết Đan. Vị tanh ngọt trôi xuống cổ.','Hồi Huyết Đan vừa tan, vết thương đã thôi rỉ máu.'],
+ ['Nuốt một viên Hồi Khí Đan, ngươi vận khí thông hai tay.','Hồi Khí Đan tan dưới lưỡi. Linh lực lại luân chuyển trong kinh mạch.'],
+ ['Ngươi nuốt Toàn Hồi Đan, hơi nóng lan từ bụng ra tay chân.','Toàn Hồi Đan đắng mà hậu ngọt. Ngươi siết tay, sức lực đã trở lại.'],
+ ['Ngươi nghiến nát Giải Độc Đan, đắng tới tê lưỡi.','Giải Độc Đan vừa xuống bụng, mồ hôi lạnh đã túa ra như tắm.']
 ]
 // Thủ thế: [đỡ đúng lúc nó ra đòn, thủ khi nó chưa làm gì]
 const thuThu={
@@ -255,6 +362,28 @@ const thuDich={
 const thuDichChung={trung:['{Q} đánh trúng, ngươi lùi một bước, chỗ bị đánh nhói lên.','Đòn của {q} quệt qua sườn ngươi, áo rách một đường.'],hut:['{Q} ra đòn, ngươi tránh được.','{Q} lao tới, ngươi nghiêng người, nó sượt qua.'],lon:'Đòn của {q} giáng xuống, ngươi thấy trời đất chao đi.'}
 
 // ───────── Báo đòn lớn TRƯỚC một lượt: chỉ tả việc con quái đang làm. Luật chơi nằm ở ô chi tiết khi bấm vào nó. ─────────
+const thuDocThe={
+ parry:{line:'Đợi nó dồn hết lực rồi gạt sang bên.',wave:'Không có điểm tựa để gạt cả đợt sóng.',magic:'Không thấy binh khí. Phản trảm khó trúng.'},
+ barrier:{line:'Nó áp sát quá nhanh, khó kịp kết ấn.',wave:'Giữ màn chắn thấp, đừng để hở chân.',magic:'Linh lực đã tụ. Có thể lấy phép chặn phép.'},
+ revenant:{line:'Gọi hồn lúc này e không kịp.',wave:'Oan hồn có thể đón cả đợt công kích.',magic:'Mượn một vong hồn thế mạng.'},
+ sanctuary:{line:'Giữ vững chân trước khi đón đòn.',wave:'Ghì chân xuống đất, đưa thánh ấn ra trước.',magic:'Thuật này xuyên giáp, khó lấy sức chống lại.'},
+ pin:{line:'Nó vừa lấy đà là để lộ chỗ hiểm.',wave:'Đòn quét quá rộng, khó nhắm trúng huyệt.',magic:'Phải cắt mạch trước khi nó niệm xong.'}
+}
+const thuTrongKich={
+ b0:'Đồng Ngưu hạ sừng. Hai chân sau cày rãnh trên bùn.',
+ b1:'Ngư Lão giật cán cần. Chiếc chì bằng nắm tay vút thẳng đến trán ngươi.',
+ b2:'Một chiếc vây xẻ nước lao tới. Ngươi đã thấy hàng răng dưới sóng.',
+ b3:'Trùng Hậu lật ngửa thân, để lộ chiếc ngòi cong dưới bụng.',
+ b4:'“Đứng im thế mà tim ngươi đập to quá!” Kiếm đã tuốt nửa tấc.',
+ b5:'Nữ Đế bóp nát chén vàng. Cát đùn thành mũi thương ngay trước ngực ngươi.',
+ b6:'Gã giật sợi chỉ cột cổ tay. Một cây đinh sắt vút ra từ tay áo.',
+ b7:'Hai đầu ngoài nhe nanh, cái đầu giữa rụt cổ lấy đà.',
+ b8:'Lô Giám nhấc búa khỏi đe. Búa xoay nửa vòng, chĩa cạnh sắc vào thái dương ngươi.',
+ b9:'Long trảo bấu nát mặt đê. Cái đầu khổng lồ rụt về sau.',
+ b10:'Điểm Thi Sứ nhấc cây bút đồng lên ngang mắt ngươi.',
+ b11:'Ôn Trầm rút mũi kim dài khỏi cổ tay, ngắm thẳng vào huyệt tâm du.',
+ b27:'“Quỳ xuống!” Sứ Giả lật tay. Bóng bàn tay ấy vừa khít thân ngươi.'
+}
 const thuBaoDon={
  e0:'Cái xác ngửa hẳn người ra sau, hai tay giơ quá đầu, khớp vai kêu răng rắc.',
  e1:'Con quỷ sừng chùng gối, cúi đầu, chĩa cặp sừng về phía ngươi mà đứng im, chờ.',

@@ -2,52 +2,52 @@
 const ntText={
  "tasks": {
   "q40": {
-   "name": "Chọn người đồng hành",
+   "name": "Đồng Hành Khế",
    "desc": "Chọn một trong bốn thức tỉnh giả tại trấn."
   },
   "q41": {
-   "name": "Đóng cánh cổng",
-   "desc": "Phá đủ chín lõi tháp, đến điểm lưu ở vùng III và đánh bại sứ giả Dị Quân."
+   "name": "Phong Bế Giới Môn",
+   "desc": "Phá đủ chín lõi tháp, đến điểm lưu ở vùng III và đánh bại Dị Quân Sứ Giả."
   },
   "q42": {
-   "name": "Thử sức ngắt phép",
-   "desc": "Phá ba lõi tháp, tự hạ một trùm tự do bậc 12 trở lên. Thắng thử thách trong 12 lượt để được roll."
+   "name": "Đoạn Mạch Thí Luyện",
+   "desc": "Phá ba lõi tháp, tự hạ một trùm tự do bậc 12 trở lên. Phá bộ dẫn trong 12 lượt để có cơ hội mở Đoạn Mạch."
   },
   "q43": {
-   "name": "Giữ người qua nạn",
-   "desc": "Sống sót sau trận trùm bậc 12 trở lên với dưới 10% máu. Thắng trong 16 lượt, thủ thế bảo vệ người được hộ tống để roll."
+   "name": "Huyết Giáp Hộ Tống",
+   "desc": "Hạ trùm bậc 12 trở lên khi còn dưới 10% máu. Hộ tống dân qua vùng nhiễm lực trong 16 lượt. Cứ ba lượt phải thủ một lần."
   },
   "q44": {
-   "name": "Thu hồi sức mạnh",
-   "desc": "Thắng ba trùm khác nhau. Hoàn thành thử thách trong 20 lượt để được roll."
+   "name": "Dẫn Linh Quy Nguyên",
+   "desc": "Thu dấu của ba trùm khác nhau. Giữ khu mộ và hạ hết ma vật trong 20 lượt để có cơ hội mở Dẫn Linh."
   },
   "q45": {
-   "name": "Đuổi bắt ma vật",
-   "desc": "Qua tầng 50 tháp thử luyện và thắng một trùm cơ động. Thắng thử thách trong 10 lượt để roll."
+   "name": "Chiết Quang Truy Tích",
+   "desc": "Qua tầng 50 tháp thử luyện và thắng một trùm cơ động. Đuổi bắt ma vật trong 10 lượt để có cơ hội mở Chiết Quang."
   },
   "q46": {
-   "name": "Thử lại ngắt phép",
-   "desc": "Vượt một thử thách mới trong 12 lượt để được roll lại."
+   "name": "Đoạn Mạch Tái Luyện",
+   "desc": "Tìm trạm khác và phá bộ dẫn trong 12 lượt."
   },
   "q47": {
-   "name": "Thử lại hộ tống",
-   "desc": "Vượt thử thách mới trong 16 lượt, giữ người được hộ tống sống sót để roll lại."
+   "name": "Huyết Giáp Tái Luyện",
+   "desc": "Hộ tống đoàn dân tiếp theo trong 16 lượt. Cứ ba lượt phải thủ một lần."
   },
   "q48": {
-   "name": "Thử lại gọi hồn",
-   "desc": "Vượt một thử thách mới trong 20 lượt để được roll lại."
+   "name": "Dẫn Linh Tái Luyện",
+   "desc": "Dẹp đợt ma vật mới ở khu mộ trong 20 lượt."
   },
   "q49": {
-   "name": "Thử lại bẻ hướng",
-   "desc": "Vượt một thử thách mới trong 10 lượt để được roll lại."
+   "name": "Chiết Quang Tái Luyện",
+   "desc": "Đuổi theo con ma vật tiếp theo, hạ nó trong 10 lượt."
   },
   "q50": {
-   "name": "Việc ngoài trấn",
+   "name": "Trấn Ngoại Ủy Thác",
    "desc": "Điều đồng hành đi làm nhiệm vụ tại điểm lưu. Chờ người ấy trở về sau các trận thắng."
   },
   "q51": {
-   "name": "Đưa đồng hành trở về",
-   "desc": "Thu dấu vết tại nơi đồng hành ngã xuống, kiếm ba vật liệu hiếm từ trùm tự do rồi về điểm lưu hồi sinh. Không áp dụng chế độ chết vĩnh viễn."
+   "name": "Cố Nhân Quy Lai",
+   "desc": "Thu dấu sinh lực nơi đồng hành ngã xuống, kiếm ba vật liệu hiếm từ trùm tự do cấp 12 trở lên rồi về điểm lưu Vô Ảnh Tân hồi sinh. Không áp dụng chế độ Sinh tử."
   }
  },
  "skills": {
@@ -97,7 +97,7 @@ const ntText={
   },
   "an_1_5": {
    "name": "Bất Diệt Thệ",
-   "desc": "Miễn mất máu vì sát thương trong 2 lượt, từ cấp 15 là 3; hết hạn trả 100% lượng chặn cho 1 địch."
+   "desc": "Chặn sát thương trong 2 lượt, từ bậc 15 là 3 lượt. Hết hạn, dội 100–130% lượng đã chặn vào một địch."
   },
   "an_2_0": {
    "name": "Triệu Hồn Tín",
@@ -145,7 +145,7 @@ const ntText={
   },
   "an_3_5": {
    "name": "Hồi Chiếu Thuẫn",
-   "desc": "Trong 1 lượt, trả 100% mọi đòn trực tiếp cho kẻ đánh và không mất máu; không phản độc, cháy sẵn có."
+   "desc": "Trong 1 lượt, phản lại toàn bộ sát thương của đòn thường. Không phản đòn lớn, độc hay cháy."
   }
  }
 }

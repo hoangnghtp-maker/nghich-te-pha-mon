@@ -1,9 +1,9 @@
 let archive=null,showDialogue=false
 function currentPage(){return dialogueById[replay||p?.queue?.[0]]}
 function readerState(){return replay?archive:p}
-function speaker(id){return id===narr?'Lời dẫn':id===heroId?'Thức tỉnh giả':actorNames[id]}
+function speaker(id){return id===narr?'Lời dẫn':id===heroId?readerState()?.name||'Ngươi':actorNames[id]}
 function openReplay(v,id){
- archive={map:v.map,pages:v.pages.filter(id=>!dialogueById[id]?.disabled),c:v.c,dialogLog:[],partner:partnerOf(v)}
+ archive={map:v.map,name:v.name,pages:v.pages.filter(id=>!dialogueById[id]?.disabled),c:v.c,dialogLog:[],partner:partnerOf(v)}
  replay=id;showDialogue=false;window.scrollTo(0,0)
 }
 function closeReader(){
@@ -82,7 +82,7 @@ function animatePage(a){
  }
  if(r.done){schedule();return}
  const start=performance.now()
- tone(({chuông:480,nhịp:225,sấm:72})[o.sfx],.6)
+ tone(({vang:480,nhịp:225,sấm:72})[o.sfx],.6)
  function tick(){
   let count=cfg.speed?Math.floor((performance.now()-start)*cfg.speed/1000):length
   spans.forEach((el,i)=>{

@@ -19,11 +19,11 @@ const BT=Object.freeze({
  conversion:[0,1,4,9]
 })
 // Bổ sung đai ở cuối, không dịch các ID i0..i191.
-types.push('Đai');gearNames.push('Đai')
-for(let t=0;t<stockNames.length;t++)bases.push({...bases[t*16+12],id:'i'+bases.length,name:stockNames[t]+' Đai',t:16,slot:8,stat:2,w:2,h:1})
-const grades=split('Thường|Tinh|Thượng')
+types.push('Đới');gearNames.push('Đới')
+for(let t=0;t<stockNames.length;t++)bases.push({...bases[t*16+12],id:'i'+bases.length,name:stockNames[t]+' Đới',t:16,slot:8,stat:2,w:2,h:1})
+const grades=split('Phàm|Tinh|Thượng')
 for(const b of bases)b.grade=Math.floor(b.tier/BT.tiers)
-const modNames=split('Sức|Nhanh|Thể|Năng|Hút máu %|Hút năng lượng %|Tìm đồ %|Giáp|Kháng lửa|Kháng băng|Kháng sét|Kháng độc|Kháng tứ hệ|Giảm hồi chiêu|Xuyên kháng %|Phá thế %|Cấp kỹ năng|Cấp Cuồng Chiến|Cấp Pháp Sư|Cấp Tử Linh Sư|Cấp Hiệp Sĩ Thánh|Cấp Xạ Thủ|Tốc đánh %|Chặn %|Phản đòn %|Cấm hồi %|Choáng %|Sát thương lửa %|Sát thương băng %|Sát thương sét %|Sát thương độc %|Công vật lý %|Chí mạng %|Hồi máu')
+const modNames=split('Lực|Mẫn|Thể|Linh|Hấp huyết %|Hút năng lượng %|Tầm bảo %|Giáp|Kháng hỏa|Kháng băng|Kháng lôi|Kháng độc|Kháng tứ hệ|Giảm hồi chiêu|Xuyên kháng %|Phá thế %|Cấp kỹ năng|Cấp Cuồng Chiến|Cấp Pháp Sư|Cấp Tử Linh Sư|Cấp Thánh Kỵ Sĩ|Cấp Xạ Thủ|Liên kích %|Phòng ngự %|Phản kích %|Chặn hồi máu %|Chấn nhiếp %|Sát thương hỏa %|Sát thương băng %|Sát thương lôi %|Sát thương độc %|Công vật lý %|Chí mạng %|Hồi huyết')
 const roots=split('Viêm Chướng|Hàn Chướng|Lôi Chướng|Độc Chướng|Tứ Tượng|Hồi Luân|Xuyên Mạch|Phá Thế|Thức Tỉnh|Cuồng Hồn|Pháp Ấn|U Minh|Thánh Ấn|Ưng Nhãn|Tật Phong|Kiên Bích|Kinh Cức|Tuyệt Sinh|Chấn Hồn|Viêm Tâm|Băng Phách|Lôi Tâm|Độc Nha|Võ Cốt|Sát Tâm|Sinh Cơ')
 for(const a of affixes)Object.assign(a,{stat:a.i,side:a.i<4?0:1,grade:0,lv:1})
 for(const g of [0,1,2])for(const [j,root] of roots.entries()){
@@ -35,15 +35,15 @@ for(const g of [0,1,2])for(const [j,root] of roots.entries()){
 const modPools=grades.map((_,g)=>[0,1].map(side=>affixes.filter(a=>a.side===side&&(a.i<8||a.grade===g))))
 // 11 tình huống × 6 kết quả. Mỗi kết quả chỉ kích hoạt một lần mỗi lượt.
 const conditionsGear=split('Đòn thường|Kỹ năng|Trúng điểm yếu|Địch báo đòn|Sau thủ thế|Máu dưới 50%|Địch dưới 50% máu|Địch bị nguyền|Đòn chí mạng|Sau dùng thuốc|Mỗi lượt thứ ba')
-const rewardsGear=['Công +45%','Hồi 6% máu','Hồi 9 năng lượng','Giảm đòn tới 35%','Cấm hồi 3 lượt','Giảm hồi 1 lượt']
+const rewardsGear=['Công +45%','Hồi 6% máu','Hồi 9 năng lượng','Giảm đòn tới 35%','Chặn hồi máu 3 lượt','Giảm hồi 1 lượt']
 for(const [i,u] of uniques.entries()){
  u.when=i%conditionsGear.length;u.reward=Math.floor(i/conditionsGear.length)
  u.rule=conditionsGear[u.when]+' → '+rewardsGear[u.reward];u.flavor=pendingText
  const el=BT.conversion.indexOf(i)
  if(el>=0){u.convert=el;u.rule+=' • Chuyển '+elements[el]}
 }
-const tacticsNames=split('Hồi sinh lực|Khiên hệ|Phản kích|Tích lực')
-const eliteNames=split('Cường lực|Tăng tốc|Miễn hệ|Kết tinh|Hút năng lượng')
+const tacticsNames=split('Hồi sinh lực|Nguyên thuẫn|Phản kích|Tích lực')
+const eliteNames=split('Cường lực|Tăng tốc|Miễn hệ|Kết tinh|Hấp năng')
 for(const m of Object.values(foes)){
  const n=+m.id.slice(1)
  m.immune=n%BT.immuneEvery===BT.immuneEvery-1

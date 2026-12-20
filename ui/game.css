@@ -199,10 +199,18 @@ button:focus-visible{outline:2px solid #ffd668;outline-offset:1px}
 @media(max-width:560px){.reader .sheet{min-height:60svh}.reader .duet .actor{height:32svh}}
 /* Hiệu ứng combat, trạng thái, combo */
 #fxLayer{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.fxMark,.fxGhost{position:absolute;transform:translate(-50%,-50%);animation:fxFade .34s ease-out forwards}
+.fxGhost img{width:100%;display:block}
+.fxMark svg{fill:currentColor;stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 0 5px currentColor)}
+#fxLayer .fxNum{z-index:1}
+#fxLayer.finish{animation:fxFade .65s ease-out forwards}
+@media(prefers-reduced-motion:reduce){#fxLayer .fxNum{animation-name:fxFade}}
 .fxNum{position:absolute;transform:translate(-50%,-50%);font:bold 26px/1 Trieu,Georgia,serif;text-shadow:0 2px 0 #000,0 0 6px #000;animation:fxRise .9s ease-out forwards;white-space:nowrap;will-change:transform,opacity}
 .fxNum.crit{font-size:42px;text-shadow:0 2px 0 #5a0000,0 0 10px #000}
 .fxNum.word{font-size:20px;font-style:italic}
-@keyframes fxRise{from{transform:translate(-50%,-50%) scale(1.25);opacity:1}70%{opacity:1}to{transform:translate(-50%,-190%) scale(1);opacity:0}}
+#fxLayer .partyLabel{font-size:16px;line-height:1.2;font-style:normal;background:#101519ea;border-radius:4px;padding:1px 5px}
+#fxLayer .partyLabel.crit{font-size:19px}
+@keyframes fxRise{from{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}to{transform:translate(-50%,calc(-50% - 10px));opacity:0}}
 .fxSkill{position:absolute;transform:translate(-50%,-50%);border-radius:14%;background:radial-gradient(circle,var(--fx) 0,transparent 68%) center/contain no-repeat;mix-blend-mode:screen;animation:fxFade .5s ease-out forwards;will-change:opacity}
 .fxSkill.img{mix-blend-mode:normal;border-radius:0}
 .fxSkill.calm{mix-blend-mode:normal;filter:brightness(.6)}

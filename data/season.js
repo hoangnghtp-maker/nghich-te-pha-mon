@@ -4,15 +4,15 @@ const panoramas=['khai','hoi1','hoi2','hoi3','hoi4','ket'].map((s,i)=>({id:'canh
 const jewels=[
  ['Hoán Văn',120,32,'Đổi một dòng ngẫu nhiên'],
  ['Tẩy Văn',260,16,'Đổi mọi dòng chưa khóa'],
- ['Khai Linh',90,35,'Thường lên Ma Thuật'],
- ['Thăng Phẩm',460,7,'Ma Thuật lên Hiếm'],
+ ['Khai Linh',90,35,'Phàm phẩm lên Linh phẩm'],
+ ['Thăng Phẩm',460,7,'Linh phẩm lên Trân phẩm'],
  ['Xuyên Khổng',350,9,'Thêm một lỗ, tối đa ba'],
  ['Định Văn',550,5,'Giữ dòng chọn qua các lần đổi'],
  ['Tinh Luyện',220,20,'Sửa bền, tăng chất lượng tối đa ba bậc'],
  ['Tịnh Tâm',80,40,'Nhận diện hoặc làm sạch hư hại']
-].map(([name,cost,weight,use],i)=>({id:'ngoc_che_'+i,name:'Ngọc '+name,cost,weight,use,motif:'Tinh thạch khắc '+['vòng xoay','dòng nước','tia sao','bậc vàng','lỗ xuyên','ổ khóa','lò lửa','giọt sương'][i]}))
-const seals=split('Ngưu Giác|Giáp Phiến|Tàn Chỉ|Long Lân|Mộc Nôi').map((name,i)=>({id:'bau_'+i,name,motif:'Tín vật Dị Quân • '+name}))
-const specialItems=[...jewels,...seals,{id:'ban_do',name:'Bản Đồ',motif:'Địa đồ cuộn mở với xoáy sao'},{id:'hoi_chuong',name:'Cuộn trở về',motif:'Cuộn lụa niêm chuông đồng'}]
+].map(([name,cost,weight,use],i)=>({id:'ngoc_che_'+i,name:name+' Ngọc',cost,weight,use,motif:'Tinh thạch khắc '+['vòng xoay','dòng nước','tia sao','bậc vàng','lỗ xuyên','ổ khóa','lò lửa','giọt sương'][i]}))
+const seals=split('Ngưu Giác|Giáp Phiến|Tàn Chỉ|Long Lân|Mộc Diêu Lam').map((name,i)=>({id:'bau_'+i,name,motif:'Tín vật Dị Quân • '+name}))
+const specialItems=[...jewels,...seals,{id:'ban_do',name:'Bản Đồ',motif:'Địa đồ cuộn mở với xoáy sao'},{id:'hoi_chuong',name:'Hồi Thành Quyển',motif:'Cuộn lụa buộc chỉ đỏ'}]
 for(const x of specialItems)materials[x.id]=x
 const rules=[['Tật Phong','Quái đánh thêm mỗi ba lượt',3],['Hàn Sương','Mất 20 kháng',2],['Quần Yêu','Thêm hai quái hộ vệ',3],['Tinh Tú','Hai quái tinh anh',2],['Hồi Xuân','Quái hồi 1% máu mỗi lượt',1],['Thiết Bì','Máu địch tăng 25%',2]].map(([name,desc,risk],i)=>({id:'luat_'+i,name,desc,risk}))
 const runners=[0,1,3,4,6,7,9,10,12,13].map(i=>bosses[i])

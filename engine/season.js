@@ -45,7 +45,7 @@ function realmFight(){
  start(r.waves[p.realm.step],'giới',BT.realmBase+BT.realmStep*r.tier)
 }
 function endSeason(){
- if(!p.won){p.won=true;foundItem(mapToken());log('Trái Đất được giải phóng • Bàn Mở Giới đã khai mở.')}
+ if(!p.won){p.won=true;foundItem(mapToken());log('Trái Đất được giải phóng • Khai Giới Đài đã khai mở.')}
 }
 function runBoss(b){
  if(!b.drop||!p.won||p.diff<b.drop.min||!atBell()||p.realm)return
@@ -68,7 +68,7 @@ function extraDrop(boss=false,chest=false){
  }
  if(roll(1000)<(boss?35:10))foundItem({id:'hoi_chuong'})
  if(p.won&&roll(100)<(boss?25:chest?9:5)*mult)foundItem(mapToken(r?.tier||1))
- if(r&&roll(100)<12*mult)foundItem({id:pick([...gems,...runes]).id})
+ if(r&&chest&&roll(100)<12*mult)foundItem({id:pick([...gems,...runes]).id})
 }
 function bonusVictory(f,boss){
  const e=foes[f.es[0].id]
@@ -89,7 +89,7 @@ function bonusVictory(f,boss){
 function ritual(ids,apply){
  if(!inTown()||!p.won)return 'Cần giải phóng Trái Đất và về trấn'
  if(apply){p.bag=p.bag.filter((_,i)=>!ids.includes(i));start([season.ultimate],'tối thượng',65)}
- return 'Mở trận Sứ giả Dị Quân tối thượng • tiêu hao năm vật báu'
+ return 'Mở trận Dị Quân Sứ Giả tối thượng • tiêu hao năm vật báu'
 }
 function forge(x,j,line,apply){
  const i=jewels.findIndex(z=>z.id===j.id)
