@@ -3,7 +3,7 @@ const factionHouses={
  liep:{name:'Liệp Hồn Đường',leader:'Cừu Liệt',color:'#d67f72',shop:'Liệp Hồn Thị',rates:[1.4,1.25,1.1],ranks:['Lâu la','Đao thủ','Đầu mục']},
  kim:{name:'Kim Hành Thương Hội',leader:'Kim Bát Nương',color:'#d5ae5e',shop:'Kim Hành Các',rates:[1.3,1,.85],ranks:['Phu xe','Tiêu sư','Tiêu đầu']}
 }
-const factionRelations=['Thù','Lạnh','Thường','Thân','Đồng minh']
+const factionRelations=['Thù địch','Không ưa','Bình thường','Thân thiện','Đồng minh']
 const factionStanding=[
  ['minh','liep','Liệp Hồn Đường cướp lương của Đồng Tế Minh.'],
  ['minh','kim','Đồng Tế Minh mua thép chịu của Kim Hành Thương Hội.'],

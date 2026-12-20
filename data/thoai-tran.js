@@ -2715,10 +2715,10 @@ const thoaiPhe={
 
 // ───────── Hàm tra cứu & chọn thoại (giao diện công khai cho trận đấu và hệ ba phe) ─────────
 const thoaiQuanHeMap={
- thu:'thu','thù':'thu',
- lanh:'lanh','lạnh':'lanh',
- thuong:'thuong','thường':'thuong',
- than:'than','thân':'than',
+ thu:'thu','thù':'thu','thù địch':'thu',
+ lanh:'lanh','lạnh':'lanh','không ưa':'lanh',
+ thuong:'thuong','thường':'thuong','bình thường':'thuong',
+ than:'than','thân':'than','thân thiện':'than',
  dongminh:'dongMinh','đồng minh':'dongMinh','dong_minh':'dongMinh'
 }
 const thoaiQuanHeThuTu=['thu','lanh','thuong','than','dongMinh']
