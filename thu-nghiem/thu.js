@@ -345,7 +345,8 @@ function thuNhanViec(i){
 }
 function thuGap(id,ve,tenVe){
  const n=npcs.find(n=>n.id===id),g=thuNguoi[id],viec=thuViecCua(n);discover(id)
- const phu=(companion()?.id===id||p.nt.lost===id)&&{
+ const doiCanh=dockRelief(id,p)
+ const phu=doiCanh?[dockReliefName,dockReliefStory]:(companion()?.id===id||p.nt.lost===id)&&{
   n2:['Thợ phụ','Ta gặp người thợ phụ đang gắp than. Đỉnh Vũ đã giao lò cho anh trước khi rời trấn.'],
   n3:['Cô học việc','Cô học việc của Thanh Liên gỡ mấy thang thuốc khỏi xà nhà. “Sư phụ dặn ta trông quán. Ngồi xuống đây, để ta xem vết thương.”'],
   n5:['Thư lại','Huyền Mặc đã gửi chùm chìa cho người thư lại. Thấy ta, ông kéo sổ ra khỏi ngăn bàn.'],
@@ -364,9 +365,9 @@ function thuGap(id,ve,tenVe){
  if(id==='n2')chon.push(B('Nhờ sửa và rèn đồ',()=>{thuDv='lo';thuSel=null;panel=''}))
  if(id==='n4')chon.push(B('Mua một cái bọc • 95 vàng',()=>{const g0=p.gold;service(n);pay(95,()=>give(loot(25,95)));thuLoi='';thuNhac=p.gold<g0?'Tiêu Dật đẩy cái bọc sang, rụt tay về ngay. Ta cởi dây gai, bên trong có một món đồ.':'Tiêu Dật liếc túi tiền của ta rồi kéo cái bọc về phía mình.'}))
  if(id==='n5')chon.push(B('Mở kho gửi đồ',()=>{panel='Hành trang';thuTab.tui='kho';thuSel=null}))
- if(id==='n6')chon.push(!p.merc?B('Mượn một lính • 100 vàng',()=>{const g0=p.gold;pay(100,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ta.':'Vân Đằng nhìn túi tiền của ta, lắc đầu.'}):
+ if(id==='n6')chon.push(!p.merc?B('Mượn một lính • 100 vàng',()=>{const g0=p.gold;pay(100,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=doiCanh?(p.gold<g0?'Người giữ bến điểm tên một lính vừa hết phiên. Anh ta xách giáo bước về phía ta.':'Người giữ bến đẩy lại mấy đồng lẻ. Ta chưa trả đủ tiền cho một phiên gác.'):(p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ta.':'Vân Đằng nhìn túi tiền của ta, lắc đầu.')}):
   p.merc.hp?null:B('Chuộc thuốc cứu lính • 60 vàng',()=>{pay(60,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.merc.hp?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ta.':''}))
- chon.push(B('Hỏi chuyện',()=>phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
+ chon.push(B('Hỏi chuyện',()=>doiCanh?thuLoi=dockMemory(id):phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
  const moi=viec?.v===0?viec.t.moi:''
  const nho=phu&&activePartner()?.id!==id?'':dockMemory(id)
  const dau='<div class="gap">'+(phu?'':art(id,'chanDung'))+'<div class="ten"><b>'+(phu?phu[0]:n.name)+'</b><em>'+(phu?'Trông thay '+n.name:g.vai)+'</em></div></div>'
@@ -391,8 +392,8 @@ function thuTran(){
   'Dãy chợ chỉ còn một nửa số sạp mở, lối đi vương vỏ sò với rơm ướt. Bắc Thần ngồi sau quầy tạp hóa gảy bàn tính, cách đó hai sạp, Tiêu Dật trùm mũ kín đầu bày hàng trên một tấm vải dầu. Cuối dãy là cửa kho, chùm chìa treo trên cột, bên hiên cậu ký sử Tử Vân cắm cúi chép sổ.']),
   chon:[nut('Tới quầy Bắc Thần',()=>thuVe('bacthan')),nut('Xem hàng của Tiêu Dật',()=>thuVe('tieudat')),nut('Vào kho',()=>thuVe('kho')),nut('Lại hiên chỗ Tử Vân',()=>thuVe('tuvan'),p.quests[24]===2),B('Quay ra bến',()=>thuVe('ben'),'lui')]}
  if(thuNoi==='do'){
-  const chua=thuChuaLuu()
-  return {chinh:thuVan('do',[dem?
+  const chua=thuChuaLuu(),doiCanh=dockRelief('n6',p)
+  return {chinh:thuVan('do',[doiCanh?'Ta gặp một người lính mới gác ở cầu ván. Anh nhấc đèn soi từng bậc xuống đò.':dem?
    'Cuối cầu ván, con đò của trấn dập dềnh bên cọc neo, người lái ngồi co ro dưới ngọn đuốc. Vân Đằng chống giáo chắn ngang lối xuống, soi mặt từng người.':
    'Cuối cầu ván, con đò của trấn dập dềnh bên cọc neo, người lái ngồi vá lưới chờ khách. Vân Đằng chống giáo chắn ngang lối xuống, soát từng người một.',
    thuNhac||(thuHoi?'Ta vừa đặt một chân xuống đò thì người lái chỉ tay về phía điểm lưu.':chua?'Chưa lưu game. Chết sẽ mất hết tiến độ từ đầu.':'')]),
@@ -400,7 +401,7 @@ function thuTran(){
    [nut('Lưu rồi xuống đò',()=>{if(!thuLuu()){thuNhac='Không lưu được. Kiểm tra bộ nhớ máy.';return}thuVe('ben');travel(1)},true),nut('Cứ thế mà đi',()=>{thuVe('ben');travel(1)}),B('Thôi, quay lại',()=>thuHoi=false,'lui')]:
    [nut('Xuống đò đi Lô Hoa Lâm',()=>{if(thuChuaLuu()){thuHoi=true;thuNhac=''}else{thuVe('ben');travel(1)}},c===1||c===4),
     B('Lưu game',()=>{thuNhac=thuLuu()?'Đã lưu.':'Không lưu được. Kiểm tra bộ nhớ máy.'}),
-    nut('Lại nói với Vân Đằng',()=>thuVe('vandang')),B('Quay lại bến',()=>thuVe('ben'),'lui')]}
+    nut(doiCanh?'Hỏi lính giữ bến':'Lại nói với Vân Đằng',()=>thuVe('vandang')),B('Quay lại bến',()=>thuVe('ben'),'lui')]}
  }
  const tin=thuHuyetTe(),k=thuNac()
  return {chinh:thuVan('ben',[benGio[g]+' '+benDan[k<1?0:k<3?1:2],p.nt.closed?backgroundOf(p).farewell:(companion()?.id==='n0'||p.nt.lost==='n0'||c===6?'':benOnLam[c])+' '+benCho[g],tin,...thuTinMoi()]),

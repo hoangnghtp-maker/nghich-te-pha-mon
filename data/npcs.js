@@ -9,6 +9,10 @@ const townAllegiances={
  n25:'Kim Hành Thương Hội',n28:'Kim Hành Thương Hội'
 }
 
+function dockRelief(id,v){return id==='n6'&&v.quests[22]===3}
+const dockReliefName='Lính giữ bến'
+const dockReliefStory='Ta thấy một người lính giữ bến đứng cạnh giá giáo. Chiếc móc treo kiếm của Vân Đằng vẫn để trống.'
+
 // Chuyện trong trấn trước và sau chặng chính, lời riêng khi hỏi thêm và khi đã tìm được chứng vật.
 const townWords=[
  ['Ta mất cả nhà ở bến. Người còn sống thì đang đợi thuốc.','Đò cuối đã qua cửa sông. Ta còn phải đếm người xuống đò.','Thấy ai mắc lại trong lau thì gọi ta, đừng tự kéo họ qua bùn.','Người giữ kho nhận ra dấu Sát Bá. Cứ để ta đem lệnh sang đội canh.'],
@@ -53,9 +57,9 @@ const remembered=[
 function dockMemory(id){
  const lead=leadOf(p)
  if(lead&&p.quests[22]===3){
-  if(id==='n6')return p.lead==='cart'?'Ta thấy tên bà Cúc trong sổ người qua đê. Bà còn tự tay gạch cái dấu mất tích.':'Bà Cúc ra đê trước cả lính của ta. Bà mặc áo lính cũ, suýt nữa ta không nhận ra.'
   if(id==='n7'&&p.choices[0]==null)return 'Bà Cúc đòi tiểu đệ ghi cả tên người bà dìu qua đê. Bà sợ nhà họ tới tìm mà không có trong sổ.'
  }
+ if(dockRelief(id,p))return p.lead==='cart'?'Bà Cúc tự tay gạch tên mình khỏi sổ mất tích. Ta vừa xem lại sổ lúc đổi gác.':'Bà Cúc mặc áo lính cũ ra đê. Đội canh chúng ta còn tưởng bà đi thay phiên gác.'
  if(id==='n7')return remembered[0][p.choices[0]]||lead?.scribe
  if(id==='n0'){
   if(p.quests[23]>=2)return 'Ta còn một túi băng khô. Trận này ngươi cứ mang hết theo.'
@@ -68,6 +72,7 @@ function dockMemory(id){
  if(id==='n5'&&p.quests[25]>=2)return 'Sát Bá đóng dấu lên lệnh trưng lúa. Ta đối được với dấu trên cửa kho rồi.'
 }
 function townLine(n,branch,done,found){
+ if(dockRelief(n.id,p))return dockMemory(n.id)
  const t=townWords[n.i],lead=leadOf(p)
  if(branch===1)return t[Number(!!done)]
  if(branch===2)return found?t[3]:t[2]

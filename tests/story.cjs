@@ -96,6 +96,7 @@ function storyTests(){
    }
    const old=snapshot()
    delete old.p.lead
+   assert.match(thuGap('n6','do','Về').chinh,/<b>Vân Đằng<\/b>/)
    // Follow the campaign through the actual quest triggers. Resolve battles directly.
    for(const q of campaignQuests.filter(q=>!q.side&&q.i>0)){
     travel(q.a*5)
@@ -129,6 +130,23 @@ function storyTests(){
     }
     if(q.i===22)assert(route().includes(lead.rescue))
     skip()
+    if(q.i===22){
+     const previousMap=p.map
+     p.map=0
+     thuVe('do')
+     assert.match(route(),/Hỏi lính giữ bến/)
+     click('Hỏi lính giữ bến')
+     assert.match(route(),/<b>Lính giữ bến<\/b>/)
+     assert.doesNotMatch(route(),/<b>Vân Đằng<\/b>/)
+     assert.match(route(),/Mượn một lính/)
+     click('Hỏi chuyện')
+     assert(route().includes(dockMemory('n6')))
+     person=6
+     assert.match(talk(),/Lính giữ bến/)
+     assert.match(talk(),/Thuê lính/)
+     p.map=previousMap
+     thuVe('ben')
+    }
     p.scene=null
    }
    assert.deepEqual(p.nt.cores,coreQuests)

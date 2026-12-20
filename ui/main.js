@@ -42,7 +42,7 @@ return ntBattle(f)+'<div class="battle">'+join(f.es,(x,i)=>{let m=foes[x.id];ret
 function locationView(m){
 if(p.realm)return realmView()
 if(p.den!==null){let d=dungeons[p.den];return H(d.name+' • Phòng '+(p.room+1))+[()=>B('Đánh lính canh',()=>room()),()=>line('Sàn sụp để lộ hố chông!')+B('Bám dây • mất 15 thể lực',()=>room(0))+B('Băng qua • mất máu',()=>room(1)),()=>line(d.riddle)+join(['Gỗ','Nước','Lửa'],(s,i)=>B(s,()=>room(i))),()=>B('Mở rương cổ',()=>room()),()=>B('Đối mặt '+foes[d.boss].name,()=>room())][p.room]()+B('Đi bộ về trạm',walk)}
-if(!m.z)return '<div class="town">'+join(npcs.slice(m.act*8,m.act*8+8),n=>B(art(n.id,'villager')+'<br>'+n.name+'<br><em>'+n.job+'</em>',()=>{person=n.i;dialog=0;panel='Đối thoại'}))+'</div>'+B('Thí Luyện Tháp',()=>openPanel('Thí Luyện Tháp'))+B('Mở bản đồ',()=>openPanel('Bản đồ'),'main')+(p.portal!==null?B('Qua cổng trở lại',portal):'')
+if(!m.z)return '<div class="town">'+join(npcs.slice(m.act*8,m.act*8+8),n=>B((dockRelief(n.id,p)?dockReliefName:art(n.id,'villager')+'<br>'+n.name)+'<br><em>'+n.job+'</em>',()=>{person=n.i;dialog=0;panel='Đối thoại'}))+'</div>'+B('Thí Luyện Tháp',()=>openPanel('Thí Luyện Tháp'))+B('Mở bản đồ',()=>openPanel('Bản đồ'),'main')+(p.portal!==null?B('Qua cổng trở lại',portal):'')
 return B(m.point,()=>explore(false))+B('Săn quái',()=>field(false),'main')+(chestOpened()?'':B('Mở rương',()=>explore(true)))+(m.boss?(foes[m.boss].role==='truyện'?(p.clear.includes(p.map)?line('Đã hạ trùm'):p.quests[m.act*6+5]!==1?line('Nhận nhiệm vụ trùm tại trấn'):B((p.at==='trước'?'Thách đấu ':'Tới Điểm lưu trước ')+foes[m.boss].name,()=>field(true))):B('Thách đấu '+foes[m.boss].name,()=>field(true))):'')+B(p.at==='đường'?'Đi bộ về trạm rồi về trấn':'Về trấn qua trạm',portal)
 }
 function hud(s){
