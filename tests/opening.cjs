@@ -920,7 +920,7 @@ if(process.argv.includes('--verify'))run(()=>{
    assert(!/NaN|undefined|\{\w+\}/.test(JSON.stringify(skillLines(k,20))),k.id)
    assert.notDeepEqual(skillNow(k,1),skillNow(k,20),k.id)
   }
-  if(k.dual)buyOffhand(1)
+  if(k.dual){p.gold=fights(2);buyOffhand(1);assert.equal(p.gold,0,k.id)}
   p.learn[i]=k.cap||20;setLoadout([i]);rest()
   assert.doesNotMatch(JSON.stringify(skillInfo(k,calc())),/undefined|NaN|\{\w+\}/,k.id)
   start(['e3','e5','e6'],'săn',60)
