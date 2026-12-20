@@ -109,7 +109,7 @@ const ntText={
   },
   "an_2_2": {
    "name": "Tế Phách",
-   "desc": "Dùng hết linh thể nhỏ để hồi 8–14% máu tối đa cho mỗi linh thể; cần ít nhất một linh thể nhỏ và không mất linh thể lớn."
+   "desc": "Cần ít nhất một linh thể nhỏ. Dùng hết linh thể nhỏ để tự hồi 8–14% máu tối đa nhân với số linh thể đã dùng. Linh thể lớn không bị mất."
   },
   "an_2_3": {
    "name": "U Minh Chú",
