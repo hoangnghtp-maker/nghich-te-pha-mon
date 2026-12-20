@@ -146,14 +146,17 @@ function service(n){
 let a=n.act
 switch(n.i%8){
 case 0:case 7:return journal(n)
-case 1:if(Date.now()>p.until)refresh()
-return join(beltNames,(s,i)=>B(s+' • 8',()=>pay(8,()=>p.belt[i]++)))+B('Giám Định Phù • 6',()=>pay(6,()=>p.scroll++))+B('Hỏa Lôi • 18',()=>pay(18,()=>p.bombs++))+H('Ngọc chế')+join(jewels,x=>row(item(x)+B('Mua • '+x.cost,()=>pay(x.cost,()=>give({id:x.id})))))+H('Hàng mới mỗi ba phút')+join(p.shop,(x,i)=>row(item(x)+B('Mua • '+price(x),()=>pay(price(x),()=>give(p.shop.splice(i,1)[0])))))+B('Bán từ hành trang',()=>openPanel('Hành trang'))
-case 2:{let eq=Object.values(p.eq),v=eq.reduce((s,x)=>s+40-x.dur,0)
-return B('Sửa toàn bộ • '+v,()=>pay(v,()=>eq.forEach(x=>x.dur=40)))+B('Lò chế tác',()=>openPanel('Chế tác'))+join(eq.filter(x=>x.power<30),x=>row(item(x)+B('Rèn +1 công • 120',()=>pay(120,()=>x.power++))))}
+case 1:{
+ if(Date.now()>p.until)refresh()
+ const potion=potionPrice(),scroll=fights(.3),bomb=fights(1)
+ return join(beltNames,(s,i)=>B(s+' • '+potion,()=>pay(potion,()=>p.belt[i]++)))+B('Giám Định Phù • '+scroll,()=>pay(scroll,()=>p.scroll++))+B('Hỏa Lôi • '+bomb,()=>pay(bomb,()=>p.bombs++))+H('Ngọc chế')+join(jewels,x=>{const cost=price(x);return row(item(x)+B('Mua • '+cost,()=>pay(cost,()=>give({id:x.id}))))})+H('Hàng mới mỗi ba phút')+join(p.shop,(x,i)=>row(item(x)+B('Mua • '+price(x),()=>pay(price(x),()=>give(p.shop.splice(i,1)[0])))))+B('Bán từ hành trang',()=>openPanel('Hành trang'))
+}
+case 2:{let eq=Object.values(p.eq),v=repairPrice(eq)
+return B('Sửa toàn bộ • '+v,()=>pay(v,()=>eq.forEach(x=>x.dur=40)))+B('Lò chế tác',()=>openPanel('Chế tác'))+join(eq.filter(x=>x.power<30),x=>{const cost=forgePrice(x);return row(item(x)+B('Rèn +1 công • '+cost,()=>pay(cost,()=>x.power++)))})}
 case 3:return B('Hồi phục miễn phí',()=>{rest();log('Y Sư đã hồi sức cho ngươi.')})
-case 4:return B('Mua đồ bí ẩn • 95',()=>pay(95,()=>give(loot(25,95))))
+case 4:{const cost=fights(5);return B('Mua đồ bí ẩn • '+cost,()=>pay(cost,()=>give(loot(25,95))))}
 case 5:return warehouse()
-case 6:return !p.merc?B('Thuê lính • 100',()=>pay(100,()=>{p.merc={eq:{},hp:1};rest()})):p.merc.hp?line('Máu lính '+p.merc.hp+'/'+mercMax()+' • Trang bị từ túi.'):B('Hồi sinh • 60',()=>pay(60,()=>p.merc.hp=mercMax()))
+case 6:{const hire=fights(5),revive=fights(3);return !p.merc?B('Thuê lính • '+hire,()=>pay(hire,()=>{p.merc={eq:{},hp:1};rest()})):p.merc.hp?line('Máu lính '+p.merc.hp+'/'+mercMax()+' • Trang bị từ túi.'):B('Hồi sinh • '+revive,()=>pay(revive,()=>p.merc.hp=mercMax()))}
 }}
 function warehouse(){return join([stash,p.box],(list,i)=>H((i?'Rương riêng':'Kho chung')+' • '+list.length+(i?'':'/'+capacity()))+join(list,(x,j)=>row(item(x)+B('Lấy',()=>give(list.splice(j,1)[0])))))+B('Gửi từ hành trang',()=>openPanel('Hành trang'))}
 function talk(){

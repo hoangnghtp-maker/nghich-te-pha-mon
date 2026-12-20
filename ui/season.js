@@ -57,5 +57,5 @@ function craftExtras(){
 function choiceView(){
  let q=quests[p.pendingChoice]
  sky(maps[p.map].id)
- return '<section class="reader"><div class="duet">'+art(classes[p.c].id+'_lung','actor')+art(q.npc,'actor')+'</div>'+H(q.name)+line(q.text)+join(choices[q.a].slice(0,2),(s,j)=>B(s+(j?' • 180 vàng':' • +4 '+stats[q.a]),()=>chooseBranch(j)))+'</section>'
+ return '<section class="reader"><div class="duet">'+art(classes[p.c].id+'_lung','actor')+art(q.npc,'actor')+'</div>'+H(q.name)+line(q.text)+join(choices[q.a].slice(0,2),(s,j)=>B(s+(j?' • '+fights(6)+' vàng':' • +4 '+stats[q.a]),()=>chooseBranch(j)))+'</section>'
 }

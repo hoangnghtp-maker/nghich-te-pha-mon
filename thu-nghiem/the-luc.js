@@ -37,7 +37,7 @@ function thuPheEvent(event){
  switch(id){
  case 2:choices=[fight('Đuổi theo xe lúa'),toggle('Để xe đi','pass')];break
  case 3:case 19:choices=[fight('Đối mặt')];break
- case 5:choices=[p.gold>=60?toggle('Trả thay · 60 vàng','pay'):'<button disabled>Trả thay · Thiếu vàng</button>',toggle('Đứng ra làm chứng','witness'),toggle('Mặc kệ','pass')];break
+ case 5:{const cost=fights(3);choices=[p.gold>=cost?toggle('Trả thay · '+cost+' vàng','pay'):'<button disabled>Trả thay · Thiếu vàng</button>',toggle('Đứng ra làm chứng','witness'),toggle('Mặc kệ','pass')];break}
  case 6:choices=[fight('Che cho Đỉnh Vũ'),toggle('Giao Đỉnh Vũ cho họ','hand')];break
  case 7:choices=[fight('Đánh tiếp'),toggle('Giao lõi','cede'),p.hp*2>=calc().hp?toggle('Mang lõi bỏ chạy','escape'):'<button disabled>Mang lõi bỏ chạy<small>Cần ít nhất 50% máu</small></button>'];break
  case 8:parts.push('Giá nước: '+factionShopPrice(12,'kim')+' vàng.');choices=[toggle('Qua giếng')];break

@@ -46,7 +46,7 @@ function factionAssign(q,id){
  }
  else{
   factionShift(id,1)
-  if(id==='liep'){factionShift('minh',-1);p.gold+=45+p.lv*8;foundItem(loot(p.lv,90))}
+  if(id==='liep'){factionShift('minh',-1);p.gold+=fights(2.5);foundItem(loot(p.lv,90))}
   if(id==='minh'){factionShift('liep',-1);rest();if(!companion()&&!n.allies.n0)factionRecruit('n0')}
   if(id==='kim')foundItem({id:'g8'})
  }
@@ -340,7 +340,7 @@ function factionChoose({id,ally},choice){
  case 3:return battle(['doc_giac'],{forced:true})
  case 4:factionKnow(...factionKeys);return finish()
  case 5:{
-  const cost=60
+  const cost=fights(3)
   if(choice==='pay'&&p.gold<cost)return false
   if(choice==='pay'){p.gold-=cost;factionShift('minh',1);factionShift('kim',1)}
   else if(choice==='witness')factionShift('minh',1)
@@ -350,7 +350,7 @@ function factionChoose({id,ally},choice){
  case 6:
   if(choice==='fight')return battle(['liep1','liep0'])
   factionAllyState('n2','bị bắt','sat_ba');n.allies.n2.rescue='từ chối'
-  factionShift('liep',1);p.gold+=85;return finish()
+  factionShift('liep',1);p.gold+=fights(4);return finish()
  case 7:
   if(choice==='cede'){factionAssign(5,'liep');return finish()}
   if(choice==='escape'&&p.hp*2<calc().hp)return
@@ -404,7 +404,7 @@ function factionChoose({id,ally},choice){
   return finish()
  case 24:
   n.betrayal=choice
-  if(choice==='accept'&&n.rel.liep>=3){p.gold+=100;factionShift('minh',-1)}
+  if(choice==='accept'&&n.rel.liep>=3){p.gold+=fights(5);factionShift('minh',-1)}
   else if(n.rel.liep>=3)factionShift('liep',-1)
   return finish()
  case 25:return factionFinalBoss()

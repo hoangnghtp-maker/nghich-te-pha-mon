@@ -145,7 +145,7 @@ function dualWield(eq=p.eq){const a=eq[0],b=eq[3];return !!(p.c===0&&a&&b&&a.dur
 function buyOffhand(type){
  if(!inTown()||p.c!==0||![1,10].includes(type)||!p.eq[0]||isTwoHand(baseOf(p.eq[0])))return
  if(p.stats[0]<bases[type].req)return log('Chưa đủ Sức.')
- pay(45,()=>{
+ pay(fights(2),()=>{
   const old=p.eq[3]
   p.eq[3]=make(bases[type])
   if(old)give(old)
@@ -231,6 +231,16 @@ function refresh(){
 p.shop=seq(7,()=>make(rollBase(Math.floor((p.lv-1)/5)),roll(2)))
 p.shop.push({id:pick(gems).id},{id:pick(runes).id});p.until=Date.now()+180000
 }
-function price(x){return materials[x.id]?.cost||( isGear(x)?(15+baseOf(x).lv*3)*(1+x.r):30)}
-function sellPrice(x){return Math.min(90,Math.floor(price(x)/3))}
+const buyRate=[1,2,4,8,12,12]
+function price(x){
+ if(isGear(x))return fights(buyRate[x.r??0],baseOf(x).lv)
+ const cost=materials[x.id]?.cost
+ return fights(cost==null?1.5:cost)
+}
+function sellPrice(x){return Math.floor(price(x)*.3)}
+function potionPrice(){return fights(.4)}
+function repairPrice(items=Object.values(p.eq)){
+ return Math.ceil(items.reduce((sum,x)=>sum+(40-x.dur)*.1*goldUnit(baseOf(x).lv),0))
+}
+function forgePrice(x){return goldUnit(baseOf(x).lv)*(2+Math.floor((x.power||0)/3))}
 function pay(n,f){if(p.gold<n)return log('Thiếu vàng.');p.gold-=n;f()}
