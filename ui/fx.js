@@ -136,9 +136,9 @@ function fxPlay(ev){
  if(ev.t==='tick'){
   const color=ev.key==='độc'?'#97ed57':ev.key==='cháy'?'#ff9044':'#ff6a6a'
   fxMark(ev.unit,ev.key==='cháy'?'fire':'poison',color)
-  return fxText(ev.unit,({độc:'Độc',cháy:'Hỏa','chảy máu':'Xuất huyết'})[ev.key]+' −'+ev.n,color)
+  return fxText(ev.unit,({độc:'Độc',cháy:'Hỏa','chảy máu':'Chảy máu'})[ev.key]+' −'+ev.n,color)
  }
- if(ev.t==='text'&&['Thủ','Chặn','Né'].includes(ev.text))return fxDefense(ev.unit,ev.text)
+ if(ev.t==='text'&&['Phòng thủ','Chặn','Né'].includes(ev.text))return fxDefense(ev.unit,ev.text)
  if(ev.t==='text')return fxText(ev.unit,ev.text)
  if(ev.t==='heal')return fxText(ev.unit,ev.n?'+'+ev.n:'Hồi',fxHeal[1])
  if(ev.t==='hit'){

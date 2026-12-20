@@ -177,7 +177,7 @@ function socketPreview(x,id){
  if(i<0)return ''
  sockets[i]=id
  const w=!x.r&&words.find(w=>w.t===baseOf(x).t&&w.runes.join()===sockets.join())
- return w?'Ấn ngữ: '+w.name:modText(...socketMod(baseOf(x),id))
+ return w?'Bộ ấn: '+w.name:modText(...socketMod(baseOf(x),id))
 }
 function socket(i,j){
 let x=p.bag[i],y=p.bag[j]
@@ -203,7 +203,7 @@ if(xs.length===2&&g&&x.r===0)mode=0
 if(xs.length===3&&g===2&&x.r===1)mode=1
 if(xs.length===2&&g&&[1,2,5].includes(x.r)&&!x.sockets.length&&x.r!==1)mode=2
 if(xs.length===2&&xs.some(y=>y.id.startsWith("r"))&&x.sockets.length<3&&baseOf(x).t<13)mode=3}
-if(x&&x.word)return 'Ấn ngữ đã hoàn tất'
+if(x&&x.word)return 'Bộ ấn đã hoàn tất'
 if(x&&(x.lock!=null||x.quality)&&[0,1,2].includes(mode))return 'Đồ khóa dòng hoặc tinh luyện cần dùng ngọc chế'
 if(!r&&mode<0)return 'Chưa khớp công thức'
 if(!apply)return r?materials[r.out].name:craftNames[mode]

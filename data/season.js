@@ -23,5 +23,5 @@ for(const [i,b] of bosses.entries()){
 }
 const shelves=[
  ['Độc Bản',uniques,'+10% tìm đồ'],['Bộ',sets.flatMap(s=>s.parts.map(id=>({id:s.id+'_'+id,name:s.name+' • '+bases[+id.slice(1)].name}))),'+12 ô kho chung'],
- ['Ấn ngữ',words,'+150 vàng khi bắt đầu vòng'],['Ấn',runes,'+8% tìm đồ'],['Ngọc',gems,'+8 ô kho chung'],['Ngọc chế',jewels,'+80 vàng khi bắt đầu vòng']
+ ['Bộ ấn',words,'+150 vàng khi bắt đầu vòng'],['Ấn',runes,'+8% tìm đồ'],['Ngọc',gems,'+8 ô kho chung'],['Ngọc chế',jewels,'+80 vàng khi bắt đầu vòng']
 ]

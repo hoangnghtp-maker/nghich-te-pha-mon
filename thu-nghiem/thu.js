@@ -36,7 +36,7 @@ function thuSach(s){
  if(s==='Ngươi vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.')return 'Ta vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.'
  if(s==='Nước suối ngấm qua lớp băng. Gỡ vải ra đã thấy liền da.')return 'Ta tháo lớp băng đã ướt đẫm, thấy vết thương liền miệng.'
  if(s==='Một người chạy lũ níu tay áo Thức tỉnh giả, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.')return 'Một người chạy lũ níu tay áo ta, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.'
- if(s==='Ngươi thoát thân.')return 'Ngươi thoát thân.'
+ if(s==='Đã thoát khỏi trận.')return 'Đã thoát khỏi trận.'
  if(s==='Hành trang đầy, gửi về rương riêng.')return 'Hành trang đầy, món ấy được gửi về rương riêng.'
  const q=quests.find(q=>q.name===s);if(q)return 'Nhận việc: '+q.name
  return s
@@ -92,7 +92,7 @@ function thuBinh(){
 }
 function thuDay(canh){
  const s=canh?calc():null
- const vitals=canh?'<div class="sinhLuc">'+join([['Huyết','hp'],['Năng lượng','mp'],['Thể lực','sp']],([name,k])=>
+ const vitals=canh?'<div class="sinhLuc">'+join([['Máu','hp'],['Năng lượng','mp'],['Thể lực','sp']],([name,k])=>
   '<span>'+name+' <b>'+p[k]+'/'+s[k]+'</b><i style="width:'+clamp(100*p[k]/s[k],0,100)+'%"></i></span>')+'</div>':''
  return '<div class="thuDay">'+vitals+'<div class="hang2" style="grid-template-columns:repeat(7,1fr)">'+join(thuTabs,v=>{
   const point=v==='Nhân vật'&&(p.ap||p.tp)||v==='Kỹ năng'&&p.kp
@@ -493,8 +493,8 @@ function thuChieuSap(f){
 function thuBao(f){
  const w=thuChieuSap(f);if(!w)return ''
  const {x,id}=w,m=foes[x.id]
+ if(mechs[id]?.counter)return ''
  if(m.boss&&bossTells[id])return thuDauHieu(x,id)
- if(mechs[id]?.counter)return m.name+' sắp tung '+mechs[id].name+'.'
  if(x.tell&&thuBaoDon[x.id]&&m.mech?.includes(x.tell)&&id===x.tell)return thuBaoDon[x.id]
  return thuDien(thuBaoChung[id]||thuBaoChung.khac,x)
 }
@@ -578,7 +578,7 @@ turn=function(action='hit',i){
   if(!bossThreat(warning.x))thuKe.push({t:thuBao(nay),cl:'bao'})
  }
  else{
-  const x=nay.es.find(x=>x.hp>0)||e,d=thuDich[x.id]||thuDichChung,lon=coBao&&p.hp<hp0-s.hp*.15,biDanh=ev.some(v=>v.t==='hit'&&v.unit==='p'),tranh=ev.some(v=>v.t==='text'&&v.unit==='p'&&v.text!=='Thủ'&&v.text!=='Choáng')
+  const x=nay.es.find(x=>x.hp>0)||e,d=thuDich[x.id]||thuDichChung,lon=coBao&&p.hp<hp0-s.hp*.15,biDanh=ev.some(v=>v.t==='hit'&&v.unit==='p'),tranh=ev.some(v=>v.t==='text'&&v.unit==='p'&&v.text!=='Phòng thủ'&&v.text!=='Choáng')
   let b=''
   if(biDanh)b=lon?d.lon:thuBoc('dich',d.trung)
   else if(tranh&&action!=='guard')b=thuBoc('dich',d.hut)
@@ -598,7 +598,7 @@ function thuChiTietQuai(x,f){
   if(move?.counter&&!['guard','rest'].includes(move.counter))ds.push(thuDong(moveAnswer(move,m)+' • '+breakChance(move)+'% phá chiêu khi trúng.'))
   if(id==='b4_0')ds.push(thuDong('Đỡ vững sẽ xóa cuồng nộ. Dùng đan cũng có thể khiến hắn mất dấu.'))
  }
- else if(w.length)for(const id of w)ds.push(thuDong('Lượt tới: '+tellText(id)+' → '+(mechs[id]?.answer||'Thủ thế'),'bao'))
+ else if(w.length)for(const id of w)ds.push(thuDong('Lượt tới: '+tellText(id)+' → '+(mechs[id]?.answer||'Phòng thủ'),'bao'))
  else ds.push(thuDong('Lượt tới: '+forecastAttack(x,f,calc())))
  ds.push(thuDong('Chiêu riêng: '+(m.mech||[]).map(id=>mechs[id].name+(m.boss?'':' ('+mechs[id].answer.toLowerCase()+')')).join(' • ')))
  ds.push(thuDong(resistanceInfo(m,x)))
@@ -625,7 +625,7 @@ function thuGoiYChieu(k,x,f,s){
   case 'lock':return x.tell?(x.fx.resolve||x.protectedCast||x.fx.lock?'Chống ngắt':'Ngắt '+n.chance+'%'):'Khóa khi địch gồng'
   case 'chậm':return 'Chậm '+n.dur+' lượt'
   case 'weaken':return 'Giảm công địch'
-  case 'guard':return 'Hộ thể '+n.dur+' lượt'
+  case 'guard':return 'Phòng thủ '+n.dur+' lượt'
   case 'bulwark':return 'Phá khiên máu'
   case 'splash':return 'Đánh lan '+n.n+'%'
   case 'vs':return sub.st.some(st=>x.fx[st])?'Đang tăng '+n.n+'%':'Đánh địch chậm'
@@ -639,7 +639,7 @@ function thuGoiYChieu(k,x,f,s){
   case 'sure':return 'Chắc trúng'
   case 'ramp':return n.hits+' đòn liên tiếp'
   case 'first':return x.hp>=x.max*BB.firstLife?'Mở đòn +'+n.n+'%':'Địch từ 90% máu'
-  case 'after':return f.previous==='guard'?'Phản đòn +'+n.n+'%':'Mạnh sau khi thủ'
+  case 'after':return f.previous==='guard'?'Phản đòn +'+n.n+'%':'Mạnh sau khi phòng thủ'
   case 'push':return m.boss?'Không đẩy trùm':'Đẩy lùi '+n.chance+'%'
  }
  return elements[k.el]||'Vật lý'
@@ -687,14 +687,14 @@ function thuTranDanh(){
  else if(f.faction?.forced)ds.push(thuPheBoTron(f))
  else if(!thuAction){
   ds.push(B('Đánh',()=>turn(),nenThu||caster?'':'main'),hoc.length?B('Kỹ năng',()=>thuAction='kn'):p.lv>=3?B('Ấn hệ',()=>thuAction='an'):null,
-   B('Vật phẩm',()=>thuAction='vp'),caster?B('Ứng chiêu<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang'):B('Thủ thế',()=>turn('guard'),nenThu?'main':''),
+   B('Vật phẩm',()=>thuAction='vp'),caster?B('Ứng chiêu<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang'):B('Phòng thủ',()=>turn('guard'),nenThu?'main':''),
    thuPheBoTron(f),B(thuXem?'Xem trận':'Xem địch',()=>thuXem=!thuXem))
  }else if(thuAction==='def'&&caster){
   const odds=defenseOdds(bossThreat(caster),f,s),cost=responseCost(s),stiff=f.fx['choáng']||f.fx['đóng băng']
   const option=(name,action,hint,disabled)=>disabled?'<button disabled class="mo thuocKhang">'+name+'<small>'+disabled+'</small></button>':
    B(name+' '+odds[action]+'%<small>'+hint+'</small>',()=>turn(action),'thuocKhang')
   ds.push(option(s.block?'Đỡ bằng khiên':'Đỡ','guard','Giảm lực · hồi năng lượng'),
-   option('Né','evade','Phản thế · hụt ăn trọn',stiff&&'Tê cứng'),
+   option('Né','evade','Đánh trả · hụt ăn trọn',stiff&&'Tê cứng'),
    option(tech.name,'react',cost+' Năng lượng · '+(tech.failScale?tech.id==='sanctuary'?'Hụt giảm 35%':tech.hint:'Hụt ăn trọn'),stiff?'Tê cứng':p.mp<cost?'Cần '+cost+' Năng lượng':''))
  }else if(thuAction==='vp'){
   for(const [i,t] of beltNames.entries())if(p.belt[i]){
@@ -727,10 +727,12 @@ function thuTranDanh(){
  const alive=f.es.filter(e=>e.hp>0)
  const forecast=alive.map(e=>{
   const id=bossThreat(e)
-  const cue=id&&!mechs[id]?.counter?thuDauHieu(e,id)+' ':''
-  const direction=id?{line:'Trực kích',wave:'Hoành tảo',magic:'Thuật pháp'}[bossTells[id][0]]:''
+  const counter=!!mechs[e.tell]?.counter
+  const cue=id&&!counter?thuDauHieu(e,id)+' ':''
+  const direction=id&&!counter?{line:'Trực kích',wave:'Hoành tảo',magic:'Thuật pháp'}[bossTells[id][0]]:''
   const text=cue+forecastHit(e,f,s)+(direction?' · '+direction:'')
-  return text&&alive.length>1?thuTenQuai(e)+': '+text:text
+  if(!text)return ''
+  return counter?thuTenQuai(e)+' sắp tung '+text:alive.length>1?thuTenQuai(e)+': '+text:text
  }).filter(Boolean).join(' • ')
  const next=forecast?'<div class="duBao">'+forecast+'</div>':!thuXem&&alive.length===1?'<div class="donThuong">'+forecastAttack(x,f,s)+'</div>':''
  const chuoi=chain?'<div class="chuoi">Tiếp: '+skills[chain.next].name+' · '+chain.left+' lượt · '+chain.effect+'</div>':''
@@ -739,7 +741,7 @@ function thuTranDanh(){
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
 let thuMacLoi=''
-const thuO9=[[0,'Hữu thủ'],[3,'Tay trái'],[2,'Đầu khôi'],[7,'Hạng liên'],[1,'Thân giáp'],[6,'Giới chỉ'],[5,'Hộ thủ'],[4,'Chiến ngoa'],[8,'Yêu đới']]
+const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Đầu khôi'],[7,'Hạng liên'],[1,'Thân giáp'],[6,'Giới chỉ'],[5,'Hộ thủ'],[4,'Chiến ngoa'],[8,'Yêu đai']]
 const thuViTri=i=>thuO9.find(([j])=>j===Number(i))?.[1]
 const thuNetDo=[
  'M5 16 17 4l4-1-1 4L8 19M4 13l7 7m-8 1 4-4',
@@ -860,7 +862,7 @@ function thuBangTui(){
     // Lắp không được thì món ở nguyên trong túi và câu báo của engine hiện ngay đầu ô chi tiết.
     const mac=left=>{equip(i,false,left);if(p.bag[i]===x)thuMacLoi=p.log[0][0];else{thuSel=null;thuMacLoi=''}}
     chon.push(B(left?'Cầm '+thuViTri(slot).toLowerCase():'Trang bị',()=>mac(!!(left&&s.left)),'main'))
-    if(left)chon.push(B('So '+(s.left?'hữu thủ':'tay trái'),()=>{s.left=!s.left;thuTrang.ct=0}))
+    if(left)chon.push(B('So '+(s.left?'tay phải':'tay trái'),()=>{s.left=!s.left;thuTrang.ct=0}))
     if(x.sockets.includes(null)&&p.bag.some(y=>/^([gr])\d+$/.test(y.id)))chon.push(B('Khảm',()=>thuKham=true))
     if(p.merc)chon.push(B('Giao cho lính',()=>{equip(i,true);thuSel=null}))
    }
@@ -915,10 +917,10 @@ function thuBangKyNang(){
  return {chinh:html,khoa:'kn'+i,chon:[...chon,thuDong1()]}
 }
 const thuChiSo=[
- 'Lực quyết định đòn đánh của Cuồng Chiến và Thánh Kỵ Sĩ: cứ 2 điểm thêm 1 công. Vũ khí và giáp nặng đòi đủ Lực gốc mới dùng được.',
- 'Mẫn giúp né, đánh trúng và chí mạng: mỗi điểm thêm 3 chính xác, 1 thể lực; cứ 3 điểm thêm 1% chí mạng. Với Xạ Thủ, cứ 2 điểm còn thêm 1 công.',
- 'Thể là sức chịu đựng: mỗi điểm thêm 4 máu và 1 thể lực; cứ 18 điểm thì mỗi lượt tự hồi thêm 1 máu.',
- 'Linh quyết định năng lượng tối đa: mỗi điểm thêm 3 năng lượng. Với Pháp Sư và Tử Linh Sư, cứ 2 điểm còn thêm 1 công.'
+ 'Sức quyết định đòn đánh của Cuồng Chiến và Thánh Kỵ Sĩ: cứ 2 điểm thêm 1 công. Vũ khí và giáp nặng đòi đủ Sức gốc mới dùng được.',
+ 'Nhanh nhẹn giúp né, đánh trúng và chí mạng: mỗi điểm thêm 3 chính xác, 1 thể lực; cứ 3 điểm thêm 1% chí mạng. Với Xạ Thủ, cứ 2 điểm còn thêm 1 công.',
+ 'Thể chất là sức chịu đựng: mỗi điểm thêm 4 máu và 1 thể lực; cứ 18 điểm thì mỗi lượt tự hồi thêm 1 máu.',
+ 'Linh lực quyết định năng lượng tối đa: mỗi điểm thêm 3 năng lượng. Với Pháp Sư và Tử Linh Sư, cứ 2 điểm còn thêm 1 công.'
 ]
 function thuBangNhanVat(){
  const s=calc(),level=p.fight?.L||p.lv,a=companion(),tabs=[['cs','Chỉ số'],['cd','Chiến đấu'],['dt','Đặc tính'],['ht','Huyết Tế']]
@@ -1047,7 +1049,7 @@ function thuDuongXa(){
 function thuBang(){
  if(panel){
   if(panel==='Chế tác'&&!p.fight){
-   const tabs=thuTabCon('ghep',[['lo','Chế tác'],['chi','Công thức'],['an','Ấn ngữ']])
+   const tabs=thuTabCon('ghep',[['lo','Chế tác'],['chi','Công thức'],['an','Bộ ấn']])
    const content={lo:craft,chi:craftGuide,an:wordGuide}[thuTab.ghep]()
    return {chinh:tabs+thuTrangDai('ghep',content),khoa:panel,chon:[thuDong1()]}
   }

@@ -1,7 +1,7 @@
 // Màu theo phẩm, chuẩn Diablo 2. colors[r] theo chỉ số phẩm lưu trong save (0..5); itemTones thêm hai phẩm suy ra khi hiển thị:
 // grey = đồ thường có lỗ khảm, word = kết ngữ (tên vàng đồng, tên đồ nền xám).
 const itemTones={white:'#ffffff',grey:'#a3a3a3',magic:'#6d9bff',rare:'#ffff64',set:'#1fe01f',unique:'#c7b377',craft:'#ffa800',word:'#c7b377'}
-const toneNames={white:'Phàm phẩm',grey:'Khai khổng',magic:'Linh phẩm',rare:'Trân phẩm',set:'Bộ trang',unique:'Độc bản',craft:'Thủ công',word:'Ấn ngữ'}
+const toneNames={white:'Phàm phẩm',grey:'Khai khổng',magic:'Linh phẩm',rare:'Trân phẩm',set:'Bộ trang',unique:'Độc bản',craft:'Thủ công',word:'Bộ ấn'}
 // Màu chữ trong bảng chi tiết: dòng thuộc tính, dòng trừ/chưa đủ yêu cầu, thưởng bộ đã đạt/chưa đạt, flavor.
 const cardTones={mod:'#6d9bff',bad:'#ff6b6b',setOn:'#1fe01f',setOff:'#5f9460',flavor:'#e6d5a0'}
 // Màu cũ của bản trước, để đổi màu các dòng nhật ký đã lưu.

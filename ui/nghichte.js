@@ -57,12 +57,12 @@ function ntJournal(){
 function ntBattle(f){
  const a=activePartner(),t=f.trial
  return arcStatus(f)+(a?line(actorNames[a.id]+' • Máu '+a.hp+'/'+maxAlly(a)+' • Năng lượng '+a.mp+'/'+NT.mana):'')+
- (t?line(secretNames[t.h]+' • '+f.turn+'/'+NT.trialTurns[t.h]+' lượt'+(t.h===1?' • '+Math.max(0,t.escort)+'/'+NT.escortLives+' • Thủ thế ×'+NT.escortTurns:'')):'')
+ (t?line(secretNames[t.h]+' • '+f.turn+'/'+NT.trialTurns[t.h]+' lượt'+(t.h===1?' • '+Math.max(0,t.escort)+'/'+NT.escortLives+' • Phòng thủ ×'+NT.escortTurns:'')):'')
 }
 function arcStatus(f){
  const z=f.heroArc
  if(!z)return ''
- const labels={glint:'Né',scatter:'Phản xạ',shield:'Lá chắn',shell:'Hộ thể',debt:'Bất tử',souls:'Linh thể',boost:'Cường hóa',giant:'Linh thể lớn',step:'Tăng né',mirror:'Phản toàn bộ'}
+ const labels={glint:'Né',scatter:'Phản xạ',shield:'Lá chắn',shell:'Phòng thủ',debt:'Bất tử',souls:'Linh thể',boost:'Cường hóa',giant:'Linh thể lớn',step:'Tăng né',mirror:'Phản toàn bộ'}
  const parts=Object.entries(z.time).filter(([id])=>id!=='souls'||z.souls).map(([id,n])=>
   labels[id]+(id==='souls'?' ×'+z.souls:id==='debt'?' +'+z.bank:id==='shield'?' '+z.shield:'')+' ('+n+')')
  if(z.crit)parts.push('Chí mạng')

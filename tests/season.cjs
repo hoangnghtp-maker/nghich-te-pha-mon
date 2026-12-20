@@ -40,7 +40,7 @@ run(()=>{
  assert.equal((bagView.match(/class="viTri"/g)||[]).length,9)
  assert.equal((bagView.match(/grid-area:/g)||[]).length,p.bag.length)
  assert.match(bagView,/\/40 ô/)
- assert.match(bagView,/Hữu thủ · Phủ/)
+ assert.match(bagView,/Tay phải · Phủ/)
  assert.match(bagView,/Tay trái/)
  assert.doesNotMatch(bagView,/class="oChiTiet"/)
  click(bagView,'grid-area:')
@@ -67,7 +67,7 @@ run(()=>{
  assert(detail(p.bag[0]).includes(modText(...socketMod(bases[0],'g0'))))
  assert(detail(p.bag[0]).includes(modText(...socketMod(bases[8],'g0'))))
  openPanel('Chế tác')
- click(show(),'>Ấn ngữ<')
+ click(show(),'>Bộ ấn<')
  assert(words.every(w=>show().includes(w.name)))
  click(show(),'>Công thức<')
  assert.match(show(),/Đục lỗ/)
@@ -205,7 +205,7 @@ run(()=>{
  const axe=make(bases[1]);axe.power=20
  assert.match(thuSoSanh(axe),/Khai Sơn \(đòn đầu\)/)
  panel='Hành trang';p.bag.push(axe);thuSel={k:'tui',i:p.bag.length-1}
- assert.match(show(),/Hữu thủ · Thay/)
+ assert.match(show(),/Tay phải · Thay/)
  click(show(),'So tay trái')
  assert.match(show(),/Tay trái · Thay/)
  click(show(),'Cầm tay trái')
@@ -232,8 +232,8 @@ run(()=>{
  enemy0.tell='heavy'
  assert.match(thuTranDanh().chinh,/class="duBao">Đồng Ngưu hạ sừng/)
  enemy0.tell='b0_0';enemy0.warn=false
- assert.match(thuBao(p.fight),/Móng đồng/)
- assert.match(thuTranDanh().chinh,/Liệt Địa · Móng đồng/)
+ assert.equal(thuBao(p.fight),'')
+ assert.match(thuTranDanh().chinh,/Đồng Ngưu sắp tung Liệt Địa: phòng thủ để phá/)
  click(thuTranDanh().chon.join(''),'Ứng chiêu')
  const options=thuTranDanh().chon.join('')
  for(const name of ['Đỡ','Né','Nghịch Trảm'])assert.match(options,new RegExp(name+' [1-9][0-9]%'))
@@ -261,7 +261,7 @@ run(()=>{
  const gate=p.fight,sender=gate.es[0]
  sender.tell='b27_0'
  assert.match(thuTranDanh().chinh,/Nhân loại hèn mọn/)
- assert.match(thuTranDanh().chinh,/Đoạt Danh · Trên tế thư/)
+ assert.match(thuTranDanh().chinh,/Dị Quân Sứ Giả sắp tung Đoạt Danh: đánh thường trúng nó để phá/)
  thuXem=true
  assert.match(thuTranDanh().chinh,/Kháng Băng \+6%/)
  click(thuTranDanh().chon.join(''),'Ứng chiêu')
@@ -298,12 +298,23 @@ run(()=>{
  fxRect.p={x:38,y:229,t:200,w:38,h:58}
  fxLayer={isConnected:true,append:n=>labels.push(n),querySelectorAll:()=>labels.filter(n=>n.dataset.label==='p')}
  document.createElement=()=>({style:{},dataset:{},offsetHeight:21})
- fxText('p','Thủ')
+ fxText('p','Phòng thủ')
  fxText('p','Độc −17')
  fxNumber('p',15,-1,false)
  const rows=labels.map(n=>parseFloat(n.style.top))
  assert.equal(rows.length,3)
  assert(rows[2]+11<fxRect.p.t)
  assert(rows[0]+21<rows[1]&&rows[1]+21<rows[2])
+ p.fight=null;thuKe=[];thuAction='';thuXem=false
+ const counterEnemy=monsters.find(m=>m.mech.includes('pack4'))
+ start([counterEnemy.id],'counter',25)
+ const counterUnit=p.fight.es[0]
+ counterUnit.tell='pack4'
+ thuVaoTran()
+ assert.equal(thuBao(p.fight),'')
+ assert(!thuKe.some(line=>line.t.includes('sắp tung Đoạt Thế')))
+ const counterWarning=thuTranDanh().chinh
+ assert(counterWarning.includes(thuTenQuai(counterUnit)+' sắp tung Đoạt Thế: đánh thường trúng nó để phá'))
+ assert.match(counterWarning,/Nếu không phá được: ta mất \d+ máu \(\d+ nếu đang phòng thủ\), các chiêu của ta phải đợi thêm 1 lượt/)
  console.log('Rendered menus, towns, dialogues, equipment and boss rotations')
 })

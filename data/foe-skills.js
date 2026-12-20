@@ -39,7 +39,7 @@ const bossMoves=[
  ['Bế Thủy Quan','hit',22,'armor',['Quyết Đê','guard',30,'flood']],
  ['Đoạt Danh','hit',18,'delay',['Phệ Mệnh','seal',23,'feast'],['Giới Môn Đoạn Tuyệt','guard',32,'sever']]
 ]
-const moveCounter={guard:'Thủ thế',hit:'Đánh thường trúng nó',strike:'Đánh trúng nó',rest:'Thủ hoặc uống thuốc',seal:'Ấn đúng hệ yếu'}
+const moveCounter={guard:'Phòng thủ',hit:'Đánh thường trúng nó',strike:'Đánh trúng nó',rest:'Phòng thủ hoặc uống thuốc',seal:'Ấn đúng hệ yếu'}
 // Đường đánh và dấu hiệu ngay trước khi xuất chiêu.
 const bossTells={
  heavy:['line','Dồn lực đánh thẳng vào ngực.'],
@@ -96,9 +96,9 @@ const bossTells={
  b27_1:['magic','Huyết tuyến từ chín lõi siết lấy tim ta.'],
  b27_2:['wave','Hai cánh Giới Môn khép lại, nghiền nát cả pháp trận.']
 }
-const movePrice={drain:'mất 15% năng lượng',hex:'dính nguyền 2 lượt',bleed:'trọng thương 2 lượt',poison:'trúng độc',delay:'chiêu lâu hồi thêm 1 lượt',
+const movePrice={drain:'mất 15% năng lượng',hex:'bị nguyền 2 lượt',bleed:'trọng thương 2 lượt',poison:'trúng độc',delay:'các chiêu của ta phải đợi thêm 1 lượt',
  mend:'địch hồi 6% máu',armor:'địch dựng khiên máu',burn:'bị bỏng',brood:'gọi hộ vệ',thirst:'mất 25% năng lượng',
- feast:'địch hút máu, tối đa 8%',flood:'mất hộ thân và hào quang',mirror:'địch phản đòn lượt sau',sever:'mất toàn bộ năng lượng'}
+ feast:'địch hút máu, tối đa 8%',flood:'mất Chắn đòn và hào quang',mirror:'địch phản đòn lượt sau',sever:'mất toàn bộ năng lượng'}
 function registerMove(id,[name,counter,hp,effect]){
  mechs[id]={name,tell:name+' · '+movePrice[effect],answer:moveCounter[counter],counter,hp,effect}
  return id

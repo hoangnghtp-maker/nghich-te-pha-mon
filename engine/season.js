@@ -93,7 +93,7 @@ function ritual(ids,apply){
 }
 function forge(x,j,line,apply){
  const i=jewels.findIndex(z=>z.id===j.id)
- if(i<0||!x||!inTown()||x.word)return 'Cần trang bị chưa ghép ấn ngữ tại trấn'
+ if(i<0||!x||!inTown()||x.word)return 'Cần trang bị chưa ghép bộ ấn tại trấn'
  const slots=x.mods.map((v,k)=>v?k:-1).filter(k=>k>=0&&k!==x.lock)
  const allowed=[slots.length,slots.length,x.r===0,x.r===1,x.sockets.length<3&&baseOf(x).t<13,x.mods[line]&&x.lock==null,(x.quality||0)<3,!x.known||x.dur<40]
  if(!allowed[i]||(i!==7&&!x.known))return 'Trang bị không phù hợp'

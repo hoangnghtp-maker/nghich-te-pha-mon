@@ -23,11 +23,11 @@ function resistanceInfo(m,x){
 }
 function intent(x,f){
  const m=foes[x.id],brain=m.boss?(m.brain+x.phase-1)%5:m.brain,next=incoming(x,f)
- const plan=next.length?next.map(id=>tellText(id)+' · '+(m.boss&&bossTells[id]?.[1]||mechs[id]?.answer||'Thủ thế')).join(' • '):x.fx.lock?'Đánh thường':brain===4?'Chữa đồng đội bị thương':ai[brain]
+ const plan=next.length?next.map(id=>tellText(id)+' · '+(m.boss&&bossTells[id]?.[1]||mechs[id]?.answer||'Phòng thủ')).join(' • '):x.fx.lock?'Đánh thường':brain===4?'Chữa đồng đội bị thương':ai[brain]
  return 'Lượt tới • '+plan+' • '+resistanceInfo(m,x)+(x.elite?' • '+x.elite.map(n=>n==='Hấp năng'?'Hút năng lượng':n).join(' / '):'')+
  (x.shield?' • Khiên '+elements[m.weak]+' • Dùng ấn phá khiên':'')+(x.bulwark>0?' • Khiên máu '+Math.ceil(x.bulwark)+' • nổ sau '+x.fuse+' lượt':'')+
  (x.stacks?' • Tích lực ×'+x.stacks:'')+(x.frenzy?' • Cuồng nộ ×'+x.frenzy:'')+(x.warn?' • '+elements[x.phase>1?m.weak:m.res]:'')+
- (m.passive?.includes('curse')?' • Huyết chú':'')
+ (m.passive?.includes('curse')?' • Nguyền máu':'')
 }
 function converted(f,s,k,el){
  const u=s.relics.find(v=>v.convert!=null&&({0:!k,1:!!k,4:f.previous==='guard',9:f.previous==='pot'})[v.when])

@@ -203,7 +203,7 @@ for(const x of E){x.struck=false;x.before=x.hp;x.wasShield=x.shield||false;delet
 if(action==='seal'&&(p.lv<3||!elements[i]||p.mp<sealCost(s)))return log('Chưa kết được ấn.')
 if(k&&rank)rank=skillRank(k,s,rank)
 if(k?.secret!=null&&!arcReady(p,f,k)){if(f.combo&&comboAfter(f,s,k)?.at>0&&p.mp<manaCost(k,f,s)){f.combo=null;log('Thiếu năng lượng, chuỗi combo đứt.')}return}
-if(action==='run'){if(p.sp>=5){p.sp-=5;shareReport(f);p.fight=null;return log('Ngươi thoát thân.')}return log('Cần 5 thể lực. Dùng thuốc ô 4 hoặc thủ thế.')}
+if(action==='run'){if(p.sp>=5){p.sp-=5;shareReport(f);p.fight=null;return log('Đã thoát khỏi trận.')}return log('Cần 5 thể lực. Dùng thuốc ô 4 hoặc phòng thủ.')}
 const lostTurn=action!=='guard'&&action!=='pot'&&(fx['choáng']||fx['đóng băng'])
 f.lostTurn=!!lostTurn
 if(lostTurn){log('Tê cứng, mất lượt.');fxPush({t:'text',unit:'p',text:'Choáng'})}
@@ -217,7 +217,7 @@ else if(action==='react'||action==='evade'){
  f.riposte=false
 }
 else if(action==='bomb'){if(p.lv<3||!p.bombs)return;f.npcSolo=false;p.bombs--;E.forEach(x=>{if(x.hp>0&&!x.shield){const n=Math.ceil(refDamage(Math.min(p.lv,L))*.8*f.gap.attack);x.hp-=n;fxPush({t:'hit',unit:x.uid,n,el:0})}});log('Bom đồng nổ tung.')}
-else if(action==='guard'){guard=true;if(f.combo)f.combo.end++;p.sp+=10;p.mp+=Math.ceil(s.mp*(BB.manaGuard+pas.guardmp/100));log('Thu mình sau vũ khí.');if(E.some(x=>x.hp>0&&x.tell)){f.riposte=true;p.hp+=Math.ceil(s.hp*BB.guardHeal)}fxPush({t:'text',unit:'p',text:'Thủ'})}
+else if(action==='guard'){guard=true;if(f.combo)f.combo.end++;p.sp+=10;p.mp+=Math.ceil(s.mp*(BB.manaGuard+pas.guardmp/100));log('Thu mình sau vũ khí.');if(E.some(x=>x.hp>0&&x.tell)){f.riposte=true;p.hp+=Math.ceil(s.hp*BB.guardHeal)}fxPush({t:'text',unit:'p',text:'Phòng thủ'})}
 else{
 f.npcSolo=false
 if(k){
@@ -455,7 +455,7 @@ if(!big&&brain===3&&!m.boss&&!x.reinforcement&&!f.called&&E.length<4&&f.turn%3==
  y.max=y.hp=Math.ceil(y.max*BB.pack[2]);y.atk=Math.ceil(y.atk*BB.packAtk[2])
  E.push(y);log('Địch gọi viện binh.');break attack
 }
-if(!big&&brain===5&&!m.boss&&!x.primed){x.primed=true;log('Thân địch căng phồng, sắp nổ! Thủ thế!');break attack}
+if(!big&&brain===5&&!m.boss&&!x.primed){x.primed=true;log('Thân địch căng phồng, sắp nổ! Phòng thủ!');break attack}
 let el=x.phase>1?m.weak:brain===1||big?m.res:-1,boom=brain===5&&!m.boss&&x.primed
 if(boom){x.shield=false;x.hp=0}
 if(slow&&!big&&!boom&&roll(100)<BB.slowMiss){log(m.name+' chậm chân, không kịp ra đòn.');fxPush({t:'text',unit:x.uid,text:'Chậm'});break attack}
@@ -504,7 +504,7 @@ if(big&&!guard&&!falter&&!wounded){x.hp=Math.min(x.max,x.hp+Math.ceil(x.max*BB.f
 if(!guard&&(x.aff==='Nguyền băng'||roll(100)<18)){let k=x.aff==='Nguyền băng'?'đóng băng':['cháy','đóng băng','choáng','độc','nguyền'][m.f%5];fx[k]=['choáng','đóng băng'].includes(k)?1:2}}
 }
 planTell(x,f)
-if(x.warn)log(m.boss?'Địch đã lấy đà!':'Đỏ rực rồi! Lượt sau mau thủ thế.','#ff5353')
+if(x.warn)log(m.boss?'Địch đã lấy đà!':'Đỏ rực rồi! Lượt sau mau phòng thủ.','#ff5353')
 }
 if(f.guardWard)f.guardWard--
 if(f.flask)f.flask--

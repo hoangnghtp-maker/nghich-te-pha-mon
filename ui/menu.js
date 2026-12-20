@@ -81,7 +81,7 @@ function pauseMenu(){
  join(['Tải Bản Lưu','Cài Đặt','Nhiệm Vụ Ký','Thống Kê','Thành Tựu','Thư Viện Hội Thoại','Bách Khoa','Hướng Dẫn'],s=>B(s,()=>navigate(s)))+
  B('Đi bộ về trạm rồi về trấn',()=>{
   if(p.queue.length||p.pendingChoice||p.finale||p.scene!==null){notice='Cần kết thúc cảnh đang xem trước.';return}
-  if(p.fight){if(!confirm('Rời trận để trở về trấn?'))return;turn('run');if(p.fight){notice='Cần 5 thể lực để chạy. Mau thủ thế.';return}}
+  if(p.fight){if(!confirm('Rời trận để trở về trấn?'))return;turn('run');if(p.fight){notice='Cần 5 thể lực để chạy. Mau phòng thủ.';return}}
   if(p.realm){notice='Rời giới từ cổng hoặc đường trong giới.';return}if(maps[p.map].z)portal()
   panel='';navigate('')
  })+B('Về Màn Hình Chính',()=>{if(confirm('Bỏ tiến độ sau Điểm lưu gần nhất?'))home()})
@@ -91,7 +91,7 @@ function collection(v){
  if(screen==='Thống Kê')return statsView(v)
  if(screen==='Thành Tựu')return line(v.badges.length+' / '+achievements.length+' • Mỗi thành tựu thưởng một điểm đặc tính. Từ mốc 4 đến 19, mỗi thành tựu mở sớm một đặc tính phụ. Vẫn cần học nhánh trước.')+join(achievements,a=>row((v.badges.includes(a.id)?'◆ Đã nhận　':'◇　')+a.name))
  if(screen==='Thư Viện Hội Thoại')return line(v.pages.filter(id=>!dialogueById[id]?.disabled).length+' đoạn đã mở')+join(v.pages.filter(id=>dialogueById[id]&&!dialogueById[id].disabled),id=>{const a=dialogueById[id];return row(B(libraryAct(a)+' • '+pageTitle(a),()=>{openReplay(v,id)}))})
- const groups=[['Quái và trùm',[...monsters,...bosses]],['Đồ',[...bases,...gems,...runes,...specialItems]],['Độc bản',uniques],['Bộ',sets],['Ấn ngữ',words],['Nhân vật',npcs]]
+ const groups=[['Quái và trùm',[...monsters,...bosses]],['Đồ',[...bases,...gems,...runes,...specialItems]],['Độc bản',uniques],['Bộ',sets],['Bộ ấn',words],['Nhân vật',npcs]]
  const list=groups[filterBook][1].filter(x=>v.known.includes(x.id))
  return join(groups,([label],i)=>B(label,()=>filterBook=i,i===filterBook?'active':''))+line('Đã gặp '+list.length)+join(list,x=>{
   let info=x.brain!=null?families[x.f]+' • '+ai[x.brain]+' • '+resistanceInfo(x):
@@ -116,16 +116,16 @@ function screenContent(){
   line('Đủ cấp và có 1 điểm là học được bậc đầu. Dùng thành công nhận 10 điểm kinh nghiệm chiêu, gặp trùm nhận 20. Đòn nhiều nhát chỉ tính một lần. Đầy thanh mới dùng 1 điểm nâng bậc. Nội tại luyện khi có tác dụng.')+
   line('Muốn đổi hướng, đến điểm lưu, chọn chiêu rồi bấm Hoàn điểm. Chiêu đó sẽ mất kinh nghiệm chiêu. Nhớ lưu game trước.')+
   line('Khi mở lớp ẩn, chọn chuyển hẳn, dùng song song hoặc hợp chiêu tại điểm lưu. Hợp chiêu giữ lớp gốc và trả điểm, chiêu hợp trở về bậc 1, phải luyện lại từ đầu.')+
-  line('Một số chiêu ghép thành chuỗi khi cùng mang vào trận. Đánh đúng thứ tự tốn thêm năng lượng nhưng đòn kết mạnh hơn. Thủ không làm đứt chuỗi.')+
+  line('Một số chiêu ghép thành chuỗi khi cùng mang vào trận. Đánh đúng thứ tự tốn thêm năng lượng nhưng đòn kết mạnh hơn. Phòng thủ không làm đứt chuỗi.')+
   H('Chiến đấu')+line('Khi thủ lĩnh vận chiêu, đọc dòng vàng rồi chọn Ứng chiêu hoặc tiếp tục tấn công. Đỡ giảm lực và hồi năng lượng. Né hụt phải chịu trọn đòn. Ứng chiêu riêng tốn năng lượng ngay cả khi thất bại. Thành công chặn chiêu đã báo, không chặn độc đang ngấm hay sát thương thụ động.')+
-  line('Mẫn giúp né đòn thẳng, khiên giúp đỡ vững. Tỉ lệ trên nút tính cho chiêu của địch đang chọn, mỗi địch xét riêng. Từ cấp 3, dùng ấn đúng hệ yếu để phá khiên hoặc chặn hút máu.')+
+  line('Nhanh nhẹn giúp né đòn thẳng, khiên giúp đỡ vững. Tỉ lệ trên nút tính cho chiêu của địch đang chọn, mỗi địch xét riêng. Từ cấp 3, dùng ấn đúng hệ yếu để phá khiên hoặc chặn hút máu.')+
   H('Ứng chiêu theo lớp nhân vật')+join(classResponses,(r,i)=>line(classes[i].name+' · '+r.name+': '+r.desc))+
   line('Chuyển hẳn lớp ẩn sẽ thay ứng chiêu. Song song hoặc hợp chiêu giữ ứng chiêu lớp gốc.')+
   H('Tin về ngươi')+line('Trùm ghi lại vũ khí và chiêu ngươi hay dùng. Mưu Trí cao giúp đối chiếu nhiều trận. Trên mốc '+BB.intelBase+' sức đánh, cứ tăng 5 điểm thì địch luyện 1 điểm kháng hoặc né. Không cộng dồn giữa các trận. Xem địch để biết chúng đã chuẩn bị gì.')+
-  line('Né thành công mở Phản thế. Khi địch ở trạng thái Yếu hệ, kháng nguyên tố học từ tin về ngươi tạm mất tác dụng.')+
+  line('Né thành công mở Đánh trả. Khi địch ở trạng thái Yếu hệ, kháng nguyên tố học từ tin về ngươi tạm mất tác dụng.')+
   line('Nếu địch miễn Độc nhưng yếu Băng, dùng ấn Băng trước. Trong '+BB.bare+' lượt Yếu hệ, địch nhận thêm '+BB.bareBonus+'% sát thương Độc thay vì miễn nhiễm.')+
-  line('Mẫn giúp né, giáp giảm sát thương vật lý, khiên giúp chặn. Đánh kép có thể nhân đôi sát thương, không cho thêm lượt. Đòn hiểm khi địch bị chậm không cộng dồn với chí mạng.')+
-  H('Lưu và chết')+line('Chỉ lưu được ở điểm lưu. Game không tự lưu. Chết sẽ quay về lần lưu gần nhất và mất những gì có sau đó. Huyết Tế vẫn giữ mức đã tích. Sinh tử: chết là xóa ô lưu.')+
+  line('Nhanh nhẹn giúp né, giáp giảm sát thương vật lý, khiên giúp chặn. Đánh kép có thể nhân đôi sát thương, không cho thêm lượt. Đòn hiểm khi địch bị chậm không cộng dồn với chí mạng.')+
+  H('Lưu game và khi chết')+line('Chỉ lưu được ở điểm lưu. Game không tự lưu. Chết sẽ quay về lần lưu gần nhất và mất những gì có sau đó. Huyết Tế vẫn giữ mức đã tích. Sinh tử: chết là xóa ô lưu.')+
   H('Điều khiển')+line('Nhật ký → Tuỳ chọn để tạm dừng. Chọn Tiếp tục để qua câu thoại. Trên máy tính, dùng Esc để tạm dừng, Tab để chọn và Enter để xác nhận.')+join(keyLabels,(s,i)=>row(cfg.keys[i].toUpperCase()+' • '+s))
  case 'Giới Thiệu':return H('Nghịch Tế Phá Môn')+line(bible.origin)+line('Trò chơi nhập vai theo lượt bằng tiếng Việt. Mã và kịch bản do Codex thực hiện. Minh họa do ChatGPT tạo riêng theo danh mục ảnh. Nhạc và âm thanh được tổng hợp ngay trong trình duyệt.')
  }

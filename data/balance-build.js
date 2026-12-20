@@ -147,21 +147,21 @@ BB.offhand=[35,.5]
 BB.branchPower=[1.02,1.12,.87,1.07]
 Object.freeze(BB)
 // --- Tên nhóm build và kiểu kiểm tra của trùm ---
-const buildNames=split('Sát thương|Năng lượng|Sinh lực và giáp|Kháng hệ|Tốc và chí mạng|Hấp huyết')
+const buildNames=split('Sát thương|Năng lượng|Sinh lực và giáp|Kháng hệ|Tốc và chí mạng|Hút máu')
 const checkNames=split('Đủ kháng một hệ|Hút máu hoặc hồi phục|Dồn sát thương phá khiên|Dư năng lượng khi bị hút|Canh nhịp khi phản đòn')
 const checkIds=split('res|sustain|burst|mana|tempo')
 // --- Cơ chế ---
 const mechs={
- heavy:{name:'Trọng kích',tell:'Sắp tung đòn lớn',answer:'Thủ thế hoặc ngắt'},
- reflect:{name:'Phản kích',tell:'Sắp dựng thế phản kích',answer:'Đừng đánh lượt tới: thủ hoặc uống thuốc'},
- stack:{name:'Tích lực',tell:'Sắp bạo phát',answer:'Thủ thế để xóa tầng'},
- heal:{name:'Phệ huyết',tell:'Sắp hút sinh lực',answer:'Gây vết thương chặn hồi máu hoặc khóa'},
- shield:{name:'Nguyên thuẫn',tell:'Sắp dựng khiên',answer:'Phá bằng ấn đúng điểm yếu trước khi nổ'},
+ heavy:{name:'Đòn nặng',tell:'Sắp tung đòn lớn',answer:'Phòng thủ hoặc ngắt'},
+ reflect:{name:'Phản kích',tell:'Sắp dựng thế phản kích',answer:'Đừng đánh lượt tới: phòng thủ hoặc uống thuốc'},
+ stack:{name:'Tích lực',tell:'Sắp bạo phát',answer:'Phòng thủ để xóa tầng'},
+ heal:{name:'Hút máu',tell:'Sắp hút sinh lực',answer:'Gây vết thương chặn hồi máu hoặc khóa'},
+ shield:{name:'Dựng khiên',tell:'Sắp dựng khiên',answer:'Phá bằng ấn đúng điểm yếu trước khi nổ'},
  drain:{name:'Hút năng lượng',tell:'Sắp hút năng lượng',answer:'Giữ đủ năng lượng'},
- breath:{name:'Thổ tức',tell:'Sắp phun hơi thở',answer:'Cần kháng đúng hệ'},
+ breath:{name:'Phun hơi thở',tell:'Sắp phun hơi thở',answer:'Cần kháng đúng hệ'},
  bulwark:{name:'Khiên máu',tell:'Sắp dựng khiên máu',answer:'Dồn sát thương phá khiên'},
- aura:{name:'Hệ khí',tell:'',answer:'Cần kháng đúng hệ',passive:true},
- curse:{name:'Huyết chú',tell:'',answer:'Cần hút máu hoặc hồi máu',passive:true},
+ aura:{name:'Hào quang nguyên tố',tell:'',answer:'Cần kháng đúng hệ',passive:true},
+ curse:{name:'Nguyền máu',tell:'',answer:'Cần hút máu hoặc hồi máu',passive:true},
  frenzy:{name:'Cuồng nộ',tell:'',answer:'Đánh kép giúp xóa tầng',passive:true},
  phase:{name:'Biến thể',tell:'Sắp đổi hệ và gọi hộ vệ',answer:'Hạ hộ vệ trước',passive:true}
 }
@@ -171,15 +171,15 @@ const responseGear={
  i10:{text:'Hồi 3 Năng lượng',mana:3},
  i26:{text:'Húc trả 35% công',hit:35},
  i42:{text:'Giải độc',clean:'độc'},
- i58:{text:'Phản thế cho đòn kế',riposte:true},
- i74:{text:'Hộ thân 1 lượt',ward:1},
+ i58:{text:'Đánh trả cho đòn kế',riposte:true},
+ i74:{text:'Chắn đòn 1 lượt',ward:1},
  i90:{text:'Giải nguyền',clean:'nguyền'},
  i106:{text:'Thiêu địch 2 lượt',status:'cháy',turns:2},
  i122:{text:'Hồi 4% máu',heal:4},
  i138:{text:'Xóa cháy, hồi 2% máu',clean:'cháy',heal:2},
  i154:{text:'Giảm hồi chiêu 1 lượt',cool:1},
  i170:{text:'Dội trả 65% công',hit:65},
- i186:{text:'Hộ thân 2 lượt',ward:2},
+ i186:{text:'Chắn đòn 2 lượt',ward:2},
  i224:{text:'Làm chậm 1 lượt',status:'chậm',turns:1},
  i225:{text:'Hồi 6 Năng lượng',mana:6},
  i258:{text:'Chặn hồi máu 2 lượt',status:'wound',turns:2},
@@ -187,12 +187,12 @@ const responseGear={
  i292:{text:'Phá thế, địch chịu thêm 30% sát thương trực tiếp 1 lượt',status:'shred',turns:1},
  i293:{text:'Yếu hệ 2 lượt',status:'bare',turns:2},
  w10:{text:'Hồi 5% máu',heal:5},
- w24:{text:'Hộ thân 1 lượt, giải cháy',ward:1,clean:'cháy'},
+ w24:{text:'Chắn đòn 1 lượt, giải cháy',ward:1,clean:'cháy'},
  u10:{text:'Dội trả 80% công',hit:80},
  u26:{text:'Hồi '+BT.charge+' Năng lượng ngay thay vì chờ đòn sau',mana:BT.charge},
  u42:{text:'Dập lửa, thiêu địch 2 lượt',clean:'cháy',status:'cháy',turns:2},
  u58:{text:'Giảm hồi chiêu 1 lượt',cool:1},
- u69:{text:'Hộ thân 1 lượt, hồi 3% máu',ward:1,heal:3},
+ u69:{text:'Chắn đòn 1 lượt, hồi 3% máu',ward:1,heal:3},
  u78:{text:'Chặn hồi máu 3 lượt',status:'wound',turns:3}
 }
 const focusResponses=[
@@ -215,20 +215,20 @@ const quiverResponses=[
 ]
 const classResponses=[
  {id:'parry',name:'Nghịch Trảm',cost:.12,line:67,wave:36,magic:20,
-  hint:'Phản 120% công',desc:'Gạt đòn rồi phản kích ngay bằng 120% công vật lý. Lực và song thủ giúp gạt trúng.',
+  hint:'Phản 120% công',desc:'Gạt đòn rồi phản kích ngay bằng 120% công vật lý. Sức và song thủ giúp gạt trúng.',
   pose:'Ngươi áp sát, đợi đúng lúc đối thủ dồn hết sức vào đòn đánh.',win:'Phản kích',miss:'Gạt hụt'},
  {id:'barrier',name:'Kết giới',cost:.18,line:40,wave:60,magic:78,failScale:.7,
-  hint:'Vỡ vẫn giảm 30%',desc:'Dựng màn chắn phép. Linh càng cao, kết giới càng vững. Dù vỡ vẫn giảm 30% sát thương của chiêu.',
+  hint:'Vỡ vẫn giảm 30%',desc:'Dựng màn chắn phép. Linh lực càng cao, kết giới càng vững. Dù vỡ vẫn giảm 30% sát thương của chiêu.',
   pose:'Ngươi kết ấn. Một màn sáng mỏng dựng lên trước mặt.',win:'Kết giới chặn đứng',miss:'Kết giới vỡ'},
  {id:'revenant',name:'Oan Hồn',cost:.16,line:37,wave:61,magic:63,
   hint:'Gọi hồn 3 lượt',desc:'Oan hồn đỡ thay rồi đánh phụ 30% công trong 3 lượt. Có linh thú: +12% cơ hội, giữ con mạnh hơn.',
   pose:'Ngươi gọi khẽ một cái tên. Một bàn tay lạnh ngắt đặt lên vai ngươi.',win:'Oan hồn thế mạng · triệu hồi 3 lượt',miss:'Hồn phách tan tác'},
  {id:'sanctuary',name:'Thánh Hộ',cost:.16,line:60,wave:66,magic:42,failScale:.65,
-  hint:'Hộ thân lượt sau',desc:'Chặn chiêu, giảm 45% sát thương trực tiếp lượt sau. Thất bại vẫn giảm 35% sát thương của chiêu.',
-  pose:'Ngươi trụ vững hai chân. Ánh vàng từ ngực áo lan dọc hai cánh tay.',win:'Thánh ấn trụ vững · Hộ thân 1 lượt',miss:'Thánh ấn rạn nứt'},
+  hint:'Chắn đòn lượt sau',desc:'Chặn chiêu, giảm 45% sát thương trực tiếp lượt sau. Thất bại vẫn giảm 35% sát thương của chiêu.',
+  pose:'Ngươi trụ vững hai chân. Ánh vàng từ ngực áo lan dọc hai cánh tay.',win:'Thánh ấn trụ vững · Chắn đòn 1 lượt',miss:'Thánh ấn rạn nứt'},
  {id:'pin',name:'Phá Huyệt',cost:.12,line:65,wave:31,magic:48,
-  hint:'+30% trong 2 lượt',desc:'Ngắt chiêu. Đòn trực tiếp vào mục tiêu mạnh thêm 30% trong 2 lượt. Mẫn, cung và thương giúp nhắm trúng.',
-  pose:'Ngươi đợi đối thủ dồn sức, để lộ chỗ hiểm.',win:'Trúng huyệt · +30% sát thương trực tiếp trong 2 lượt',miss:'Lệch huyệt'}
+  hint:'+30% trong 2 lượt',desc:'Ngắt chiêu. Đòn trực tiếp vào mục tiêu mạnh thêm 30% trong 2 lượt. Nhanh nhẹn, cung và thương giúp nhắm trúng.',
+  pose:'Ngươi đợi đối thủ dồn sức, để lộ chỗ hiểm.',win:'Trúng huyệt · +30% sát thương trực tiếp trong 2 lượt',miss:'Đánh trượt chỗ hiểm'}
 ]
 const hiddenResponses=[
  {id:'disrupt',name:'Triệt Khí',cost:.14,line:45,wave:39,magic:76,
@@ -266,26 +266,26 @@ for(const [i,m] of bosses.entries()){
 // --- Trạng thái hiển thị dưới thanh máu ---
 // key: khóa trong engine. tag: 1–2 chữ viết tắt khi thiếu ảnh. color: màu ô dự phòng.
 const statuses=[
- ['choang','choáng','Chấn nhiếp','CN','#d9c15a'],['chay_mau','chảy máu','Xuất huyết','XH','#b8323a'],['doc','độc','Trúng độc','Đ','#58a83c'],
- ['bong','cháy','Thiêu thương','TT','#e2702a'],['dong_bang','đóng băng','Băng phong','BP','#6cc5e8'],['khoa','lock','Phong kỹ','PK','#8a6fd1'],
- ['ho_the','hộ thể','Hộ thể','HT','#c9a24a'],['hao_quang','hào quang','Hào quang','HQ','#f1df8a'],['khien','shield','Nguyên thuẫn','KH','#4a8fd9'],
- ['khien_huyet','bulwark','Khiên máu','KX','#a0304a'],['giam_khang','shred','Giảm kháng','GK','#c06ad0'],['tang_suc','force','Cường lực','CL','#e0553a'],
- ['tich_tang','stacks','Tích tầng','TT','#e09a2a'],['phan_don','reflect','Phản kích','PK','#d94a8a'],['vet_thuong','wound','Chặn hồi máu','CH','#7a1f2a'],
- ['nguyen','nguyền','Trớ chú','TC','#6a3fa0'],['suy_yeu','weaken','Suy nhược','SN','#7a8a90'],['lac_huong','decoy','Lạc hướng','LH','#5aa0a0'],
- ['khang_khoa','resolve','Kháng khống chế','KK','#9aa0b0'],['huyet_chu','curse','Huyết chú','HC','#8a1030'],['cuong_no','frenzy','Cuồng nộ','CN','#ff5a2a'],
- ['bao_don','warn','Trọng kích','!','#ff3030'],['trieu_hoi','triệu hồi','Triệu hồi','TH','#4ab08a'],['binh_khang','flask','Kháng dược','KD','#3a9ad0'],
- ['combo','combo','Liên chiêu','LC','#ffd24a'],['ho_than','ward','Hộ thân','HN','#b0c8e0'],['mien_he','immune','Miễn hệ','MH','#e8e8e8'],
+ ['choang','choáng','Choáng','CN','#d9c15a'],['chay_mau','chảy máu','Chảy máu','XH','#b8323a'],['doc','độc','Trúng độc','Đ','#58a83c'],
+ ['bong','cháy','Bỏng','TT','#e2702a'],['dong_bang','đóng băng','Đóng băng','BP','#6cc5e8'],['khoa','lock','Khóa chiêu','PK','#8a6fd1'],
+ ['ho_the','hộ thể','Phòng thủ','HT','#c9a24a'],['hao_quang','hào quang','Hào quang','HQ','#f1df8a'],['khien','shield','Khiên','KH','#4a8fd9'],
+ ['khien_huyet','bulwark','Khiên máu','KX','#a0304a'],['giam_khang','shred','Giảm kháng','GK','#c06ad0'],['tang_suc','force','Tăng công','CL','#e0553a'],
+ ['tich_tang','stacks','Tích lực','TT','#e09a2a'],['phan_don','reflect','Phản kích','PK','#d94a8a'],['vet_thuong','wound','Chặn hồi máu','CH','#7a1f2a'],
+ ['nguyen','nguyền','Nguyền','TC','#6a3fa0'],['suy_yeu','weaken','Suy yếu','SN','#7a8a90'],['lac_huong','decoy','Mồi nhử','LH','#5aa0a0'],
+ ['khang_khoa','resolve','Kháng khống chế','KK','#9aa0b0'],['huyet_chu','curse','Nguyền máu','HC','#8a1030'],['cuong_no','frenzy','Cuồng nộ','CN','#ff5a2a'],
+ ['bao_don','warn','Đòn nặng','!','#ff3030'],['trieu_hoi','triệu hồi','Triệu hồi','TH','#4ab08a'],['binh_khang','flask','Kháng thuốc','KD','#3a9ad0'],
+ ['combo','combo','Liên chiêu','LC','#ffd24a'],['ho_than','ward','Chắn đòn','HN','#b0c8e0'],['mien_he','immune','Miễn hệ','MH','#e8e8e8'],
  ['ket_tinh','crystal','Kết tinh','KT','#9ad8e8'],['tang_toc','haste','Tăng tốc','TC','#f0c040'],['hut_nang','drainer','Hút năng lượng','HL','#3a60d0'],
- ['trong_thuong','maim','Trọng thương','TR','#b02020'],['phan_the','riposte','Phản thế','PT','#ffe08a'],['lo_he','bare','Yếu hệ','LO','#f0f0a0'],['he_khi','aura','Hệ khí','HK','#e08a4a'],
- ['cham','chậm','Trì hoãn','TH','#8fb4c8'],['vo_giap','rend','Phá giáp','PG','#b08a5a'],['day_lui','pushed','Kích thoái','KT','#a0a0a0']
+ ['trong_thuong','maim','Trọng thương','TR','#b02020'],['phan_the','riposte','Đánh trả','PT','#ffe08a'],['lo_he','bare','Yếu hệ','LO','#f0f0a0'],['he_khi','aura','Hào quang nguyên tố','HK','#e08a4a'],
+ ['cham','chậm','Chậm','TH','#8fb4c8'],['vo_giap','rend','Phá giáp','PG','#b08a5a'],['day_lui','pushed','Đẩy lùi','KT','#a0a0a0']
 ].map(([id,key,name,tag,color])=>({id,key,name,tag,color,desc:pendingText}))
 const statusByKey=Object.fromEntries(statuses.map(s=>[s.key,s]))
 // Mô tả ngắn hiện khi chạm biểu tượng (luật chơi, không phải lời văn).
 const statusHints={choang:'Mất lượt.',chay_mau:'Mất máu mỗi lượt.',doc:'Mất máu mỗi lượt.',bong:'Mất máu mỗi lượt.',dong_bang:'Mất lượt.',khoa:'Không dùng được chiêu đặc biệt.',
  ho_the:'Giảm sát thương nhận.',hao_quang:'Tăng công, giảm sát thương nhận.',khien:'Chỉ đòn đúng điểm yếu mới xuyên. Để lâu sẽ nổ.',khien_huyet:'Phải dồn sát thương phá trước khi nổ.',
- giam_khang:'Nhận thêm sát thương.',tang_suc:'Công tăng.',tich_tang:'Mỗi tầng tăng sát thương. Thủ thế để xóa.',phan_don:'Đánh vào sẽ bị phản lại.',vet_thuong:'Không hồi máu được.',
+ giam_khang:'Nhận thêm sát thương.',tang_suc:'Công tăng.',tich_tang:'Mỗi tầng tăng sát thương. Phòng thủ để xóa.',phan_don:'Đánh vào sẽ bị phản lại.',vet_thuong:'Không hồi máu được.',
  nguyen:'Nhận thêm sát thương.',suy_yeu:'Công giảm.',lac_huong:'Đòn đánh lệch sang kẻ khác.',khang_khoa:'Tạm miễn khống chế.',huyet_chu:'Mất máu mỗi lượt, thuốc máu yếu đi.',
- cuong_no:'Mỗi tầng tăng công. Đánh kép cao dễ xóa tầng.',trong_thuong:'Mất máu mỗi lượt. Thủ thế hoặc uống thuốc để dứt.',phan_the:'Thủ đúng nhịp: đòn kế mạnh hơn.',lo_he:'Mất miễn hệ và kháng hệ.',he_khi:'Mỗi lượt gây sát thương hệ. Cần kháng.',bao_don:'Lượt tới tung đòn lớn. Thủ thế hoặc ngắt.',trieu_hoi:'Linh thú cùng đánh.',binh_khang:'Tăng kháng bốn hệ.',
+ cuong_no:'Mỗi tầng tăng công. Đánh kép cao dễ xóa tầng.',trong_thuong:'Mất máu mỗi lượt. Phòng thủ hoặc uống thuốc để dứt.',phan_the:'Phòng thủ đúng nhịp: đòn kế mạnh hơn.',lo_he:'Mất miễn hệ và kháng hệ.',he_khi:'Mỗi lượt gây sát thương hệ. Cần kháng.',bao_don:'Lượt tới tung đòn lớn. Phòng thủ hoặc ngắt.',trieu_hoi:'Linh thú cùng đánh.',binh_khang:'Tăng kháng bốn hệ.',
  combo:'Đang trong chuỗi combo.',ho_than:'Giảm sát thương nhận.',mien_he:'Miễn một hệ.',ket_tinh:'Máu tăng.',tang_toc:'Đòn đánh nặng hơn.',hut_nang:'Rút năng lượng theo nhịp.',
  cham:'Có lúc không kịp ra đòn thường.',vo_giap:'Mỗi tầng nhận thêm sát thương.',day_lui:'Chưa thể bị đẩy lùi tiếp.'}
 for(const s of statuses)s.hint=statusHints[s.id]
@@ -293,7 +293,7 @@ for(const s of statuses)s.hint=statusHints[s.id]
 // Hiệu ứng: execute kết liễu theo trạng thái hại, wound cấm hồi, break phá khiên, lock ngắt/khóa, mana hồi năng lượng,
 // ward hộ thân, shred giảm kháng, heal hồi máu.
 const comboEffects={execute:'Kết liễu theo trạng thái hại',wound:'Chặn hồi máu '+BB.comboWound+' lượt',break:'Phá khiên',lock:'Ngắt và khóa '+BB.comboLock+' lượt',
- mana:'Hồi '+BB.comboMana*100+'% năng lượng',ward:'Hộ thân '+BB.comboWard+' lượt',shred:'Giảm kháng '+BB.comboShred+' lượt',heal:'Hồi '+BB.comboHeal*100+'% máu'}
+ mana:'Hồi '+BB.comboMana*100+'% năng lượng',ward:'Chắn đòn '+BB.comboWard+' lượt',shred:'Giảm kháng '+BB.comboShred+' lượt',heal:'Hồi '+BB.comboHeal*100+'% máu'}
 const comboTable=[
  [['Phá Giáp Đoạn Hồn','execute',[[0,0],[0,1]]],['Chấn Hồn Liên Trảm','lock',[[1,0],[1,2],[0,0]]],['Thiết Huyết Cuồng Vũ','heal',[[2,1],[1,1],[0,6]]]],
  [['Băng Hỏa Tương Kích','shred',[[0,0],[1,0]]],['Tam Tượng Luân Chuyển','break',[[0,1],[1,1],[2,2]]],['Thiên Kiếp Phần Thiên','mana',[[2,0],[2,6],[1,8]]]],
@@ -314,7 +314,7 @@ for(const [c,list] of comboTable.entries())for(const [n,[name,effect,seq]] of li
 for(const [h,list] of secretCombos.entries())for(const [n,[name,effect,seq]] of list.entries())
  combos.push({id:'cb_an'+h+'_'+n,name,effect,cls:null,secret:h,seq:seq.map(j=>secretStart+h*6+j),desc:pendingText})
 // --- Dòng thuộc tính mới (nối sau 34 chỉ số cũ, không dịch mã cũ) ---
-modNames.push('Sinh lực tối đa %','Năng lượng tối đa %','Hồi năng lượng %','Giảm tiêu hao %','Sát thương liên chiêu %','Giảm phí liên chiêu %','Thời hạn liên chiêu','Sát thương %','Giáp %','Hồi huyết khi kết liên chiêu %')
+modNames.push('Sinh lực tối đa %','Năng lượng tối đa %','Hồi năng lượng %','Giảm tiêu hao %','Sát thương liên chiêu %','Giảm phí liên chiêu %','Thời hạn liên chiêu','Sát thương %','Giáp %','Hồi máu khi kết liên chiêu %')
 const M={life:34,pool:35,regen:36,cost:37,combo:38,comboCost:39,hold:40,damage:41,armor:42,comboHeal:43}
 // [gốc tên, chỉ số, tối thiểu bậc Thường, bước mỗi bậc, biên độ]
 const newRoots=[['Hậu Thổ',34,6,4,4],['Linh Hải',35,10,8,6],['Tụ Linh',36,1,0,1],['Tiết Linh',37,4,3,3],['Liên Hoàn',38,8,6,6],

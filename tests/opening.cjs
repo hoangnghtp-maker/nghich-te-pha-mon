@@ -532,7 +532,7 @@ if(process.argv.includes('--verify'))run(()=>{
   assert.deepEqual(p.nt.record.done,[])
   assert.equal(p.nt.record.pending,null)
  }
- for(const duration of [0,1,2])for(const [tell,expected] of Object.entries({heavy:'Đòn lớn',breath:'Hơi thở',heal:'Hút sinh lực',stack:'thủ giải tầng',drain:'Rút'})){
+ for(const duration of [0,1,2])for(const [tell,expected] of Object.entries({heavy:'Đòn lớn',breath:'Hơi thở',heal:'Hút sinh lực',stack:'phòng thủ giải tầng',drain:'Rút'})){
   begin(83)
   start(['b10'],'trùm',12)
   const f=p.fight,x=f.es[0],s=calc()
@@ -542,7 +542,7 @@ if(process.argv.includes('--verify'))run(()=>{
   Math.random=()=>0
   turn('guard')
   const n=fxq.filter(e=>e.t==='hit'&&e.unit==='p').reduce((sum,e)=>sum+e.n,0)
-  assert.equal(+text.match(/thủ (?:giải tầng, mất )?(\d+)/)[1],n,text)
+  assert.equal(+text.match(/phòng thủ (?:giải tầng, mất )?(\d+)/)[1],n,text)
   assert.equal(f.guardWard,Math.max(0,duration-1))
  }
  for(const level of [4,BB.early[1]]){
@@ -587,12 +587,12 @@ if(process.argv.includes('--verify'))run(()=>{
  start([monsters.find(m=>m.brain===0).id],'săn',1)
  const ordinary=p.fight.es[0]
  ordinary.tell=null
- assert.match(forecastAttack(ordinary,p.fight,calc()),/nếu trúng.*thủ.*né.*chặn/)
+ assert.match(forecastAttack(ordinary,p.fight,calc()),/trúng thì mất.*phòng thủ.*tỉ lệ né.*tỉ lệ chặn/)
  begin(84)
  start([monsters.find(m=>m.brain===5).id],'săn',1)
  const bomber=p.fight.es[0]
  bomber.primed=true;planTell(bomber,p.fight)
- assert.match(forecastHit(bomber,p.fight,calc()),/Tự nổ.*thủ \d+/)
+ assert.match(forecastHit(bomber,p.fight,calc()),/Tự nổ.*phòng thủ \d+/)
  for(const id of ['b6','b9','b10']){
   begin(77);start([id],'trùm',12)
   const f=p.fight,x=f.es[0]
@@ -601,7 +601,7 @@ if(process.argv.includes('--verify'))run(()=>{
   Math.random=()=>0
   turn('guard')
   const total=fxq.filter(e=>e.t==='hit'&&e.unit==='p').reduce((sum,e)=>sum+e.n,0)
-  assert.equal(+text.match(/thủ (\d+)/)[1],total,id+': '+text)
+  assert.equal(+text.match(/phòng thủ (\d+)/)[1],total,id+': '+text)
  }
  for(const crit of [false,true]){
   begin(28);start(['b1'],'trùm',12)
@@ -618,10 +618,10 @@ if(process.argv.includes('--verify'))run(()=>{
   f.guardWard=ward
   x.frenzy=BB.frenzyMax
   const text=forecastHit(x,f,s)
-  assert.match(text,/Bạo nộ.*thủ \d+/)
+  assert.match(text,/Bạo nộ.*phòng thủ \d+/)
   Math.random=()=>0
   turn('guard')
-  assert.equal(fxq.find(e=>e.t==='hit'&&e.unit==='p').n,+text.match(/thủ (\d+)/)[1])
+  assert.equal(fxq.find(e=>e.t==='hit'&&e.unit==='p').n,+text.match(/phòng thủ (\d+)/)[1])
   assert.equal(x.frenzy,0)
   x.tell='reflect';f.guardWard=ward;fxq=[];Math.random=()=>.5
   const reflect=forecastHit(x,f,s)
@@ -641,7 +641,7 @@ if(process.argv.includes('--verify'))run(()=>{
    const text=forecastHit(x,f,s)
    let amount
    passives(x,f,s,true,n=>amount=n)
-   assert(text.includes('thủ '+amount),text)
+   assert(text.includes('phòng thủ '+amount),text)
   }
  }
  for(const tree of trees){
@@ -835,7 +835,8 @@ if(process.argv.includes('--verify'))run(()=>{
     x.phase=ids.indexOf(id)+1;x.rot=1;x.clock=(x.id==='b0'?3:BB.period[x.tier])-1
     planTell(x,f);assert.equal(x.tell,id)
    }else x.tell=id
-   assert(forecastHit(x,f,calc()).includes(move.name))
+   const warning=forecastHit(x,f,calc()),answer=moveAnswer(move,m)
+   assert(warning.startsWith(move.name+': '+answer.charAt(0).toLowerCase()+answer.slice(1)+' để phá'),warning)
    f.previous=move.counter==='seal'?'seal':'hit';x.struck=true;f.sealElement=m.weak
    const guard=['guard','rest'].includes(move.counter)
    if(m.boss){
