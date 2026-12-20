@@ -20,7 +20,7 @@ function thuPheDanh(){
 function thuPheCore(q){
  return {noi:'Giao lõi tháp',cl:'coBang',khoa:'loi'+q,
   chinh:thuVan('loi'+q,['Ta giữ lõi của '+maps[quests[q].m].name+' trong tay. Ai nhận lõi sẽ giữ vùng quanh tháp.',
-   'Đồng Tế Minh đưa dân về. Liệp Hồn Đường trả vàng và đồ. Kim Hành Thương Hội mở thêm hàng hiếm. Tự giữ lõi để dựng doanh trại.']),
+   'Đồng Tế Minh sẽ đưa dân về. Liệp Hồn Đường sẽ trả vàng và đồ cho ta. Kim Hành Thương Hội sẽ bán thêm đồ hiếm cho ta. Ta cũng có thể giữ lõi để dựng doanh trại.']),
   chon:[...factionKeys.map(id=>B(factionHouses[id].name,()=>{factionAssign(q,id);thuPheMo=''})),B('Tự giữ',()=>{factionAssign(q,'self');thuPheMo=''},'main')]}
 }
 function thuPheEvent(event){
@@ -39,19 +39,19 @@ function thuPheEvent(event){
  case 3:case 19:choices=[fight('Đối mặt')];break
  case 5:choices=[p.gold>=60?toggle('Trả thay · 60 vàng','pay'):'<button disabled>Trả thay · Thiếu vàng</button>',toggle('Đứng ra làm chứng','witness'),toggle('Mặc kệ','pass')];break
  case 6:choices=[fight('Che cho Đỉnh Vũ'),toggle('Giao Đỉnh Vũ cho họ','hand')];break
- case 7:choices=[fight('Đánh tiếp'),toggle('Giao lõi','cede'),p.hp*2>=calc().hp?toggle('Bỏ trốn kèm lõi','escape'):'<button disabled>Bỏ trốn kèm lõi<small>Cần ít nhất 50% máu</small></button>'];break
+ case 7:choices=[fight('Đánh tiếp'),toggle('Giao lõi','cede'),p.hp*2>=calc().hp?toggle('Mang lõi bỏ chạy','escape'):'<button disabled>Mang lõi bỏ chạy<small>Cần ít nhất 50% máu</small></button>'];break
  case 8:parts.push('Giá nước: '+factionShopPrice(12,'kim')+' vàng.');choices=[toggle('Qua giếng')];break
  case 9:choices=[fight('Hộ tống đoàn nước'),toggle('Không hộ tống','pass')];break
  case 10:choices=[fight('Nhận chuyến hàng'),toggle('Không nhận','pass')];break
  case 11:choices=[toggle('Nhận chén rượu','drink'),toggle(n.refusals===1?'Từ chối lần nữa':'Từ chối','pass')];break
  case 12:choices=[fight('Vớ lấy vũ khí'),p.hp*2>=calc().hp?toggle('Bỏ trốn','escape'):'<button disabled>Bỏ trốn<small>Cần ít nhất 50% máu</small></button>'];break
  case 14:choices=[fight('Kéo Thanh Liên ra','rescue'),toggle('Lùi khỏi đoàn xe','pass')];break
- case 15:choices=[toggle('Đứng về Thương Hội','kim'),toggle('Đứng về Liệp Hồn Đường','liep'),toggle('Ôm lõi rời điện','self')];break
- case 17:choices=[fight('Tiếp viện Đồng Tế Minh','minh'),toggle('Theo Liệp Hồn Đường','liep'),toggle('Không can dự','pass')];break
+ case 15:choices=[toggle('Giúp Kim Hành Thương Hội','kim'),toggle('Giúp Liệp Hồn Đường','liep'),toggle('Mang lõi ra khỏi điện','self')];break
+ case 17:choices=[fight('Đến giúp Đồng Tế Minh','minh'),toggle('Theo Liệp Hồn Đường','liep'),toggle('Không tham gia','pass')];break
  case 18:{
   const [,name]=factionWeapons[p.c]
   parts.push({t:name,cl:'tin',mau:'#e0ba77'})
-  choices=[fight('Đánh Hắc Tiêu'),factionCount('self')?toggle('Đổi một lõi tự giữ','trade'):null,n.camp>=2?toggle('Tự rèn Phá Môn','forge'):null]
+  choices=[fight('Đánh Hắc Tiêu'),factionCount('self')?toggle('Đem một lõi ra đổi','trade'):null,n.camp>=2?toggle('Tự rèn Phá Môn','forge'):null]
   break
  }
  case 20:choices=[toggle('Hứa trở về bến','promise'),toggle('Không hứa','pass')];break
@@ -62,7 +62,7 @@ function thuPheEvent(event){
  case 28:parts.push('Người bị bắt: '+factionCast[ally].name+'.');choices=[fight('Phá trại cứu người'),toggle('Rút lui','pass')];break
  case 29:parts.push(factionCast[ally].relic);choices=[toggle('Rèn di vật')];break
  case 30:parts.push(factionCast[ally].heir+' đem theo vũ khí cùng loại với '+factionCast[ally].name+'.');choices=[toggle('Nhận người kế tục','accept'),toggle('Từ chối','pass')];break
- case 31:choices=[fight('Đòi nợ máu'),toggle('Bỏ qua','pass')];break
+ case 31:choices=[fight('Đánh kẻ đã giết đồng đội'),toggle('Bỏ qua','pass')];break
  default:choices=[toggle('Tiếp tục')]
  }
  return {noi:title,cl:'coBang',khoa:'phe'+id,chinh:thuVan('phe'+id,parts),chon:choices}
@@ -88,7 +88,7 @@ function thuPheGia(){
  const flee=(label,cost,where,i)=>B(label,()=>{
   if(factionEscape(cost,where,i)){
    thuAction='';thuKe=[]
-   thuSau={ke:cost==='wound'?'Ta thoát được. Vàng đã mất, vết thương chưa khép.':cost==='ally'?'Ta nghe tiếng giao tranh phía sau rồi không còn gì nữa.':'Ta để món đồ lại và rời khỏi trận.'}
+   thuSau={ke:cost==='wound'?'Ta thoát được. Ta mất hết vàng và vết thương vẫn còn chảy máu.':cost==='ally'?'Ta nghe tiếng đánh nhau phía sau rồi im hẳn.':'Ta để món đồ lại và rời khỏi trận.'}
   }
  },'lui')
  const a=activePartner()

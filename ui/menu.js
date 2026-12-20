@@ -110,21 +110,21 @@ function screenContent(){
  case 'Tải Bản Lưu':case 'Khởi Hành':return slotList(screen==='Khởi Hành')
  case 'Cài Đặt':return settings()
  case 'Nhiệm Vụ Ký':return ntJournal()+join(campaignQuests,q=>row(q.name+line(['Chưa nhận','Đang làm','Đã xong','Đã nhận thưởng'][p.quests[q.i]]+' • '+npcs.find(n=>n.id===q.npc).name)+(p.quests[q.i]>=2?line(choiceNote(q.i)||q.text):'')))
- case 'Hướng Dẫn':return H('Bắt đầu')+line('Gặp Ôn Lam và nhận lời ra Liễu Bi. Ra bến đò, lưu game rồi xuống đò đi Lô Hoa Lâm. Chọn Tìm tới bia Liễu Bi. Mở Nhiệm vụ để đi thẳng đến nơi làm việc chính hoặc gặp người giao việc.')+
+ case 'Hướng Dẫn':return H('Bắt đầu')+line('Gặp Ôn Lam để nhận nhiệm vụ ở Liễu Bi. Ra bến đò, lưu game rồi xuống đò đi Lô Hoa Lâm. Chọn Tìm để đến bia Liễu Bi. Mở Nhiệm vụ để đi thẳng đến nơi làm nhiệm vụ chính hoặc gặp người giao việc.')+
   line('Trước khi đánh, mở Kỹ năng để học chiêu. Nhặt được đồ, mở Hành trang rồi chạm vào món đó để so với đồ đang mặc. Ghé lò rèn để sửa, nâng cấp và xem công thức. Tìm Tử Vân ở dãy chợ để nhận việc phụ.')+
-  H('Kỹ năng')+line('Chọn tối đa 3 chiêu từ các nhánh. Chiêu mới tự vào ô trống. Đủ 3 ô thì chọn chiêu dự bị và bấm Thay chiêu ngoài trận. Nội tại không chiếm ô.')+
-  line('Đủ cấp và có 1 điểm là học được bậc đầu. Dùng thành công nhận 10 điểm kinh nghiệm chiêu, gặp trùm nhận 20. Đòn nhiều nhát chỉ tính một lần. Đầy thanh mới dùng 1 điểm nâng bậc. Nội tại luyện khi có tác dụng.')+
+  H('Kỹ năng')+line('Chọn tối đa 3 chiêu từ các nhánh. Khi học chiêu mới, game sẽ xếp chiêu vào ô trống. Nếu cả 3 ô đều đầy, hãy đợi hết trận rồi chọn chiêu dự bị và bấm Thay chiêu. Nội tại không chiếm ô.')+
+  line('Khi đủ cấp, dùng 1 điểm kỹ năng để học bậc đầu. Mỗi lần dùng chiêu thành công được 10 điểm kinh nghiệm cho chiêu đó, hoặc 20 điểm khi đánh trùm. Đòn nhiều nhát chỉ tính một lần. Khi thanh kinh nghiệm đầy, dùng 1 điểm kỹ năng để nâng bậc. Nội tại nhận kinh nghiệm khi phát huy tác dụng.')+
   line('Muốn đổi hướng, đến điểm lưu, chọn chiêu rồi bấm Hoàn điểm. Chiêu đó sẽ mất kinh nghiệm chiêu. Nhớ lưu game trước.')+
-  line('Khi mở lớp ẩn, chọn chuyển hẳn, dùng song song hoặc hợp chiêu tại điểm lưu. Hợp chiêu giữ lớp gốc và trả điểm, chiêu hợp trở về bậc 1, phải luyện lại từ đầu.')+
+  line('Khi mở lớp ẩn, đến điểm lưu để chọn chuyển hẳn sang lớp đó, dùng cả hai lớp hoặc hợp chiêu. Nếu hợp chiêu, game giữ lớp gốc và trả điểm kỹ năng, nhưng chiêu đã hợp về bậc 1 và phải luyện lại.')+
   line('Một số chiêu ghép thành chuỗi khi cùng mang vào trận. Đánh đúng thứ tự tốn thêm năng lượng nhưng đòn kết mạnh hơn. Phòng thủ không làm đứt chuỗi.')+
-  H('Chiến đấu')+line('Khi thủ lĩnh vận chiêu, đọc dòng vàng rồi chọn Ứng chiêu hoặc tiếp tục tấn công. Đỡ giảm lực và hồi năng lượng. Né hụt phải chịu trọn đòn. Ứng chiêu riêng tốn năng lượng ngay cả khi thất bại. Thành công chặn chiêu đã báo, không chặn độc đang ngấm hay sát thương thụ động.')+
-  line('Nhanh nhẹn giúp né đòn thẳng, khiên giúp đỡ vững. Tỉ lệ trên nút tính cho chiêu của địch đang chọn, mỗi địch xét riêng. Từ cấp 3, dùng ấn đúng hệ yếu để phá khiên hoặc chặn hút máu.')+
+  H('Chiến đấu')+line('Khi trùm chuẩn bị ra chiêu, đọc dòng chữ vàng rồi chọn Ứng chiêu hoặc tiếp tục đánh. Đỡ đòn giúp giảm sát thương và hồi năng lượng. Nếu né không kịp, đòn đánh sẽ gây đủ sát thương. Ứng chiêu riêng tốn năng lượng ngay cả khi thất bại. Nếu thành công, chỉ chiêu được báo trước bị chặn; độc đang ngấm và sát thương thụ động vẫn có tác dụng.')+
+  line('Nhanh nhẹn giúp né đòn trực tiếp, còn khiên giúp đỡ đòn tốt hơn. Tỉ lệ trên nút chỉ áp dụng cho chiêu của con địch đang chọn, game tính riêng cho từng con. Từ cấp 3, dùng ấn cùng hệ mà địch yếu để phá khiên hoặc chặn hút máu.')+
   H('Ứng chiêu theo lớp nhân vật')+join(classResponses,(r,i)=>line(classes[i].name+' · '+r.name+': '+r.desc))+
-  line('Chuyển hẳn lớp ẩn sẽ thay ứng chiêu. Song song hoặc hợp chiêu giữ ứng chiêu lớp gốc.')+
-  H('Tin về ngươi')+line('Trùm ghi lại vũ khí và chiêu ngươi hay dùng. Mưu Trí cao giúp đối chiếu nhiều trận. Trên mốc '+BB.intelBase+' sức đánh, cứ tăng 5 điểm thì địch luyện 1 điểm kháng hoặc né. Không cộng dồn giữa các trận. Xem địch để biết chúng đã chuẩn bị gì.')+
-  line('Né thành công mở Đánh trả. Khi địch ở trạng thái Yếu hệ, kháng nguyên tố học từ tin về ngươi tạm mất tác dụng.')+
+  line('Nếu chuyển hẳn sang lớp ẩn, ứng chiêu sẽ đổi. Nếu dùng cả hai lớp hoặc hợp chiêu, ứng chiêu của lớp gốc vẫn giữ nguyên.')+
+  H('Tin về ngươi')+line('Trùm ghi nhớ vũ khí và chiêu mà người chơi hay dùng. Trùm có Mưu Trí cao sẽ xem lại nhiều trận hơn. Trên mốc '+BB.intelBase+' sức đánh, cứ thêm 5 điểm thì địch được thêm 1 điểm kháng hoặc né. Phần tăng này không cộng dồn giữa các trận. Xem thông tin địch để biết chúng đã chuẩn bị gì.')+
+  line('Sau khi né thành công, có thể chọn Đánh trả. Khi địch bị Yếu hệ, phần kháng nguyên tố mà nó học được từ những trận trước tạm thời mất tác dụng.')+
   line('Nếu địch miễn Độc nhưng yếu Băng, dùng ấn Băng trước. Trong '+BB.bare+' lượt Yếu hệ, địch nhận thêm '+BB.bareBonus+'% sát thương Độc thay vì miễn nhiễm.')+
-  line('Nhanh nhẹn giúp né, giáp giảm sát thương vật lý, khiên giúp chặn. Đánh kép có thể nhân đôi sát thương, không cho thêm lượt. Đòn hiểm khi địch bị chậm không cộng dồn với chí mạng.')+
+  line('Nhanh nhẹn giúp né đòn, giáp giảm sát thương vật lý, còn khiên giúp chặn đòn. Đánh kép có thể nhân đôi sát thương, không cho thêm lượt. Đòn hiểm khi địch bị làm chậm không cộng dồn với chí mạng.')+
   H('Lưu game và khi chết')+line('Chỉ lưu được ở điểm lưu. Game không tự lưu. Chết sẽ quay về lần lưu gần nhất và mất những gì có sau đó. Huyết Tế vẫn giữ mức đã tích. Sinh tử: chết là xóa ô lưu.')+
   H('Điều khiển')+line('Nhật ký → Tuỳ chọn để tạm dừng. Chọn Tiếp tục để qua câu thoại. Trên máy tính, dùng Esc để tạm dừng, Tab để chọn và Enter để xác nhận.')+join(keyLabels,(s,i)=>row(cfg.keys[i].toUpperCase()+' • '+s))
  case 'Giới Thiệu':return H('Nghịch Tế Phá Môn')+line(bible.origin)+line('Trò chơi nhập vai theo lượt bằng tiếng Việt. Mã và kịch bản do Codex thực hiện. Minh họa do ChatGPT tạo riêng theo danh mục ảnh. Nhạc và âm thanh được tổng hợp ngay trong trình duyệt.')

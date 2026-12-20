@@ -22,18 +22,18 @@ const gems=seq(25,i=>({id:'g'+i,name:split('Hồng Ngọc|Lam Ngọc|Hoàng Ng�
 // t: 17 pháp khí, 18 vật tế, 19 ống tên. stat: chỉ số yêu cầu (1 Nhanh, 3 Năng). Số chỉ số theo modNames.
 const offhandBases=[
  // Pháp khí: thêm năng lượng và một hệ phép.
- {t:17,tier:0,stat:3,w:1,h:2,name:'Đào Đăng',desc:'Bầu sành nung thô châm đầy dầu trẩu, bấc cháy âm ỉ giúp người cầm dễ nhóm lửa phép.',imp:[[35,8],[27,4]]},            // bể năng lượng, lửa
- {t:17,tier:3,stat:3,w:1,h:2,name:'Hàn Thạch Trản',desc:'Chiếc chén đẽo từ đá suối vùng cao, nước đổ vào chỉ một lát đã đóng màng sương buốt.',imp:[[35,12],[28,7]]},           // bể năng lượng, băng
- {t:17,tier:6,stat:3,w:1,h:2,name:'Minh Lôi Cầu',desc:'Quả cầu đồng rỗng đánh bóng kỹ, chạm ngón tay vào nghe lách tách từng tia điện nhỏ.',imp:[[36,2],[29,10],[35,10]]},   // hồi năng lượng, sét
- {t:17,tier:9,stat:3,w:1,h:2,name:'Xích Ngọc Liệt Văn',desc:'Viên ngọc cắt mặt có vết rạn đỏ thẫm, càng dồn mạnh ngoại lực càng cứa rát lòng bàn tay.',imp:[[35,20],[14,6],[34,-5]]},   // bể lớn, xuyên kháng, đổi lại mất máu
+ {t:17,tier:0,stat:3,w:1,h:2,name:'Đào Đăng',desc:'Chiếc đèn làm từ bầu sành nung thô. Trong bầu có dầu trẩu, bấc đèn vẫn cháy âm ỉ.',imp:[[35,8],[27,4]]},            // bể năng lượng, lửa
+ {t:17,tier:3,stat:3,w:1,h:2,name:'Hàn Thạch Trản',desc:'Chiếc chén được đẽo từ đá suối vùng cao. Mặt chén lạnh đến mức đọng sương khi rót nước vào.',imp:[[35,12],[28,7]]},           // bể năng lượng, băng
+ {t:17,tier:6,stat:3,w:1,h:2,name:'Minh Lôi Cầu',desc:'Quả cầu bằng đồng, rỗng ruột và được đánh bóng kỹ. Khi chạm tay vào, nó phát ra tiếng lách tách.',imp:[[36,2],[29,10],[35,10]]},   // hồi năng lượng, sét
+ {t:17,tier:9,stat:3,w:1,h:2,name:'Xích Ngọc Liệt Văn',desc:'Viên ngọc đã được cắt thành nhiều mặt. Một đường rạn đỏ sẫm chạy ngang mặt ngọc.',imp:[[35,20],[14,6],[34,-5]]},   // bể lớn, xuyên kháng, đổi lại mất máu
  // Vật tế: đầu lâu, bình hồn.
- {t:18,tier:0,stat:3,w:1,h:2,name:'Khô Nha Cốt',desc:'Sọ quạ phơi sương buộc dây gai, hốc mỏ vẫn đọng mùi nhựa độc chua gắt.',imp:[[30,4],[4,1]]},             // độc, hút máu
- {t:18,tier:3,stat:3,w:1,h:2,name:'Độc Căn Cốt Bình',desc:'Hũ gốm bịt sáp ong đựng tro xương và rễ cây độc, ôm sát hông thấy hơi ấm lạ.',imp:[[34,6],[30,6]]},            // máu, độc
- {t:18,tier:6,stat:3,w:1,h:2,name:'Hàn Đồng Lư',desc:'Chiếc lư đồng cũ không đốt hương mà cứ rút ngược luồng khí quanh người cầm.',imp:[[5,2],[35,12],[42,-6]]},    // hút năng lượng, bể, đổi lại mỏng giáp
- {t:18,tier:9,stat:3,w:1,h:2,name:'Ngân Cốt Tượng',desc:'Bức tượng nhỏ chạm từ xương thú bọc bạc, vết cắt do nó gợi ra khó mà khép miệng.',imp:[[41,8],[25,10],[34,-8]]},   // sát thương, cấm hồi, đổi lại mất máu
+ {t:18,tier:0,stat:3,w:1,h:2,name:'Khô Nha Cốt',desc:'Chiếc sọ quạ được hong ngoài sương rồi buộc dây gai. Trong hốc mỏ còn mùi nhựa cây độc.',imp:[[30,4],[4,1]]},             // độc, hút máu
+ {t:18,tier:3,stat:3,w:1,h:2,name:'Độc Căn Cốt Bình',desc:'Hũ gốm đựng tro xương và rễ cây độc. Miệng hũ được bịt bằng sáp ong.',imp:[[34,6],[30,6]]},            // máu, độc
+ {t:18,tier:6,stat:3,w:1,h:2,name:'Hàn Đồng Lư',desc:'Đây là một chiếc lư đồng cũ. Bên trong lòng lư không có tro hương.',imp:[[5,2],[35,12],[42,-6]]},    // hút năng lượng, bể, đổi lại mỏng giáp
+ {t:18,tier:9,stat:3,w:1,h:2,name:'Ngân Cốt Tượng',desc:'Bức tượng nhỏ được chạm từ xương thú rồi bọc bạc.',imp:[[41,8],[25,10],[34,-8]]},   // sát thương, cấm hồi, đổi lại mất máu
  // Ống tên: thêm sát thương hoặc hiệu ứng cho mũi tên.
- {t:19,tier:0,stat:1,w:1,h:3,name:'Trúc Tiễn Đồng',desc:'Ống tre hun khói cắm đầy tên gỗ gắn đầu sắt rèn thô, nặng vừa tay bắn gần.',imp:[[31,5]]},                   // tên thường: công vật lý
- {t:19,tier:3,stat:1,w:1,h:3,name:'Câu Nha Tiễn Nang',desc:'Bao da bò đựng mũi tên có ngạnh quặp ngược, cắm vào thịt rút ra là rách toạc.',imp:[[31,7],[25,8]]},            // tên ngạnh: cấm hồi
- {t:19,tier:6,stat:1,w:1,h:3,name:'Yến Vũ Nang',desc:'Túi da dê mềm cắm toàn tên thân mảnh gắn lông én, rút khỏi túi nhẹ bẫng mà bay cực hiểm.',imp:[[32,4],[22,5]]},            // tên nhẹ: chí mạng, tốc đánh
- {t:19,tier:9,stat:1,w:1,h:3,name:'Cương Tiễn Đồng Hạp',desc:'Hộp đồng nặng trĩu chứa toàn mũi tên thép đặc, giương dây mất sức nhưng xuyên thủng cả giáp dày.',imp:[[31,12],[14,8],[1,-4]]}     // tên nặng: công, xuyên kháng, đổi lại chậm tay
+ {t:19,tier:0,stat:1,w:1,h:3,name:'Trúc Tiễn Đồng',desc:'Ống tre hun khói đựng những mũi tên thân gỗ có đầu sắt rèn thô.',imp:[[31,5]]},                   // tên thường: công vật lý
+ {t:19,tier:3,stat:1,w:1,h:3,name:'Câu Nha Tiễn Nang',desc:'Chiếc bao da bò đựng tên có ngạnh quặp về phía sau.',imp:[[31,7],[25,8]]},            // tên ngạnh: cấm hồi
+ {t:19,tier:6,stat:1,w:1,h:3,name:'Yến Vũ Nang',desc:'Chiếc túi da dê mềm đựng những mũi tên thân mảnh gắn lông én.',imp:[[32,4],[22,5]]},            // tên nhẹ: chí mạng, tốc đánh
+ {t:19,tier:9,stat:1,w:1,h:3,name:'Cương Tiễn Đồng Hạp',desc:'Chiếc hộp đồng nặng trĩu vì đựng đầy mũi tên thép đặc.',imp:[[31,12],[14,8],[1,-4]]}     // tên nặng: công, xuyên kháng, đổi lại chậm tay
 ]
