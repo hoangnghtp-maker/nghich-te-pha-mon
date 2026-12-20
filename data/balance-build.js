@@ -468,7 +468,7 @@ for(const [n,[name,mods]] of wordData.entries()){
 for(const x of [...sets,...words])x.flavor=itemText.flavor[x.id]??pendingText
 for(const x of sets)x.build=itemText.build[x.id]??pendingText
 // --- Tinh hồn: nguyên liệu của trùm tự do, dùng để chế đồ theo hướng build ---
-const essences=buildNames.map((name,i)=>({id:'tinh_'+i,name:baseWords[i]+' Hồn Tinh',build:i,cost:400,use:'Ghép với một trang bị Linh phẩm/Trân phẩm: đổi một dòng thành dòng nhóm '+name,motif:'Tinh thể Dị Quân • '+name}))
+const essences=buildNames.map((name,i)=>({id:'tinh_'+i,name:baseWords[i]+' Hồn Tinh',build:i,cost:10,use:'Ghép với một trang bị Linh phẩm/Trân phẩm: đổi một dòng thành dòng nhóm '+name,motif:'Tinh thể Dị Quân • '+name}))
 for(const x of essences){materials[x.id]=x;specialItems.push(x)}
 const essenceBosses=[...freeBosses,'b27']
 // --- Bảng rơi riêng cho cả 28 trùm ---

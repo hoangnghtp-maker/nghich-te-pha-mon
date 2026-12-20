@@ -200,7 +200,7 @@ run(()=>{
  click(show(),'>Hoàn điểm<')
  click(show(),'Quên Thiết Cân')
  assert.deepEqual(p.loadout,[0,9])
- learn(24);learn(3);buyOffhand(1)
+ learn(24);learn(3);p.gold=fights(2);buyOffhand(1)
  assert.match(thuSoSanh(make(bases[10])),/Mất Hồi Phong/)
  const axe=make(bases[1]);axe.power=20
  assert.match(thuSoSanh(axe),/Khai Sơn \(đòn đầu\)/)

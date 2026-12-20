@@ -80,7 +80,7 @@ for(let x of f.es)if(foes[x.id].boss){addOnce(p.slain,x.id);if(!['giới','cày'
 f.remaining=p.hp;f.maxLife=calc().hp;p.fight=null;p.kills+=f.es.length
 f.earnedXP=p.lv===60?0:Math.floor(((30+L*7)*(b?2:1)+f.es.length*6)*gapEffects(L).xp)
 const gold=p.gold
-p.gold+=15+L*4+(b?40:0);xp(f.earnedXP)
+p.gold+=goldUnit(L)*(b?3:1);xp(f.earnedXP)
 battleLoot(f,b)
 if(!roll(3))p.scroll++
 if(f.kind==='tháp'){p.floor++;p.best=Math.max(p.floor,p.best);if(p.floor%10===0){trigger("thap","f"+p.floor);p.tp++;p.gold+=p.floor*10;foundItem(unique(pick(uniques.slice(0,60))))}}
