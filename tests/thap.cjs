@@ -54,6 +54,10 @@ function thapTests(){
  for(let k=0;k<TW.guards;k++){towerGuard();win()}
  field(true);assert.equal(p.fight.kind,'đỉnh');win()
  assert.equal(towerState().got.length,2);assert.equal(towerWait(t0),TW.wait)
+ // Chơi lại từ đầu khi tháp đã phá: đánh trùm tháp vẫn tính cho nhiệm vụ.
+ p.battles+=TW.wait;p.quests[t0.q]=1;p.clear=[]
+ for(let k=0;k<TW.guards;k++){towerGuard();win()}
+ field(true);assert.equal(p.fight.kind,'đỉnh');win();assert.equal(p.quests[t0.q],2);assert(p.clear.includes(t0.m))
  // Tháp đã phá làm tháp chưa phá mạnh lên, tháp đã phá thì không.
  const t1=towers[1]
  go(t1);towerGuard();const strong=p.fight.es[0].max;p.fight=null

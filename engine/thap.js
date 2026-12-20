@@ -64,7 +64,10 @@ function towerVictory(f){
   const n=towerState()
   n.keys[t.i]=Math.min(TW.guards,towerKeys(t)+1)
   log(towerReady(t.m)?'Ta đã hạ đủ '+TW.guards+' toán canh. Đường lên chỗ trùm tháp đã mở.':'Ta đã hạ '+n.keys[t.i]+'/'+TW.guards+' toán canh tháp.','#8effad')
- }else towerClear(t,f.L,true)
+ }else{
+  mark('trùm');if(!p.clear.includes(t.m))p.clear.push(t.m)
+  towerClear(t,f.L,true)
+ }
 }
 // Câu tả tháp trên màn bản đồ.
 function towerText(t){
