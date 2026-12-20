@@ -5,7 +5,7 @@ let thuTab={},thuSel=null,thuKham=false,thuXem=false,thuNga=null,thuTao=0,thuTrC
 const thuTrang={},thuKy={},thuSoTr={},thuLan={}
 const thuGoc={turn,log,dialogueView,choiceView,loadGame}
 loadGame=function(i,v){
- thuVe('ben');thuTab={};thuTin=[];thuKe=[];thuNga=null;thuAction=''
+ thuVe('ben');thuTab={};thuTin=[];thuKe=[];thuNga=null;thuAction='';thuTrumThangTa.clear();thuTrumSaveId=''
  thuGoc.loadGame(i,v)
 }
 const P=s=>'<p>'+s+'</p>'
@@ -413,7 +413,10 @@ let thuAction=''
 function thuVaoTran(mo){
  if(!p.fight)return
  const x=p.fight.es[0];thuXem=false;thuTranTr=0
- thuKe=[{t:mo||(x.intel&&thuMuu(x))||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
+ const boss=p.fight.es.find(e=>foes[e.id]?.boss)
+ const moTrum=boss?thuMoTrum(boss):''
+ thuKe=[{t:mo||(x.intel&&thuMuu(x))||moTrum||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
+ if(boss&&moTrum&&thuKe[0].t!==moTrum)thuKe.push({t:moTrum})
  if(!p.fight.es.some(bossThreat)){
   const w=thuBao(p.fight);if(w)thuKe.push({t:w,cl:'bao'})
  }
@@ -466,7 +469,7 @@ function thuRung(){
 }
 
 // ═════════ G. TRẬN ĐÁNH ═════════
-function thuTenQuai(x){return foes[x.id].name}
+function thuTenQuai(x){return foes[x.id]?.boss?thuTenTrum(x):foes[x.id].name}
 function thuDien(s,x,k){const t=x?thuTenQuai(x):'nó';return s.replaceAll('{q}',t).replaceAll('{Q}',hoa(t)).replaceAll('{k}',k||'')}
 // Bốc một câu trong rổ, không trùng câu vừa dùng của cùng nhóm.
 function thuBoc(nhom,ro){
@@ -511,12 +514,15 @@ turn=function(action='hit',i){
   thuKe=[];thuTranTr=0
   if(action==='run'||!document.createElement)fxq.length=0
   else fxFinish(ev)
- if(loss||p.dead){ // d) gục ngã: ghi lại con hạ ngươi và những gì mất so với lần lưu
-   thuNga={boi:truoc.boi,tran:truoc.tran,vang:Math.max(0,truoc.gold-(p?.gold??0)),cap:Math.max(0,truoc.lv-(p?.lv??0)),do:Math.max(0,truoc.do-((p?.bag.length??0)+(p?.box.length??0)))}
+ if(loss||p.dead){ // d) gục ngã: ghi lại con hạ ta và những gì mất so với lần lưu
+   const trumHa=f.es.find(u=>foes[u.id]?.boss)||truoc.boi
+   if(trumHa&&foes[trumHa.id]?.boss){thuDongBoTrumSave();thuTrumThangTa.add(trumHa.id)}
+   thuNga={boi:truoc.boi,loiTrum:thuTrumHaTa(trumHa),tran:truoc.tran,vang:Math.max(0,truoc.gold-(p?.gold??0)),cap:Math.max(0,truoc.lv-(p?.lv??0)),do:Math.max(0,truoc.do-((p?.bag.length??0)+(p?.box.length??0)))}
    return
   }
   if(action==='run'&&f.es.some(x=>x.hp>0)){thuSau={ke:'Ta quay lưng chạy, lau quất vào mặt rát bỏng, tới khi không còn nghe tiếng đuổi sau lưng mới dám dừng.'};return}
   const defeated=f.es.find(x=>foes[x.id].boss)||e||dau
+  if(defeated&&foes[defeated.id]?.boss)thuTrumThangTa.delete(defeated.id)
   thuSau={ke:thuKetTran(defeated),them:f.earnedXP+' kinh nghiệm • '+(p.gold-gold0)+' vàng'+(p.lv>lv0?' • Lên cấp '+p.lv:'')+(p.lv>=3&&lv0<3?' • Tay ta đã đủ vững để kết ấn và ném bom đồng':'')}
   thuSau.loot=thuTinMoi()
   if(f.practice)thuSau.loot.unshift({t:f.practice,cl:'tin'})
@@ -531,12 +537,12 @@ turn=function(action='hit',i){
   else if(action==='pot')thuKe=[{t:p.belt[i]?'Ta đã uống quá nhiều trong trận này, dạ dày quặn lên, không nuốt thêm được.':'Ta sờ thắt lưng, ô thuốc ấy đã trống.'}]
   return
  }
- // Câu 1: việc ngươi làm.
+ // Câu 1: việc ta làm.
  const trung=ev.find(v=>v.t==='hit'&&!v.ally&&v.unit===e.uid),ne=!trung&&ev.some(v=>v.t==='text'&&v.unit===e.uid&&v.text==='Né'),chan=ev.some(v=>v.t==='text'&&v.unit===e.uid&&(v.text==='Chặn'||v.text==='Miễn'))
  const loai=thuLoai[e.id]||'quy',D=thuDon[p.c],native=weapon===[1,4,5,0,6][p.c]&&(p.c!==3||p.eq[3]?.dur&&baseOf(p.eq[3]).t===10)
  let a
  if(choang&&action!=='guard'&&action!=='pot')a=thuBoc('cung',thuCung)
- else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào mặt thuẫn, chân sau đạp mạnh xuống đất.':'Ta ghì chặt binh khí, cắn răng đón đòn.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
+ else if(action==='guard')a=f.moveResult?(s.block?'Ta ghì vai vào mặt khiên, chân sau đạp mạnh xuống đất.':'Ta ghì chặt binh khí, cắn răng đón đòn.'):thuDien(thuBoc('thu',tell0?thuThu.dung:thuThu.thuong),e)
  else if(action==='evade')a='Ta dồn sức xuống chân, nghiêng người né đòn.'
  else if(action==='react')a=classResponse().pose
  else if(action==='pot')a=thuBoc('thuoc'+i,thuThuoc[i])
@@ -575,8 +581,8 @@ turn=function(action='hit',i){
 // Ô chi tiết quái: mọi thông tin luật chơi nằm ở đây, không nằm trong lời kể.
 function thuChiTietQuai(x,f){
  const m=foes[x.id],w=incoming(x,f),brain=m.boss?(m.brain+x.phase-1)%5:m.brain
- const ds=[thuDong((x.grade?x.grade+' ':'')+(x.aff?x.aff+' ':'')+m.name+' • cấp '+f.L,'nm'),thuDong('Máu '+Math.max(0,x.hp)+'/'+x.max+' • '+ai[brain],'ty')]
- if(m.boss)ds.push(thuDong('Mưu Trí '+bossWit(x,f)+(x.intel?' • Tin về ngươi từ '+foes[x.intel.source].name:' • Chưa có tin về ngươi')))
+ const ds=[thuDong((x.grade?x.grade+' ':'')+(x.aff?x.aff+' ':'')+thuTenQuai(x)+' • cấp '+f.L,'nm'),thuDong('Máu '+Math.max(0,x.hp)+'/'+x.max+' • '+ai[brain],'ty')]
+ if(m.boss)ds.push(thuDong('Mưu Trí '+bossWit(x,f)+(x.intel?' • Tin về ta từ '+foes[x.intel.source].name:' • Chưa có tin về ta')))
  if(x.intel)ds.push(thuDong(intelText(x.intel)+(x.intel.kind==='res'&&x.fx.bare?' (tạm mất)':''),'ty'))
  if(x.fx['choáng']||x.fx['đóng băng'])ds.push(thuDong('Địch mất lượt'))
  else if(bossThreat(x)){
@@ -1088,24 +1094,26 @@ choiceView=function(){
   chinh:'<div class="gap">'+art(q.npc,'chanDung')+'<div class="ten"><b>'+n.name+'</b></div></div>'+thuVan('nhanh',[dilemmas[q.a]]),
   chon:[0,1].map(j=>B(choices[q.a][j]+' <small>'+(j?'180 vàng':stats[q.a]+' +4')+'</small>',()=>chooseBranch(j),j?'':'main'))})
 }
-// d) Gục ngã: ngươi gục thế nào, tỉnh lại ở đâu, mất gì.
+// d) Gục ngã: ta gục thế nào, tỉnh lại ở đâu, mất gì.
 function thuGucNga(){
  const g=thuNga||{},x=g.boi,noi=bellName()
  const mat=[g.tran?g.tran+' trận':'',g.vang?g.vang+' vàng':'',g.cap?g.cap+' cấp':'',g.do?g.do+' món đồ':''].filter(Boolean)
  sky(maps[p.map].id)
- return thuKhung({cl:'nga',noi:'Ngươi đã chết',khoa:'nga',chinh:thuVan('nga',[
-  'Ngươi đã chết. Quay về điểm lưu ở '+noi+'.',
+ return thuKhung({cl:'nga',noi:'Ta đã chết',khoa:'nga',chinh:thuVan('nga',[
+  'Ta đã chết. Quay về điểm lưu ở '+noi+'.',
   mat.length?'Mất từ lần lưu trước: '+mat.join(', ')+'.':'Không mất gì từ lần lưu trước.',
   p.nt.closed?'':'Huyết Tế: '+Math.floor(blood())+'. Quái mạnh thêm '+Number((danger()*100).toFixed(1))+'% máu và sức đánh.',
+  g.loiTrum||null,
   thuDien(x?thuGuc[thuLoai[x.id]||'khac']:thuGuc.khac,x)]),
   chon:[B('Tiếp tục',()=>{loss='';panel='';thuNga=null;thuVe(p.map===0?'do':'ben')},'main')]})
 }
 function thuMatHan(){
  sky(maps[p.map].id)
  return thuKhung({cl:'nga',noi:'Hết đường',khoa:'mat',khoaDay:true,chinh:thuVan('nga',[
+  thuNga?.loiTrum||null,
   thuDien(thuNga?.boi?thuGuc[thuLoai[thuNga.boi.id]||'khac']:thuGuc.khac,thuNga?.boi),
-  p.hc?'Ngươi đã chết. Chế độ Sinh tử: ô lưu đã bị xóa.':'Ngươi đã chết. Chưa có điểm lưu nào để quay lại.',
-  'Vũ khí thất lạc ngoài bến.']),
+  p.hc?'Ta đã chết. Chế độ Sinh tử: ô lưu đã bị xóa.':'Ta đã chết. Chưa có điểm lưu nào để quay lại.',
+  'Người lái đò vớt được cây vũ khí của ta mấy hôm sau, đem cắm ở đầu cầu ván.']),
   chon:[B('Trở về màn hình chính',home,'main')]})
 }
 
