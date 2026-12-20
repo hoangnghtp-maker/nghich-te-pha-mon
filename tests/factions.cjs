@@ -111,11 +111,26 @@ function factionsTests(){
  thuAction=''
  assert(thuTranDanh().chon.some(s=>s?.includes('>Đánh<')))
  const fight=p.fight;turn('guard');assert.equal(fight.turn,1)
+ for(const previouslyMigrated of [false,true]){
+  fresh()
+  const legacy=snapshot()
+  legacy.p.nt.cores=coreQuests.slice(0,7)
+  legacy.p.quests.fill(3,0,18)
+  delete legacy.p.factions
+  if(previouslyMigrated)factionInit(legacy.p).events[18]='cũ'
+  resume(0,decodeSave(JSON.stringify(legacy)).p)
+  assert.equal(p.factions.cores[17],'minh')
+  assert.equal(factionNext().id,18);scene(18,'fight');win()
+  assert.equal([...p.bag,...p.box].filter(x=>x.unique==='u90').length,1)
+  resume(0,decodeSave(JSON.stringify(snapshot())).p)
+  assert.equal(p.factions.events[18],'thắng')
+  assert.equal(factionNext()?.id===18,false)
+ }
  fresh();factionRecruit('n0');assert(save());p.map=1;scene(2,'fight')
  p.hp=0;die()
  assert(loss);assert.equal(p.factions.events[2],'thua');assert.equal(p.factions.allies.n0.status,'bị bắt')
  const afterDefeat=decodeSave(JSON.stringify({version:1,p:read(0),stash:[]}))
  assert.equal(afterDefeat.p.factions.events[2],'thua');assert.equal(afterDefeat.p.nt.partner,null)
- console.log('OK: 4 faction endings; old checkpoint migration; 3 retreat costs at ≥50%; capture, rescue, relic, successor, revenge and lasting defeat')
+ console.log('OK: 4 faction endings; old checkpoint migration; 3 retreat costs at ≥50%; capture, rescue, relic, successor, revenge and lasting defeat; 4 review regressions')
 }
 vm.runInContext('('+factionsTests+')()',ctx)

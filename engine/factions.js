@@ -2,14 +2,15 @@ const factionKeys=Object.keys(factionHouses)
 const factionOwners=[...factionKeys,'self']
 function factionInit(v=p,legacy=true){
  if(v.factions?.version===1){
-  const a=v.nt.partner
-  if(a&&!v.factions.allies[a.id])v.factions.allies[a.id]={status:a.dead?'chết':'theo'}
-  return v.factions
+  const n=v.factions,a=v.nt.partner
+  if(a&&!n.allies[a.id])n.allies[a.id]={status:a.dead?'chết':'theo'}
+  if(n.events[18]==='cũ'&&!n.weapon)delete n.events[18]
+  return n
  }
  const cores=legacy?Object.fromEntries(v.nt.cores.map(i=>[i,'minh'])):{}
  const events={}
  if(legacy){
-  const past=[[1,0],[2,0],[3,0],[4,2],[5,4],[6,3],[7,5],[8,6],[9,7],[10,8],[11,8],[14,9],[15,11],[16,12],[17,16],[18,17],[22,18],[23,22],[24,23],[25,23]]
+  const past=[[1,0],[2,0],[3,0],[4,2],[5,4],[6,3],[7,5],[8,6],[9,7],[10,8],[11,8],[14,9],[15,11],[16,12],[17,16],[22,18],[23,22],[24,23],[25,23]]
   for(const [id,q] of past)if(v.quests[q]>=2||v.nt.cores.includes(q))events[id]='cũ'
   if(v.nt.closed)events[26]=events[27]='cũ'
  }
