@@ -316,5 +316,43 @@ run(()=>{
  const counterWarning=thuTranDanh().chinh
  assert(counterWarning.includes(thuTenQuai(counterUnit)+' sắp tung Đoạt Thế: đánh thường trúng nó để phá'))
  assert.match(counterWarning,/Nếu không phá được: ta mất \d+ máu \(\d+ nếu đang phòng thủ\), các chiêu của ta phải đợi thêm 1 lượt\.<\/div>/)
+ create(0,'Thử',[0,4,5]);p.queue=[];p.scene=null;refresh()
+ p.gold=0;thuNoi='bacthan';thuDv='hang';thuSel=null;panel='';thuNhac='';thuLoi=''
+ const bag0=JSON.stringify(p.bag),potions0=p.belt[0]
+ actions.length=0
+ let store=thuBang()
+ click(store.chon.join(''),'Mua <small>')
+ assert.equal(p.gold,0)
+ assert.equal(JSON.stringify(p.bag),bag0)
+ assert.equal(p.belt[0],potions0)
+ store=thuBang()
+ assert(store.chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ thuNoi='lo';thuDv='lo';thuSel=null;p.eq[0].dur=0;p.eq[0].power=0
+ actions.length=0
+ let forge=thuBang()
+ click(forge.chon.join(''),'Sửa hết đồ đang mặc')
+ assert.equal(p.eq[0].dur,0)
+ assert(thuBang().chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ actions.length=0
+ forge=thuBang()
+ click(forge.chon.join(''),'Rèn +1 công')
+ assert.equal(p.eq[0].power,0)
+ assert(thuBang().chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ actions.length=0
+ forge=thuBang()
+ click(forge.chon.join(''),'Tay trái • Phủ')
+ assert.equal(p.eq[3],undefined)
+ assert(thuBang().chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ p.merc={eq:{},hp:0};thuNoi='ben'
+ actions.length=0
+ let merc=thuGap('n6','ben','Về')
+ click(merc.chon.join(''),'Chuộc thuốc cứu lính')
+ assert.equal(p.merc.hp,0)
+ assert(thuGap('n6','ben','Về').chinh.includes('Ta dốc túi ra đếm, không đủ vàng.'))
+ p.merc=null;actions.length=0
+ merc=thuGap('n6','ben','Về')
+ click(merc.chon.join(''),'Mượn một lính')
+ assert.equal(p.merc,null)
+ assert(thuGap('n6','ben','Về').chinh.includes('Vân Đằng nhìn túi tiền của ta, lắc đầu.'))
  console.log('Rendered menus, towns, dialogues, equipment and boss rotations')
 })
