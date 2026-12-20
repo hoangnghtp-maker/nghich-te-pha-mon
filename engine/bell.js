@@ -22,8 +22,11 @@ function snapshot(){return JSON.parse(JSON.stringify({version:1,p,stash}))}
 function save(){
  if(slot<0||!atBell()||typeof panel!=='undefined'&&panel==='Đối thoại'||typeof replay!=='undefined'&&replay)return false
  let snap=snapshot()
+ const healed=snap.p.factions?.wound
+ if(healed){delete snap.p.factions.wound;snap.p.hp=factionCalc().hp}
  snap.p.savedAt=Date.now()
  if(!commit(slot,snap.p,snap.stash,revision))return false
+ if(healed){delete p.factions.wound;p.hp=snap.p.hp}
  checkpoint=snap;p.savedAt=snap.p.savedAt;return true
 }
 function migrate(v){
@@ -31,7 +34,7 @@ function migrate(v){
  if(!v.at){v.at='cũ';v.clear=v.clear.filter(i=>!maps[i].boss||foes[maps[i].boss].role!=='truyện'||v.quests[maps[i].act*6+5]>=2);if(v.fight){v.fight=null;v.hp=Math.max(1,v.hp)}}
  for(let c of v.corpses||[])v.box.push(...c.items)
  delete v.corpses
- seasonInit(v);initNT(v);ntRecall(v)
+ seasonInit(v);initNT(v);ntRecall(v);factionInit(v)
  return v
 }
 function resume(i,v,shared){
@@ -39,7 +42,7 @@ function resume(i,v,shared){
  slot=i;revision=a.rev;loss='';stash=shared||a.stash;updateItemNames(stash)
  p=v?migrate(v):null;checkpoint=p?snapshot():null
 }
-function rollback(){
+function rollback(outcome){
  let [n,m]=elapsed()
  if(p.hc){
  p.dead=true;p.fight=null;p.queue=[];p.scene=null
@@ -49,6 +52,11 @@ function rollback(){
  }
  if(!checkpoint){p.dead=true;p.fight=null;return}
  const old=JSON.parse(JSON.stringify(checkpoint))
+ if(outcome){
+  outcome(old.p)
+  if(old.p.savedAt&&vault().slots[slot]?.savedAt===old.p.savedAt)commit(slot,old.p,old.stash,revision)
+  checkpoint=JSON.parse(JSON.stringify(old))
+ }
  p=old.p;stash=old.stash;ntRecall(p)
  loss='Ngươi đã chết. Quay về điểm lưu ở '+bellName()+'.'
 }

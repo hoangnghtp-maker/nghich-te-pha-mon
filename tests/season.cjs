@@ -144,6 +144,7 @@ run(()=>{
  assert.match(finale,/kinh nghiệm • \d+ vàng/)
  assert.match(finale,/Nhận /)
  assert.match(finale,/Ta kéo Phá Môn khỏi nền đá\. Lần tới, ta sẽ chặt đứt cánh tay đó\./)
+ assert(finale.includes(factionEndings[factionEnding()]))
  assert.doesNotMatch(finale,/chuông|nước biển|khắc tên/i)
  click(show(),'Tiếp tục')
  assert(!p.finale&&atBell())

@@ -3,6 +3,7 @@ function create(c,name,traits,hc=false){
 p={c,name,traits,hc,lv:1,xp:0,ap:0,kp:1,tp:0,stats:classes[c].base.slice(),learn:{},map:0,way:[0],portal:null,quests:quests.map(()=>0),choices:[],keys:[],gold:180,bag:[{id:'g0'},{id:'r0'}],box:[],eq:{0:make(bases[classes[c].fav[0]])},belt:[3,3,3,3],scroll:4,bombs:3,merc:null,diff:0,unlock:0,cycle:0,floor:0,best:0,seed:roll(99999),log:[],fight:null,room:0,den:null,scene:null,dead:false,clear:[],kills:0}
 p.mastery={}
 historyFor(p);seasonInit(p);initNT(p,true);for(const id of openingIds)trigger('hoi0',dialogueById[id].trigger.id)
+factionInit(p,false);factionLock()
 enterAct(0);trigger("nghe",classes[c].id);refresh();rest();log(bible.origin);log(bible.acts[0][1]);return p
 }
 function rest(){let s=calc();p.hp=s.hp;p.mp=s.mp;p.sp=s.sp;if(p.merc?.hp>0)p.merc.hp=mercMax()}
@@ -53,7 +54,7 @@ if(p.fight||p.realm||!canGo(i))return
 if(p.at==='đường'||p.den!==null)walk()
 p.at='trạm'
 p.den=null;p.room=0;p.map=i;if(!p.way.includes(i))p.way.push(i)
-let m=maps[i];enterAct(m.act);log(m.name+' • '+(m.z?'Cỏ rạp theo gió, để lộ dấu chân đi về phía '+m.point+'.':bible.acts[m.act][1]))
+let m=maps[i];enterAct(m.act);factionLock();log(m.name+' • '+(m.z?'Cỏ rạp theo gió, để lộ dấu chân đi về phía '+m.point+'.':bible.acts[m.act][1]))
 }
 function portal(){if(p.fight||p.realm)return;if(p.at==='đường'||p.den!==null)walk();if(maps[p.map].z){p.portal=p.map;travel(p.map-maps[p.map].z)}else if(p.portal!==null)travel(p.portal)}
 function chestOpened(map=p.map){return !!p.opened?.includes(map)}
@@ -74,11 +75,13 @@ function bloodText(){return 'Huyết Tế '+Math.floor(blood())+' • Máu và c
 function die(){
  if(p.dead||loss)return
  const defeat=p.fight
+ const factionOutcome=factionDefeat(defeat)
+ if(factionOutcome===false)return
  if(!p.nt.closed){
   p.nt.blood+=NT.death*NT.base*NT.minute
   ntRemember()
  }
- rollback()
+ rollback(factionOutcome)
  if(!p.dead&&defeat?.report)shareReport(defeat)
 }
 function room(choice){

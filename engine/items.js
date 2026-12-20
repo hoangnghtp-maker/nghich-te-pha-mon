@@ -47,11 +47,11 @@ function setPiece(s){
 }
 function loot(tc,boost=0,battle=false){
 let tier=clamp(Math.floor((p.lv+roll(5)-1)/5),0,11),b=rollBase(tier),v=roll(1000)-Math.min(120,calc().mf)-p.diff*35-boost-Math.min(tc,35)
-if(v<15)return unique(pick([...uniques.slice(0,60),...uniques.slice(firstRelic)].filter(u=>baseOf({id:u.base}).tier<=tier)))
+if(v<15)return unique(pick([...uniques.slice(0,60),...uniques.slice(firstRelic)].filter(u=>{const b=baseOf({id:u.base});return !b.eventOnly&&b.tier<=tier})))
 if(v<50)return setPiece(pick(sets.filter(s=>s.parts.every(id=>baseOf({id}).tier<=Math.max(tier,3)))))
 if(!battle)return make(b,v<160?2:v<480?1:0)
 if(b.slot===0&&!classes[p.c].fav.includes(b.t)&&!roll(2)){
- const preferred=bases.filter(y=>y.tier===tier&&classes[p.c].fav.includes(y.t))
+ const preferred=bases.filter(y=>!y.eventOnly&&y.tier===tier&&classes[p.c].fav.includes(y.t))
  if(preferred.length)b=pick(preferred)
 }
 const x=make(b,v<215?2:v<630?1:0)
