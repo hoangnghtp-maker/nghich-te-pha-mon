@@ -25,7 +25,7 @@ run(()=>{
  create(0,'Thử',[0,4,5])
  p.queue=[]
  p.scene=null
- assert.match(thuGap('n3','ben','Về').chinh,/Y Sư • Thánh Kỵ Sĩ/)
+ assert.match(thuGap('n3','ben','Về').chinh,/Y Sư Hộ Tống • Kim Hành Thương Hội/)
  const click=(html,label)=>{
   const button=html.match(/<button [^>]+>[\s\S]*?<\/button>/g)?.find(b=>b.includes(label))
   assert(button,label)
@@ -143,7 +143,7 @@ run(()=>{
  const finale=show().replace(/<[^>]+>/g,'').replace(/\s+/g,' ')
  assert.match(finale,/kinh nghiệm • \d+ vàng/)
  assert.match(finale,/Nhận /)
- assert.match(finale,/một bàn tay lớn vẫn thò qua khe nứt/)
+ assert.match(finale,/Ta kéo Phá Môn khỏi nền đá\. Lần tới, ta sẽ chặt đứt cánh tay đó\./)
  assert(finale.includes(factionEndings[factionEnding()]))
  assert.doesNotMatch(finale,/chuông|nước biển|khắc tên/i)
  click(show(),'Tiếp tục')

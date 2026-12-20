@@ -21,7 +21,7 @@ function thuNac(){return Math.floor(blood()/NT.step)}
 function thuChang(){const a=p.quests[0],b=p.quests[1];return a===0?0:a===1?1:a===2?2:b===0?3:b===1?4:b===2?5:6}
 
 // ───────── Nhật ký: chặn chữ lore cũ; gom tin mới của lần bấm gần nhất ─────────
-const thuCam=/chuông|biển treo|khắc tên|người chơi|ruột chuông/i
+const thuCam=/biển treo|khắc tên|người chơi|ruột chuông|ống\s+đồng|a\s+lý|ôn\s+(?:trầm|miên)|sáp\s+đen|hai\s+suất|lưu\s+âm|giọng\s+(?:anh\s+túc|người\s+chết)/i
 function thuLoreCu(s){return thuCam.test(s)||s===bible.origin||s===bible.enemy||bible.acts.some(a=>s===a[1]||s===a[2])}
 log=function(s,color='#ffe1ad'){
  if(thuLoreCu(String(s)))return
@@ -31,8 +31,11 @@ document.addEventListener('click',e=>{if(e.target.closest('button'))thuTin=[]},t
 // Đổi vài dòng máy móc thành câu kể; bỏ đuôi "• tên người".
 function thuSach(s){
  if(s.startsWith('Hoàn tất • ')){const q=quests.find(q=>s.includes(q.name));return q?'Việc '+npcs.find(n=>n.id===q.npc).name+' nhờ đã xong.':'Việc nhận làm đã xong.'}
- if(s==='Thiếu vàng.')return 'Ngươi dốc túi ra đếm, không đủ vàng.'
- if(s==='Y Sư đã hồi sức cho ngươi.')return 'Thầy thuốc chữa thương cho ngươi.'
+ if(s==='Thiếu vàng.')return 'Ta dốc túi ra đếm, không đủ vàng.'
+ if(s==='Y Sư đã hồi sức cho ngươi.')return 'Thầy thuốc đã rửa sạch vết thương cho ta.'
+ if(s==='Ngươi vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.')return 'Ta vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.'
+ if(s==='Nước suối ngấm qua lớp băng. Gỡ vải ra đã thấy liền da.')return 'Ta tháo lớp băng đã ướt đẫm, thấy vết thương liền miệng.'
+ if(s==='Một người chạy lũ níu tay áo Thức tỉnh giả, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.')return 'Một người chạy lũ níu tay áo ta, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.'
  if(s==='Ngươi thoát thân.')return 'Ngươi thoát thân.'
  if(s==='Hành trang đầy, gửi về rương riêng.')return 'Hành trang đầy, món ấy được gửi về rương riêng.'
  const q=quests.find(q=>q.name===s);if(q)return 'Nhận việc: '+q.name
@@ -179,11 +182,11 @@ screenView=function(){
 // ───────── H. Tạo nhân vật ─────────
 // Mỗi kiểu thức tỉnh một đoạn riêng, bám mục 3 của LORE_MUA1_v2 (cách cơ thể dẫn ngoại lực).
 const thuLop=[
- 'Ngoại lực ngấm vào bắp thịt ngươi. Cây rìu hôm qua phải hai tay mới nhấc nổi, giờ ngươi xách một tay, tay kia ngứa ngáy muốn cầm thêm cây nữa.',
- 'Ngoại lực trong ngươi không chịu nằm yên, nó đòi ra ngoài thành lửa, thành băng, thành sét. Ngươi chỉ việc trỏ trượng, phần còn lại là mùi khét bay trong gió.',
- 'Ngươi nghe được thứ còn sót lại trong những cái xác, một hơi lạnh mỏng, gọi thì nó dậy. Dân trấn dạt sang hai bên khi ngươi đi qua, dù ngươi chưa hại ai.',
- 'Ngoại lực kết thành một lớp sáng mỏng trên da ngươi, dao chém vào chỉ để lại vệt trắng. Ngươi đứng chắn phía trước, và vết thương của người sau lưng khép lại dưới bàn tay ngươi.',
- 'Ngươi dồn ngoại lực vào đầu mũi tên, nín thở, buông dây. Thứ gì ngươi nhìn thấy thì ngươi bắn tới, miễn đừng để nó lại gần.'
+ 'Ngoại lực ngấm vào bắp thịt ta. Cây rìu hôm qua phải hai tay mới nhấc nổi, giờ ta xách một tay, tay kia ngứa ngáy muốn cầm thêm cây nữa.',
+ 'Ngoại lực trong ta không chịu nằm yên, nó đòi ra ngoài thành lửa, thành băng, thành sét. Ta chỉ việc trỏ trượng, phần còn lại là mùi khét bay trong gió.',
+ 'Ta nghe được thứ còn sót lại trong những cái xác, một hơi lạnh mỏng, gọi thì nó dậy. Dân trấn dạt sang hai bên khi ta đi qua, dù ta chưa hại ai.',
+ 'Ngoại lực kết thành một lớp sáng mỏng trên da ta, dao chém vào chỉ để lại vệt trắng. Ta đứng chắn phía trước, và vết thương của người sau lưng khép lại dưới bàn tay ta.',
+ 'Ta dồn ngoại lực vào đầu mũi tên, nín thở, buông dây. Thứ gì ta nhìn thấy thì ta bắn tới, miễn đừng để nó lại gần.'
 ]
 creation=function(){
  const c=classes[chosen]
@@ -194,8 +197,8 @@ creation=function(){
   '<div class="hinh">'+art(c.id,'lung')+'</div>'+
   thuVan('tao',[thuLop[chosen],{t:'Ứng chiêu · '+classResponses[chosen].name+': '+classResponses[chosen].hint+'.',cl:'bao'}])+
   '<p class="chiSo">'+stats.map((s,i)=>s+' '+c.base[i]).join(' · ')+' · quen dùng '+c.fav.map(i=>types[i].toLowerCase()).join(', ')+'<br>Ba nhánh: '+trees.slice(chosen*3,chosen*3+3).join(', ')+'</p>'+
-  '<label class="ten">Tên ngươi <input maxlength="24" id="hero" aria-label="Tên" value="'+esc(hero)+'"></label>'
- else if(thuTao===1)chinh='<p class="nhan">Trước ngày khe nứt mở, ngươi là ai? Chọn một.</p><div class="luoiChu" data-lat="xt">'+join(traits.slice(0,4),(t,i)=>o(t,i,i===origin,()=>origin=i))+'</div>'+thuLat('xt')
+  '<label class="ten">Tên nhân vật <input maxlength="24" id="hero" aria-label="Tên" value="'+esc(hero)+'"></label>'
+ else if(thuTao===1)chinh='<p class="nhan">Trước đêm bến thất thủ, ta làm nghề gì?</p><div class="luoiChu" data-lat="xt">'+join(traits.slice(0,4),(t,i)=>o(t,i,i===origin,()=>origin=i))+'</div>'+thuLat('xt')+thuVan('xuat-than',[backgrounds[origin].life])
  else chinh='<p class="nhan">Hai nết sẵn có trong người. Đang chọn '+pair.length+'/2.</p><div class="luoiChu" data-lat="dt">'+join(traits.slice(4,16),(t,j)=>{const i=j+4;return o(t,i,pair.includes(i),()=>{if(pair.includes(i))pair=pair.filter(n=>n!==i);else{if(pair.length===2)pair.shift();pair.push(i)}})})+'</div>'+thuLat('dt')
  const di=()=>{if(pair.length===2){thuTab={};thuKe=[];thuAction='';resume(slot,null);create(chosen,hero.trim().replace(/[<>]/g,'')||'Lữ khách',[origin,...pair],hard);p.log=p.log.filter(([s])=>!thuLoreCu(s));let queue=p.queue;p.queue=[];if(!save()){p=null;alert('Không ghi được ô lưu');return}p.queue=queue;creating=false;branch=0;panel='';thuVe('ben')}}
  sky('m0')
@@ -209,10 +212,10 @@ creation=function(){
 function thuVe(noi){thuNoi=noi;thuLoi='';thuNhac='';thuHoi=false;thuDv='';thuRu=false;thuSau=null;thuSel=null;window.scrollTo(0,0)}
 // Câu mở theo giờ, đứng ở bến.
 const benGio=[
- 'Bến Vô Ảnh Tân sáng nay còn ướt sương, ván cầu trơn dưới đế giày ngươi, mùi cá khô lẫn với khói bếp.',
+ 'Bến Vô Ảnh Tân sáng nay còn ướt sương, ván cầu trơn dưới đế giày ta, mùi cá khô lẫn với khói bếp.',
  'Giữa trưa, nắng dội thẳng xuống bến Vô Ảnh Tân, mùi bùn sông bốc lên hăng hắc, ván cầu nóng rẫy.',
  'Chiều xuống, nước sông ở bến Vô Ảnh Tân ngả màu gỉ sắt, mấy con đò về muộn chen nhau buộc dây vào cọc.',
- 'Trời tối hẳn. Bến Vô Ảnh Tân chỉ còn mấy ngọn đèn lồng treo dọc cầu ván, gió sông tạt mùi dầu cháy vào mặt ngươi.'
+ 'Trời tối hẳn. Bến Vô Ảnh Tân chỉ còn mấy ngọn đèn lồng treo dọc cầu ván, gió sông tạt mùi dầu cháy vào mặt ta.'
 ]
 // Dân chạy nạn: dày dần theo nấc Huyết Tế (0, 1–2, từ 3).
 const benDan=[
@@ -222,12 +225,12 @@ const benDan=[
 ]
 // Ôn Lam nhìn từ xa, theo chặng việc.
 const benOnLam=[
- 'Ôn Lam đứng bên chồng thùng gỗ, một tay đè tấm bản đồ cho gió khỏi lật, tay kia vẫy ngươi lại.',
+ 'Ôn Lam đứng bên chồng thùng gỗ, một tay đè tấm bản đồ cho gió khỏi lật, tay kia vẫy ta lại.',
  'Ôn Lam ngồi trên thùng gỗ, mắt cứ liếc về phía con đò đang chờ ngoài cầu.',
- 'Ôn Lam thấy ngươi từ xa, bỏ dở bó tên đang chuốt, đứng bật dậy.',
- 'Ôn Lam đã trải tấm bản đồ ra mặt thùng, lấy sỏi chặn bốn góc, ngón tay gõ gõ chờ ngươi.',
+ 'Ôn Lam thấy ta từ xa, bỏ dở bó tên đang chuốt, đứng bật dậy.',
+ 'Ôn Lam đã trải tấm bản đồ ra mặt thùng, lấy sỏi chặn bốn góc, ngón tay gõ gõ chờ ta.',
  'Ôn Lam ngồi chuốt tên, cứ xong một mũi lại ngẩng nhìn về phía rừng lau.',
- 'Ôn Lam đi đi lại lại trước chồng thùng gỗ, thấy ngươi thì dừng phắt.',
+ 'Ôn Lam đi đi lại lại trước chồng thùng gỗ, thấy ta thì dừng phắt.',
  'Ôn Lam cúi trên tấm bản đồ, ngón tay lần theo nhánh sông chạy xuống Thiết Miêu Than.'
 ]
 // Tiếng từ dãy chợ, theo giờ.
@@ -263,51 +266,51 @@ function thuLuu(){return save()}
 // Từng người: tả bằng việc họ đang làm; lời nói ngắn, có thứ bậc xưng hô.
 // vai: chữ dưới tên. ta: [ngày, đêm] hoặc hàm. noi: các câu, bấm "Hỏi chuyện" lần lượt.
 const thuNguoi={
- n0:{vai:'Ủy Thác Sứ • ái nữ Ôn Trầm',
+ n0:{vai:'Y Sư • Đồng Tế Minh',
   ta:()=>[
-   'Dưới khuỷu tay Ôn Lam là tấm bản đồ ố nước. Cô đã khoanh đậm một chỗ trên đường ngươi đuổi theo đứa bé xách cơm.',
+   'Ta thấy Ôn Lam đè khuỷu tay lên tấm bản đồ ố nước. Nàng đã khoanh một con đường qua rừng lau, ngay chỗ bãi đò rẽ vào Liễu Bi.',
    'Ôn Lam đang đếm lại bó tên, đếm tới nửa chừng thì quên, lại đếm từ đầu.',
-   'Ôn Lam chùi vội bàn tay dính nhựa cây vào vạt áo, mắt dò một lượt từ vai xuống chân ngươi.',
-   'Ôn Lam đẩy bát nước về phía ngươi, tay kia vẫn giữ một góc bản đồ.',
+   'Ôn Lam chùi vội bàn tay dính nhựa cây vào vạt áo, mắt dò một lượt từ vai xuống chân ta.',
+   'Ôn Lam đẩy bát nước về phía ta, tay kia vẫn giữ một góc bản đồ.',
    'Ôn Lam cắn sợi dây cung trong miệng để buộc lại đầu mút, nói qua kẽ răng.',
-   'Ôn Lam chộp lấy cổ tay ngươi lật lên xem, thấy chỉ có bùn mới buông ra.',
+   'Ôn Lam chộp lấy cổ tay ta lật lên xem, thấy chỉ có bùn mới buông ra.',
    'Ôn Lam cuộn tấm bản đồ lại, gõ đầu cuộn giấy vào lòng bàn tay.'
   ][thuChang()],
   noi:()=>[
-   ['Ngồi đi. Cha ta đi chuyến đò cuối rồi không thấy về, ta hỏi khắp bến, mỗi người chỉ một hướng.','Ngươi mới tỉnh, đừng gồng. Hôm đầu ta bắn ba mũi tên là lăn ra ngủ giữa đường đấy.'],
+   ['Ngồi đi. Đội canh vừa tìm thấy xác trong lau. Bà Cúc đi nhặt người bị nạn, đến giờ chưa về.','Cậu mới tỉnh, đừng gồng. Hôm đầu ta bắn ba mũi tên là lăn ra ngủ giữa đường đấy.'],
    ['Còn đứng đây à? Liễu Bi ở ngay bìa rừng lau, xuống đò một quãng là tới. Hay ngươi sợ ướt giày?','Ra bến đò, bảo người lái cho sang Lô Hoa Lâm. Ta giữ chỗ này chờ ngươi.'],
    ['Về rồi! Tay chân còn đủ cả chứ, đưa ta đếm thử.'],
-   ['Lúc ngươi nghe anh gọi, ngươi có định trả lời không? Ta hỏi vì… ta đã trả lời chị ta.'],
-   ['Bọn giăng lưới ngủ trên cây. Nhớ ngước lên nhìn cả trên đầu.','Lần theo vết kéo trên bùn là gặp chúng. Đánh không lại thì chạy, ta không cười đâu. Cười ít thôi.'],
+   ['Ta muốn đưa dân sang trước lúc trời tối. Cậu cứ giữ lối ngoài bìa, đừng một mình vào ổ quái.'],
+   ['Quái ép người đến đúng chỗ bùn lún. Đánh ở rìa lau thì còn đường rút.','Lần theo vết kéo trên bùn là gặp chúng. Đánh không lại thì chạy, ta không cười đâu. Cười ít thôi.'],
    ['Ngươi về mà áo không rách miếng nào, ta bắt đầu ngờ ngươi trốn sau bụi lau đấy.'],
    ['Thiết Miêu Than xa hơn rừng lau nhiều. Lần này ta không trêu nữa, ngươi đi cẩn thận.']
   ][thuChang()]},
- n1:{vai:'Chưởng Quỹ',
-  ta:['Bắc Thần không rời mắt khỏi cuốn sổ, ngón tay gảy bàn tính nhanh tới mức hạt gỗ kêu liền một tràng. Thấy bóng ngươi đổ lên quầy mới gập sổ lại, đẩy cái khay thuốc ra trước.',
-      'Bắc Thần đếm tiền dưới ngọn đèn dầu, xếp thành từng cọc mười đồng. Thấy ngươi, chủ quầy lấy khuỷu tay che mấy cọc tiền rồi mới ngẩng lên.'],
+ n1:{vai:'Chưởng Quỹ • Kim Hành Thương Hội',
+  ta:['Bắc Thần không rời mắt khỏi cuốn sổ, ngón tay gảy bàn tính nhanh tới mức hạt gỗ kêu liền một tràng. Thấy bóng ta đổ lên quầy mới gập sổ lại, đẩy cái khay thuốc ra trước.',
+      'Bắc Thần đếm tiền dưới ngọn đèn dầu, xếp thành từng cọc mười đồng. Thấy ta, chủ quầy lấy khuỷu tay che mấy cọc tiền rồi mới ngẩng lên.'],
   noi:['Khách cứ xem, giá ghi cả rồi. Mua chịu thì không, ta còn chưa biết mai có đò hàng nào về.','Nhìn tay khách là biết mới cầm vũ khí. Lấy thêm bình thuốc đỏ đi, ta không nói chơi đâu.']},
  n2:{vai:'Thiết Tượng',
   ta:['Đỉnh Vũ quay lưng ra cửa, nện búa xuống một lưỡi giáo còn đỏ, tàn lửa bắn lên tạp dề da. Anh không ngẩng lên, chỉ hất cằm về cái ghế đẩu.',
       'Lò đã ủ than. Đỉnh Vũ ngồi mài một lưỡi rìu dưới ngọn đèn dầu, đá mài rít từng hồi, mồ hôi trên cổ anh còn chưa khô.'],
   noi:['Lò này lò mượn, bễ hở, than ẩm. Lò của ta nằm bên kia rừng lau, giờ ma vật nó ngủ trong ấy.','Đưa đồ đây thì đưa, đừng đứng ngó. Ngươi cầm vũ khí kiểu đó, ba hôm nữa lại vác tới cho ta sửa.']},
- n3:{vai:'Y Sư • Thánh Kỵ Sĩ',
+ n3:{vai:'Y Sư Hộ Tống • Kim Hành Thương Hội',
   ta:['Thanh Liên quỳ một gối bên chiếu, hai bàn tay úp trên vết rách ở bắp chân một người gác bến, kẽ ngón tay rịn ra ánh sáng nhạt. Tấm khiên dựng ở góc quán, cạnh mấy sọt thuốc đã buộc dây chờ chuyển đi.',
-      'Quán thuốc chỉ thắp một ngọn đèn. Thanh Liên ngồi chia thuốc vào từng gói giấy, người bệnh nằm quanh đã ngủ, cô đặt ngón tay lên môi ra hiệu cho ngươi nhẹ chân.'],
+      'Quán thuốc chỉ thắp một ngọn đèn. Thanh Liên ngồi chia thuốc vào từng gói giấy, người bệnh nằm quanh đã ngủ, cô đặt ngón tay lên môi ra hiệu cho ta nhẹ chân.'],
   noi:['Ngồi xuống đã, thở cho đều. Vết thương nào ta cũng xem, kể cả vết ngươi định giấu.','Mấy sọt thuốc kia phải tới được các làng mé dưới. Đường mà thông, ta sẽ tự gánh đi.']},
- n4:{vai:'Huyền Thương',
-  ta:['Tiêu Dật ngồi xổm sau tấm vải dầu, mũ trùm sụp xuống tận mày, trước mặt là mấy cái bọc buộc kín bằng dây gai. Ngươi vừa cúi xuống, gã đã lấy bàn tay che cái bọc gần nhất.',
-      'Tiêu Dật đã cuốn gần hết tấm vải dầu, chỉ để lại ba cái bọc dưới ngọn đèn treo trên gậy. Gã ngó trước ngó sau rồi mới vẫy ngươi lại gần.'],
+ n4:{vai:'Huyền Thương • Kim Hành Thương Hội',
+  ta:['Tiêu Dật ngồi xổm sau tấm vải dầu, mũ trùm sụp xuống tận mày, trước mặt là mấy cái bọc buộc kín bằng dây gai. Ta vừa cúi xuống, gã đã lấy bàn tay che cái bọc gần nhất.',
+      'Tiêu Dật đã cuốn gần hết tấm vải dầu, chỉ để lại ba cái bọc dưới ngọn đèn treo trên gậy. Gã ngó trước ngó sau rồi mới vẫy ta lại gần.'],
   noi:['Hàng ta nhặt ở mấy làng bỏ hoang, không hỏi của ai. Mở bọc ra là của tiểu hữu, hay dở gì cũng không trả lại.','Tiểu hữu đừng nhìn mặt ta kỹ thế. Nhìn hàng thôi.']},
  n5:{vai:'Khố Quan',
-  ta:['Huyền Mặc ngồi trên bậc cửa kho, chùm chìa khóa gài ở thắt lưng, tay xoay chậm một viên ngọc tím. Thấy ngươi, chỉ gật đầu một cái rồi nhích sang bên, chừa lối vào.',
+  ta:['Huyền Mặc ngồi trên bậc cửa kho, chùm chìa khóa gài ở thắt lưng, tay xoay chậm một viên ngọc tím. Thấy ta, chỉ gật đầu một cái rồi nhích sang bên, chừa lối vào.',
       'Cửa kho khép hờ. Huyền Mặc ngồi bên trong với một ngọn nến, lật từng trang sổ, môi mấp máy đọc không thành tiếng.'],
   noi:['Gửi thì gửi. Lấy thì lấy.','Sổ người mất tích ta để trong kho. Ngươi ra rừng lau, gặp ai còn sống thì hỏi tên, về nói ta.']},
- n6:{vai:'Đội Trưởng',
-  ta:['Vân Đằng không rời tay khỏi cán giáo, mắt lướt từ vũ khí xuống đôi giày ngươi rồi mới gật đầu. Sau lưng anh, mấy tân binh đang tập đâm vào bao cát.',
-      'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ngươi, anh giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
+ n6:{vai:'Minh Chủ • Đồng Tế Minh',
+  ta:['Vân Đằng không rời tay khỏi cán giáo, mắt lướt từ vũ khí xuống đôi giày ta rồi mới gật đầu. Sau lưng anh, mấy tân binh đang tập đâm vào bao cát.',
+      'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ta, anh giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
   noi:['Đứng thẳng lên. Ra khỏi cổng là hết người đỡ lưng, tân binh ạ.','Ta cho mượn một lính thì ngươi liệu mà mang nó về. Nó mà nằm lại ngoài ấy, ta tính sổ với ngươi trước.']},
  n7:{vai:'Ký Sử Quan',
-  ta:['Tử Vân ngồi bệt dưới hiên kho, sổ đặt trên đầu gối, lá cờ hiệu dựng sau lưng cứ chực đổ. Cậu thấy ngươi thì lóng ngóng đứng dậy, làm sánh cả mực ra tay.',
+  ta:['Tử Vân ngồi bệt dưới hiên kho, sổ đặt trên đầu gối, lá cờ hiệu dựng sau lưng cứ chực đổ. Cậu thấy ta thì lóng ngóng đứng dậy, làm sánh cả mực ra tay.',
       'Tử Vân chép sổ dưới ngọn đèn lồng, lấy tay che một vết mực còn ướt.'],
   noi:['Tiền bối cho tiểu đệ xin cái tên, sổ trấn phải ghi đủ người ra kẻ vào. Chữ tiểu đệ xấu, tiền bối đừng cười.','Ai ra khỏi cổng tiểu đệ cũng ghi giờ. Tiền bối nhớ về để tiểu đệ còn gạch tên khỏi cột chưa về.']}
 }
@@ -318,15 +321,15 @@ function thuNoiChuyen(n){
  thuLuot[k]=((thuLuot[k]??-1)+1)%ds.length;thuLoi=ds[thuLuot[k]]
 }
 const thuViec={
- 0:{moi:'Dì bán cơm vừa chỉ cho ta lối đứa bé ấy đi. Cũng là lối cha ta đi trước khi mất tích. Qua Lô Hoa Lâm với ta nhé?',nhan:'Nhận lời ra Liễu Bi',tra:'Kể chuyện tấm bia',
-    da:'Xuống đò sang Lô Hoa Lâm. Tìm tới bia Liễu Bi. Nghe anh ngươi gọi cũng đừng đáp lời.',
-    ghi:['Hỏi Ôn Lam về đứa bé xách cơm.','Xuống đò sang Lô Hoa Lâm, tìm tới bia Liễu Bi.','Giọng anh Túc vọng ra từ ống đồng. Về bến kể cho Ôn Lam.','Dưới bia có ống dẫn về bãi sắt.']},
- 1:{moi:'Có kẻ mang lưới bắt người vào rừng. Theo vết kéo trên bùn, dẹp bọn chặn lối rồi tìm tờ lệnh chúng mang theo nhé.',nhan:'Nhận lời dẹp lối rừng lau',tra:'Đưa Ôn Lam tờ lệnh',
+ 0:{moi:'Dấu kéo lê chạy vào Lô Hoa Lâm. Bà Cúc qua đó tìm người còn sống rồi chưa về. Cậu đến Liễu Bi xem thử.',nhan:'Nhận lời ra Liễu Bi',tra:'Kể chuyện tấm bia',
+    da:'Xuống đò rồi men theo bìa lau tới Liễu Bi. Gặp quái lớn thì lùi, chưa cần đánh.',
+    ghi:['Ta cần hỏi Ôn Lam đường tới Liễu Bi.','Ta xuống đò sang Lô Hoa Lâm tìm bà Cúc.','Ta đã qua Liễu Bi; Ôn Lam đang đợi ở bến.','Ta thấy Độc Giác ở Liễu Bi. Dấu máu đi về bãi sắt.']},
+ 1:{moi:'Có đàn quái nằm ngang lối dân chạy. Cậu lần theo vệt kéo trên bùn, dẹp chúng rồi ta đưa người qua.',nhan:'Nhận lời dẹp lối rừng lau',tra:'Báo lối đã thông',
     da:'Thấy vết kéo ở Lô Hoa Lâm thì đi dọc mép bùn. Đừng bước vào chính giữa.',
-    ghi:['Ôn Lam cần tìm lệnh bắt người.','Ở Lô Hoa Lâm, lần theo vết kéo và hạ một toán chặn lối.','Về bến đưa tờ lệnh cho Ôn Lam.','Tên trên lệnh áp giải được ghi thành từng đôi.']},
+    ghi:['Ôn Lam nhờ ta mở lối cho dân chạy nạn.','Ta theo vết kéo ở Lô Hoa Lâm để dẹp đàn quái chặn lối.','Ta đã dẹp đàn quái, cần về báo Ôn Lam.','Ta mở được lối qua rừng lau. Đàn quái từ bãi sắt tràn xuống.']},
  24:{moi:'Đò trôi về mà lão Độ Phu thì mất. Tiền bối tìm hộ tiểu đệ tấm vé trong hòm ở rừng lau nhé. Có vé là biết lão đi luồng nào.',nhan:'Nhận lời tìm hòm',tra:'Đưa Tử Vân tấm vé',
     da:'Hòm còn niêm sáp, giấu trong bụi lau cạnh bãi đò.',
-    ghi:['Tử Vân đang tìm lão Độ Phu.','Lục bụi lau ở Lô Hoa Lâm lấy vé đò.','Mang tấm vé về hiên kho cho Tử Vân.','Tử Vân đã nhận vé đò.']}
+    ghi:['Tử Vân nhờ ta tìm lão Độ Phu.','Ta phải lục bụi lau ở Lô Hoa Lâm lấy vé đò.','Ta đã có vé, cần mang về hiên kho cho Tử Vân.','Ta đã giao vé đò cho Tử Vân.']}
 }
 function thuViecCua(n){
  const q=campaignQuests.find(q=>q.npc===n.id&&q.a===0&&p.quests[q.i]!==3&&available(q)&&canGo(q.m))
@@ -343,11 +346,12 @@ function thuNhanViec(i){
 }
 function thuGap(id,ve,tenVe){
  const n=npcs.find(n=>n.id===id),g=thuNguoi[id],viec=thuViecCua(n);discover(id)
- const phu=(companion()?.id===id||p.nt.lost===id)&&{
-  n2:['Thợ phụ','Ngươi gặp người thợ phụ đang gắp than. Đỉnh Vũ đã giao lò cho anh trước khi rời trấn.'],
+ const doiCanh=dockRelief(id,p)
+ const phu=doiCanh?[dockReliefName,dockReliefStory]:(companion()?.id===id||p.nt.lost===id)&&{
+  n2:['Thợ phụ','Ta gặp người thợ phụ đang gắp than. Đỉnh Vũ đã giao lò cho anh trước khi rời trấn.'],
   n3:['Cô học việc','Cô học việc của Thanh Liên gỡ mấy thang thuốc khỏi xà nhà. “Sư phụ dặn ta trông quán. Ngồi xuống đây, để ta xem vết thương.”'],
-  n5:['Thư lại','Huyền Mặc đã gửi chùm chìa cho người thư lại. Thấy ngươi, ông kéo sổ ra khỏi ngăn bàn.'],
-  n0:['Bàn đội canh',activePartner()?.id==='n0'?'Ôn Lam mở bản đồ bên cạnh ngươi, trỏ vào con đường đội canh vừa đánh dấu.':'Viên đội trưởng mở sổ của Ôn Lam, cùng ngươi xem những đoạn đường còn tắc.']
+  n5:['Thư lại','Huyền Mặc đã gửi chùm chìa cho người thư lại. Thấy ta, ông kéo sổ ra khỏi ngăn bàn.'],
+  n0:['Bàn đội canh',activePartner()?.id==='n0'?'Ôn Lam mở bản đồ bên cạnh ta, trỏ vào con đường đội canh vừa đánh dấu.':'Viên đội trưởng mở sổ của Ôn Lam, cùng ta xem những đoạn đường còn tắc.']
  }[id]
  const chon=[]
  if(viec&&viec.v===0)chon.push(B(viec.t.nhan,()=>thuNhanViec(viec.q.i),'main'))
@@ -356,33 +360,33 @@ function thuGap(id,ve,tenVe){
  if(id==='n3')chon.push(B('Nhờ chữa thương',()=>{
   const hurt=p.hp<calc().hp
   rest();thuLoi=''
-  thuNhac=!hurt?'Ngươi nghỉ một lát ở hiên quán rồi uống một bát nước ấm.':phu?'Cô học việc thay băng rồi rót cho ngươi một bát thuốc ấm.':'Thanh Liên áp bàn tay lên vai ngươi, chỗ đau dịu dần.'
+  thuNhac=!hurt?'Ta nghỉ một lát ở hiên quán rồi uống một bát nước ấm.':phu?'Cô học việc thay băng rồi rót cho ta một bát thuốc ấm.':'Thanh Liên áp bàn tay lên vai ta, chỗ đau dịu dần.'
  }))
  if(id==='n1')chon.push(B('Xem hàng',()=>{thuDv='hang';thuSel=null;panel=''}))
  if(id==='n2')chon.push(B('Nhờ sửa và rèn đồ',()=>{thuDv='lo';thuSel=null;panel=''}))
- if(id==='n4')chon.push(B('Mua một cái bọc • 95 vàng',()=>{const g0=p.gold;service(n);pay(95,()=>give(loot(25,95)));thuLoi='';thuNhac=p.gold<g0?'Tiêu Dật đẩy cái bọc sang, rụt tay về ngay. Ngươi cởi dây gai, bên trong có một món đồ.':'Tiêu Dật liếc túi tiền của ngươi rồi kéo cái bọc về phía mình.'}))
+ if(id==='n4')chon.push(B('Mua một cái bọc • 95 vàng',()=>{const g0=p.gold;service(n);pay(95,()=>give(loot(25,95)));thuLoi='';thuNhac=p.gold<g0?'Tiêu Dật đẩy cái bọc sang, rụt tay về ngay. Ta cởi dây gai, bên trong có một món đồ.':'Tiêu Dật liếc túi tiền của ta rồi kéo cái bọc về phía mình.'}))
  if(id==='n5')chon.push(B('Mở kho gửi đồ',()=>{panel='Hành trang';thuTab.tui='kho';thuSel=null}))
- if(id==='n6')chon.push(!p.merc?B('Mượn một lính • 100 vàng',()=>{const g0=p.gold;pay(100,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ngươi.':'Vân Đằng nhìn túi tiền của ngươi, lắc đầu.'}):
-  p.merc.hp?null:B('Chuộc thuốc cứu lính • 60 vàng',()=>{pay(60,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.merc.hp?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ngươi.':''}))
- chon.push(B('Hỏi chuyện',()=>phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
+ if(id==='n6')chon.push(!p.merc?B('Mượn một lính • 100 vàng',()=>{const g0=p.gold;pay(100,()=>{p.merc={eq:{},hp:1};rest()});thuLoi='';thuNhac=doiCanh?(p.gold<g0?'Người giữ bến điểm tên một lính vừa hết phiên. Anh ta xách giáo bước về phía ta.':'Người giữ bến đẩy lại mấy đồng lẻ. Ta chưa trả đủ tiền cho một phiên gác.'):(p.gold<g0?'Vân Đằng ngoắc tay, một tân binh xách giáo bước ra khỏi hàng, đứng sau lưng ta.':'Vân Đằng nhìn túi tiền của ta, lắc đầu.')}):
+  p.merc.hp?null:B('Chuộc thuốc cứu lính • 60 vàng',()=>{pay(60,()=>p.merc.hp=mercMax());thuLoi='';thuNhac=p.merc.hp?'Người lính được dìu ra, băng trắng quấn ngang ngực, gật đầu với ta.':''}))
+ chon.push(B('Hỏi chuyện',()=>doiCanh?thuLoi=dockMemory(id):phu&&activePartner()?.id!==id?thuNhac=phu[1]:thuNoiChuyen(n)),B(tenVe,()=>thuVe(ve),'lui'))
  const moi=viec?.v===0?viec.t.moi:''
  const nho=phu&&activePartner()?.id!==id?'':dockMemory(id)
  const dau='<div class="gap">'+(phu?'':art(id,'chanDung'))+'<div class="ten"><b>'+(phu?phu[0]:n.name)+'</b><em>'+(phu?'Trông thay '+n.name:g.vai)+'</em></div></div>'
- if(thuRu&&id==='n0')return {chinh:dau+thuVan('ru',['Ôn Lam hất hàm về phía bến, nơi mấy người đang giúp đội canh dỡ hàng. Bốn người ở đây đã thức tỉnh, kể cả cô. Ngươi chỉ rủ được một.',...thuBan.map(b=>({t:b[0]+': '+b[1]+'.',cl:'them1'}))]),
+ if(thuRu&&id==='n0')return {chinh:dau+thuVan('ru',['Ôn Lam hất hàm về phía bến, nơi mấy người đang giúp đội canh dỡ hàng. Bốn người ở đây đã thức tỉnh, kể cả cô. Ta chỉ rủ được một.',...thuBan.map(b=>({t:b[0]+': '+b[1]+'.',cl:'them1'}))]),
   chon:[...allies.map(([n],i)=>B('Rủ '+thuBan[i][0],()=>{recruit(i);thuRu=false;if(companion())thuNhac=thuBan[i][0]+' gật đầu: “'+thuBan[i][2]+'”'})),B('Thôi, để sau',()=>thuRu=false,'lui')],khoa:'ru'}
  return {chinh:dau+thuVan('gap',[phu?phu[1]:thuTa(n),thuNhac,thuLoi||nho?{t:thuLoi||nho,cl:'noi'}:null,!thuLoi&&moi?{t:moi,cl:'noi'}:null,...thuTinMoi()]),chon,khoa:'gap'+id}
 }
 // Bốn người có thể đi cùng (mục 8 của lore): mỗi người một câu, theo tính cách và lý do đã duyệt.
 const thuBan=[
- ['Ôn Lam','bắn cung, thuộc đường sông','Ta đi. Đằng nào ta cũng phải tìm cha, đi một mình thì ta không muốn.'],
- ['Đỉnh Vũ','vác rìu, đứng mũi chịu đòn','Lò của ta ở ngoài ấy. Đi thì đi, khỏi hỏi nhiều.'],
+ ['Ôn Lam','bắn cung, thuộc đường sông','Ta biết mấy luồng cạn. Cậu mở lối, ta dẫn đoàn dân qua.'],
+ ['Đỉnh Vũ','vác rìu, đứng mũi chịu đòn','Bọn đi tìm ta sớm muộn cũng tới bến. Đi thôi, khỏi hỏi nhiều.'],
  ['Thanh Liên','cầm khiên, chữa thương','Được. Đường thông tới đâu, thuốc theo tới đó.'],
  ['Huyền Mặc','gọi thứ còn sót lại trong xác dậy','Ta tìm người mất tích. Cùng đường.']
 ]
 function thuTran(){
  const g=thuGio(),c=thuChang(),dem=g===3
  const vanDead=factionInit().vanDead
- if(vanDead&&thuNoi==='vandang')thuVe('do')
+ if(vanDead&&!dockRelief('n6',p)&&thuNoi==='vandang')thuVe('do')
  const nut=(t,fn,chinh)=>B(t,fn,chinh?'main':'')
  const gap={onlam:['n0','ben','Quay ra bến'],lo:['n2','ben','Rời lò rèn'],thuoc:['n3','ben','Rời quán thuốc'],bacthan:['n1','cho','Quay ra dãy chợ'],tieudat:['n4','cho','Quay ra dãy chợ'],kho:['n5','cho','Quay ra dãy chợ'],tuvan:['n7','cho','Quay ra dãy chợ'],vandang:['n6','do','Quay lại cầu đò']}[thuNoi]
  if(gap)return thuGap(...gap)
@@ -391,16 +395,16 @@ function thuTran(){
   'Dãy chợ chỉ còn một nửa số sạp mở, lối đi vương vỏ sò với rơm ướt. Bắc Thần ngồi sau quầy tạp hóa gảy bàn tính, cách đó hai sạp, Tiêu Dật trùm mũ kín đầu bày hàng trên một tấm vải dầu. Cuối dãy là cửa kho, chùm chìa treo trên cột, bên hiên cậu ký sử Tử Vân cắm cúi chép sổ.']),
   chon:[nut('Tới quầy Bắc Thần',()=>thuVe('bacthan')),nut('Xem hàng của Tiêu Dật',()=>thuVe('tieudat')),nut('Vào kho',()=>thuVe('kho')),nut('Lại hiên chỗ Tử Vân',()=>thuVe('tuvan'),p.quests[24]===2),B('Quay ra bến',()=>thuVe('ben'),'lui')]}
  if(thuNoi==='do'){
-  const chua=thuChuaLuu()
-  return {chinh:thuVan('do',[vanDead?'Ta dừng ở đầu cầu. Người lái đò đã buộc một dải tang vào mũi thuyền.':dem?
-   'Cuối cầu ván, con đò của trấn dập dềnh bên cọc mốc, người lái ngồi co ro dưới ngọn đuốc. Vân Đằng chống giáo chắn ngang lối xuống, soi mặt từng người.':
-   'Cuối cầu ván, con đò của trấn dập dềnh bên cọc mốc, người lái ngồi vá lưới chờ khách. Vân Đằng chống giáo chắn ngang lối xuống, soát từng người một.',
-   thuNhac||(thuHoi?'Ngươi vừa đặt một chân xuống đò thì người lái hất hàm về phía điểm lưu. Chưa lưu game mà đi, ngã ngoài ấy là mất trắng quãng vừa rồi.':chua?'Chưa lưu game. Chết sẽ mất hết tiến độ từ đầu.':'')]),
+  const chua=thuChuaLuu(),doiCanh=dockRelief('n6',p)
+  return {chinh:thuVan('do',[doiCanh||vanDead?'Ta gặp một người lính mới gác ở cầu ván. Anh nhấc đèn soi từng bậc xuống đò.':dem?
+   'Cuối cầu ván, con đò của trấn dập dềnh bên cọc neo, người lái ngồi co ro dưới ngọn đuốc. Vân Đằng chống giáo chắn ngang lối xuống, soi mặt từng người.':
+   'Cuối cầu ván, con đò của trấn dập dềnh bên cọc neo, người lái ngồi vá lưới chờ khách. Vân Đằng chống giáo chắn ngang lối xuống, soát từng người một.',
+   thuNhac||(thuHoi?'Ta vừa đặt một chân xuống đò thì người lái chỉ tay về phía điểm lưu.':chua?'Chưa lưu game. Chết sẽ mất hết tiến độ từ đầu.':'')]),
   khoa:'do'+thuHoi,chon:thuHoi?
    [nut('Lưu rồi xuống đò',()=>{if(!thuLuu()){thuNhac='Không lưu được. Kiểm tra bộ nhớ máy.';return}thuVe('ben');travel(1)},true),nut('Cứ thế mà đi',()=>{thuVe('ben');travel(1)}),B('Thôi, quay lại',()=>thuHoi=false,'lui')]:
    [nut('Xuống đò đi Lô Hoa Lâm',()=>{if(thuChuaLuu()){thuHoi=true;thuNhac=''}else{thuVe('ben');travel(1)}},c===1||c===4),
     B('Lưu game',()=>{thuNhac=thuLuu()?'Đã lưu.':'Không lưu được. Kiểm tra bộ nhớ máy.'}),
-    vanDead?null:nut('Lại nói với Vân Đằng',()=>thuVe('vandang')),B('Quay lại bến',()=>thuVe('ben'),'lui')]}
+    vanDead&&!doiCanh?null:nut(doiCanh?'Hỏi lính giữ bến':'Lại nói với Vân Đằng',()=>thuVe('vandang')),B('Quay lại bến',()=>thuVe('ben'),'lui')]}
  }
  const tin=thuHuyetTe(),k=thuNac()
  return {chinh:thuVan('ben',[benGio[g]+' '+benDan[k<1?0:k<3?1:2],p.nt.closed?backgroundOf(p).farewell:(companion()?.id==='n0'||p.nt.lost==='n0'||c===6?'':benOnLam[c])+' '+benCho[g],tin,...thuTinMoi()]),
@@ -425,9 +429,9 @@ function thuVaoTran(mo){
 function thuLanVet(){thuSau=null;field(false);thuVaoTran()}
 function thuTimBia(lead){
  const gold=p.gold,q0=p.quests[0],hurt=p.hp<calc().hp
- if(p.sp<3){thuSau={ke:'Chân ngươi nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
+ if(p.sp<3){thuSau={ke:'Chân ta nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
  if(q0===1&&!lead){
-  thuSau={dieuTra:true,ke:'Dưới bia Liễu Bi, một ống đồng bỗng cất tiếng gọi “U ơi”. Bà Cúc lần theo giọng con, chân sắp xỏ vào thòng lọng. Xa hơn, đứa bé xách cơm đang trèo lên xe tù. Ngươi chỉ kịp làm một việc.'}
+  thuSau={dieuTra:true,ke:'Ta nằm sát bùn đến khi Độc Giác bỏ đi. Hai con quái nhỏ vẫn vây bà Cúc dưới bia. Xa hơn, Liệp Hồn Đường đang lùa dân lên xe phu. Ta chỉ kịp chọn một đường.'}
   return
  }
  explore(false);const s=p.scene;p.scene=null
@@ -437,30 +441,30 @@ function thuTimBia(lead){
   log(leads[lead].note)
   thay=leads[lead].result+' '
  }
- if(p.fight){thuSau=null;thuVaoTran(thay+'Sau gáy có tiếng lau gãy. Ngươi xoay người lại, nó đã ở đó.');return}
- thuSau={ke:thay+(s===0?'Một ông lão ôm tay nải chui ra từ bụi lau, níu tay áo ngươi, dúi vào đó một túi bạc rồi chỉ về phía bãi đò, môi run không thành tiếng.':
-  'Dưới chân bia có một mạch nước trong, lạnh buốt răng. '+(hurt?'Ngươi rửa vết thương, chỗ rách trên tay se miệng lại.':'Ngươi vốc nước uống rồi ngồi nghỉ dưới bóng cây.')),them:s===0?'Được '+(p.gold-gold)+' vàng':'Máu và năng lượng đã đầy'}
+ if(p.fight){thuSau=null;thuVaoTran(thay+'Sau gáy có tiếng lau gãy. Ta xoay người lại, nó đã ở đó.');return}
+ thuSau={ke:thay+(s===0?'Một ông lão ôm tay nải chui ra từ bụi lau, níu tay áo ta, dúi vào đó một túi bạc rồi chỉ về phía bãi đò, môi run không thành tiếng.':
+  'Dưới chân bia có một mạch nước trong, lạnh buốt răng. '+(hurt?'Ta rửa vết thương, chỗ rách trên tay se miệng lại.':'Ta vốc nước uống rồi ngồi nghỉ dưới bóng cây.')),them:s===0?'Được '+(p.gold-gold)+' vàng':'Máu và năng lượng đã đầy'}
 }
 function thuLucLau(){
  if(chestOpened())return
- if(p.sp<3){thuSau={ke:'Chân ngươi nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
+ if(p.sp<3){thuSau={ke:'Chân ta nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
  explore(true);p.scene=null
- thuSau={ke:'Ngươi vạch bụi lau, mũi giày đá phải một cái hòm gỗ phủ vải dầu. Chốt đồng bật ra đánh tách, bên trong còn nguyên.'}
+ thuSau={ke:'Ta vạch bụi lau, mũi giày đá phải một cái hòm gỗ phủ vải dầu. Chốt đồng bật ra đánh tách, bên trong còn nguyên.'}
 }
 function thuRung(){
  const g=thuGio(),dem=g===3,c=thuChang(),sau=p.at==='đường',[n]=elapsed(),parts=[]
  if(c===1&&thuSau?.dieuTra)return {
   chinh:thuVan('bia',[thuSau.ke]),khoa:'bia',
-  chon:[B('Bẻ ống cứu bà Cúc',()=>thuTimBia('pipe'),'main'),B('Bám theo xe tù',()=>thuTimBia('cart')),B('Lùi lại',()=>thuSau=null,'lui')]
+  chon:[B('Cứu bà Cúc',()=>thuTimBia('pipe'),'main'),B('Bám theo xe phu',()=>thuTimBia('cart')),B('Lùi lại',()=>thuSau=null,'lui')]
  }
  if(thuSau)parts.push(thuSau.ke,thuSau.them?{t:thuSau.them,cl:'them1'}:null)
- else if(sau)parts.push(dem?'Ngươi đã vào sâu trong rừng lau, bốn phía tối đặc, chỉ nghe lau cọ vào nhau và tiếng thứ gì đó lội bùn ở xa.':'Ngươi đã vào sâu trong rừng lau, ngoái lại không còn thấy bãi đò. Bùn dưới chân lép nhép, đâu đó có mùi thịt ôi.')
+ else if(sau)parts.push(dem?'Ta đã vào sâu trong rừng lau, bốn phía tối đặc, chỉ nghe lau cọ vào nhau và tiếng thứ gì đó lội bùn ở xa.':'Ta đã vào sâu trong rừng lau, ngoái lại không còn thấy bãi đò. Bùn dưới chân lép nhép, đâu đó có mùi thịt ôi.')
  else parts.push(dem?
-  'Đò chạm bãi trong bóng tối. Rừng lau Lô Hoa Lâm rì rào bốn phía, ngươi chỉ thấy được một khoảng bằng cái nong dưới ngọn đuốc của người lái đò.':
+  'Đò chạm bãi trong bóng tối. Rừng lau Lô Hoa Lâm rì rào bốn phía, ta chỉ thấy được một khoảng bằng cái nong dưới ngọn đuốc của người lái đò.':
   'Đò chạm bãi. Rừng lau Lô Hoa Lâm cao quá đầu người, bông lau trắng rụng lấm tấm xuống mặt bùn, đâu đó có tiếng nước nhỏ giọt.',
   'Giữa lối mòn, một vệt kéo in sâu xuống bùn, to bằng thân người, chạy mất hút vào trong.'+(c===1?' Tấm bia Liễu Bi mà Ôn Lam dặn nằm ở cuối lối rẽ bên trái.':c===4?' Bùn hai bên vệt kéo còn chưa kịp se mặt.':''))
- if(c===2||c===5)parts.push((c===2?leadOf(p)?.note||clues[0]:clues[1])+' Về bến báo cho Ôn Lam.')
- if(p.quests[24]===2)parts.push('Cái hòm Tử Vân nhờ tìm đã mở được.')
+ if(c===2||c===5)parts.push((c===2?leadOf(p)?.note||clues[0]:clues[1])+' Ta phải về bến báo cho Ôn Lam.')
+ if(p.quests[24]===2)parts.push('Ta đã mở cái hòm Tử Vân nhờ tìm.')
  if(sau&&n>=2&&thuChuaLuu())parts.push('Đã lâu chưa lưu. Chết sẽ mất các trận từ lần lưu trước.')
  parts.push(...(thuSau?.loot||thuTinMoi()))
  const coc=!sau&&atBell()
@@ -1072,7 +1076,7 @@ spoken=function(o,v){
  return lines
 }
 // b) Tiêu đề theo lore mới; không lặp tên nơi.
-const thuTieuDe={hoi0_truoc:'Vong Giả Quy Lai',hoi0_thuc:'Hoang Điếm',hoi_a0:'Vô Ảnh Tân'}
+const thuTieuDe={hoi0_truoc:'Đoạn Kiều',hoi0_thuc:'Hoang Điếm',hoi_a0:'Vô Ảnh Tân'}
 function thuTenTrang(a){
  if(thuTieuDe[a.id])return thuTieuDe[a.id]
  const t=a.title.replace(/^(Nhận việc|Trở về) • /,'').split(' • ')[0]
@@ -1088,7 +1092,7 @@ dialogueView=function(a){
  const r=startReading(p,a.id),said=spoken(a.lines[r.at],p),full=panoramaFor(a),guest=portraitFor(a)
  sky(full||maps[p.map].id)
  const chinh=(guest&&!full?'<div class="gap doi">'+art(classes[p.c].id,'chanDung')+art(guest,'chanDung')+'</div>':'')+
-  '<div class="van doc" data-lat="doc">'+join(said,d=>'<p data-o class="'+(d.speakerId===narr?'dan':'thoai')+'">'+(d.speakerId===narr?'':'<b>'+(d.speakerId===heroId?'Ngươi':actorNames[d.speakerId])+'</b> ')+esc(d.text)+'</p>')+'</div>'+thuLat('doc')
+  '<div class="van doc" data-lat="doc">'+join(said,d=>'<p data-o class="'+(d.speakerId===narr?'dan':'thoai')+'">'+(d.speakerId===narr?'':'<b>'+(d.speakerId===heroId?esc(p.name):actorNames[d.speakerId])+'</b> ')+esc(d.text)+'</p>')+'</div>'+thuLat('doc')
  return thuKhung({cl:'doc',noi:thuTenTrang(a)+' <small>'+(r.at+1)+'/'+a.lines.length+'</small>',chinh,khoaDay:true,khoa:'doc',chon:[B('Tiếp tục',thuDocTiep,'main'),
   openingIds.includes(a.id)?B('Bỏ qua mở đầu',()=>skipOpening(p),'lui'):B('Bỏ qua đoạn này',()=>endReading(p),'lui')]})
 }
@@ -1133,14 +1137,14 @@ function thuMien(m){
  }
  if(!m.z){
   parts.push(q&&p.quests[m.act*6]===0?bible.acts[m.act][1]:storyGoal(p))
-  if(q)parts.push(p.quests[q.i]===2?q.text+' Gặp '+npcs[m.act*8].name+' để báo tin.':q.objective)
+  if(q)parts.push(p.quests[q.i]===2?q.text+' Ta cần gặp '+npcs[m.act*8].name+' để báo tin.':q.objective)
   const area=npcs.slice(m.act*8,m.act*8+8)
   for(const n of area)if(n.id!=='n8'||factionInit().tanSa!=='chết'||q?.npc===n.id)
    ds.push(B(n.name+' • '+n.job,()=>{person=n.i;dialog=0;openPanel('Đối thoại')},q?.npc===n.id?'main':''))
   ds.push(B('Thí Luyện Tháp',()=>openPanel('Thí Luyện Tháp')))
  }else{
   const b=foes[m.boss]
-  parts.push('Ngươi dừng lại bên '+m.point+'. '+(coreHere()?'Lõi tháp vẫn sáng dưới lớp đá vỡ.':b&&!p.clear.includes(p.map)?'Phía trước là nơi '+b.name+' giữ đường.':'Vẫn còn dấu chân ma vật trên lối đi.'))
+  parts.push('Ta dừng lại bên '+m.point+'. '+(coreHere()?'Lõi tháp vẫn sáng dưới lớp đá vỡ.':b&&!p.clear.includes(p.map)?'Phía trước là nơi '+b.name+' giữ đường.':'Vẫn còn dấu chân ma vật trên lối đi.'))
   if(q?.m===m.i&&p.quests[q.i]===2&&q.task==='tìm')parts.push(q.text)
   if(coreHere())ds.push(B('Phá lõi tháp',breakCore,'main'))
   else if(b&&(b.role!=='truyện'||!p.clear.includes(p.map)&&p.quests[m.act*6+5]===1))
@@ -1162,7 +1166,7 @@ game=function(){
  if(loss)return thuGucNga()
  if(p.finale){
   sky('canh_lon_ket')
-  return thuKhung({noi:'Khai Môn Đài • Hết Mùa 1',chinh:thuVan('ket',[thuSau?.ke,thuSau?.them,...(thuSau?.loot||[]),...thuPheFinale()]),khoaDay:true,chon:[B('Tiếp tục',()=>{delete p.finale;p.scene=null;thuSau=null})]})
+  return thuKhung({noi:'Khai Môn Đài • Hết Mùa 1',chinh:thuVan('ket',[thuSau?.ke,thuSau?.them,...(thuSau?.loot||[]),bible.ending,...thuPheFinale()]),khoaDay:true,chon:[B('Tiếp tục',()=>{delete p.finale;p.scene=null;thuSau=null})]})
  }
  if(p.scene!==null&&!p.fight&&p.scene!==3)thuSau={ke:p.scene>=7?bible.acts[maps[p.map].act][2]:p.log[0]?.[0]}
  if(p.scene!==null)p.scene=null

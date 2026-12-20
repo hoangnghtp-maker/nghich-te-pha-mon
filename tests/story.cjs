@@ -12,6 +12,10 @@ for(const [,file] of fs.readFileSync(root+'index.html','utf8').matchAll(/<script
 function storyTests(){
  Math.random=seeded(2026)
  screen=''
+ assert.equal(foes.b11.name,'Cừu Liệt')
+ assert.equal(maps[19].boss,'b11')
+ assert.equal(uniques[0].id,'u0')
+ assert.match(uniques[0].name,/^Đoạn Kiều /)
  const click=label=>{
   actions.length=0
   const html=route()
@@ -25,7 +29,7 @@ function storyTests(){
    resume(0,null)
    create(0,'An',[i,4,5])
    thuVe('ben')
-   assert.match(route(),/Vong Giả Quy Lai/)
+   assert.match(route(),/Đoạn Kiều/)
    endReading(p)
    click('Tiếp tục')
    click('Tiếp tục')
@@ -44,7 +48,7 @@ function storyTests(){
    assert.equal(p.quests[0],1)
    click('Lùi lại')
    click('Tìm tới bia Liễu Bi')
-   click(key==='pipe'?'Bẻ ống cứu bà Cúc':'Bám theo xe tù')
+   click(key==='pipe'?'Cứu bà Cúc':'Bám theo xe phu')
    if(p.fight)victory()
    skip()
    click('>Nhiệm vụ<')
@@ -78,13 +82,21 @@ function storyTests(){
    assert.equal(townLine(npcs[24],0,false,false),lead.levee)
    assert.equal(storyDetail('tra_q22_o1',p),lead.rescue)
    assert.equal(storyDetail('hoi_a2_o5',p).includes(backgrounds[i].recall),true)
+   if(i===0){
+    assert.match(storyDetail('hoi_a2_o5',p),/Anh Túc vẫn chém thử đao/)
+    assert.doesNotMatch(storyDetail('hoi_a2_o5',p),/Phá Môn/)
+   }
    for(const a of dialogues.filter(a=>!a.disabled)){
     for(const o of loadLines(a,p.c)){
-     for(const d of spoken(o,p))assert(speechLength(d.text)<=speechCaps[d.type],o.id)
+     for(const d of spoken(o,p)){
+      assert(speechLength(d.text)<=speechCaps[d.type],o.id)
+      if(d.speakerId===narr)assert(!/\bngươi\b/i.test(d.text),o.id)
+     }
     }
    }
    const old=snapshot()
    delete old.p.lead
+   assert.match(thuGap('n6','do','Về').chinh,/<b>Vân Đằng<\/b>/)
    // Follow the campaign through the actual quest triggers. Resolve battles directly.
    for(const q of campaignQuests.filter(q=>!q.side&&q.i>0)){
     travel(q.a*5)
@@ -93,7 +105,13 @@ function storyTests(){
     assert.equal(p.quests[q.i],1,q.id)
     skip()
     travel(q.m)
-    if(q.task==='tìm')explore(false)
+    if(q.i===18){
+     const random=Math.random
+     try{Math.random=()=>0;explore(false)}finally{Math.random=random}
+     assert.equal(p.quests[18],2)
+     assert(!p.fight)
+    }
+    else if(q.task==='tìm')explore(false)
     else{
      field(q.task==='trùm')
      if(p.at==='trước'&&!p.fight)field(true)
@@ -106,8 +124,38 @@ function storyTests(){
     quest(q.i)
     assert.equal(p.quests[q.i],3,q.id)
     assert(p.queue.includes('tra_'+q.id))
+    if(q.i===18){
+     assert.match(route(),/con quái đã đi khỏi/)
+     assert.match(q.text,/Ta tìm được mẩu sừng/)
+    }
     if(q.i===22)assert(route().includes(lead.rescue))
     skip()
+    if(q.i===22){
+     const previousMap=p.map
+     p.map=0
+     thuVe('do')
+     assert.match(route(),/Hỏi lính giữ bến/)
+     click('Hỏi lính giữ bến')
+     assert.match(route(),/<b>Lính giữ bến<\/b>/)
+     assert.doesNotMatch(route(),/<b>Vân Đằng<\/b>/)
+     assert.match(route(),/Mượn một lính/)
+     click('Hỏi chuyện')
+     assert(route().includes(dockMemory('n6')))
+     person=6
+     assert.match(talk(),/Lính giữ bến/)
+     assert.match(talk(),/Thuê lính/)
+     assert.match(talk(),key==='cart'?/gạch tên mình khỏi sổ mất tích/:/mặc áo lính cũ/)
+     const current=p,legacy=snapshot()
+     delete legacy.p.lead
+     try{
+      p=decodeSave(JSON.stringify(legacy)).p
+      assert.equal(leadOf(p),null)
+      assert.match(talk(),/Đội canh đang đếm người/)
+      assert.doesNotMatch(talk(),/Bà Cúc/)
+     }finally{p=current}
+     p.map=previousMap
+     thuVe('ben')
+    }
     p.scene=null
    }
    assert.deepEqual(p.nt.cores,coreQuests)
