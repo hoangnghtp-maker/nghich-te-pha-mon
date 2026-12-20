@@ -134,7 +134,7 @@ function factionsTests(){
  assert(factionReady(18));assert(!factionReady(21))
  scene(23)
  assert(p.factions.vanDead);assert(!scene(21,'fight'))
- assert.match(factionEvents[16][1],/Qua vai nàng/)
+ assert.match(factionEvents[16][1],/Sau lưng nàng, ta thấy/)
  const damage=x=>{
   x.mods.fill(0)
   const s=calc({0:x})

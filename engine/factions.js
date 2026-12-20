@@ -234,7 +234,7 @@ function factionSupport(f){
  const support=factionKeys.filter(id=>n.rel[id]===4).length+(n.camp===3?1:0)
  if(!support)return
  for(const x of f.es)x.hp=Math.max(1,x.hp-Math.ceil(x.max*.07*support))
- log('Viện binh giữ sườn trận.','#9affbd')
+ log('Quân tiếp viện tới giữ bên sườn.','#9affbd')
 }
 function factionAfterBattle(f,outcome){
  const meta=f.faction
@@ -251,7 +251,7 @@ function factionAfterBattle(f,outcome){
  if(id===9){
   n.water=win?Math.max(1,3-Math.floor(f.turn/3)):0
   if(win)factionShift('minh',1)
-  log(n.water===3?'Ba xe nước về tới trấn.':n.water===0?'Không còn xe nước nào về tới trấn.':'Đoàn nước mất '+(3-n.water)+' xe.')
+  log(n.water===3?'Cả ba xe chở nước đã về tới trấn.':n.water===0?'Không còn xe nước nào về tới trấn.':'Đoàn chở nước mất '+(3-n.water)+' xe.')
  }
  if(id===10){n.delivery=win?'xong':'hỏng';if(win)factionShift('kim',1)}
  if(id===14&&win){factionRecruit('n3');factionShift('kim',1)}
@@ -271,7 +271,7 @@ function factionDefeat(f){
  if(!f?.faction)return null
  const id=f.faction.id,n=factionInit()
  if(f.faction.duel){
-  p.fight=null;p.hp=1;factionFinish(id,'thua');log('Vân Đằng hạ kiếm. Trận tỷ thí đã xong.')
+  p.fight=null;p.hp=1;factionFinish(id,'thua');log('Vân Đằng hạ kiếm. Trận tỷ thí đã kết thúc.')
   return false
  }
  const a=companion()
