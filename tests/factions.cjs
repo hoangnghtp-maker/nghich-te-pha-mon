@@ -103,6 +103,14 @@ function factionsTests(){
   if(id===6)win()
   assert.equal(companion(),a);assert.equal(a.lv,7);assert.equal(a.eq[0],item)
  }
+ fresh();p.map=16;p.quests[18]=1;factionLock()
+ p.lv=8;rest();p.map=8;p.quests[9]=1
+ assert.equal(factionNext().id,14);scene(14,'pass')
+ assert.equal(p.fight.faction.power,p.factions.fixed.doc_giac)
+ assert(!factionCanEscape());assert(!p.fight.faction.forced)
+ thuAction=''
+ assert(thuTranDanh().chon.some(s=>s?.includes('>Đánh<')))
+ const fight=p.fight;turn('guard');assert.equal(fight.turn,1)
  fresh();factionRecruit('n0');assert(save());p.map=1;scene(2,'fight')
  p.hp=0;die()
  assert(loss);assert.equal(p.factions.events[2],'thua');assert.equal(p.factions.allies.n0.status,'bị bắt')

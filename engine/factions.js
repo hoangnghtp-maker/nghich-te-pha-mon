@@ -150,7 +150,8 @@ function factionStart(id,ids,opt={}){
  start(ids,opt.kind||'phe',Math.max(1,power-p.diff*BT.areaStep))
  const f=p.fight
  if(!f)return
- f.faction={id,power,ally:opt.ally,forced:!!opt.forced&&p.hp*2>=calc().hp,escape:!!opt.escape,ambush:id===12,duel:id===21}
+ f.faction={id,power,ally:opt.ally,escape:!!opt.escape,ambush:id===12,duel:id===21}
+ f.faction.forced=!!opt.forced&&factionCanEscape(f)&&p.hp*2>=calc().hp
  const profiles={sat_ba:[1.2,1.15],anh_that:[.9,1.3],thiet_lang:[1.4,1.1],hac_tieu:[1.3,.95],van_dang:[1.35,1.05],doc_giac:[1.5,1.2],b11:[1.2,1.08]}
  for(const x of f.es){
   const [hp,atk]=profiles[x.id]??[[.85,.85],[1,1],[1.15,1.12]][factionFoes[x.id]?.rank??1]
