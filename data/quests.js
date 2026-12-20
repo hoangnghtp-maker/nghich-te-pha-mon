@@ -105,7 +105,7 @@ const quests=seq(40,i=>{
  const task=side?'rương':['tìm','săn','trùm','tìm','trùm','trùm'][j]
  const place=maps[m],objective=side?'Mở hòm ở '+place.name+' • '+evidence[i-24]:
   task==='tìm'?'Khảo sát '+place.point+' ở '+place.name:task==='săn'?(i===7?'Dẹp toán phục kích tại ':'Dẹp quái tại ')+place.name:'Hạ '+foes[place.boss].name+' ở '+place.name
- return {id:'q'+i,i,a,m,side,task,npc:'n'+(a*8+(side?7:0)),pre:side?(a?a*6-1:null):i?i-1:null,name:questTitles[i],objective,text:clues[i],xp:35+maps[m].level*8,gold:Math.round(goldUnit(maps[m].level)*(2.5+.5*z))}
+ return {id:'q'+i,i,a,m,side,task,npc:'n'+(a*8+(side?7:0)),pre:side?(a?a*6-1:null):i?i-1:null,name:questTitles[i],objective,text:clues[i],xp:35+maps[m].level*8,gold:Math.round(goldUnit(maps[m].level)*(1+.25*z))}
 })
 
 const dockJobs={

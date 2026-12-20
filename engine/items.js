@@ -243,5 +243,5 @@ function potionPrice(){return fights(.4)}
 function repairPrice(items=Object.values(p.eq)){
  return Math.ceil(items.reduce((sum,x)=>sum+(40-x.dur)*.1*goldUnit(baseOf(x).lv),0))
 }
-function forgePrice(x){return goldUnit(baseOf(x).lv)*(2+Math.floor((x.power||0)/3))}
+function forgePrice(x){return goldUnit(p.lv)*(2+Math.floor((x.power||0)/3))}
 function pay(n,f){if(p.gold<n)return log('Thiếu vàng.');p.gold-=n;f()}
