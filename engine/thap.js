@@ -84,6 +84,6 @@ function towerText(t){
  if(w)return head+' Tháp này ta vừa quét sạch. Ta phải đánh thêm '+w+' trận nữa thì quái trong tháp mới đông lại.'
  return head+' Tháp đã bị phá, giờ loài người giữ nó để vào kiếm đồ.'+(k<TW.guards?' Ta đã hạ '+k+'/'+TW.guards+' toán canh.':' Ta đã hạ đủ toán canh, có thể lên đánh '+b.name+'.')+prize
 }
-for(const b of towerBases)if(artIndex[b.id]&&artIndex[b.art])artIndex[b.id].path=artIndex[b.art].path
-for(const [i,u] of towerRelics.entries())if(artIndex[u.id])artIndex[u.id].path=artIndex[uniques[61+i].id].path
+for(const b of towerBases)if(artIndex[b.id]&&artIndex[b.art])artIndex[b.id].path=b.pic?'assets/items/'+b.pic:artIndex[b.art].path
+for(const [i,u] of towerRelics.entries())if(artIndex[u.id])artIndex[u.id].path='assets/items/'+u.pic
 for(const [i,s] of towerSets.entries())if(artIndex[s.id])artIndex[s.id].path=artIndex[sets[8+i%8].id].path

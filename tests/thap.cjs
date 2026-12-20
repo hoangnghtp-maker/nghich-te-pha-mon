@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const root=__dirname+'/../',store=new Map(),noop=()=>{}
 const node={classList:{toggle:noop,add:noop,remove:noop},style:{setProperty:noop},addEventListener:noop}
 const document={...node,documentElement:node,body:node,querySelectorAll:()=>[],querySelector:q=>q.startsWith('#')?node:null}
-const ctx=vm.createContext({console,assert,document,Image:class{},clearInterval:noop,clearTimeout:noop,setTimeout:noop,setInterval:noop,
+const ctx=vm.createContext({console,assert,fs,root,document,Image:class{},clearInterval:noop,clearTimeout:noop,setTimeout:noop,setInterval:noop,
  addEventListener:noop,scrollTo:noop,requestAnimationFrame:noop,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
 ctx.window=ctx
 for(const [,file] of fs.readFileSync(root+'index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
@@ -18,12 +18,15 @@ function thapTests(){
  for(const t of towers){assert(t.mobs.every(id=>foes[id]&&!foes[id].boss),t.env);assert(foes[maps[t.m].boss].boss)}
  // Đồ tháp: 3 bộ quần áo 6 món, 2 bộ trang sức 3 món, mỗi nghề 1 bộ vũ khí 2 món.
  const clothes=towerSets.filter(s=>s.tower==='quần áo'),jewels=towerSets.filter(s=>s.tower==='trang sức'),arms=towerSets.filter(s=>s.tower==='vũ khí')
- assert.deepEqual(clothes.map(s=>s.parts.length),[6,6,6])
+ assert.deepEqual(clothes.map(s=>s.parts.length),[6,6,6,6])
  for(const s of clothes)assert.deepEqual(s.parts.map(id=>baseOf({id}).slot).sort((a,b)=>a-b),[1,2,4,5,9,10])
  assert.deepEqual(jewels.map(s=>s.parts.map(id=>baseOf({id}).slot)),[[6,6,7],[6,6,7]])
  assert.equal(arms.length,classes.length)
  for(const s of arms)assert.deepEqual(s.parts.map(id=>baseOf({id}).slot),[0,3])
  for(const s of towerSets){assert(s.flavor&&s.build&&s.flavor!==pendingText);for(const id of s.parts)assert(artIndex[id].path!=='assets/items/'+id,id)}
+ for(const b of towerBases.filter(b=>b.slot===9||b.slot===10))assert(fs.existsSync(root+artIndex[b.id].path+'.png'),b.name)
+ for(const u of towerRelics)assert(fs.existsSync(root+artIndex[u.id].path+'.png'),u.name)
+ assert(dialogueById.ha_su_gia.lines.some(x=>x.dialogue[0].text.includes('Cổng đã mở')))
  for(const s of towerSets)assert(artIndex[s.id].path!=='assets/items/'+s.id,s.id)
  // Đồ tháp và báu vật Tinh Không không rơi ngoài tháp.
  fresh()
@@ -65,7 +68,7 @@ function thapTests(){
  assert(strong>base,strong+' > '+base);assert.equal(towerPower('săn'),1)
  // Món đã rơi thì không rơi lại; gom đủ thì hòm ra đồ thường.
  const total=towerSets.filter(s=>s.c==null||s.c===p.c).reduce((n,s)=>n+s.parts.length,0)
- assert.equal(total,26)
+ assert.equal(total,32)
  while(towerLeft())towerClear(t0,10)
  assert.equal(new Set(towerState().got).size,total);assert.equal(towerState().got.length,total)
  assert.equal(towerPiece(),null);towerClear(t0,10)
@@ -104,7 +107,7 @@ function thapTests(){
  // Bản lưu cũ chưa có dữ liệu tháp vẫn tải được.
  const old=JSON.parse(JSON.stringify(p));delete old.tw;for(const i of [9,10,11])delete old.eq[i]
  const moved=decodeSave(JSON.stringify({version:1,p:old,stash:[]}))
- resume(0,moved.p);assert.equal(towerKeys(towers[2]),0);assert.equal(towerLeft(),26)
+ resume(0,moved.p);assert.equal(towerKeys(towers[2]),0);assert.equal(towerLeft(),32)
  console.log('OK: 9 towers, guard gate, loot reruns with wait, one-time tower sets, Tinh Không odds, equal level, new slots')
 }
 vm.runInContext('('+thapTests+')()',ctx)
