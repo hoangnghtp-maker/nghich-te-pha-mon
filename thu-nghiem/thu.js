@@ -738,7 +738,7 @@ function thuTranDanh(){
  }).filter(Boolean).join(' • ')
  const next=forecast?'<div class="duBao">'+forecast+'</div>':!thuXem&&alive.length===1?'<div class="donThuong">'+forecastAttack(x,f,s)+'</div>':''
  const chuoi=chain?'<div class="chuoi">Tiếp: '+skills[chain.next].name+' · '+chain.left+' lượt · '+chain.effect+'</div>':''
- return {tran:true,cl:'tran',noi:maps[p.map].name+' <small>lượt '+(f.turn+1)+'</small>',chinh:'<div class="tranThan">'+dich+phe+next+chuoi+ke+'</div>',chon:ds,khoa:'tran'+thuAction,them:true}
+ return {tran:true,cl:'tran',noi:maps[p.map].name+' <small>lượt '+(f.turn+1)+'</small>',chinh:'<div class="tranThan'+(thuAction?' moLenh':'')+'">'+dich+phe+next+chuoi+ke+'</div>',chon:ds,khoa:'tran'+thuAction,them:true}
 }
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
