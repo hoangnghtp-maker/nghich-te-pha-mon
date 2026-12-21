@@ -55,7 +55,8 @@ function factionAssign(q,id){
 const factionGearScore=x=>x.dur?1+Math.floor((baseOf(x).tier+x.r)/4):0
 function factionPace(armor=true){return p.lv+Object.entries(p.eq).reduce((sum,[slot,x])=>sum+(armor||slot!=='1'?factionGearScore(x):0),0)}
 // Sức ba phe đi theo tháp của vùng đang đứng, không theo sức người chơi: cùng cấp với vùng, máu và công bằng FACTION_VS_TOWER lần quái tháp.
-const FACTION_VS_TOWER=.8
+// Phe giữ thêm một lõi tháp thì người của phe đó mạnh thêm FACTION_PER_CORE; giữ cả 9 lõi vẫn dưới sức tháp.
+const FACTION_VS_TOWER=.8,FACTION_PER_CORE=.02
 function factionBase(){return maps[p.map].level}
 function factionPower(id,offset){
  const n=factionInit(),rank=factionFoes[id]?.rank
@@ -159,7 +160,7 @@ function factionStart(id,ids,opt={}){
  const profiles={sat_ba:[1.2,1.15],anh_that:[.9,1.3],thiet_lang:[1.4,1.1],hac_tieu:[1.3,.95],van_dang:[1.35,1.05],doc_giac:[1.5,1.2],b11:[1.2,1.08]}
  for(const x of f.es){
   const [hp,atk]=profiles[x.id]??[[.85,.85],[1,1],[1.15,1.12]][factionFoes[x.id]?.rank??1]
-  const k=f.kind==='trùm'?1:FACTION_VS_TOWER
+  const house=factionFoes[x.id]?.house,k=f.kind==='trùm'?1:FACTION_VS_TOWER*(1+FACTION_PER_CORE*(house?factionCount(house):0))
   x.max=x.hp=Math.ceil(x.max*hp*k);x.atk=Math.ceil(x.atk*atk*k)
  }
  if(opt.forced)f.es[0].clock=BB.period[f.es[0].tier]-1
@@ -433,7 +434,7 @@ function factionChoose({id,ally},choice){
 }
 
 // Pháp Sư đứng sau người chắn: lính mượn trâu hơn và đỡ 2 trong 3 đòn thường (nghề khác 1 trong 3).
-const HO_PHAP=Object.freeze({life:1.3})
+const HO_PHAP=Object.freeze({life:1.15})
 // Tử Linh Sư giữ một cái xác để gọi lên. grade: sức vật triệu hồi theo hạng xác (quái thường, tinh anh, trùm); human: xác người (lính, thủ lĩnh phe).
 // Xác thấp hơn ta quá `stale` cấp thì yếu đi. Dùng xác người `uses` trận thì Đồng Tế Minh ghét thêm một bậc; đã Thù địch thì `hunt`% lần đi săn bị họ chặn đánh.
 const XAC=Object.freeze({grade:[1.1,1.25,1.5],human:[1.4,1.75],stale:5,old:.8,uses:3,hunt:25})

@@ -33,3 +33,12 @@ vm.runInContext('('+(()=>{
  fresh(0);p.xac={name:'x',lv:1,human:true,k:2};assert.equal(xacDung({}),1);assert(!xacBiSan())
 }).toString()+')()',ctx)
 console.log('dong-hanh: đạt')
+// Phe giữ lõi tháp thì mạnh dần nhưng vẫn dưới sức tháp.
+vm.runInContext('('+(()=>{
+ const go=()=>{resume(0,null);create(0,'An',[0,4,5]);p.queue=[];p.scene=null;p.at='trạm';screen='';p.map=6}
+ const hp=n=>{go();const v=factionInit();for(let i=0;i<n;i++)v.cores[i]='liep';factionStart(0,['liep1']);return p.fight.es[0].max}
+ const a=hp(0),b=hp(9);go();start(['liep1'],'săn');const full=p.fight.es[0].max
+ assert(a<b&&b<full,'phe phải mạnh dần theo lõi nhưng dưới sức tháp: '+[a,b,full])
+ assert(FACTION_VS_TOWER*(1+9*FACTION_PER_CORE)<1)
+}).toString()+')()',ctx)
+console.log('phe-loi: đạt')

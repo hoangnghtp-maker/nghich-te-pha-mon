@@ -7,7 +7,7 @@ for(const [,f] of read('index.html').matchAll(/<script src="([^"]+)"/g)){if(f.st
 const src=read('tests/opening.cjs');const a=src.indexOf('run(()=>{\n globalThis.begin'),b=src.indexOf("ctx.json=")
 vm.runInContext('('+src.slice(a+4,b).trim().replace(/\)$/,'')+')()',ctx)
 vm.runInContext(`(()=>{
- const N=+(${process.env.N||20}),EXTRA=+(${process.env.EXTRA||0}),MERC=+(${process.env.MERC||0}),XACK=+(${process.env.XACK||0})
+ const N=+(${process.env.N||20}),EXTRA=+(${process.env.EXTRA||0}),MERC=+(${process.env.MERC||0}),BR=+(${process.env.BR??-1}),XACK=+(${process.env.XACK||0})
  const cases=[...[12,13,14,17,18,19].map(m=>({name:foes[maps[m].boss].name+' ('+maps[m].name+' c'+maps[m].level+')',L:maps[m].level,go(){const t=towerByMap[m];p.nt.cores=t?towers.slice(0,t.i).map(z=>z.q):coreQuests.filter(q=>quests[q].m<m);p.map=m;p.at='trước';rest();start([maps[m].boss],'trùm')}})),
   {name:'Trùm tháp cuối quét lại (đỉnh)',L:maps[19].level,go(){p.nt.cores=coreQuests.slice();p.map=19;p.at='trạm';towerState().keys[towers.at(-1).i]=TW.guards;rest();towerBoss()}},
   {name:'Sứ Giả (nv cấp 48)',L:48,go(){p.nt.cores=coreQuests.slice();p.map=15;p.at='trạm';p.quests[41]=1;rest();realGate();p.queue=[]}},
@@ -19,7 +19,7 @@ vm.runInContext(`(()=>{
     begin(700+s*13+c,c);const L=cs.L+EXTRA
     while(p.lv<L)xp(needed());p.queue=[];p.scene=null
     const main=[0,3,3,0,1][p.c];while(p.ap){p.stats[p.ap%5===0?2:main]++;p.ap--}
-    const br=s%3,first=27*c+br*9;if(!p.learn[first])learn(first)
+    const br=BR<0?s%3:BR,first=27*c+br*9;if(!p.learn[first])learn(first)
     const primary=first+Number(!!skills[first].passive)
     for(let j=first+1;j<=primary+1;j++)if(!p.learn[j])learn(j)
     for(let k=0;k<8;k++)for(const i of [primary,primary+1,first])if(canLearn(i))learn(i)

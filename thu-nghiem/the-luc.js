@@ -88,7 +88,7 @@ function thuPheGia(){
  const flee=(label,cost,where,i)=>B(label,()=>{
   if(factionEscape(cost,where,i)){
    thuAction='';thuKe=[]
-   thuSau={ke:cost==='wound'?'Ta thoát được. Ta mất hết vàng và vết thương vẫn còn chảy máu.':cost==='ally'?'Ta nghe tiếng đánh nhau phía sau rồi im hẳn.':'Ta để món đồ lại và rời khỏi trận.'}
+   thuSau={ke:cost==='wound'?'Ta thoát được. Số vàng mang theo rơi hết lúc chạy, vết thương vẫn còn chảy máu.':cost==='ally'?'Ta nghe tiếng đánh nhau phía sau rồi im hẳn.':'Ta để món đồ lại và rời khỏi trận.'}
   }
  },'lui')
  const a=activePartner()

@@ -506,7 +506,7 @@ if(!big&&Math.random()<NT.focus&&activePartner()){
  const a=activePartner(),n=arcGuard(a,f,x,dmg)
  hurtAlly(a,n);fxPush({t:'hit',unit:'a',n,el})
 }
-else if(p.c===2&&p.xac&&f.fx['triệu hồi']&&!big&&roll(3)===0){log('Vật triệu hồi lao ra đỡ đòn thay ta.')}
+else if(p.c===2&&p.xac&&f.fx['triệu hồi']&&!big&&roll(2)===0){log('Vật triệu hồi lao ra đỡ đòn thay ta.')}
 else if(p.merc?.hp>0&&!p.merc.rest&&!big&&(p.c===1?roll(3)>0:roll(3)===0)){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
 else{f.bigHit=big;dmg=capMonsterHit(f,x,s,arcGuard(p,f,x,wardDamage(f,dmg)));f.bigHit=false;if(!dmg)break attack
 f.trigger[M.life]=true
