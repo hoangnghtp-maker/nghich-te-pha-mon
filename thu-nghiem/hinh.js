@@ -2,7 +2,7 @@
 // Mỗi dòng: [ô trang bị, x, y, rộng, lớp, lật ngang] trên khung 100×150.
 const thuHinhO=[
  [10,50,70,96,1],[9,50,103,52,3],[4,38,138,30,4],[4,62,138,30,4,1],[1,50,57,56,5],[8,50,81,30,6],
- [5,20,87,21,7],[5,80,87,21,7,1],[2,50,15,40,8],[7,50,35,15,9],[6,19,98,9,9],[11,81,98,9,9],[0,21,63,56,10,1],[3,81,71,42,10]
+ [5,20,87,21,7],[5,80,87,21,7,1],[2,50,15,40,8],[7,50,35,15,9],[6,22,86,8,9],[11,78,86,8,9],[0,21,63,56,10,1],[3,81,71,42,10]
 ]
 const thuMauNghe=['#9a4a35','#2f7f9c','#6a45a0','#b79a5c','#3a8a55']
 const thuBoFx={
@@ -39,11 +39,12 @@ function thuHinhGiua(){
  return '<div class="giua" style="--bo:'+(n===1?3:n)+'">'+thuHinh()+thuBoTen()+'</div>'
 }
 function thuHinh(cl=''){
- const manh=join(thuHinhO,([o,x,y,w,z,lat])=>p.eq[o]?thuArtDo(p.eq[o],'manh','left:'+x+'%;top:'+(y/1.5).toFixed(1)+'%;width:'+w+'%;z-index:'+z+';'+(lat?'--lat:-1;':'')).replace(/ (title|alt)="[^"]*"/g,m=>m.startsWith(' alt')?' alt=""':''):'')
+ const hai=!!p.eq[0]&&isTwoHand(baseOf(p.eq[0]))
+ const manh=join(hai?thuHinhO.map(t=>t[0]===11?[11,39,71,8,11]:t[0]?t:[0,27,60,76,10,1]):thuHinhO,([o,x,y,w,z,lat])=>p.eq[o]?thuArtDo(p.eq[o],'manh','left:'+x+'%;top:'+(y/1.5).toFixed(1)+'%;width:'+w+'%;z-index:'+z+';'+(lat?'--lat:-1;':'')).replace(/ (title|alt)="[^"]*"/g,m=>m.startsWith(' alt')?' alt=""':''):'')
  const fx=join(thuBoDu(),s=>'<span class="boFx fx-'+(thuBoFx[s.name]?.[0]||'vong')+'" style="--bo:hsl('+thuBam(s.id)*47%360+' 90% 66%)">'+join(seq(10,i=>i),i=>'<i style="--i:'+i+'"></i>')+'</span>')
  const than='<svg class="than" viewBox="0 0 100 150" aria-hidden="true"><g fill="#333c48" stroke="#0c1015" stroke-width="1.5" stroke-linejoin="round">'+
-  '<path d="M34 33 22 40l-4 45h8l5-36zM66 33l12 7 4 45h-8l-5-36zM32 78h17l-2 57H35zM51 78h17l-3 57H53zM30 135h17v8H28zM53 135h17l2 8H53z"/>'+
-  '<path fill="'+thuMauNghe[p.c]+'" d="M34 32h32l4 47H30z"/><path fill="#c9966b" d="M46 23h8v9h-8z"/><circle fill="#c9966b" cx="50" cy="16" r="9"/></g></svg>'
+  '<path d="M34 33 22 40l-4 45h8l5-36z'+(hai?'':'M66 33l12 7 4 45h-8l-5-36z')+'M32 78h17l-2 57H35zM51 78h17l-3 57H53zM30 135h17v8H28zM53 135h17l2 8H53z"/>'+
+  '<path fill="'+thuMauNghe[p.c]+'" d="M34 32h32l4 47H30z"/><path fill="#c9966b" d="M46 23h8v9h-8z"/><circle fill="#c9966b" cx="50" cy="16" r="9"/>'+(hai?'<path d="M66 33l10 9-6 22-30 12-4-7 25-12 3-16z"/>':'')+'</g></svg>'
  const mac=thuHinhO.filter(([o],i,a)=>p.eq[o]&&a.findIndex(t=>t[0]===o)===i).map(([o])=>itemName(p.eq[o]))
  return '<div class="hinhNguoi '+cl+'" role="img" aria-label="'+esc(p.name)+(cl?'':mac.length?' đang mặc: '+esc([...new Set(mac)].join(', ')):' chưa mặc gì')+'">'+fx+than+manh+'</div>'
 }
