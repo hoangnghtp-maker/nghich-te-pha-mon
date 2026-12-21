@@ -59,16 +59,20 @@ if(b.t<13&&roll(100)<(x.r?10:42))x.sockets=Array(1+roll(2)).fill(null)
 return x
 }
 function layout(items){
-// Xếp món to trước để ô lẻ không chặn chỗ của món lớn; vị trí trả về vẫn theo thứ tự trong túi.
-let used=new Set,spots=[],size=x=>isGear(x)?baseOf(x):{}
-let order=items.map((x,i)=>i).sort((a,b)=>{let A=size(items[a]),B=size(items[b]);return (B.h||1)-(A.h||1)||(B.w||1)-(A.w||1)||a-b})
+// Thử vài cách xếp (món cao trước, món to trước, theo thứ tự trong túi) rồi lấy cách dùng ít hàng nhất; vị trí trả về vẫn theo thứ tự trong túi.
+let size=x=>isGear(x)?baseOf(x):{},idx=items.map((x,i)=>i),best=null,bestEnd=Infinity
+let by=f=>[...idx].sort((a,b)=>f(size(items[b]))-f(size(items[a]))||a-b)
+for(let order of [by(z=>(z.h||1)*100+(z.w||1)),by(z=>(z.w||1)*(z.h||1)*100+(z.h||1)),by(z=>(z.w||1)*100+(z.h||1)),idx]){
+let used=new Set,spots=[],end=0
 for(let i of order){
 let {w=1,h=1}=size(items[i]),k=0
 for(;;k++){if(k%10+w>10)continue
 let cells=seq(w*h,n=>k+n%w+10*Math.floor(n/w))
-if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots[i]={k,w,h};break}}
+if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots[i]={k,w,h};end=Math.max(end,Math.floor(k/10)+h);break}}
 }
-return spots
+if(end<bestEnd){best=spots;bestEnd=end}
+}
+return best||[]
 }
 const fitsBag=x=>layout([...p.bag,x]).every(s=>Math.floor(s.k/10)+s.h<=4)
 function give(x){catalogItem(x);if(!fitsBag(x)){p.box.push(x);log('Hành trang đầy, gửi về rương riêng.')}else p.bag.push(x)
