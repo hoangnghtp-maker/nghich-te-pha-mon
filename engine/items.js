@@ -59,12 +59,14 @@ if(b.t<13&&roll(100)<(x.r?10:42))x.sockets=Array(1+roll(2)).fill(null)
 return x
 }
 function layout(items){
-let used=new Set,spots=[]
-for(let x of items){
-let {w=1,h=1}=isGear(x)?baseOf(x):{},k=0
+// Xếp món to trước để ô lẻ không chặn chỗ của món lớn; vị trí trả về vẫn theo thứ tự trong túi.
+let used=new Set,spots=[],size=x=>isGear(x)?baseOf(x):{}
+let order=items.map((x,i)=>i).sort((a,b)=>{let A=size(items[a]),B=size(items[b]);return (B.h||1)-(A.h||1)||(B.w||1)-(A.w||1)||a-b})
+for(let i of order){
+let {w=1,h=1}=size(items[i]),k=0
 for(;;k++){if(k%10+w>10)continue
 let cells=seq(w*h,n=>k+n%w+10*Math.floor(n/w))
-if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots.push({k,w,h});break}}
+if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots[i]={k,w,h};break}}
 }
 return spots
 }
