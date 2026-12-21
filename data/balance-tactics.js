@@ -2,7 +2,7 @@
 const BT=Object.freeze({
  // Phân bổ 10% lợi thế giữa công, né và giảm đòn. Phạt từng chỉ số khi dưới cấp.
  gap:5,above:[.04,.03,.03],below:.08,penalty:.6,fade:6,lowXP:.15,
- trialCap:[20,40,60],areaStep:18,realmBase:12,realmStep:1,runnerBase:17,
+ trialCap:[50,55,60],areaStep:5,realmBase:12,realmStep:1,runnerBase:17,
  // Kháng, giáp và thuốc. Ngưỡng bậc giới tính từ bậc 9.
  cap:75,difficulty:[0,40,100],region:10,high:8,realmRes:3,law:20,
  flask:45,duration:4,armor:.35,armorScale:5,weak:1.5,resist:55,immuneEvery:7,

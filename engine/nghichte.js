@@ -230,7 +230,7 @@ function trial(h,npc=false){
  if(r.done.includes(id))return
  const next=r.attempts[h],idx=(next*7+h*13)%monsters.length
  const waves=NT.trialSize
- start(seq(waves[h],i=>'e'+((idx+i)%monsters.length)),'ẩn',Math.max(NT.challengeMin,a.lv-p.diff*18))
+ start(seq(waves[h],i=>'e'+((idx+i)%monsters.length)),'ẩn',Math.max(NT.challengeMin,a.lv-p.diff*BT.areaStep))
  const script='q'+(r.attempts[h]?46+h:42+h)
  p.fight.trial={h,npc,id,script,escort:NT.escortLives}
  ntEvent('nhan_'+script)

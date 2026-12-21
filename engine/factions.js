@@ -56,7 +56,7 @@ const factionGearScore=x=>x.dur?1+Math.floor((baseOf(x).tier+x.r)/4):0
 function factionPace(armor=true){return p.lv+Object.entries(p.eq).reduce((sum,[slot,x])=>sum+(armor||slot!=='1'?factionGearScore(x):0),0)}
 function factionPower(id,offset){
  const n=factionInit(),rank=factionFoes[id]?.rank
- return n.fixed[id]??(factionPace()+(offset??(rank===4?4:rank===3?2:rank===2?1:rank===0?-1:0)))
+ return n.fixed[id]??(Math.max(factionPace(),maps[p.map].level)+(offset??(rank===4?4:rank===3?2:rank===2?1:rank===0?-1:0)))
 }
 function factionReady(id){
  const n=factionInit(),e=n.events,m=p.map,q=p.quests,core=i=>p.nt.cores.includes(coreQuests[i-1])
