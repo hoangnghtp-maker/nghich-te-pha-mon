@@ -139,3 +139,10 @@ vm.runInContext('('+thapTests+')()',ctx)
  assert(hinh.khac>=hinh.tong*.9,hinh.khac+'/'+hinh.tong)
  assert(hinh.fx);assert.match(hinh.canh[0],/cf-giang/);assert.match(hinh.canh[1],/cf-sao/);assert.equal(hinh.canh[2],'')
 }
+
+// Màn 360: số ô hành trang "40/40 ô" không được xuống dòng khi rương riêng có số ba chữ số trở lên.
+{
+ const css=fs.readFileSync(root+'thu-nghiem/thu.css','utf8')
+ assert.match(css,/\.chonKho>small\{[^}]*white-space:nowrap/)
+ assert.match(css,/\.chonKho \.tabCon\{[^}]*min-width:0/)
+}

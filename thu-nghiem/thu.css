@@ -273,7 +273,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tomTat span+span{border-left:1px solid var(--ke)}
 .tomTat b{display:block;color:#f3e6cf;font-size:13px;font-weight:600}
 .chonKho,.monDaChon{display:flex;align-items:center;justify-content:space-between;flex:none;gap:6px}
-.chonKho .tabCon{gap:2px}
+.chonKho .tabCon{gap:0;min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}.thuKhung .chonKho .tabCon button{padding:0 3px}.chonKho .tabCon em:empty{display:none}.chonKho>small{flex:none;white-space:nowrap}
 .chonKho .latNut{gap:3px}
 .thuKhung .chonKho .latNut button{width:30px}
 .tui .hanhTrang{
