@@ -22,7 +22,7 @@ const townWords=[
  ['Hội mua cả đai lưng người chết. Ta chỉ hỏi khóa còn lành không.','Sáng nay có người hỏi mua lược. Món ấy lâu rồi không ai cần.','Ngoài bãi có người vớt được sào gãy.','Tấm vé in bằng mực tàu, ngâm nước vẫn đọc được.'],
  ['Cửa kho đóng khi mặt trời lặn.','Còn hai người chưa đến nhận đồ.','Đừng đưa thẻ kho cho người lạ.','Ta nhận ra dấu Sát Bá. Hắn từng đóng dấu lên cả cửa kho.'],
  ['Đồng Tế Minh chỉ còn mười một lính cầm giáo. Ta không để họ chết vì ba xe lúa.','Ta cử một nửa đội gác đi hộ tống dân về làng.','Ở đầu cầu có một bậc đá bị mẻ. Ra đêm thì tránh nó.','Có cả thư từ trại phu rồi ư? Ta cử người hỏi nhà hắn.'],
- ['Ai ra khỏi cổng tiểu đệ cũng ghi tên, vậy mà lúc về chẳng ai báo cho tiểu đệ biết.','Ta ghi chỗ từng nhà dọn đến ở ngay sau trang ghi tên người mất.','Tháng này vé đò màu xanh. Tiền bối tìm được thì giữ cho mặt vé khỏi bẩn.','Đúng là chữ của lão Độ Phu rồi. Để tiểu đệ tìm người biết đường chèo qua khúc sông đó.'],
+ ['Ai ra khỏi cổng ta cũng ghi tên, vậy mà lúc về chẳng ai báo cho ta biết.','Ta ghi chỗ từng nhà dọn đến ở ngay sau trang ghi tên người mất.','Tháng này vé đò màu xanh. Ngài tìm được thì giữ cho mặt vé khỏi bẩn.','Đúng là chữ của lão Độ Phu rồi. Để ta tìm người biết đường chèo qua khúc sông đó.'],
  ['Ta đưa người Đồng Tế Minh tới bảo vệ xe chở nước, không phải tới giữ sổ hàng cho hội.','Xe đã tới trạm. Ta đợi họ dỡ xong mới tháo giáp.','Qua chỗ trũng thì đi cách nhau ra, kẻo một mũi tên trúng cả hai người.','Sổ ghi nước còn đủ cho một lượt xe. Ta cho lính uống sau dân.'],
  ['Ta pha một ấm cho mười hai người. Nước giếng còn đắt hơn trà.','Thương hội hạ giá nước. Ta pha được thêm một ấm trà.','Nước mới kéo lên còn cát. Khách đợi lá trà lắng xuống rồi hãy uống.','Thẻ xe nước đổi được một vò nhỏ. Khách cầm chắc, gió giật mất đấy.'],
  ['Rèn xong lấy gì tôi thép? Ta đổi cả bộ đục lấy nửa thùng nước.','Có nước là ta rèn kéo trước. Cái kéo cả phố dùng chung cùn quá rồi.','Cậu lính gác đèo vừa đặt bộ khóa giá bằng năm ngày công.','Hèn gì lính ở đèo tiêu nhiều bạc thế. Chìa khóa do ta rèn nên ta nhớ từng cái.'],
@@ -49,7 +49,7 @@ const townWords=[
  ['Bọn trẻ dưới đê đếm giỏi lắm. Đêm nào chúng cũng đếm xem nhà mình còn thiếu mấy người.','Đêm qua lão ngủ quên, đến sáng vẫn cầm bút.','Xây đê phải biết viên đá đầu tiên đặt ở đâu. Muốn phá một cái bệ thì cũng phải xem nó đặt trên nền gì.','Hai nửa bản vẽ khớp rồi. Lão cứ lo dưới đoạn đê đó có một khoảng rỗng.']
 ]
 const remembered=[
- ['Lão Độ Phu đã chèo được ba chuyến. Chuyến nào lão cũng hỏi tiền bối về chưa.','Thuốc mua bằng bạc thuê đò đã hạ được cơn sốt. Tấm vé của lão Độ Phu, tiểu đệ vẫn giữ.'],
+ ['Lão Độ Phu đã chèo được ba chuyến. Chuyến nào lão cũng hỏi ngài về chưa.','Thuốc mua bằng bạc thuê đò đã hạ được cơn sốt. Tấm vé của lão Độ Phu, ta vẫn giữ.'],
  ['Đoàn xe được chia nước đã trở lại. Nghe tiếng bao gạo rơi xuống sàn mà lòng ta nhẹ hẳn.','Bạc bán nước đổi được mấy tấm khiên. Người mẹ ở cuối hàng vẫn ngồi chờ mưa.'],
  ['Người thợ giữ lời. Hắn kể trước cả xưởng giờ giao đao và tên người nhận hàng.','Mất tiền công, người thợ bỏ phố. Mẹ hắn tới tìm, ta không biết chỉ bà đi đâu.'],
  ['Đêm mở cửa miễn phí, bà cụ cuối hàng vào được tận nhà con gái. Bà nhờ lão cảm ơn.','Hai hàng cọc chịu được đợt nước. Nhưng đêm thu phí, mấy nhà trên đê phải ngủ dưới bạt.']
@@ -57,7 +57,7 @@ const remembered=[
 function dockMemory(id){
  const lead=leadOf(p)
  if(lead&&p.quests[22]===3){
-  if(id==='n7'&&p.choices[0]==null)return 'Bà Cúc đòi tiểu đệ ghi cả tên người bà dìu qua đê. Bà sợ nhà họ tới tìm mà không có trong sổ.'
+  if(id==='n7'&&p.choices[0]==null)return 'Bà Cúc đòi ta ghi cả tên người bà dìu qua đê. Bà sợ nhà họ tới tìm mà không có trong sổ.'
  }
  if(dockRelief(id,p)){
   if(!lead)return 'Ta vừa thay phiên gác. Đội canh đang đếm người từ đê về để dọn chỗ ngủ trong kho.'
