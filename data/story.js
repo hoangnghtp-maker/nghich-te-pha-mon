@@ -44,7 +44,7 @@ const leads={
   result:'Ta chém con quái đang cắn gấu áo bà Cúc rồi dìu bà qua doi bùn. Đến khi cả hai lên được bờ, xe phu đã khuất sau rặng liễu.',
   note:'Ta cứu bà Cúc ở Liễu Bi. Bọn chở phu đã chạy thoát.',
   lam:'Bà Cúc nằm ở gian trong. Lúc ta rửa chân cho bà, bà chỉ lo bùn làm bẩn chăn.',
-  scribe:'Bà Cúc mang sang một rổ cá để trả ơn tiền bối. Tiểu đệ đành lấy bạc mình mua lại, bà mới chịu đem về.',
+  scribe:'Bà Cúc mang sang một rổ cá để trả ơn ngài. Ta đành lấy bạc mình mua lại, bà mới chịu đem về.',
   sand:'Bà Cúc gửi mấy bọc muối lên đây. Đoàn chở nước mang muối theo để khỏi phải đổi cả vò nước lấy một nhúm.',
   forge:'Bà Cúc gửi một gói cơm cho đám thợ. Ta nhìn lá gói thì thấy bà ghi tên ngươi.',
   levee:'Bà Cúc đã qua đê trước. Bà đang nấu cháo ngoài sân cho người mới tới, ngươi nhìn khói bếp bên kia đê là thấy.',
@@ -54,7 +54,7 @@ const leads={
   result:'Ta rạch dấu trên thân cây liễu rồi bám theo xe chở phu đến trại. Khi đội canh tới, họ cắt dây cho sáu người. Chiếc xe chở bà Cúc đã rời trại.',
   note:'Ta theo xe phu và chỉ đường cứu sáu người. Bà Cúc vẫn bị giữ.',
   lam:'Sáu người đã được đưa lên đò. Ta hỏi họ thì biết bọn lính đưa bà Cúc đi trên chiếc xe đầu tiên.',
-  scribe:'Sáu người từ trại phu đã lăn tay vào sổ. Tiểu đệ vẫn để trống chỗ của bà Cúc.',
+  scribe:'Sáu người từ trại phu đã lăn tay vào sổ. Ta vẫn để trống chỗ của bà Cúc.',
   sand:'Người phu ở trạm mà cậu cứu đã nhận ra xe của chúng ở giếng cạn. Anh ấy thấy bà Cúc vẫn tự đi được.',
   forge:'Bà Cúc bị chở qua phố rèn trên xe tù. Thợ ta nhặt được một mảnh gỗ bà bẻ từ thành xe, trên đó bà khắc dấu giống dấu ngươi rạch ở Liễu Bi.',
   levee:'Ta thấy dấu bà Cúc khắc ở miệng cống. Bọn chúng chắc đã đưa xe chở tù xuống dưới đê.',
@@ -84,6 +84,8 @@ function storyGoal(v){
  if(v.quests[22]===3)return 'Cừu Liệt giữ lõi cuối cho Dị Quân. Ta phải tới Khai Môn Đài trước khi cổng mở.'
  if(v.quests[17]===3)return 'Ta mang Phá Môn xuống Mạt Thế Đê. Tạ Hải còn giữ lối vào Thủy Táng Địa Cung.'
  if(v.quests[11]===3)return 'Ta lên Vân Lô tìm lõi thứ bảy. Lục Dung biết đường vào Thiên Công Phường.'
+ if(v.quests[10]===3)return 'Lõi Khô Tỉnh và Cẩm Lĩnh đã vỡ. Ta còn phải vào Hoàng Sa Điện, nơi Nữ Đế giữ lõi cuối của vùng cát.'
+ if(v.quests[7]===3)return 'Đoàn xe chở nước đã qua được Hổ Phách Khâu. Ta phải phá lõi ở Khô Tỉnh và Cẩm Lĩnh trước khi vào Hoàng Sa Điện.'
  if(v.quests[5]===3)return 'Ta tới Thái Dương Thị tìm tháp tiếp theo. Đoàn xe chở nước qua Hổ Phách Khâu đang cần người mở đường.'
  return 'Ta phải tìm đường tới tháp phía bắc. Ôn Lam đang đợi tin từ Liễu Bi.'
 }

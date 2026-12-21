@@ -171,7 +171,7 @@ function treat(){
  a.wound=false;a.hp=maxAlly(a);a.mp=NT.mana
 }
 const allyTech={
- 0:['Đỡ vai','Chia sức đòn thường kế tiếp với ngươi.'],
+ 0:['Đỡ vai','Chia sức đòn thường kế tiếp với ta.'],
  2:['Linh vệ','Gọi linh thể tăng sức đánh và đỡ một phần đòn thường.'],
  3:['Tiếp sức','Chữa cho người bị thương nặng hơn.'],
  4:['Tên ghìm','Bắn vào khớp chân khi địch lấy đà, giảm sức đòn lớn.']
@@ -230,7 +230,7 @@ function trial(h,npc=false){
  if(r.done.includes(id))return
  const next=r.attempts[h],idx=(next*7+h*13)%monsters.length
  const waves=NT.trialSize
- start(seq(waves[h],i=>'e'+((idx+i)%monsters.length)),'ẩn',Math.max(NT.challengeMin,a.lv-p.diff*18))
+ start(seq(waves[h],i=>'e'+((idx+i)%monsters.length)),'ẩn',Math.max(NT.challengeMin,a.lv-p.diff*BT.areaStep))
  const script='q'+(r.attempts[h]?46+h:42+h)
  p.fight.trial={h,npc,id,script,escort:NT.escortLives}
  ntEvent('nhan_'+script)

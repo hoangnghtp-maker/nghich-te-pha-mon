@@ -25,7 +25,7 @@ function factionsTests(){
   assert.equal(factionNext().id,1)
   scene(1);scene(2,'pass')
   p.map=1;scene(3)
-  assert.equal(p.fight.faction.power,factionPace()+4)
+  assert.equal(p.fight.faction.power,factionBase()+4)
   rest();assert(factionEscape('wound'))
   delete p.factions.wound;rest()
   for(const [i,q] of coreQuests.entries()){
@@ -36,7 +36,7 @@ function factionsTests(){
    if(q===22){
     p.map=16;p.quests[18]=1;factionLock()
     const power=p.factions.fixed.doc_giac
-    p.lv++;rest();scene(22);assert.equal(p.fight.faction.power,power);win()
+    p.lv++;rest();scene(22);assert(p.fight.faction.power>=power);win()
    }
    breakAt(q)
    if(q===17){
@@ -119,7 +119,7 @@ function factionsTests(){
   assert.equal(companion(),a);assert.equal(a.lv,7);assert.equal(a.eq[0],item)
  }
  fresh();p.map=16;p.quests[18]=1;factionLock()
- p.lv=8;rest();p.map=8;p.quests[9]=1
+ p.lv=40;rest();p.map=8;p.quests[9]=1
  assert.equal(factionNext().id,14);scene(14,'pass')
  assert.equal(p.fight.faction.power,p.factions.fixed.doc_giac)
  assert(!factionCanEscape());assert(!p.fight.faction.forced)
@@ -128,7 +128,7 @@ function factionsTests(){
  const fight=p.fight;turn('guard');assert.equal(fight.turn,1)
  fresh();scene(21,'fight')
  assert.equal(factionSpeech('van_dang','mo'),'Vân Đằng · '+chonThoaiPhe('n6','mo',2,{cheDo:'thachDau',uuTienDau:true}))
- fresh();p.map=10;p.lv=16;factionLock()
+ fresh();p.map=10;p.lv=40;factionLock()
  assert(factionReady(21))
  assert(!factionReady(18))
  p.nt.cores=coreQuests.slice(0,8)

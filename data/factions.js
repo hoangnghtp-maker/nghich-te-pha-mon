@@ -20,7 +20,7 @@ const factionEvents=[
  ['Trận kiệt sức','Á Kình vừa chìm, ta phải chống vũ khí mới đứng được. Lính Liệp Hồn Đường đã chặn lối về. Tên đứng đầu chĩa đao vào cái lõi trong tay ta.'],
  ['Giá nước','Ở Thái Dương Thị, người bán cân từng gàu nước bằng cân đồng. Người giữ cân xem thẻ của ta rồi mới báo giá. Một bà lão đứng chờ dốc cả túi tiền mà vẫn không mua nổi nửa gàu.'],
  ['Đoàn nước','Bánh xe chở nước lún tới trục ở Hổ Phách Khâu. Lúc ta xuống đẩy xe, ta thấy mấy tên quấn khăn đỏ ngóc đầu sau đồi cát. Bọn chúng nhắm bắn vào chum nước chứ không nhắm vào người.'],
- ['Lời mời của Kim Bát Nương','Kim Bát Nương mời ta vào làm khách khanh cho hội. Mụ mở sổ rồi đưa ta giấy giao hàng có đóng dấu đỏ. Nếu ta đưa hàng tới nơi, mụ sẽ cho ta mua đồ hiếm trong kho.'],
+ ['Lời mời của Kim Bát Nương','Kim Bát Nương mời ta vào làm khách khanh cho hội, tức là người ngoài được hội trả tiền thuê đánh giúp. Bà ta mở sổ rồi đưa ta giấy giao hàng có đóng dấu đỏ. Nếu ta đưa hàng tới nơi, bà ta sẽ cho ta mua đồ hiếm trong kho.'],
  ['Rượu của Cừu Liệt','Cừu Liệt rót hai chén rồi lấy vò rượu chặn góc bản đồ. Hắn đặt tay lên lối vào Hoàng Sa Điện. Hắn đã để sẵn một kiện vũ khí cạnh ghế cho ta.'],
  ['Khách điếm nửa đêm','Ta giật mình vì tiếng then cửa rơi xuống đất. Ta còn chưa kịp lấy giáp trên vách hay túi thuốc dưới gối. Ba tên cầm dao đã vén màn giường.'],
  ['Vết thương','Ôn Lam thay băng cho ta bên ngọn đèn sắp tắt. Nàng kể người nhà thường phơi lá thuốc trên mái. Đêm quái tràn vào bến, nàng chỉ kịp vơ một nắm hạt giống.'],

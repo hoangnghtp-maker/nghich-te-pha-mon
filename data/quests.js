@@ -47,10 +47,10 @@ const choices=[
  ['Mở cửa đê miễn phí','Thu phí qua đê','Ta thấy các nhà dưới đê đã có người về thắp đèn.','Ta gặp mấy nhà phải căng lều trên mặt đê vì không đủ bạc qua cửa.']
 ]
 const dilemmas=[
- 'Ta thấy Tử Vân đặt tấm vé đò ướt bên túi bạc. “Có người thấy lão Độ Phu bám vào cọc giữa dòng. Tiểu đệ phải lấy tiền thuốc tuần này mới đủ thuê đò cứu lão. Nếu giữ bạc mua thuốc, tiểu đệ sẽ trả tiền công cho tiền bối hộ tống chuyến thuốc.”',
- 'Ta nhìn Ngọc Tàm dốc vò nước cuối cùng vào chum. “Nếu ta chia đều nước thì đoàn xe đi được tới trạm. Nếu bán, ta đủ tiền mua khiên và trả công cho các hạ. Mấy nhà không có tiền mua nước sẽ phải quay về.”',
- 'Ta nghe người thợ xin giữ tiền công nuôi mẹ, đổi lại hắn sẽ khai chuyện thương hội bán đao cho Liệp Hồn Đường. Xích Đồng đặt túi bạc lên bàn. “Nếu ta lấy túi bạc này, ta đủ tiền trả cho người gác xưởng và các hạ. Nhưng hắn sẽ không khai.”',
- 'Ta nghe tiếng ổ khóa xoay khi Văn Sử tra chìa. “Thu phí thì đủ tiền mua cọc chống đê và trả công cho các hạ. Mà trời sắp mưa to, mấy nhà ngoài kia lấy đâu ra tiền?”'
+ 'Ta thấy Tử Vân đặt tấm vé đò ướt bên túi bạc. “Có người thấy lão Độ Phu bám vào cọc giữa dòng. Ta phải lấy tiền thuốc tuần này mới đủ thuê đò cứu lão. Nếu giữ bạc mua thuốc, ta sẽ trả tiền công cho ngài hộ tống chuyến thuốc.”',
+ 'Ta nhìn Ngọc Tàm dốc vò nước cuối cùng vào chum. “Nếu ta chia đều nước thì đoàn xe đi được tới trạm. Nếu bán, ta đủ tiền mua khiên và trả công cho cậu. Mấy nhà không có tiền mua nước sẽ phải quay về.”',
+ 'Ta nghe người thợ xin giữ tiền công nuôi mẹ, đổi lại hắn sẽ khai chuyện thương hội bán đao cho Liệp Hồn Đường. Xích Đồng đặt túi bạc lên bàn. “Nếu ta lấy túi bạc này, ta đủ tiền trả cho người gác xưởng và cậu. Nhưng hắn sẽ không khai.”',
+ 'Ta nghe tiếng ổ khóa xoay khi Văn Sử tra chìa. “Thu phí thì đủ tiền mua cọc chống đê và trả công cho cậu. Mà trời sắp mưa to, mấy nhà ngoài kia lấy đâu ra tiền?”'
 ]
 function choiceNote(i){
  if(i===0)return leadOf(p)?.note||''
@@ -113,7 +113,7 @@ const dockJobs={
  3:'Ta vừa thấy ba chiếc thuyền bị chìm ngoài Tang Trạch. Đó là thuyền chở dân rời bến sáng nay.',
  4:'Ta theo dây neo của chiếc thuyền cuối tới một vũng sâu. Hư Linh Ngư Lão giữ lối xuống chân tháp.',
  5:'Ta thấy Á Kình quẫy đuôi ngoài cồn Triều Khẩu. Cậu cẩn thận, nước có thể xô cậu vào cọc neo.',
- 25:'Tiểu đệ muốn tìm bản lệnh Sát Bá đem ra trước cửa kho lúa. Có giấy trong tay, người giữ kho mới dám khai.',
- 26:'Bác ấy đứng ngoài hiên từ sáng để đợi thư con trai ở Tang Trạch. Tiền bối qua đó được không?',
- 27:'Bản đồ đường qua trạm nước rách mất một góc. Tiểu đệ muốn xin tiền bối tìm một bản khác ở Triều Khẩu.'
+ 25:'Ta muốn tìm bản lệnh Sát Bá đem ra trước cửa kho lúa. Có giấy trong tay, người giữ kho mới dám khai.',
+ 26:'Bác ấy đứng ngoài hiên từ sáng để đợi thư con trai ở Tang Trạch. Ngài qua đó được không?',
+ 27:'Bản đồ đường qua trạm nước rách mất một góc. Ta muốn xin ngài tìm một bản khác ở Triều Khẩu.'
 }

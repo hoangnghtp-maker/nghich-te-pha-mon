@@ -113,3 +113,36 @@ function thapTests(){
  console.log('OK: 9 towers, guard gate, loot reruns with wait, one-time tower sets, Tinh Không odds, equal level, new slots')
 }
 vm.runInContext('('+thapTests+')()',ctx)
+
+// Hình nhân vật theo đồ đang mặc, viền tia chớp của đồ Độc bản, hiệu ứng đủ bộ, cảnh cao trào
+{
+ const hinh=vm.runInContext(`(()=>{
+  resume(0,null);create(0,'An',[0,4,5]);const tran=thuHinh()
+  const S=sets.find(s=>s.name==='Viêm Băng');let n=0
+  for(const id of S.parts){const x=make(baseOf({id}),3,S);x.known=true;const sl=baseOf(x).slot;p.eq[sl===21?10:sl===20?9:sl]=x;if(++n===5)break}
+  const thieu=thuHinh()+thuBoTen()
+  for(const id of S.parts){const x=make(baseOf({id}),3,S);x.known=true;const sl=baseOf(x).slot;p.eq[sl===21?10:sl===20?9:sl]=x}
+  const u=unique(uniques.find(u=>baseOf({id:u.base}).slot===0));u.known=true;p.eq[0]=u
+  const r=unique(towerRelics[0]);r.known=true;p.eq[6]=r
+  const du=thuHinh()+thuBoTen();p.eq[1].dur=0;const hong=thuHinh()+thuBoTen();p.eq[1].dur=40
+  return {tran,thieu,du,hong,relic:new Set(towerRelics.map(v=>thuHao({r:4,unique:v.id}).join())).size,u:thuHao(u),r:thuHao(r),thuong:thuHao(p.eq[1]),uid:u.unique,rid:r.unique,
+   khac:new Set(uniques.map(v=>thuHao({r:4,unique:v.id}).join())).size,tong:uniques.length,
+   fx:sets.filter(s=>s.tower).every(s=>thuBoFx[s.name]),canh:[thuCanhFx('gap_su_gia')[1],thuCanhFx('ha_su_gia')[1],thuCanhFx('nhan_q1')[1]]}
+ })()`,ctx)
+ assert.doesNotMatch(hinh.thieu,/boFx|Đủ bộ/)
+ assert.doesNotMatch(hinh.hong,/boFx|Đủ bộ/,'món trong bộ bị hỏng thì mất hiệu ứng đủ bộ')
+ assert.equal(hinh.relic,3,'ba báu vật Tinh Không mỗi món một màu và nhịp riêng')
+ assert.match(hinh.du,/boFx fx-viem/);assert.match(hinh.du,/Đủ bộ Viêm Băng/)
+ assert.match(hinh.du,new RegExp('data-art="'+hinh.uid+'"[^>]*class="art hao'))
+ assert.match(hinh.du,new RegExp('data-art="'+hinh.rid+'"[^>]*class="art hao haoSao'))
+ assert.match(hinh.u[1],/--tia:url\(#tia[0-3]\)/);assert.match(hinh.r[0],/haoSao/);assert.equal(hinh.thuong[0],'')
+ assert(hinh.khac>=hinh.tong*.9,hinh.khac+'/'+hinh.tong)
+ assert(hinh.fx);assert.match(hinh.canh[0],/cf-giang/);assert.match(hinh.canh[1],/cf-sao/);assert.equal(hinh.canh[2],'')
+}
+
+// Màn 360: số ô hành trang "40/40 ô" không được xuống dòng khi rương riêng có số ba chữ số trở lên.
+{
+ const css=fs.readFileSync(root+'thu-nghiem/thu.css','utf8')
+ assert.match(css,/\.chonKho>small\{[^}]*white-space:nowrap/)
+ assert.match(css,/\.chonKho \.tabCon\{[^}]*min-width:0/)
+}
