@@ -10,15 +10,15 @@ const TW=Object.freeze({
 })
 // [môi trường, các họ quái (chỉ số trong families), câu tả khi đứng trước tháp]
 const towerEnv=[
- ['Thảo nguyên',[2,1],'Cỏ ở đây cao ngang ngực. Bầy sói và quỷ sừng chạy thành đàn quanh chân tháp.'],
+ ['Bãi bùn ven sông',[2,1],'Bãi bùn Thiết Miêu Than lổn nhổn neo sắt gãy, nước sông liếm tới tận chân tháp. Bầy sói và quỷ sừng chạy thành đàn trên bãi.'],
  ['Đầm lầy',[0,3],'Nước đầm đen và hôi. Xác trôi và bọ cạp độc nằm lẫn dưới lớp bùn quanh tháp.'],
- ['Biển',[6,5],'Sóng đánh vào chân tháp. Giao long và tinh linh nước bơi vòng quanh, chờ người xuống thuyền.'],
- ['Sương mù',[5,0],'Sương dày tới mức ta không thấy mũi giày của mình. Trong sương có tiếng chân kéo lê.'],
- ['Rừng rậm',[3,2],'Cây che kín trời. Bọ cạp bám trên thân cây, sói nằm phục dưới các bụi rậm.'],
- ['Sa mạc',[7,3],'Cát nóng bỏng chân. Những bộ giáp sắt không người đứng canh giữa các cồn cát.'],
- ['Dung nham',[1,5],'Đá dưới chân đỏ rực. Quỷ sừng lội qua dòng dung nham như lội suối.'],
- ['Băng tuyết',[5,6],'Hơi thở của ta đóng thành sương. Mặt nước quanh tháp đã đông cứng, bên dưới có bóng giao long.'],
- ['Thành thị',[4,7],'Đây từng là phố của người. Những kẻ sống trong này đã bỏ loài người, theo quỷ để đổi lấy sức mạnh.']
+ ['Cửa sông',[6,5],'Sông đổ ra biển ở đây, sóng đánh vào chân tháp. Giao long và tinh linh nước bơi vòng quanh, chờ người xuống thuyền.'],
+ ['Giếng khô',[5,0],'Gió cát cuộn thành một màn bụi đục quanh miệng giếng cạn, ta không thấy nổi mũi giày mình. Trong bụi có tiếng chân kéo lê.'],
+ ['Đèo cát',[3,2],'Đường đèo hẹp giữa những cột đá đỏ. Bọ cạp bám trên vách đá, sói nằm phục sau các tảng đá.'],
+ ['Sa mạc',[7,3],'Cát nóng bỏng chân. Những bộ giáp sắt không người đứng canh giữa các cồn cát, dọc bậc đá dẫn lên điện.'],
+ ['Lò rèn',[1,5],'Lò trong xưởng vẫn đỏ rực, xỉ sắt chảy thành rãnh dưới chân. Quỷ sừng lội qua dòng xỉ nóng như lội suối.'],
+ ['Địa cung ngập nước',[5,6],'Nước dưới đê rỉ vào từng gian mộ, lạnh buốt tới xương. Bóng giao long lượn dưới mặt nước đen.'],
+ ['Đài cổng',[4,7],'Lính Liệp Hồn Đường đóng chốt quanh chân đài. Chúng đã bỏ loài người, theo Dị Quân để đổi lấy sức mạnh.']
 ]
 const towers=coreQuests.map((q,i)=>{
  const m=maps[quests[q].m],row=Math.min(9,Math.floor(+m.mobs[0].slice(1)/8))
