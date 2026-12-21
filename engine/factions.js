@@ -54,9 +54,13 @@ function factionAssign(q,id){
 }
 const factionGearScore=x=>x.dur?1+Math.floor((baseOf(x).tier+x.r)/4):0
 function factionPace(armor=true){return p.lv+Object.entries(p.eq).reduce((sum,[slot,x])=>sum+(armor||slot!=='1'?factionGearScore(x):0),0)}
+// Sức ba phe đi theo tháp của vùng đang đứng, không theo sức người chơi: cùng cấp với vùng, máu và công bằng FACTION_VS_TOWER lần quái tháp.
+// Phe giữ thêm một lõi tháp thì người của phe đó mạnh thêm FACTION_PER_CORE; giữ cả 9 lõi vẫn dưới sức tháp.
+const FACTION_VS_TOWER=.8,FACTION_PER_CORE=.02
+function factionBase(){return maps[p.map].level}
 function factionPower(id,offset){
  const n=factionInit(),rank=factionFoes[id]?.rank
- return n.fixed[id]??(factionPace()+(offset??(rank===4?4:rank===3?2:rank===2?1:rank===0?-1:0)))
+ return Math.max(n.fixed[id]??0,factionBase()+(offset??(rank===4?4:rank===3?2:rank===2?1:rank===0?-1:0)))
 }
 function factionReady(id){
  const n=factionInit(),e=n.events,m=p.map,q=p.quests,core=i=>p.nt.cores.includes(coreQuests[i-1])
@@ -80,7 +84,7 @@ function factionReady(id){
  case 18:return core(7)
  case 19:return n.weapon&&n.rel.liep<3&&!e[24]
  case 20:return m>=10&&n.lam>=2&&companion()?.id==='n0'&&activePartner()
- case 21:return m>=10&&m<15&&!core(8)&&!n.vanDead&&factionPace()>n.fixed.van_dang
+ case 21:return m>=10&&m<15&&!core(8)&&!n.vanDead&&factionPace()>factionPower('van_dang')
  case 22:return m===16&&q[18]>=1
  case 23:return core(8)
  case 24:return m===19&&q[23]===1&&!core(9)
@@ -156,7 +160,8 @@ function factionStart(id,ids,opt={}){
  const profiles={sat_ba:[1.2,1.15],anh_that:[.9,1.3],thiet_lang:[1.4,1.1],hac_tieu:[1.3,.95],van_dang:[1.35,1.05],doc_giac:[1.5,1.2],b11:[1.2,1.08]}
  for(const x of f.es){
   const [hp,atk]=profiles[x.id]??[[.85,.85],[1,1],[1.15,1.12]][factionFoes[x.id]?.rank??1]
-  x.max=x.hp=Math.ceil(x.max*hp);x.atk=Math.ceil(x.atk*atk)
+  const house=factionFoes[x.id]?.house,k=f.kind==='trùm'?1:FACTION_VS_TOWER*(1+FACTION_PER_CORE*(house?factionCount(house):0))
+  x.max=x.hp=Math.ceil(x.max*hp*k);x.atk=Math.ceil(x.atk*atk*k)
  }
  if(opt.forced)f.es[0].clock=BB.period[f.es[0].tier]-1
  const line=factionSpeech(ids[0],'mo',f)
@@ -192,7 +197,7 @@ function factionEscape(cost,where,i){
   const a=activePartner()
   if(!a)return false
   const power=a.lv+Object.values(a.eq).reduce((s,x)=>s+factionGearScore(x),0)
-  factionAllyState(a.id,power+4>=f.faction.power?'bị bắt':'chết',f.es[0].id)
+  factionAllyState(a.id,power+2>=f.faction.power?'bị bắt':'chết',f.es[0].id)
  }else if(cost==='wound'){n.wound=true;p.gold=0}
  else return false
  shareReport(f);p.fight=null
@@ -223,10 +228,10 @@ calc=function(eq=p.eq){
 }
 function factionLock(){
  const n=factionInit()
- if(p.map<5||p.map===5)n.fixed.van_dang??=factionPace()+3
- if(p.map===5&&!n.vanLocked){n.fixed.van_dang=factionPace()+3;n.vanLocked=true}
- if(p.map===16&&p.quests[18]>=1)n.fixed.doc_giac??=factionPace()
- if(p.map===19&&p.quests[23]===1)n.fixed.b11??=factionPace()+4
+ if(p.map<5||p.map===5)n.fixed.van_dang??=factionBase()+3
+ if(p.map===5&&!n.vanLocked){n.fixed.van_dang=factionBase()+3;n.vanLocked=true}
+ if(p.map===16&&p.quests[18]>=1)n.fixed.doc_giac??=factionBase()
+ if(p.map===19&&p.quests[23]===1)n.fixed.b11??=factionBase()+4
 }
 function factionSupport(f){
  const n=factionInit()
@@ -274,7 +279,7 @@ function factionDefeat(f){
   p.fight=null;p.hp=1;factionFinish(id,'thua');log('Vân Đằng hạ kiếm. Trận tỷ thí đã kết thúc.')
   return false
  }
- const a=companion()
+ const a=companion()?.trip?null:companion()
  return old=>{
   const v=factionInit(old)
   v.events[id]='thua'
@@ -354,7 +359,7 @@ function factionChoose({id,ally},choice){
  case 7:
   if(choice==='cede'){factionAssign(5,'liep');return finish()}
   if(choice==='escape'&&p.hp*2<calc().hp)return
-  return battle(['sat_ba','liep1'],{offset:2,forced:choice==='escape'&&p.hp*2>=calc().hp})
+  return battle(['sat_ba','liep1'],{offset:2,escape:choice==='escape',forced:choice==='escape'&&p.hp*2>=calc().hp})
  case 8:factionKnow('kim');return finish()
  case 9:
   if(choice==='fight')return battle(['liep1','liep0','liep0'])
@@ -426,4 +431,42 @@ function factionChoose({id,ally},choice){
  }
  case 32:n.deserters=true;if(!companion()&&!n.allies.n5)factionRecruit('n5');return finish()
  }
+}
+
+// Pháp Sư đứng sau người chắn: lính mượn trâu hơn và đỡ 2 trong 3 đòn thường (nghề khác 1 trong 3).
+const HO_PHAP=Object.freeze({life:1.15})
+// Tử Linh Sư giữ một cái xác để gọi lên. grade: sức vật triệu hồi theo hạng xác (quái thường, tinh anh, trùm); human: xác người (lính, thủ lĩnh phe).
+// Xác thấp hơn ta quá `stale` cấp thì yếu đi. Dùng xác người `uses` trận thì Đồng Tế Minh ghét thêm một bậc; đã Thù địch thì `hunt`% lần đi săn bị họ chặn đánh.
+const XAC=Object.freeze({grade:[1.1,1.25,1.5],human:[1.4,1.75],stale:5,old:.8,quay:.5,uses:3,hunt:25})
+function xacCua(x,L){
+ const h=factionFoes[x.id]?.house?factionFoes[x.id]:null,boss=!!foes[x.id].boss
+ return {name:foes[x.id].name,lv:L,human:!!h,k:h?XAC.human[h.rank>=3||boss?1:0]:XAC.grade[boss?2:x.tier?1:0]}
+}
+function xacSuc(c=p.xac){return c?c.k*(c.lv<p.lv-XAC.stale?XAC.old:1):1}
+function xacTen(c){return c.name+' cấp '+c.lv+(c.human?' (xác người)':'')}
+function xacSauTran(f){
+ if(p.c!==2||f.faction?.duel)return
+ const all=f.es.map(x=>xacCua(x,f.L)),best=l=>l.sort((a,b)=>xacSuc(b)-xacSuc(a))[0]
+ const beast=best(all.filter(c=>!c.human)),man=best(all.filter(c=>c.human))
+ if(beast&&xacSuc(beast)>xacSuc()){p.xac=beast;log('Ta giữ lại xác '+xacTen(beast)+' để gọi lên trong trận sau.','#b79cff')}
+ p.xacNguoi=man&&xacSuc(man)>xacSuc()?man:null
+ if(p.xacNguoi)log('Xác '+p.xacNguoi.name+' còn nguyên. Ta có thể lấy nó trong bảng Đi cùng, nhưng Đồng Tế Minh sẽ không tha kẻ dùng xác người.','#b79cff')
+}
+function xacLay(){if(p.xacNguoi){p.xac=p.xacNguoi;p.xacNguoi=null}}
+function xacBo(){p.xac=null}
+function xacDung(f){
+ if(p.c!==2||!p.xac)return 1
+ if(p.xac.human&&!f.xacNguoi){
+  f.xacNguoi=true
+  const n=factionInit()
+  n.xac=(n.xac||0)+1
+  if(n.xac%XAC.uses===0&&n.rel.minh>0){factionShift('minh',-1);log('Tin ta gọi xác người lên đã tới tai Đồng Tế Minh. Họ ghét ta thêm một bậc.','#ff9a8a')}
+ }
+ return xacSuc()
+}
+function xacBiSan(){
+ if(p.c!==2||!p.xac?.human||factionInit().rel.minh>0||roll(100)>=XAC.hunt)return false
+ log('Người của Đồng Tế Minh chặn đường: “Kẻ đào xác người kia, đứng lại!”','#ff9a8a')
+ factionStart(0,['minh2','minh1'],{escape:true})
+ return !!p.fight
 }

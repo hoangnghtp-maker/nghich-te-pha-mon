@@ -2076,7 +2076,7 @@ const thoaiPhe={
     lanh:'“Đứng vào khoảng trống này. Trận này chỉ thử sức, không lấy mạng. Để ta xem ngươi đã tiến bộ đến đâu.”',
     thuong:'“Lâu rồi ta chưa đấu với người ngang sức. Hôm nay ta với ngươi đấu một trận sòng phẳng, không giữ tay.”',
     than:'“Nghe tin cậu phá tới lõi thứ bảy, ta mừng lắm. Nào, cho lão già này thử xem giờ cậu đánh mạnh đến đâu!”',
-    dongMinh:'“Cậu đã đuổi kịp ta rồi đấy. Đừng nể mặt tiền bối, hôm nay hai ta đánh một trận thật đã tay!”'
+    dongMinh:'“Cậu đã đuổi kịp ta rồi đấy. Đừng nể ta lớn tuổi hơn, hôm nay hai ta đánh một trận thật đã tay!”'
    },
    tucGian:[
     '“Đừng có nương tay với ta! Coi thường một lão già như thế là thất lễ đấy!”',

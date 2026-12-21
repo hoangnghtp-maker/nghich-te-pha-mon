@@ -59,14 +59,20 @@ if(b.t<13&&roll(100)<(x.r?10:42))x.sockets=Array(1+roll(2)).fill(null)
 return x
 }
 function layout(items){
-let used=new Set,spots=[]
-for(let x of items){
-let {w=1,h=1}=isGear(x)?baseOf(x):{},k=0
+// Thử vài cách xếp (món cao trước, món to trước, theo thứ tự trong túi) rồi lấy cách dùng ít hàng nhất; vị trí trả về vẫn theo thứ tự trong túi.
+let size=x=>isGear(x)?baseOf(x):{},idx=items.map((x,i)=>i),best=null,bestEnd=Infinity
+let by=f=>[...idx].sort((a,b)=>f(size(items[b]))-f(size(items[a]))||a-b)
+for(let order of [by(z=>(z.h||1)*100+(z.w||1)),by(z=>(z.w||1)*(z.h||1)*100+(z.h||1)),by(z=>(z.w||1)*100+(z.h||1)),idx]){
+let used=new Set,spots=[],end=0
+for(let i of order){
+let {w=1,h=1}=size(items[i]),k=0
 for(;;k++){if(k%10+w>10)continue
 let cells=seq(w*h,n=>k+n%w+10*Math.floor(n/w))
-if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots.push({k,w,h});break}}
+if(!cells.some(c=>used.has(c))){cells.forEach(c=>used.add(c));spots[i]={k,w,h};end=Math.max(end,Math.floor(k/10)+h);break}}
 }
-return spots
+if(end<bestEnd){best=spots;bestEnd=end}
+}
+return best||[]
 }
 const fitsBag=x=>layout([...p.bag,x]).every(s=>Math.floor(s.k/10)+s.h<=4)
 function give(x){catalogItem(x);if(!fitsBag(x)){p.box.push(x);log('Hành trang đầy, gửi về rương riêng.')}else p.bag.push(x)
@@ -217,7 +223,7 @@ p.bag=p.bag.filter((_,i)=>!ids.includes(i));give(out)
 // Tinh hồn: đổi một dòng (không khóa) thành dòng thuộc nhóm build của tinh hồn, cùng phía tiền tố/hậu tố.
 function infuse(x,ess,apply){
  const e=essences.find(e=>e.id===ess.id)
- if(!x||!x.known||x.word||![1,2].includes(x.r))return 'Cần một trang bị Ma thuật hoặc Hiếm đã nhận diện'
+ if(!x||!x.known||x.word||![1,2].includes(x.r))return 'Cần một trang bị Linh phẩm hoặc Trân phẩm đã nhận diện'
  const b=baseOf(x),lines=x.mods.map((v,k)=>v?k:-1).filter(k=>k>=0&&k!==x.lock)
  const pool=affixes.filter(a=>buildStats[e.build].includes(a.stat)&&(a.i<8||a.grade===b.grade)&&!x.mods[a.i])
  if(!lines.length||!pool.length)return 'Trang bị không phù hợp'

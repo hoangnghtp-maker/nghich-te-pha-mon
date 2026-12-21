@@ -81,6 +81,7 @@ if(boss&&t){
  if(!towerReady())return log('Ta phải hạ đủ '+TW.guards+' toán canh thì mới lên được chỗ trùm tháp.')
 }
 if(boss&&m.boss==='b11'&&!p.nt.cores.includes(23))return factionFinalBoss()
+if(!boss&&xacBiSan())return
 start(boss?[m.boss]:forestLesson()?[pick(m.mobs.slice(0,3))]:seq(roll(4)?1:2+roll(2),()=>pick(m.mobs)),boss?'trùm':'săn')}
 function tower(){if(p.floor<100){let f=floorData(p.floor+1,p.seed);start(f.mobs,'tháp',f.level)}}
 function victory(){
@@ -100,6 +101,7 @@ else if(f.kind==='canh'||f.kind==='đỉnh')towerVictory(f)
 else if(!['giới','cày','tối thượng','q41','lõi','ẩn','phe'].includes(f.kind)){if(!(f.kind==='trùm'&&coreQuests.some(i=>quests[i].m===p.map&&!p.nt.cores.includes(i))))mark(f.kind);if(b&&!p.clear.includes(p.map))p.clear.push(p.map)}
 bonusVictory(f,b);sound('loot')
 factionAfterVictory(f)
+xacSauTran(f)
 log('Thắng trận • '+f.earnedXP+' kinh nghiệm • '+(p.gold-gold)+' vàng.','#9affbd')
 if(earlyHunt(f)&&f.es.every(normalMonster)){
  const max=calc().hp,gain=Math.max(0,Math.min(max-p.hp,Math.floor(max*.15)))
@@ -218,7 +220,7 @@ f.proc={};f.ward=false;f.seal=action==='seal';f.reflected=false;f.leeched=0;f.ma
 for(const x of E){x.struck=false;x.before=x.hp;x.wasShield=x.shield||false;delete x.pinned}
 if(action==='seal'&&(p.lv<3||!elements[i]||p.mp<sealCost(s)))return log('Chưa kết được ấn.')
 if(k&&rank)rank=skillRank(k,s,rank)
-if(k?.secret!=null&&!arcReady(p,f,k)){if(f.combo&&comboAfter(f,s,k)?.at>0&&p.mp<manaCost(k,f,s)){f.combo=null;log('Thiếu năng lượng, chuỗi combo đứt.')}return}
+if(k?.secret!=null&&!arcReady(p,f,k)){if(f.combo&&comboAfter(f,s,k)?.at>0&&p.mp<manaCost(k,f,s)){f.combo=null;log('Thiếu năng lượng, liên chiêu bị đứt.')}return}
 if(action==='run'){if(p.sp>=5){p.sp-=5;shareReport(f);p.fight=null;return log('Đã thoát khỏi trận.')}return log('Cần 5 thể lực. Dùng thuốc ô 4 hoặc phòng thủ.')}
 const lostTurn=action!=='guard'&&action!=='pot'&&(fx['choáng']||fx['đóng băng'])
 f.lostTurn=!!lostTurn
@@ -232,7 +234,7 @@ else if(action==='react'||action==='evade'){
  }
  f.riposte=false
 }
-else if(action==='bomb'){if(p.lv<3||!p.bombs)return;f.npcSolo=false;p.bombs--;E.forEach(x=>{if(x.hp>0&&!x.shield){const n=Math.ceil(refDamage(Math.min(p.lv,L))*.8*f.gap.attack);x.hp-=n;fxPush({t:'hit',unit:x.uid,n,el:0})}});log('Bom đồng nổ tung.')}
+else if(action==='bomb'){if(p.lv<3||!p.bombs)return;f.npcSolo=false;p.bombs--;E.forEach(x=>{if(x.hp>0&&!x.shield){const n=Math.ceil(refDamage(Math.min(p.lv,L))*.8*f.gap.attack);x.hp-=n;fxPush({t:'hit',unit:x.uid,n,el:0})}});log('Hỏa Lôi nổ tung.')}
 else if(action==='guard'){guard=true;if(f.combo)f.combo.end++;p.sp+=10;p.mp+=Math.ceil(s.mp*(BB.manaGuard+pas.guardmp/100));log('Ta giơ vũ khí lên đỡ.');if(E.some(x=>x.hp>0&&x.tell)){f.riposte=true;p.hp+=Math.ceil(s.hp*BB.guardHeal)}fxPush({t:'text',unit:'p',text:'Phòng thủ'})}
 else{
 f.npcSolo=false
@@ -242,7 +244,7 @@ chain=comboAfter(f,s,k)
 if(k.dual&&!s.dual)return log('Chiêu này cần cầm hai vũ khí.')
 if(k.passive)return
 if(!allowedSkill(i)||!rank||p.mp<cost||f.cd[i]){
- if(chain?.at>0&&p.mp<cost){f.combo=null;return log('Thiếu năng lượng, chuỗi combo đứt.')}
+ if(chain?.at>0&&p.mp<cost){f.combo=null;return log('Thiếu năng lượng, liên chiêu bị đứt.')}
  return log('Thiếu năng lượng hoặc đang hồi chiêu.')
 }
 const hpBefore=p.hp,energyBefore=e.energy??100,ailment=selfHarm.some(h=>fx[h])
@@ -254,7 +256,7 @@ else{
 N=skillNow(k,rank);sub=k.sub
 p.mp-=cost
 // Phần chính không phải đòn đánh: vật gọi lên, thế thủ, hồi máu.
-if(k.pet){f.pet=Math.max(fx['triệu hồi']?f.pet:0,s.atk*N.pet/100*(1+pas.petdmg/100));fx['triệu hồi']=Math.max(fx['triệu hồi']||0,N.bdur)}
+if(k.pet){f.pet=Math.max(fx['triệu hồi']?f.pet:0,s.atk*N.pet/100*(1+pas.petdmg/100)*xacDung(f));fx['triệu hồi']=Math.max(fx['triệu hồi']||0,N.bdur)}
 if(k.buff==='ward')f.guardWard=Math.max(f.guardWard||0,N.bdur)
 else if(k.buff)fx[k.buff]=Math.max(fx[k.buff]||0,N.bdur+1)
 if(k.heal){p.hp+=Math.ceil(s.hp*N.heal/100);fxPush({t:'heal',unit:'p'})}
@@ -395,11 +397,12 @@ if(finish){
 f.trigger.guardmp=guard&&Math.min(s.mp,p.mp)>manaBefore+Math.ceil(s.mp*BB.manaGuard)
 observeBoss(f,action,threat,k,s)
 f.chargePaid=false;f.previous=action;f.turn++;tick(f.cd);alliedTurn(e,f)
-if(f.combo&&f.turn>f.combo.end){f.combo=null;log('Chuỗi combo quá hạn.')}
+if(f.combo&&f.turn>f.combo.end){f.combo=null;log('Liên chiêu đã quá hạn.')}
 if(e.hp>0&&!e.shield&&fx['triệu hồi']){
  const damage=Math.ceil(f.pet)
  if(!e.bulwark)fxPush({t:'hit',unit:e.uid,n:Math.min(e.hp,damage),el:-1,ally:true})
  e.hp-=damage
+ if(e.frenzy&&e.frenzy<BB.frenzyMax&&p.c===2&&p.xac&&Math.random()<XAC.quay){e.frenzy=0;log('Vật triệu hồi quấy phá, '+foes[e.id].name+' mất đà cuồng nộ.')}
  f.trigger.petdmg=true
  if(!e.bulwark){f.trigger.petheal=p.hp<s.hp;f.trigger.petmana=p.mp<s.mp;p.hp+=pas.petheal;p.mp+=pas.petmana}
 }
@@ -504,7 +507,8 @@ if(!big&&Math.random()<NT.focus&&activePartner()){
  const a=activePartner(),n=arcGuard(a,f,x,dmg)
  hurtAlly(a,n);fxPush({t:'hit',unit:'a',n,el})
 }
-else if(p.merc?.hp>0&&!p.merc.rest&&!big&&roll(3)===0){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
+else if(p.c===2&&p.xac&&f.fx['triệu hồi']&&!big&&roll(2)===0){log('Vật triệu hồi lao ra đỡ đòn thay ta.')}
+else if(p.merc?.hp>0&&!p.merc.rest&&!big&&(p.c===1?roll(3)>0:roll(3)===0)){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
 else{f.bigHit=big;dmg=capMonsterHit(f,x,s,arcGuard(p,f,x,wardDamage(f,dmg)));f.bigHit=false;if(!dmg)break attack
 f.trigger[M.life]=true
 f.trigger[el<0?M.armor:12]=true

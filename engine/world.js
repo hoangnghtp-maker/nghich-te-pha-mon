@@ -7,8 +7,8 @@ factionInit(p,false);factionLock()
 enterAct(0);trigger("nghe",classes[c].id);refresh();rest();log(bible.origin);log(bible.acts[0][1]);return p
 }
 function rest(){let s=calc();p.hp=s.hp;p.mp=s.mp;p.sp=s.sp;if(p.merc?.hp>0)p.merc.hp=mercMax()}
-function mercMax(){return 65+p.lv*9+Object.values(p.merc.eq).reduce((n,x)=>n+10+baseOf(x).tier*4+x.r*4,0)}
-function needed(){return 70+p.lv*24}
+function mercMax(){return Math.ceil((65+p.lv*9+Object.values(p.merc.eq).reduce((n,x)=>n+10+baseOf(x).tier*4+x.r*4,0))*(p.c===1?HO_PHAP.life:1))}
+function needed(){return 70+p.lv*24+Math.round(1*Math.max(0,p.lv-10)**2)}
 function xp(n){if(p.lv===60)return
 p.xp+=n
 while(p.xp>=needed()&&p.lv<60){p.xp-=needed();p.lv++;p.kp++;p.ap+=5;rest();log('Lên cấp '+p.lv+' • Nhận 5 điểm chỉ số và 1 điểm kỹ năng.','#fff461');sound('level')}
@@ -67,8 +67,8 @@ if(chest){(p.opened??=[]).push(p.map);extraDrop(false,true);foundItem(loot(m.lev
 p.scene=roll(3)
 if(!p.scene&&p.aided?.includes(p.map))p.scene=1
 if(!p.scene)(p.aided??=[]).push(p.map)
-if(!p.scene){log('Một người chạy lũ níu tay áo Thức tỉnh giả, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.');p.gold+=25}
-else if(p.scene===1){const hurt=p.hp<calc().hp;rest();log(hurt?'Nước suối ngấm qua lớp băng. Gỡ vải ra đã thấy liền da.':'Ngươi vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.')}
+if(!p.scene){log('Một người chạy lũ níu tay áo ta, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.');p.gold+=25}
+else if(p.scene===1){const hurt=p.hp<calc().hp;rest();log(hurt?'Nước suối ngấm qua lớp băng. Gỡ vải ra đã thấy liền da.':'Ta vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.')}
 else{log('Sau gáy có tiếng giẫm lá khô. Sậy tách đôi!');field(false)}
 }
 function bloodText(){return 'Huyết Tế '+Math.floor(blood())+' • Máu và công địch +'+Number((danger()*100).toFixed(1))+'%'}
