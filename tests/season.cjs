@@ -76,7 +76,16 @@ run(()=>{
  click(show(),'Ghép (3)')
  assert.deepEqual(p.bag,[{id:'g1'}])
  openPanel('Hành trang')
+ // Túi mới dùng nửa số ô thì món to vẫn phải có chỗ: xếp lại chứ không báo đầy.
+ p.bag=[{id:'r0'},make(bases[310]),make(bases[1]),{id:'g11'},make(bases[0]),make(bases[2]),make(bases[27])]
+ assert.equal(layout(p.bag).reduce((n,t)=>n+t.w*t.h,0),20)
+ assert(fitsBag(make(bases[24])))
+ const full=layout([...p.bag,make(bases[24])])
+ assert(full.every(t=>t.k%10+t.w<=10&&Math.floor(t.k/10)+t.h<=4))
+ assert.equal(new Set(full.flatMap(t=>seq(t.w*t.h,n=>t.k+n%t.w+10*Math.floor(n/t.w)))).size,26)
  p.bag=Array.from({length:20},()=>make(bases[13]))
+ assert(fitsBag(weapon))
+ p.bag=Array.from({length:38},()=>make(bases[13]))
  assert(!fitsBag(weapon))
  thuSel={k:'mac',i:0}
  click(show(),'Tháo ra')
