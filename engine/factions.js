@@ -437,7 +437,7 @@ function factionChoose({id,ally},choice){
 const HO_PHAP=Object.freeze({life:1.15})
 // Tử Linh Sư giữ một cái xác để gọi lên. grade: sức vật triệu hồi theo hạng xác (quái thường, tinh anh, trùm); human: xác người (lính, thủ lĩnh phe).
 // Xác thấp hơn ta quá `stale` cấp thì yếu đi. Dùng xác người `uses` trận thì Đồng Tế Minh ghét thêm một bậc; đã Thù địch thì `hunt`% lần đi săn bị họ chặn đánh.
-const XAC=Object.freeze({grade:[1.1,1.25,1.5],human:[1.4,1.75],stale:5,old:.8,uses:3,hunt:25})
+const XAC=Object.freeze({grade:[1.1,1.25,1.5],human:[1.4,1.75],stale:5,old:.8,quay:.35,uses:3,hunt:25})
 function xacCua(x,L){
  const h=factionFoes[x.id]?.house?factionFoes[x.id]:null,boss=!!foes[x.id].boss
  return {name:foes[x.id].name,lv:L,human:!!h,k:h?XAC.human[h.rank>=3||boss?1:0]:XAC.grade[boss?2:x.tier?1:0]}
