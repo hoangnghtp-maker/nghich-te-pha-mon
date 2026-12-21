@@ -8,7 +8,7 @@ const src=read('tests/opening.cjs');const a=src.indexOf('run(()=>{\n globalThis.
 vm.runInContext('('+src.slice(a+4,b).trim().replace(/\)$/,'')+')()',ctx)
 vm.runInContext(`(()=>{
  const N=+(${process.env.N||20}),EXTRA=+(${process.env.EXTRA||0}),MERC=+(${process.env.MERC||0}),BR=+(${process.env.BR??-1}),XACK=+(${process.env.XACK||0})
- const cases=[...[12,13,14,17,18,19].map(m=>({name:foes[maps[m].boss].name+' ('+maps[m].name+' c'+maps[m].level+')',L:maps[m].level,go(){const t=towerByMap[m];p.nt.cores=t?towers.slice(0,t.i).map(z=>z.q):coreQuests.filter(q=>quests[q].m<m);p.map=m;p.at='trước';rest();start([maps[m].boss],'trùm')}})),
+ const cases=[...(${JSON.stringify(process.env.MAPS?process.env.MAPS.split(",").map(Number):[12,13,14,17,18,19])}).map(m=>({name:foes[maps[m].boss].name+' ('+maps[m].name+' c'+maps[m].level+')',L:maps[m].level,go(){const t=towerByMap[m];p.nt.cores=t?towers.slice(0,t.i).map(z=>z.q):coreQuests.filter(q=>quests[q].m<m);p.map=m;p.at='trước';rest();start([maps[m].boss],'trùm')}})),
   {name:'Trùm tháp cuối quét lại (đỉnh)',L:maps[19].level,go(){p.nt.cores=coreQuests.slice();p.map=19;p.at='trạm';towerState().keys[towers.at(-1).i]=TW.guards;rest();towerBoss()}},
   {name:'Sứ Giả (nv cấp 48)',L:48,go(){p.nt.cores=coreQuests.slice();p.map=15;p.at='trạm';p.quests[41]=1;rest();realGate();p.queue=[]}},
   {name:'Sứ Giả (nv cấp 50)',L:50,go(){p.nt.cores=coreQuests.slice();p.map=15;p.at='trạm';p.quests[41]=1;rest();realGate();p.queue=[]}}]
