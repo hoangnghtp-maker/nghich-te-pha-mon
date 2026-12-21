@@ -310,7 +310,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .thuKhung .dich:not(.n1) .trum .art.quai{height:16dvh}
  .phe .hinhNguoi.nho{height:51px;width:34px}
  .duBao{font-size:11px;line-height:1.3;padding:4px 7px}
- .thuKhung:has(.dich.xem) .duBao{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .thuKhung:has(.dich.xem) .duBao{padding-bottom:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .thuKhung .dich.n1 button.trum{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;justify-items:start;column-gap:10px;flex-basis:100%;text-align:left}
  .thuKhung .dich.n1 .trum .art.quai{grid-row:1/span 6}
  .thuKhung .dich.xem .trum .art.quai{height:8dvh}
