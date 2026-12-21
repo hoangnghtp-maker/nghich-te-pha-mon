@@ -98,8 +98,15 @@ shareReport(f)
 for(let x of f.es)if(foes[x.id].boss){addOnce(p.slain,x.id);if(!['giới','cày','tối thượng','q41','lõi','ẩn','đỉnh'].includes(f.kind))trigger("ha",x.id)}
 f.remaining=p.hp;f.maxLife=calc().hp;p.fight=null;p.kills+=f.es.length
 f.earnedXP=p.lv===60?0:Math.floor(((30+L*7)*(b?2:1)+f.es.length*6)*gapEffects(L).xp)
+// Chốt người tham chiến trước khi q50 có thể đưa đồng hành về trấn.
+const ally=activePartner()
+const shared=ally&&ally.id===f.partner
+const allyShare=shared?Math.round(f.earnedXP*3/10):0
+const playerShare=f.earnedXP-allyShare
 const gold=p.gold
-p.gold+=goldUnit(L)*(b?3:1);xp(f.earnedXP)
+p.gold+=goldUnit(L)*(b?3:1)
+xp(playerShare)
+if(shared)allyXP(ally,allyShare)
 battleLoot(f,b)
 if(!roll(3))p.scroll++
 if(f.kind==='tháp'){p.floor++;p.best=Math.max(p.floor,p.best);if(p.floor%10===0){trigger("thap","f"+p.floor);p.tp++;p.gold+=p.floor*10;foundItem(unique(pick(uniques.slice(0,60))))}}
@@ -110,7 +117,8 @@ else if(!['giới','cày','tối thượng','q41','lõi','ẩn','phe'].includes(
 bonusVictory(f,b);sound('loot')
 factionAfterVictory(f)
 xacSauTran(f)
-log('Thắng trận • '+f.earnedXP+' kinh nghiệm • '+(p.gold-gold)+' vàng.','#9affbd')
+const splitXP=shared?' ('+actorNames[ally.id]+' nhận '+allyShare+')':''
+log('Thắng trận • Kinh nghiệm +'+playerShare+splitXP+' • '+(p.gold-gold)+' vàng.','#9affbd')
 if(earlyHunt(f)&&f.es.every(normalMonster)){
  const max=calc().hp,gain=Math.max(0,Math.min(max-p.hp,Math.floor(max*.15)))
  p.hp+=gain

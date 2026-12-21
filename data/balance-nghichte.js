@@ -9,7 +9,7 @@ const NT=Object.freeze({
  hp:65,hpLevel:9,armor:3,mana:30,regen:3,cost:12,attack:.4,skill:1.5,focus:.03,
  healAt:.35,heal:.55,levelXP:60,levelStep:20,cap:60,tripXP:40,
  // Sứ giả thật và thử thách.
- escortTurns:3,escortLives:2,trialSize:[1,2,3,1],xpPerLevel:2,gateLevel:60,gateHp:1.05,gateAtk:1.05,challengeMin:10,trialTurns:[12,16,20,10],
+ escortTurns:3,escortLives:2,trialSize:[1,2,3,1],gateLevel:60,gateHp:1.05,gateAtk:1.05,challengeMin:10,trialTurns:[12,16,20,10],
  bloodCost:.05,barrier:.45,counter:.5,spirit:.6,redirect:.12
 })
 const coreQuests=[2,4,5,8,10,11,17,22,23]

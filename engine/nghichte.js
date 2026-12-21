@@ -323,7 +323,6 @@ function ntVictory(f){
  noteVictory(n.record,f,id,f.remaining,f.maxLife,f.solo)
  if(a&&f.partner===a.id){
   noteVictory(a.record,f,id,a.hp,maxAlly(a),f.npcSolo)
-  allyXP(a,f.L*NT.xpPerLevel)
  }
  if(f.trial){
   const {h,npc,id}=f.trial,r=npc?a?.record:n.record

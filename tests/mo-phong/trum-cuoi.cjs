@@ -1,4 +1,4 @@
-// Mô phỏng (không phải test): 5 nghề ngang cấp vùng, đồ Trân phẩm đủ 12 ô, đánh trùm hồi 3–4, trùm tháp cuối khi quét lại và Sứ Giả bằng máy đánh tự động của tests/opening.cjs. N=20 seed (đổi bằng biến N), EXTRA=số cấp hơn vùng.
+// Mô phỏng (không phải test): 5 nghề ngang cấp vùng, đồ Trân phẩm 12 ô (hai hầm cấp 1 và 4 dùng 10 ô), đánh trùm hồi 3–4, trùm tháp cuối khi quét lại và Sứ Giả bằng máy đánh tự động của tests/opening.cjs. N=20 seed (đổi bằng biến N), EXTRA=số cấp hơn vùng.
 const count=Number(process.env.N||20)
 if(!Number.isSafeInteger(count)||count<1)throw Error('N')
 if(!['0','1',undefined].includes(process.env.SMART))throw Error('SMART')
@@ -38,7 +38,7 @@ run(`(()=>{
     const o8=bases.filter(b=>!b.eventOnly&&b.slot===8&&b.lv<=p.lv).sort((x,y)=>y.lv-x.lv)[0];put(o8)
     for(const sl of [9,10]){const tb=towerBases.filter(b=>b.slot===sl&&b.lv<=p.lv).sort((x,y)=>y.lv-x.lv)[0];put(tb)}
     eq=Object.keys(p.eq).length
-    if(eq!==12&&p.lv>=6)throw Error('Thiếu trang bị '+classes[c].name)
+    if(eq!==(p.lv<6?10:12))throw Error('Sai số ô trang bị '+classes[c].name)
     if(MERC&&c===1){p.merc={eq:{},hp:1};for(const tt of [8,11,12])p.merc.eq[bases[tier*16+tt].slot]=make(bases[tier*16+tt],2)}
     if(XACK&&c===2)p.xac={name:'x',lv:p.lv,human:false,k:XACK}
     p.belt=[3,3,3,3];cs.go();if(!p.fight)throw new Error('nofight '+cs.name)

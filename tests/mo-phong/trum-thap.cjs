@@ -11,8 +11,13 @@ run(`(()=>{
  for(let c=0;c<5;c++){const out=[]
   for(const t of towers){let w=0,turns=0
    for(let s=0;s<N;s++){
-    begin(500+s*13+c,c,partner);const L=maps[t.m].level+extra
+    begin(500+s*13+c,c);const L=maps[t.m].level+extra
     while(p.lv<L)xp(needed());p.queue=[];p.scene=null
+    if(partner>=0){
+     recruit(partner)
+     const a=activePartner()
+     if(!a||a.lv!==p.lv||a.hp!==maxAlly(a))throw Error('Đồng hành chưa cùng cấp hoặc chưa đầy máu')
+    }
     const main=[0,3,3,0,1][p.c];while(p.ap){p.stats[p.ap%5===0?2:main]++;p.ap--}
     const br=s%3,first=27*c+br*9;if(!p.learn[first])learn(first)
     const primary=first+Number(!!skills[first].passive)

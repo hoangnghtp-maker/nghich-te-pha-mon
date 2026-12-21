@@ -23,6 +23,8 @@ for(const [i,[c,style,value]] of measure('tran-dau').entries()){
  const ref=before[i]
  check('Lô Hoa Lâm N=200 trước '+ref+'% | '+c+' | '+style,value,ref-5,Math.min(100,ref+5))
 }
+// Hải Tảo Cung cấp 1 và Ngọc Lăng cấp 4 dùng 10 ô hợp lệ.
+// Quần và áo choàng từ cấp 6 chỉ đo tham khảo trong PR.
 const solo=new Map()
 const key=(boss,extra,c)=>[boss,extra,c].join('/')
 console.log('N='+N)
