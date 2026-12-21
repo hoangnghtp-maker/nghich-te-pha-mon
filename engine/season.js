@@ -45,7 +45,7 @@ function realmFight(){
  start(r.waves[p.realm.step],'giới',BT.realmBase+BT.realmStep*r.tier)
 }
 function endSeason(){
- if(!p.won){p.won=true;foundItem(mapToken());log('Trái Đất được giải phóng • Cổng Tinh Không đã mở.')}
+ if(!p.won){p.won=true;foundItem(mapToken());log('Trái Đất được giải phóng • Khai Giới Đài đã khai mở.')}
 }
 function runBoss(b){
  if(!b.drop||!p.won||p.diff<b.drop.min||!atBell()||p.realm)return
