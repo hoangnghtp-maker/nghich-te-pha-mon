@@ -689,7 +689,7 @@ function thuTranDanh(){
  else if(f.faction?.forced)ds.push(thuPheBoTron(f))
  else if(!thuAction){
   ds.push(B('Đánh',()=>turn(),nenThu||caster?'':'main'),hoc.length?B('Kỹ năng',()=>thuAction='kn'):p.lv>=3?B('Ấn hệ',()=>thuAction='an'):null,
-   B('Vật phẩm',()=>thuAction='vp'),caster?B('Chống đòn<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang'):B('Phòng thủ',()=>turn('guard'),nenThu?'main':''),
+   B('Vật phẩm',()=>thuAction='vp'),caster?B('Chống đòn<small>Đỡ · Né · '+tech.name+'</small>',()=>{thuXem=false;thuAction='def'},'main thuocKhang gon'):B('Phòng thủ',()=>turn('guard'),nenThu?'main':''),
    thuPheBoTron(f),B(thuXem?'Xem trận':'Xem địch',()=>thuXem=!thuXem))
  }else if(thuAction==='def'&&caster){
   const odds=defenseOdds(bossThreat(caster),f,s),cost=responseCost(s),stiff=f.fx['choáng']||f.fx['đóng băng']
