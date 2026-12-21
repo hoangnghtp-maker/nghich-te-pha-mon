@@ -31,7 +31,12 @@ function thuBoDu(eq=p.eq){
  return sets.filter(s=>n[s.id]>=Math.max(...Object.keys(s.bonus).map(Number)))
 }
 function thuBoTen(){
- return join(thuBoDu(),s=>'<div class="boTen"><b>Đủ bộ '+esc(s.name)+'</b> '+(thuBoFx[s.name]?.[1]||'vòng sáng xoay quanh người')+'</div>')
+ const du=thuBoDu()
+ return join(du,s=>'<div class="boTen'+(du.length===1?' mot':'')+'"><b>Đủ bộ '+esc(s.name)+'</b>'+(du.length===1?' '+(thuBoFx[s.name]?.[1]||'vòng sáng xoay quanh người'):'')+'</div>')
+}
+function thuHinhGiua(){
+ const n=thuBoDu().length
+ return '<div class="giua" style="--bo:'+(n===1?3:n)+'">'+thuHinh()+thuBoTen()+'</div>'
 }
 function thuHinh(cl=''){
  const manh=join(thuHinhO,([o,x,y,w,z,lat])=>p.eq[o]?thuArtDo(p.eq[o],'manh','left:'+x+'%;top:'+(y/1.5).toFixed(1)+'%;width:'+w+'%;z-index:'+z+';'+(lat?'--lat:-1;':'')).replace(/ (title|alt)="[^"]*"/g,m=>m.startsWith(' alt')?' alt=""':''):'')

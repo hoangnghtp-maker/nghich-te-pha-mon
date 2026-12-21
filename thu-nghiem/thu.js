@@ -775,7 +775,7 @@ function thuTrangBi(o){
  const header=sent&&p.box.length?'<div class="guiRuong" role="status">Không đủ ô liền. Đã gửi vào rương riêng: '+p.box.slice(-sent).map(thuTenDo).join(', ')+'.</div>':
   '<div class="chuNhan"><b>'+esc(p.name)+'</b> · '+(p.activeClass||classes[p.c].name)+' · Đang dùng '+Object.keys(p.eq).length+'/'+thuO9.length+' món</div>'
  return '<div class="trangBi">'+header+
-  '<div class="bupBe"><div class="giua">'+thuHinh()+thuBoTen()+'</div>'+dolls+'</div>'+
+  '<div class="bupBe">'+thuHinhGiua()+dolls+'</div>'+
   '<div class="tomTat">'+join(stats,([k,v])=>'<span>'+k+'<b>'+v+'</b></span>')+'</div></div>'
 }
 function thuDongDo(x){
