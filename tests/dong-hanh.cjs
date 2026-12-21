@@ -37,8 +37,18 @@ console.log('dong-hanh: đạt')
 vm.runInContext('('+(()=>{
  const go=()=>{resume(0,null);create(0,'An',[0,4,5]);p.queue=[];p.scene=null;p.at='trạm';screen='';p.map=6}
  const hp=n=>{go();const v=factionInit();for(let i=0;i<n;i++)v.cores[i]='liep';factionStart(0,['liep1']);return p.fight.es[0].max}
- const a=hp(0),b=hp(9);go();start(['liep1'],'săn');const full=p.fight.es[0].max
+ const rnd=Math.random;Math.random=()=>.5
+ const a=hp(0),b=hp(9);go();start(['liep1'],'phe',factionPower('liep1'));const full=p.fight.es[0].max;Math.random=rnd
  assert(a<b&&b<full,'phe phải mạnh dần theo lõi nhưng dưới sức tháp: '+[a,b,full])
  assert(FACTION_VS_TOWER*(1+9*FACTION_PER_CORE)<1)
 }).toString()+')()',ctx)
 console.log('phe-loi: đạt')
+// Đồng hành đang đi vắng thì không bị bắt khi ta thua trận phe.
+vm.runInContext('('+(()=>{
+ resume(0,null);create(0,'An',[0,4,5]);p.queue=[];p.scene=null;p.at='trạm';screen='';p.map=6
+ const [id,c]=allies[1],a=p.nt.partner={id:'n'+id,c,lv:p.lv,xp:0,eq:{},mp:NT.mana,trip:2,record:recordNT()};a.hp=maxAlly(a)
+ factionStart(0,['minh2','minh1'],{escape:true});const r=factionDefeat(p.fight)
+ if(typeof r==='function')r(p)
+ assert(companion()?.id===a.id&&factionInit().allies[a.id]?.status!=='bị bắt','đồng hành đi vắng không được bị bắt')
+}).toString()+')()',ctx)
+console.log('vang-mat: đạt')

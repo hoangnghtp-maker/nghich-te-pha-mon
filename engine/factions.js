@@ -279,7 +279,7 @@ function factionDefeat(f){
   p.fight=null;p.hp=1;factionFinish(id,'thua');log('Vân Đằng hạ kiếm. Trận tỷ thí đã kết thúc.')
   return false
  }
- const a=companion()
+ const a=companion()?.trip?null:companion()
  return old=>{
   const v=factionInit(old)
   v.events[id]='thua'
