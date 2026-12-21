@@ -68,7 +68,7 @@ function dockMemory(id){
   if(p.quests[23]>=2)return 'Ta còn một túi băng khô. Trận này cậu cứ mang hết theo.'
   if(p.quests[17]===3)return 'Sau trận ngoài lò, cậu đừng tự buộc băng nữa. Chỗ rách ở lưng, tay cậu không với tới.'
   if(p.quests[5]===3)return 'Cậu đi miền cát nhớ bọc thuốc hai lượt vải. Ta đã thấy cát lọt cả vào bình nút kín.'
-  if(p.quests[0]===3&&lead)return p.lead==='cart'?'Ta đã dặn đội canh chừa một chỗ cho bà Cúc trên đò.':'Bà Cúc gửi cậu nắm cơm. Bà dặn ăn đi cho nóng.'
+  if(p.quests[0]===3&&lead&&p.quests[1]<3)return p.lead==='cart'?'Ta đã dặn đội canh chừa một chỗ cho bà Cúc trên đò.':'Bà Cúc gửi cậu nắm cơm. Bà dặn ăn đi cho nóng.'
  }
  if(id==='n6'&&lead)return p.lead==='cart'?'Nhờ dấu cậu rạch trên cây, ta đã tìm được đường cứu sáu người khỏi bãi xe. Ta vẫn chưa cứu được bà Cúc.':'Bà Cúc vẫn nhớ lối qua doi bùn. Bà vẽ cho đội canh một đường tránh chỗ quái tụ.'
  if(id==='n3'&&p.choices[0]===1)return 'Chỗ thuốc mua bằng tiền thuê đò đã cứu cả dãy hiên. Ta vẫn để dành một gói cho lão Độ Phu.'

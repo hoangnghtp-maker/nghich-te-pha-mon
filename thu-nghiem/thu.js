@@ -432,7 +432,7 @@ function thuTimBia(lead){
  const gold=p.gold,q0=p.quests[0],hurt=p.hp<calc().hp
  if(p.sp<3){thuSau={ke:'Chân ta nặng trịch, bước nào cũng lún tới mắt cá. Phải về bến nghỉ đã.'};return}
  if(q0===1&&!lead){
-  thuSau={dieuTra:true,ke:'Ta nằm sát bùn đến khi Độc Giác bỏ đi. Hai con quái nhỏ vẫn vây bà Cúc dưới bia. Xa hơn, Liệp Hồn Đường đang lùa dân lên xe phu. Ta chỉ kịp chọn một đường.'}
+  thuSau={dieuTra:true,ke:'Độc Giác lội qua bãi lau, xé xác một toán lính ngay trước mắt ta. Ta nằm sát bùn đến khi nó bỏ đi. Hai con quái nhỏ vẫn vây bà Cúc dưới bia. Xa hơn, Liệp Hồn Đường đang lùa dân lên xe phu. Ta chỉ kịp chọn một đường.'}
   return
  }
  explore(false);const s=p.scene;p.scene=null

@@ -462,17 +462,17 @@ const thuGapQuai={
  e4:'Vệt kéo dừng ở một đống tay nải bị rạch toang. Gã lưu đồ đang lục dở quay lại, gân tím nổi trên cổ, tay đã cầm sẵn mã tấu.'
 }
 const thuHaQuai={
- e0:'Cái xác đổ xuống lần nữa, lần này nằm yên. Mùi bùn tanh bám vào tay áo ta.',
- e1:'Con quỷ sừng khuỵu gối, cặp sừng cắm xuống bùn, không nhổ lên nữa.',
+ e0:'Cái xác đổ xuống lần nữa, lần này nằm yên. Mùi tử khí bám vào tay áo ta.',
+ e1:'Con quỷ sừng khuỵu gối, cặp sừng cắm xuống đất, không nhổ lên nữa.',
  e2:'Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.',
  e3:'Con bọ cạp co quắp tám chân, cái đuôi giật thêm mấy cái rồi duỗi thẳng.',
  e4:'Gã lưu đồ buông mã tấu, ngã ngồi vào đống tay nải, gân tím trên cổ nhạt dần.'
 }
 // Câu thứ nhất của màn gục ngã, theo loại quái hạ ta.
 const thuGuc={
- thu:'{Q} quật ta ngã ngửa, bùn tràn vào miệng, tiếng lau xào xạc xa dần rồi tắt.',
- xac:'Bàn tay lạnh ngắt của {q} ấn mặt ta xuống bùn, ta quẫy được hai cái thì tay chân không còn sức.',
- quy:'Cặp sừng của {q} hất ta lên khỏi mặt đất, ta rơi xuống, nghe lưng mình đập vào bùn, rồi không nghe gì nữa.',
+ thu:'{Q} quật ta ngã ngửa, gáy đập xuống đất, mọi tiếng động chung quanh xa dần rồi tắt.',
+ xac:'Bàn tay lạnh ngắt của {q} ấn mặt ta xuống đất, ta quẫy được hai cái thì tay chân không còn sức.',
+ quy:'Cặp sừng của {q} hất ta lên khỏi mặt đất, ta rơi xuống, nghe lưng mình đập xuống đất, rồi không nghe gì nữa.',
  nguoi:'Ta thấy {q} vung đao lần nữa, đầu gối ta khuỵu xuống rồi ta ngã nghiêng xuống đất.',
- khac:'Ta gục xuống, mặt áp vào bùn lạnh, tiếng động chung quanh xa dần rồi tắt.'
+ khac:'Ta gục xuống, mặt áp xuống đất lạnh, tiếng động chung quanh xa dần rồi tắt.'
 }
