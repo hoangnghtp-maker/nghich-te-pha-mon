@@ -17,6 +17,8 @@ vm.runInContext('('+(()=>{
  xacSauTran(fight(['e1'],10));assert.equal(p.xac.k,XAC.grade[2],'xác yếu hơn không được thay xác mạnh')
  xacSauTran(fight(['minh0'],10));assert(!p.xacNguoi,'xác lính thường yếu hơn xác trùm');
  xacSauTran(fight(['sat_ba'],10));assert(p.xacNguoi&&!p.xac.human,'xác người phải tự chọn mới lấy')
+ p.xacNguoi=null;xacSauTran(fight(['doc_giac'],10));assert(!p.xacNguoi,'Độc Giác là quái');xacSauTran({...fight(['van_dang'],10),faction:{duel:true}});assert(!p.xacNguoi,'tỷ thí không ai chết')
+ xacSauTran(fight(['sat_ba'],10))
  const rel=factionInit().rel.minh
  xacLay();assert(p.xac.human);assert.equal(xacSuc(),XAC.human[1])
  for(let i=0;i<XAC.uses;i++)assert.equal(xacDung({}),XAC.human[1])

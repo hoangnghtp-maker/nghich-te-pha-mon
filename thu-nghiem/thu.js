@@ -957,7 +957,7 @@ function thuBangNhanVat(){
    {t:'Mỗi lần ta chết cộng '+NT.death+' điểm. Mỗi '+NT.step+' điểm tăng '+NT.perStep*100+'% máu và công địch.',cl:'them1'},
    {t:checkpoint?'Từ lần lưu gần nhất ở '+bellName(checkpoint.p)+': '+n+' trận, '+m+' phút chưa được giữ lại.':'Ta chưa lưu game lần nào.',cl:'them1'}])
  }else{
-  than=thuTrangDai('dc',(p.fight?line(thuVang()||ntBattle(p.fight)):ntPanel())+(p.merc?line('Lính • '+p.merc.hp+'/'+mercMax()+(p.c===1?' • Pháp Sư đứng sau lính: lính trâu hơn 60% và đỡ thay 2 trong 3 đòn thường':'')):'')+(p.c===2?line(p.xac?'Xác đang giữ • '+xacTen(p.xac)+' • vật triệu hồi đánh '+Math.round(xacSuc()*100)+'% sức':'Chưa giữ xác nào. Hạ địch thì ta giữ lại xác mạnh nhất để gọi lên.'):''))
+  than=thuTrangDai('dc',(p.fight?line(thuVang()||ntBattle(p.fight)):ntPanel())+(p.merc?line('Lính • '+p.merc.hp+'/'+mercMax()+(p.c===1?' • Pháp Sư đứng sau lính: lính nhiều máu hơn '+Math.round((HO_PHAP.life-1)*100)+'% và đỡ thay 2 trong 3 đòn thường':'')):'')+(p.c===2?line(p.xac?'Xác đang giữ • '+xacTen(p.xac)+' • vật triệu hồi đánh '+Math.round(xacSuc()*100)+'% sức':'Chưa giữ xác nào. Hạ địch thì ta giữ lại xác mạnh nhất để gọi lên.'):''))
   if(p.c===2&&!p.fight){if(p.xacNguoi)chon.push(B('Lấy xác '+p.xacNguoi.name+' • Đồng Tế Minh sẽ ghét',()=>xacLay()));if(p.xac)chon.push(B('Bỏ xác đang giữ',()=>xacBo()))}
  }
  chon.push(thuDong1())

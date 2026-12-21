@@ -438,13 +438,13 @@ const HO_PHAP=Object.freeze({life:1.3})
 // Xác thấp hơn ta quá `stale` cấp thì yếu đi. Dùng xác người `uses` trận thì Đồng Tế Minh ghét thêm một bậc; đã Thù địch thì `hunt`% lần đi săn bị họ chặn đánh.
 const XAC=Object.freeze({grade:[1.1,1.25,1.5],human:[1.4,1.75],stale:5,old:.8,uses:3,hunt:25})
 function xacCua(x,L){
- const h=factionFoes[x.id],boss=!!foes[x.id].boss
+ const h=factionFoes[x.id]?.house?factionFoes[x.id]:null,boss=!!foes[x.id].boss
  return {name:foes[x.id].name,lv:L,human:!!h,k:h?XAC.human[h.rank>=3||boss?1:0]:XAC.grade[boss?2:x.tier?1:0]}
 }
 function xacSuc(c=p.xac){return c?c.k*(c.lv<p.lv-XAC.stale?XAC.old:1):1}
 function xacTen(c){return c.name+' cấp '+c.lv+(c.human?' (xác người)':'')}
 function xacSauTran(f){
- if(p.c!==2)return
+ if(p.c!==2||f.faction?.duel)return
  const all=f.es.map(x=>xacCua(x,f.L)),best=l=>l.sort((a,b)=>xacSuc(b)-xacSuc(a))[0]
  const beast=best(all.filter(c=>!c.human)),man=best(all.filter(c=>c.human))
  if(beast&&xacSuc(beast)>xacSuc()){p.xac=beast;log('Ta giữ lại xác '+xacTen(beast)+' để gọi lên trong trận sau.','#b79cff')}
