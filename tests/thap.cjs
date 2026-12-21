@@ -124,11 +124,14 @@ vm.runInContext('('+thapTests+')()',ctx)
   for(const id of S.parts){const x=make(baseOf({id}),3,S);x.known=true;const sl=baseOf(x).slot;p.eq[sl===21?10:sl===20?9:sl]=x}
   const u=unique(uniques.find(u=>baseOf({id:u.base}).slot===0));u.known=true;p.eq[0]=u
   const r=unique(towerRelics[0]);r.known=true;p.eq[6]=r
-  return {tran,thieu,du:thuHinh()+thuBoTen(),u:thuHao(u),r:thuHao(r),thuong:thuHao(p.eq[1]),uid:u.unique,rid:r.unique,
+  const du=thuHinh()+thuBoTen();p.eq[1].dur=0;const hong=thuHinh()+thuBoTen();p.eq[1].dur=40
+  return {tran,thieu,du,hong,relic:new Set(towerRelics.map(v=>thuHao({r:4,unique:v.id}).join())).size,u:thuHao(u),r:thuHao(r),thuong:thuHao(p.eq[1]),uid:u.unique,rid:r.unique,
    khac:new Set(uniques.map(v=>thuHao({r:4,unique:v.id}).join())).size,tong:uniques.length,
    fx:sets.filter(s=>s.tower).every(s=>thuBoFx[s.name]),canh:[thuCanhFx('gap_su_gia')[1],thuCanhFx('ha_su_gia')[1],thuCanhFx('nhan_q1')[1]]}
  })()`,ctx)
  assert.doesNotMatch(hinh.thieu,/boFx|Đủ bộ/)
+ assert.doesNotMatch(hinh.hong,/boFx|Đủ bộ/,'món trong bộ bị hỏng thì mất hiệu ứng đủ bộ')
+ assert.equal(hinh.relic,3,'ba báu vật Tinh Không mỗi món một màu và nhịp riêng')
  assert.match(hinh.du,/boFx fx-viem/);assert.match(hinh.du,/Đủ bộ Viêm Băng/)
  assert.match(hinh.du,new RegExp('data-art="'+hinh.uid+'"[^>]*class="art hao'))
  assert.match(hinh.du,new RegExp('data-art="'+hinh.rid+'"[^>]*class="art hao haoSao'))

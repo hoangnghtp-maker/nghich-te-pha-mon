@@ -48,8 +48,8 @@ html.thuMot #app:before{display:none}
 .thuChinh>.phongCanh{flex:none;width:calc(100% + 2 * var(--pad));max-width:none;height:min(22dvh,200px);margin:-8px calc(-1 * var(--pad)) 4px;aspect-ratio:auto}
 .phongCanh img{object-fit:cover}
 .doc .phongCanh{height:min(35dvh,300px)}
-.phongCanh+.gap{margin-top:-58px;position:relative;align-items:flex-end}
-.phongCanh+.gap .ten{background:var(--nen);padding:5px 12px;border-radius:5px}
+.phongCanh+.gap,.canhFx+.gap{margin-top:-58px;position:relative;align-items:flex-end}
+.phongCanh+.gap .ten,.canhFx+.gap .ten{background:var(--nen);padding:5px 12px;border-radius:5px}
 .canh .van,.doc .van{padding:0 4px}
 .van .cau.moi:before{content:"";display:block;height:.6em}
 .van .bao{color:#ffb35c}
@@ -230,7 +230,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 .bupBe .giua{grid-area:1/2/7/3;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;container-type:size}
 .giua>.hinhNguoi{width:min(100cqw,calc((100cqh - var(--bo,0)*13px - 8px)/1.5))}
-.giua .boTen{white-space:nowrap;max-width:100cqw}
+.giua .boTen{white-space:nowrap;max-width:100cqw;overflow:hidden;text-overflow:ellipsis}
 .giua .boTen.mot{white-space:normal}
 .bupBe .viTri:nth-child(even){grid-column:1}
 .bupBe .viTri:nth-child(odd){grid-column:3}
@@ -303,16 +303,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .boTen b{display:block;color:#3dff5a;font-weight:600}
 /* Quầng sáng của đồ Độc bản và báu vật Tinh Không: bám theo đúng hình món đồ */
 .art.hao{overflow:visible;position:relative;grid-template:100%/100%}
-.art.hao img{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2));animation:haoLoe var(--tg,4s) steps(1) infinite}
-.art.hao1 img{animation-name:haoLoe1}
-.art.hao2 img{animation-name:haoLoe2}
-.art.hao3 img{animation-name:haoLoe1;animation-delay:-1.3s}
-.art.haoSao img{animation-name:haoLoe2;animation-duration:5s}
+.art.hao img{filter:var(--tia) drop-shadow(0 0 var(--r,2px) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}
+.art.hao.loe img{filter:var(--tia) brightness(2) drop-shadow(0 0 calc(var(--r,2px)*3) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*6) var(--h2))}
 .art.haoSao::after{content:"";position:absolute;inset:-12%;pointer-events:none;animation:saoNhay 1.9s steps(1) infinite;
  background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 12% 18%/38% 46%,radial-gradient(circle,#bcd0ff 0 1px,transparent 1.6px) 70% 64%/52% 40%}
-@keyframes haoLoe{0%,100%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}84%{filter:var(--tia) brightness(1.7) drop-shadow(0 0 calc(var(--r,2px)*2.4) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*4.8) var(--h2))}87%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}90%{filter:var(--tia) brightness(2.1) drop-shadow(0 0 calc(var(--r,2px)*3) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*6) var(--h2))}93%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}}
-@keyframes haoLoe1{0%,100%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}40%{filter:var(--tia) brightness(1.8) drop-shadow(0 0 calc(var(--r,2px)*2.6) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*5.2) var(--h2))}43%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}78%{filter:var(--tia) brightness(1.5) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*4) var(--h2))}80%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}83%{filter:var(--tia) brightness(2.2) drop-shadow(0 0 calc(var(--r,2px)*3) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*6) var(--h2))}86%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}}
-@keyframes haoLoe2{0%,100%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}55%{filter:var(--tia) brightness(1.6) drop-shadow(0 0 calc(var(--r,2px)*2.2) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*4.4) var(--h2))}57%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}60%{filter:var(--tia) brightness(2.2) drop-shadow(0 0 calc(var(--r,2px)*3) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*6) var(--h2))}62%{filter:var(--tia) brightness(1.5) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*4) var(--h2))}66%{filter:var(--tia) drop-shadow(0 0 calc(var(--r,2px)*1) var(--h1)) drop-shadow(0 0 calc(var(--r,2px)*2) var(--h2))}}
 @keyframes saoNhay{0%{opacity:1;transform:none}33%{opacity:.35;transform:rotate(90deg)}66%{opacity:.9;transform:rotate(200deg)}}
 /* Hiệu ứng khi mặc đủ bộ */
 .boFx{position:absolute;inset:0;pointer-events:none;z-index:11}
@@ -339,7 +333,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes boSong{0%{opacity:0;transform:scale(.3)}25%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
 @keyframes boVu{0%{opacity:0;transform:translateX(-30%)}30%,70%{opacity:.8}100%{opacity:0;transform:translateX(90%)}}
 @keyframes boTia{0%{opacity:0;transform:rotate(var(--goc)) scaleX(.2)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--goc)) translateX(160%) scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.art.hao img,.art.haoSao::after,.boFx i{animation:none}.boFx{display:none}}
+@media(prefers-reduced-motion:reduce){.art.haoSao::after,.boFx i{animation:none}.boFx{display:none}}
 
 /* Cảnh cao trào */
 .phongCanh.canhDong img{animation:canhKeo 14s ease-in-out infinite alternate;transform-origin:50% 35%}

@@ -18,16 +18,16 @@ function thuBam(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0
 // Đồ Độc bản và báu vật Tinh Không: mỗi món một màu và một kiểu sáng riêng, tính từ mã món.
 function thuHao(x){
  if(!x||x.r!==4)return ['','']
- const sao=towerRelics.some(u=>u.id===x.unique),h=thuBam(x.unique||x.name),hue=sao?218:h%360
- return ['hao hao'+(sao?'Sao':h%4),'--tia:url(#tia'+(sao?4:h%4)+');--h1:hsl('+hue+' 95% 68%);--h2:hsl('+(hue+(sao?45:70+h%110))%360+' 95% 74%);--tg:'+(3.2+(h>>3)%5*.6)+'s;']
+ const k=towerRelics.findIndex(u=>u.id===x.unique),sao=k>=0,h=thuBam(x.unique||x.name),hue=sao?[218,268,186][k%3]:h%360
+ return ['hao hao'+(sao?'Sao':h%4),'--tia:url(#tia'+(sao?[4,1,2][k%3]:h%4)+');--h1:hsl('+hue+' 95% 68%);--h2:hsl('+(hue+(sao?45:70+h%110))%360+' 95% 74%);',sao?17+k%3*4:13+(h>>3)%5*3,sao?k%3:h%3]
 }
 function thuArtDo(x,cl,style=''){
- const [c,s]=thuHao(x)
- return art(x.unique||x.word||x.id,cl).replace('class="art',(s||style?'style="'+style+s+'" ':'')+'class="art'+(c?' '+c:''))
+ const [c,s,tg,kieu]=thuHao(x)
+ return art(x.unique||x.word||x.id,cl).replace('class="art',(s||style?'style="'+style+s+'" ':'')+(c?'data-tg="'+tg+'" data-kieu="'+kieu+'" ':'')+'class="art'+(c?' '+c:''))
 }
 function thuBoDu(eq=p.eq){
  const n={}
- for(const x of Object.values(eq))if(x.set)n[x.set]=(n[x.set]||0)+1
+ for(const x of Object.values(eq))if(x.set&&x.dur)n[x.set]=(n[x.set]||0)+1
  return sets.filter(s=>n[s.id]>=Math.max(...Object.keys(s.bonus).map(Number)))
 }
 function thuBoTen(){
@@ -49,11 +49,11 @@ function thuHinh(cl=''){
 }
 
 // Viền tia chớp: lấy đúng mép hình món đồ, bẻ gãy bằng nhiễu rồi cho nhiễu đổi liên tục.
-const thuTia=[[.11,7,.5],[.07,10,.8],[.16,5,.35],[.05,13,1.1],[.09,8,.6]]
+const thuTia=[[.11,7,2.4],[.07,10,3.2],[.16,5,2],[.05,13,3.6],[.09,8,2.8]]
 if(typeof document!=='undefined'&&document.getElementById&&document.documentElement.insertAdjacentHTML&&!document.getElementById('thuTia'))document.documentElement.insertAdjacentHTML('beforeend',
  '<svg id="thuTia" width="0" height="0" style="position:absolute" aria-hidden="true">'+thuTia.map(([f,sc,d],i)=>
- '<filter id="tia'+i+'" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">'+
- '<feTurbulence type="fractalNoise" baseFrequency="'+f+'" numOctaves="2" seed="'+(i+1)+'" result="n"><animate attributeName="seed" values="1;8;3;11;5;14;2;9" dur="'+d+'s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence>'+
+ '<filter id="tia'+i+'" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">'+
+ '<feTurbulence type="fractalNoise" baseFrequency="'+f+'" numOctaves="1" seed="'+(i+1)+'" result="n"></feTurbulence>'+
  '<feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/>'+
  '<feDisplacementMap in="d" in2="n" scale="'+sc+'" xChannelSelector="R" yChannelSelector="G" result="j"/>'+
  '<feMorphology in="j" operator="erode" radius="1" result="je"/>'+
@@ -65,6 +65,17 @@ if(typeof document!=='undefined'&&document.getElementById&&document.documentElem
  '<feComposite in="tia" in2="SourceAlpha" operator="out" result="ngoai"/>'+
  '<feFlood flood-color="#fff"/><feComposite in2="ngoai" operator="in" result="sang"/>'+
  '<feMerge><feMergeNode in="sang"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sang"/></feMerge></filter>').join('')+'</svg>')
+// Đổi nhiễu và cho lóe theo nhịp thưa (khoảng 5 lần mỗi giây) để máy yếu không giật. Bật giảm chớp sáng thì viền đứng yên.
+const thuKieuLoe=[[0,2],[0,3,4],[0,1,6]]
+let thuNhip=0
+function thuTiaNhip(){
+ const hs=document.querySelectorAll('.art.hao')
+ if(!hs.length||typeof fxCalm==='function'&&fxCalm())return hs.forEach(e=>e.classList.remove('loe'))
+ thuNhip++
+ document.querySelectorAll('#thuTia feTurbulence').forEach((t,i)=>t.setAttribute('seed',(thuNhip*7+i*3)%97+1))
+ hs.forEach(e=>e.classList.toggle('loe',thuKieuLoe[+e.dataset.kieu||0].includes((thuNhip+e.dataset.kieu*5)%(+e.dataset.tg||15))))
+}
+if(typeof document!=='undefined'&&document.getElementById&&document.documentElement.insertAdjacentHTML&&typeof setInterval==='function')setInterval(thuTiaNhip,200)
 
 // Cảnh cao trào: ảnh nền vẫn tĩnh, code thêm chuyển động phủ lên trên.
 const thuCanhDong=[[/^gap_su_gia$/,'giang'],[/^ha_su_gia$/,'sao'],[/^gap_b\d+$/,'ap'],[/^ha_b\d+$/,'tan']]
