@@ -52,7 +52,8 @@ function thuTinMoi(daHien){
 // Mọi màn của bản thử đều đi qua hàm này: thanh trên • vùng chính • vùng lựa chọn (≤6 nút) • thanh dưới.
 function thuKhung(o){
  const canh=!o.cl&&!o.khoaDay
- const scene=(canh||o.cl==='doc')&&!o.chinh.includes('phanTrang')?art(skyId,'phongCanh'):''
+ const cf=o.cl==='doc'&&p&&p.reading?thuCanhFx(currentPage().id):['','']
+ const scene=(canh||o.cl==='doc')&&!o.chinh.includes('phanTrang')?art(skyId,'phongCanh '+cf[0])+cf[1]:''
  const top=p&&!o.tran&&!o.khoaDay?'<span>Cấp '+p.lv+'</span><span>'+p.gold+' vàng</span>':''
  const pause=canh?B(thuIcon('pause'),goBack,'tamDung').replace('<button','<button aria-label="Tạm dừng"'):''
  return '<div class="thuKhung '+(canh?'canh':o.cl||'')+'"><div class="thuTop"><b>'+o.noi+'</b>'+top+pause+'</div>'+
@@ -672,7 +673,7 @@ function thuTranDanh(){
  const thanh=(v,max,cl)=>'<span class="hpbar '+cl+'"><span style="width:'+clamp(v/max*100,0,100)+'%"></span></span>'
  const dich='<div class="dich n'+f.es.filter(x=>x.hp>0).length+'">'+join(f.es,(x,i)=>x.hp<=0?'':B(thuPheArt(x)+'<b>'+(x.grade?'<em>'+x.grade+'</em> ':'')+hoa(thuTenQuai(x))+'</b>'+thanh(x.hp,x.max,'hp')+'<small>'+x.hp+'/'+x.max+'</small>'+statusRow(i,f),
   ()=>{thuXem=f.target===i?!thuXem:true;f.target=i},(i===f.target?'target':'')+'" data-unit="'+x.uid))+'</div>'
- const phe='<div class="phe"><div class="unit" data-unit="p">'+art(classes[p.c].id,'fighter')+'<b>'+esc(p.name)+'</b><small>'+p.hp+'/'+s.hp+' • '+p.mp+'/'+s.mp+'</small>'+thanh(p.hp,s.hp,'hp')+thanh(p.mp,s.mp,'mp')+statusRow('p',f)+'</div>'+
+ const phe='<div class="phe"><div class="unit" data-unit="p">'+thuHinh('nho')+'<b>'+esc(p.name)+'</b><small>'+p.hp+'/'+s.hp+' • '+p.mp+'/'+s.mp+'</small>'+thanh(p.hp,s.hp,'hp')+thanh(p.mp,s.mp,'mp')+statusRow('p',f)+'</div>'+
   (a?'<div class="unit" data-unit="a">'+art(a.id,'fighter')+'<b>'+esc(factionAllyName(a.id))+'</b><small> '+a.hp+'/'+maxAlly(a)+' • '+a.mp+'/'+NT.mana+'</small>'+thanh(a.hp,maxAlly(a),'hp')+thanh(a.mp,NT.mana,'mp')+statusRow('a',f)+'</div>':thuVang())+'</div>'
  const chain=comboView(f,s).find(c=>c.on)
  const x=f.es[f.target]
@@ -742,7 +743,7 @@ function thuTranDanh(){
 
 // ═════════ BẢNG CHỨC NĂNG (thay vào vùng chính) ═════════
 let thuMacLoi=''
-const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Mũ'],[7,'Vòng cổ'],[1,'Áo giáp'],[6,'Nhẫn'],[5,'Găng tay'],[9,'Quần'],[4,'Giày'],[10,'Áo choàng'],[8,'Đai lưng'],[11,'Nhẫn thứ hai']]
+const thuO9=[[0,'Tay phải'],[3,'Tay trái'],[2,'Mũ'],[7,'Vòng cổ'],[1,'Áo giáp'],[10,'Áo choàng'],[5,'Găng tay'],[6,'Nhẫn'],[9,'Quần'],[11,'Nhẫn thứ hai'],[4,'Giày'],[8,'Đai lưng']]
 const thuViTri=i=>thuO9.find(([j])=>j===Number(i))?.[1]
 const thuNetDo=[
  'M5 16 17 4l4-1-1 4L8 19M4 13l7 7m-8 1 4-4',
@@ -774,7 +775,7 @@ function thuTrangBi(o){
  const header=sent&&p.box.length?'<div class="guiRuong" role="status">Không đủ ô liền. Đã gửi vào rương riêng: '+p.box.slice(-sent).map(thuTenDo).join(', ')+'.</div>':
   '<div class="chuNhan"><b>'+esc(p.name)+'</b> · '+(p.activeClass||classes[p.c].name)+' · Đang dùng '+Object.keys(p.eq).length+'/'+thuO9.length+' món</div>'
  return '<div class="trangBi">'+header+
-  '<div class="bupBe">'+dolls+'</div>'+
+  '<div class="bupBe"><div class="giua">'+thuHinh()+thuBoTen()+'</div>'+dolls+'</div>'+
   '<div class="tomTat">'+join(stats,([k,v])=>'<span>'+k+'<b>'+v+'</b></span>')+'</div></div>'
 }
 function thuDongDo(x){
@@ -817,7 +818,7 @@ function thuBangTui(){
  const x=s?(s.k==='mac'?p.eq[s.i]:ds[s.i]):null
  const o=(a,k,i)=>{
   const on=s&&s.k===k&&String(s.i)===String(i)
-  return thuONut(art(a.unique||a.word||a.id,''),()=>{thuSel=on?null:{k,i};thuKham=false;thuMacLoi=''},on,itemColor(a))
+  return thuONut(thuArtDo(a,''),()=>{thuSel=on?null:{k,i};thuKham=false;thuMacLoi=''},on,itemColor(a))
    .replace('<button','<button aria-label="'+(k==='mac'?thuViTri(i)+' · ':'')+thuTenDo(a)+'"')
  }
  const spots=tab==='tui'?layout(ds):[]
