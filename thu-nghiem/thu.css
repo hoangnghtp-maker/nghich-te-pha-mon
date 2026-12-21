@@ -70,7 +70,14 @@ html.thuMot #app:before{display:none}
 .art.chanDung{width:72px;height:84px;overflow:hidden;border:1px solid #8a6238;background:#0c0614;flex:none;margin:0}
 .art.chanDung img{width:100%;height:auto;display:block}
 /* 3. Chỉ dành chỗ cho nút có thể dùng. */
-.thuChon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:2px var(--pad) 10px}
+.thuChon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:2px var(--pad) 6px}
+.thuChon button{min-height:32px}
+.tran .thuChon{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tran .thuChon>:last-child:nth-child(odd):not(:only-child){grid-column:auto}
+.tran .thuChon>:last-child:nth-child(3n+1){grid-column:1/-1}
+.tran .thuChon button{font-size:11.5px;padding:3px 4px}
+.tran .thuChon .thuocKhang small{display:none}
+.thuKhung.tran{--thu:12.5px}
 .thuChon:empty{display:none}
 .thuChon button{width:100%;white-space:normal;padding:4px 6px;overflow-wrap:anywhere}
 .canh .thuChon button{text-align:left;padding-inline:10px}
@@ -95,7 +102,7 @@ html.thuMot #app:before{display:none}
 .b0{--v:#e0372e}.b1{--v:#3b8bf0}.b2{--v:#b45ae0}.b3{--v:#58c46a}
 .lo{width:22px;height:28px;margin:0}.lo.cuon{--v:#e6d3a0;border-radius:2px}.lo.bom{--v:#b9772e;border-radius:50%;height:22px}
 .thuDay .hang2{display:grid;grid-template-columns:repeat(6,1fr)}
-.thuDay .hang2 button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:52px;padding:0;font-size:clamp(10px,2.9vw,11.5px);white-space:nowrap;background:none;border:none;color:var(--mo)}
+.thuDay .hang2 button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:40px;padding:0;font-size:10px;white-space:nowrap;background:none;border:none;color:var(--mo)}
 .thuDay .hang2 button.active{color:var(--vang);box-shadow:inset 0 2px var(--vang);border-radius:0;background:#e2b8790a}
 .point{position:absolute;top:5px;right:13%;background:var(--vang);color:#281006;border-radius:8px;width:12px}
 /* Bảng trong vùng chính */
@@ -211,7 +218,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .art.fighter{float:left;margin:0 5px 0 0;width:38px;height:58px}
 .phe .unit small{display:block}
 .thuKhung .phe .hpbar{width:auto;display:block;overflow:hidden}
-.duBao{color:#ffda9e;line-height:1.4;background:#302820;border-left:2px solid var(--vang);padding:7px 9px;font-size:12.5px}
+.duBao{color:#ffda9e;line-height:1.35;background:#302820;border-left:2px solid var(--vang);padding:5px 8px;font-size:11.5px}
 .donThuong{color:var(--mo);font-size:12px;padding:5px 2px 9px;border-bottom:1px solid var(--ke)}
 .tran .hpbar{height:4px;border:0;border-radius:2px;overflow:hidden;background:#39414a;margin-top:4px}
 .tran .hpbar span{background:#e97669}
@@ -221,7 +228,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .thuKhung .dich button{min-width:0;padding:3px;overflow-wrap:anywhere}
 .thuKhung .dich .art.quai{max-width:100%;height:min(11dvh,100px)}
 .thuKhung .dich button.trum{flex-basis:260px}
-.thuKhung .dich .trum .art.quai{height:min(22dvh,190px)}
+.thuKhung .dich .trum .art.quai{height:min(26dvh,230px)}
 .thuKhung .dich:not(.n1) .trum .art.quai{height:min(17dvh,150px)}
 .thuKhung .phe{padding:6px 0}
 /* Hành trang */
@@ -299,7 +306,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .monDaChon .mauDo{width:42px;height:44px}
  .thuKhung .dich .art.quai{height:8dvh}
  .thuKhung .dich .trum .art.quai{height:20dvh}
- .thuKhung .dich:not(.n1) .trum .art.quai{height:12dvh}
+ .thuKhung .dich:not(.n1) .trum .art.quai{height:15dvh}
  .thuKhung .dich.n1 button.trum{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;justify-items:start;column-gap:10px;flex-basis:100%;text-align:left}
  .thuKhung .dich.n1 .trum .art.quai{grid-row:1/span 6}
  .thuKhung .dich.xem .trum .art.quai{height:8dvh}
