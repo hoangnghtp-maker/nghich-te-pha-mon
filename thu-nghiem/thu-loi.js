@@ -402,8 +402,8 @@ const thuDich={
  e2:{trung:['Con lang lùi nửa bước rồi chồm lên, răng ngoạm vào cẳng tay ta.','Con lang vòng ra sau, cắn vào bắp chân ta rồi nhảy lùi trước khi ta kịp quay lại.'],
      hut:['Con lang táp hụt, hai hàm răng dập vào nhau đánh cốp ngay sát cổ ta.','Con lang chồm lên, ta hất tay, nó rơi xuống bùn, lắc mình đứng dậy.'],
      lon:'Con lang bung cả thân mình tới, quật ta ngã ngửa, móng cào toạc ngực áo.'},
- e3:{trung:['Cái ngòi của con hạt chọc xuống, chỗ bị chích trên đùi ta nóng ran.','Càng của con hạt kẹp vào ống chân ta, siết lại, ta phải đạp mấy cái mới gỡ ra được.'],
-     hut:['Ngòi độc cắm xuống bùn sát mũi giày ta, bùn sủi bọt.','Con hạt quất đuôi, ta nhảy lùi, cái ngòi vẽ một vòng trước ngực ta.'],
+ e3:{trung:['Cái ngòi của con bọ cạp chọc xuống, chỗ bị chích trên đùi ta nóng ran.','Càng của con bọ cạp kẹp vào ống chân ta, siết lại, ta phải đạp mấy cái mới gỡ ra được.'],
+     hut:['Ngòi độc cắm xuống bùn sát mũi giày ta, bùn sủi bọt.','Con bọ cạp quất đuôi, ta nhảy lùi, cái ngòi vẽ một vòng trước ngực ta.'],
      lon:'Cái ngòi cắm ngập vào vai ta, cả cánh tay tê dại, mắt hoa lên.'},
  e4:{trung:['Gã lưu đồ chém xả một nhát, ta đỡ không kịp, vai áo rách toạc.','Gã lưu đồ tung chân đạp vào bụng ta rồi mới chém, lưỡi đao lướt qua cánh tay, rát bỏng.'],
      hut:['Gã lưu đồ chém bừa, lưỡi mã tấu rít qua trên đầu ta.','Gã lưu đồ đâm tới, ta gạt được, hai bên dội ra, gã nhổ nước bọt xuống bùn.'],
@@ -438,7 +438,7 @@ const thuBaoDon={
  e0:'Cái xác ngửa hẳn người ra sau, hai tay giơ quá đầu, khớp vai kêu răng rắc.',
  e1:'Con quỷ sừng chùng gối, cúi đầu, chĩa cặp sừng về phía ta mà đứng im, chờ.',
  e2:'Con lang rạp mình xuống, lông gáy dựng lên từng lớp, tiếng gừ trong họng to dần.',
- e3:'Con hạt xòe hai càng, cái ngòi ửng đỏ, phập phồng, chĩa vào chỗ da hở trên cổ ta.',
+ e3:'Con bọ cạp xòe hai càng, cái ngòi ửng đỏ, phập phồng, chĩa vào chỗ da hở trên cổ ta.',
  e4:'Gã lưu đồ lùi lại, gân tím trên cổ sáng lên, một lớp màng mỏng đang kết quanh người gã.'
 }
 // Chiêu khác (tinh anh, quái ngoài năm loài trên): theo từng kiểu chiêu.
@@ -465,7 +465,7 @@ const thuHaQuai={
  e0:'Cái xác đổ xuống lần nữa, lần này nằm yên. Mùi bùn tanh bám vào tay áo ta.',
  e1:'Con quỷ sừng khuỵu gối, cặp sừng cắm xuống bùn, không nhổ lên nữa.',
  e2:'Con lang kêu ăng ẳng một tiếng rồi lịm, bộ lông xám xẹp dần.',
- e3:'Con hạt co quắp tám chân, cái đuôi giật thêm mấy cái rồi duỗi thẳng.',
+ e3:'Con bọ cạp co quắp tám chân, cái đuôi giật thêm mấy cái rồi duỗi thẳng.',
  e4:'Gã lưu đồ buông mã tấu, ngã ngồi vào đống tay nải, gân tím trên cổ nhạt dần.'
 }
 // Câu thứ nhất của màn gục ngã, theo loại quái hạ ta.
