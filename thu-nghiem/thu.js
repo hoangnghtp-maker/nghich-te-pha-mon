@@ -423,10 +423,12 @@ function thuVaoTran(mo){
  thuKe=[{t:mo||(x.intel&&thuGanTen(thuTenQuai(x),thuMuu(x)))||moTrum||thuGapQuai[x.id]||hoa(thuTenQuai(x))+' chắn ngang lối đi.'}]
  if(boss&&moTrum&&thuKe[0].t!==moTrum)thuKe.push({t:moTrum})
  if(loi)thuKe.push({t:esc(loi)})
+ if(p.fight.faction?.forced)thuKe.push({t:thuTronEp(x)})
  if(!p.fight.es.some(bossThreat)){
   const w=thuBao(p.fight);if(w)thuKe.push({t:w,cl:'bao'})
  }
 }
+function thuTronEp(x){return 'Chỉ một cú húc của '+hoa(thuTenQuai(x))+' cũng đủ xong đời ta. Vung vũ khí vào nó lúc này là nộp mạng. Ta phải chạy.'}
 function thuLanVet(){thuSau=null;field(false);thuVaoTran()}
 function thuTimBia(lead){
  const gold=p.gold,q0=p.quests[0],hurt=p.hp<calc().hp
@@ -527,7 +529,7 @@ turn=function(action='hit',i){
    thuNga={boi:truoc.boi,loiTrum:thuTrumHaTa(trumHa),tran:truoc.tran,vang:Math.max(0,truoc.gold-(p?.gold??0)),cap:Math.max(0,truoc.lv-(p?.lv??0)),do:Math.max(0,truoc.do-((p?.bag.length??0)+(p?.box.length??0)))}
    return
   }
-  if(action==='run'&&f.es.some(x=>x.hp>0)){thuSau={ke:'Ta quay lưng chạy, lau quất vào mặt rát bỏng, tới khi không còn nghe tiếng đuổi sau lưng mới dám dừng.'};return}
+  if(action==='run'&&f.es.some(x=>x.hp>0)){thuSau={ke:'Ta quay lưng chạy, cành cây quất vào mặt rát bỏng, tới khi không còn nghe tiếng đuổi sau lưng mới dám dừng.'};return}
   const defeated=f.es.find(x=>foes[x.id].boss)||e||dau
   if(defeated&&foes[defeated.id]?.boss)thuTrumThangTa.delete(defeated.id)
   thuSau=f.faction?.duel&&f.earnedXP==null?{ke:'Vân Đằng hạ kiếm. Ta giữ được mạng, nhưng chưa ngang tay ông.'}:{ke:thuKetTran(defeated),them:f.earnedXP+' kinh nghiệm • '+(p.gold-gold0)+' vàng'+(p.lv>lv0?' • Lên cấp '+p.lv:'')+(p.lv>=3&&lv0<3?' • Tay ta đã đủ vững để kết ấn và ném Hỏa Lôi':'')}
@@ -539,7 +541,8 @@ turn=function(action='hit',i){
   thuKe=[{t:action==='seal'?'Ta không đủ năng lượng để kết ấn.':'Ta không đủ năng lượng để dùng '+skills[i].name+'.'},{t:'Ta cần phòng thủ để lấy lại sức hoặc uống Hồi Khí Đan.'}];return
  }
  if(f.turn===t0){ // không mất lượt
-  if(action==='run')thuKe=[{t:'Ta định quay đầu chạy, nhưng chân đã mềm nhũn, không nhấc nổi.'}]
+  if(f.faction?.forced)thuKe=[{t:thuTronEp(e||f.es[0])}]
+  else if(action==='run')thuKe=[{t:'Ta định quay đầu chạy, nhưng chân đã mềm nhũn, không nhấc nổi.'}]
   else if(action==='skill')thuKe=[{t:'Ta chưa dùng lại được '+skills[i].name+'.'}]
   else if(action==='pot')thuKe=[{t:p.belt[i]?'Ta đã uống quá nhiều trong trận này, dạ dày quặn lên, không nuốt thêm được.':'Ta sờ thắt lưng, ô thuốc ấy đã trống.'}]
   return
@@ -736,7 +739,7 @@ function thuTranDanh(){
   if(!text)return ''
   return counter?thuTenQuai(e)+' sắp tung '+text:!cue&&alive.length>1?thuTenQuai(e)+': '+text:text
  }).filter(Boolean).join(' • ')
- const next=forecast?'<div class="duBao">'+forecast+'</div>':!thuXem&&alive.length===1?'<div class="donThuong">'+forecastAttack(x,f,s)+'</div>':''
+ const next=f.faction?.forced?'':forecast?'<div class="duBao">'+forecast+'</div>':!thuXem&&alive.length===1?'<div class="donThuong">'+forecastAttack(x,f,s)+'</div>':''
  const chuoi=chain?'<div class="chuoi">Tiếp: '+skills[chain.next].name+' · '+chain.left+' lượt · '+chain.effect+'</div>':''
  return {tran:true,cl:'tran',noi:maps[p.map].name+' <small>lượt '+(f.turn+1)+'</small>',chinh:'<div class="tranThan'+(thuAction?' moLenh':'')+'">'+dich+phe+next+chuoi+ke+'</div>',chon:ds,khoa:'tran'+thuAction,them:true}
 }
