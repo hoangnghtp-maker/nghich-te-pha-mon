@@ -54,9 +54,12 @@ function factionAssign(q,id){
 }
 const factionGearScore=x=>x.dur?1+Math.floor((baseOf(x).tier+x.r)/4):0
 function factionPace(armor=true){return p.lv+Object.entries(p.eq).reduce((sum,[slot,x])=>sum+(armor||slot!=='1'?factionGearScore(x):0),0)}
+// Sức ba phe đi theo tháp của vùng đang đứng, không theo sức người chơi: cùng cấp với vùng, máu và công bằng FACTION_VS_TOWER lần quái tháp.
+const FACTION_VS_TOWER=.8
+function factionBase(){return maps[p.map].level}
 function factionPower(id,offset){
  const n=factionInit(),rank=factionFoes[id]?.rank
- return n.fixed[id]??(Math.max(factionPace(),maps[p.map].level)+(offset??(rank===4?4:rank===3?2:rank===2?1:rank===0?-1:0)))
+ return Math.max(n.fixed[id]??0,factionBase()+(offset??(rank===4?4:rank===3?2:rank===2?1:rank===0?-1:0)))
 }
 function factionReady(id){
  const n=factionInit(),e=n.events,m=p.map,q=p.quests,core=i=>p.nt.cores.includes(coreQuests[i-1])
@@ -156,7 +159,8 @@ function factionStart(id,ids,opt={}){
  const profiles={sat_ba:[1.2,1.15],anh_that:[.9,1.3],thiet_lang:[1.4,1.1],hac_tieu:[1.3,.95],van_dang:[1.35,1.05],doc_giac:[1.5,1.2],b11:[1.2,1.08]}
  for(const x of f.es){
   const [hp,atk]=profiles[x.id]??[[.85,.85],[1,1],[1.15,1.12]][factionFoes[x.id]?.rank??1]
-  x.max=x.hp=Math.ceil(x.max*hp);x.atk=Math.ceil(x.atk*atk)
+  const k=f.kind==='trùm'?1:FACTION_VS_TOWER
+  x.max=x.hp=Math.ceil(x.max*hp*k);x.atk=Math.ceil(x.atk*atk*k)
  }
  if(opt.forced)f.es[0].clock=BB.period[f.es[0].tier]-1
  const line=factionSpeech(ids[0],'mo',f)
@@ -192,7 +196,7 @@ function factionEscape(cost,where,i){
   const a=activePartner()
   if(!a)return false
   const power=a.lv+Object.values(a.eq).reduce((s,x)=>s+factionGearScore(x),0)
-  factionAllyState(a.id,power+4>=f.faction.power?'bị bắt':'chết',f.es[0].id)
+  factionAllyState(a.id,power+2>=f.faction.power?'bị bắt':'chết',f.es[0].id)
  }else if(cost==='wound'){n.wound=true;p.gold=0}
  else return false
  shareReport(f);p.fight=null
@@ -223,10 +227,10 @@ calc=function(eq=p.eq){
 }
 function factionLock(){
  const n=factionInit()
- if(p.map<5||p.map===5)n.fixed.van_dang??=factionPace()+3
- if(p.map===5&&!n.vanLocked){n.fixed.van_dang=factionPace()+3;n.vanLocked=true}
- if(p.map===16&&p.quests[18]>=1)n.fixed.doc_giac??=factionPace()
- if(p.map===19&&p.quests[23]===1)n.fixed.b11??=factionPace()+4
+ if(p.map<5||p.map===5)n.fixed.van_dang??=factionBase()+3
+ if(p.map===5&&!n.vanLocked){n.fixed.van_dang=factionBase()+3;n.vanLocked=true}
+ if(p.map===16&&p.quests[18]>=1)n.fixed.doc_giac??=factionBase()
+ if(p.map===19&&p.quests[23]===1)n.fixed.b11??=factionBase()+4
 }
 function factionSupport(f){
  const n=factionInit()
