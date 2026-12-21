@@ -1,0 +1,42 @@
+// Mô phỏng (không phải test): 5 nghề ngang cấp vùng, đồ Trân phẩm đủ 12 ô, đánh trùm hồi 3–4, trùm tháp cuối khi quét lại và Sứ Giả bằng máy đánh tự động của tests/opening.cjs. N=20 seed (đổi bằng biến N), EXTRA=số cấp hơn vùng.
+const fs=require('node:fs'),vm=require('node:vm')
+const R=__dirname+'/../../',read=f=>fs.readFileSync(R+f,'utf8')
+const storage=new Map()
+const ctx=vm.createContext({console,react:true,restore:c=>{storage.clear()},capture:()=>new Map(storage),localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}})
+for(const [,f] of read('index.html').matchAll(/<script src="([^"]+)"/g)){if(f.startsWith('ui/'))break;vm.runInContext(read(f),ctx,{filename:f})}
+const src=read('tests/opening.cjs');const a=src.indexOf('run(()=>{\n globalThis.begin'),b=src.indexOf("ctx.json=")
+vm.runInContext('('+src.slice(a+4,b).trim().replace(/\)$/,'')+')()',ctx)
+vm.runInContext(`(()=>{
+ const N=+(${process.env.N||20}),EXTRA=+(${process.env.EXTRA||0})
+ const cases=[...[12,13,14,17,18,19].map(m=>({name:foes[maps[m].boss].name+' ('+maps[m].name+' c'+maps[m].level+')',L:maps[m].level,go(){const t=towerByMap[m];p.nt.cores=t?towers.slice(0,t.i).map(z=>z.q):coreQuests.filter(q=>quests[q].m<m);p.map=m;p.at='trước';rest();start([maps[m].boss],'trùm')}})),
+  {name:'Trùm tháp cuối quét lại (đỉnh)',L:maps[19].level,go(){p.nt.cores=coreQuests.slice();p.map=19;p.at='trạm';towerState().keys[towers.at(-1).i]=TW.guards;rest();towerBoss()}},
+  {name:'Sứ Giả (nv cấp 48)',L:48,go(){p.nt.cores=coreQuests.slice();p.map=15;p.at='trạm';p.quests[41]=1;rest();realGate();p.queue=[]}},
+  {name:'Sứ Giả (nv cấp 50)',L:50,go(){p.nt.cores=coreQuests.slice();p.map=15;p.at='trạm';p.quests[41]=1;rest();realGate();p.queue=[]}}]
+ console.log('N='+N+' mỗi ô; nhân vật cấp = cấp vùng +'+EXTRA+', Trân phẩm 12 ô; ô = % thắng / số lượt TB')
+ for(const cs of cases){const out=[]
+  for(let c=0;c<5;c++){let w=0,turns=0,eL=0,eq=0
+   for(let s=0;s<N;s++){
+    begin(700+s*13+c,c);const L=cs.L+EXTRA
+    while(p.lv<L)xp(needed());p.queue=[];p.scene=null
+    const main=[0,3,3,0,1][p.c];while(p.ap){p.stats[p.ap%5===0?2:main]++;p.ap--}
+    const br=s%3,first=27*c+br*9;if(!p.learn[first])learn(first)
+    const primary=first+Number(!!skills[first].passive)
+    for(let j=first+1;j<=primary+1;j++)if(!p.learn[j])learn(j)
+    for(let k=0;k<8;k++)for(const i of [primary,primary+1,first])if(canLearn(i))learn(i)
+    const tier=Math.min(11,Math.floor((p.lv-1)/5));p.eq={}
+    const put=(b,slot)=>{if(!b)return;const x=make(b,2);x.known=true;p.eq[slot??b.slot]=x}
+    const wb=bases[tier*16+classes[c].fav[0]];put(wb)
+    for(const tt of [8,9,11,12,13,14])put(bases[tier*16+tt])
+    put(bases[tier*16+13],11)
+    const off=bases.filter(b=>!b.eventOnly&&b.slot===3&&b.lv<=p.lv&&!offhandWhy(c,b,wb)).sort((x,y)=>y.lv-x.lv)[0];put(off)
+    const o8=bases.filter(b=>!b.eventOnly&&b.slot===8&&b.lv<=p.lv).sort((x,y)=>y.lv-x.lv)[0];put(o8)
+    for(const sl of [9,10]){const tb=towerBases.filter(b=>b.slot===sl&&b.lv<=p.lv).sort((x,y)=>y.lv-x.lv)[0];put(tb)}
+    eq=Object.keys(p.eq).length
+    p.belt=[3,3,3,3];cs.go();if(!p.fight)throw new Error('nofight '+cs.name)
+    const f=p.fight;eL=f.es[0].lv??f.L;const ok=duel(true,br);w+=+ok;turns+=f.turn||0
+   }
+   out.push(classes[c].name+' '+Math.round(w/N*100)+'%/'+Math.round(turns/N)+'l('+eq+' ô)')
+  }
+  console.log(cs.name.padEnd(44),out.join(' | '))
+ }
+})()`,ctx)
