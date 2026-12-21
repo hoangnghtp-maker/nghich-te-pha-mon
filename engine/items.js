@@ -217,7 +217,7 @@ p.bag=p.bag.filter((_,i)=>!ids.includes(i));give(out)
 // Tinh hồn: đổi một dòng (không khóa) thành dòng thuộc nhóm build của tinh hồn, cùng phía tiền tố/hậu tố.
 function infuse(x,ess,apply){
  const e=essences.find(e=>e.id===ess.id)
- if(!x||!x.known||x.word||![1,2].includes(x.r))return 'Cần một trang bị Ma thuật hoặc Hiếm đã nhận diện'
+ if(!x||!x.known||x.word||![1,2].includes(x.r))return 'Cần một trang bị Linh phẩm hoặc Trân phẩm đã nhận diện'
  const b=baseOf(x),lines=x.mods.map((v,k)=>v?k:-1).filter(k=>k>=0&&k!==x.lock)
  const pool=affixes.filter(a=>buildStats[e.build].includes(a.stat)&&(a.i<8||a.grade===b.grade)&&!x.mods[a.i])
  if(!lines.length||!pool.length)return 'Trang bị không phù hợp'

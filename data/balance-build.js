@@ -216,33 +216,33 @@ const quiverResponses=[
 const classResponses=[
  {id:'parry',name:'Nghịch Trảm',cost:.12,line:67,wave:36,magic:20,
   hint:'Phản 120% công',desc:'Gạt đòn rồi phản kích ngay bằng 120% công vật lý. Sức và song thủ giúp gạt trúng.',
-  pose:'Ngươi áp sát, đợi đúng lúc đối thủ dồn hết sức vào đòn đánh.',win:'Phản kích',miss:'Gạt hụt'},
+  pose:'Ta áp sát, đợi đúng lúc đối thủ dồn hết sức vào đòn đánh.',win:'Phản kích',miss:'Gạt hụt'},
  {id:'barrier',name:'Kết giới',cost:.18,line:40,wave:60,magic:78,failScale:.7,
   hint:'Vỡ vẫn giảm 30%',desc:'Dựng màn chắn phép. Linh lực càng cao, kết giới càng vững. Dù vỡ vẫn giảm 30% sát thương của chiêu.',
-  pose:'Ngươi kết ấn. Một màn sáng mỏng dựng lên trước mặt.',win:'Kết giới chặn đứng',miss:'Kết giới vỡ'},
+  pose:'Ta kết ấn. Một màn sáng mỏng dựng lên trước mặt.',win:'Kết giới chặn đứng',miss:'Kết giới vỡ'},
  {id:'revenant',name:'Oan Hồn',cost:.16,line:37,wave:61,magic:63,
   hint:'Gọi hồn 3 lượt',desc:'Oan hồn đỡ thay rồi đánh phụ 30% công trong 3 lượt. Có linh thú: +12% cơ hội, giữ con mạnh hơn.',
-  pose:'Ngươi gọi khẽ một cái tên. Một bàn tay lạnh ngắt đặt lên vai ngươi.',win:'Oan hồn thế mạng · triệu hồi 3 lượt',miss:'Hồn phách tan tác'},
+  pose:'Ta gọi khẽ một cái tên. Một bàn tay lạnh ngắt đặt lên vai ta.',win:'Oan hồn thế mạng · triệu hồi 3 lượt',miss:'Hồn phách tan tác'},
  {id:'sanctuary',name:'Thánh Hộ',cost:.16,line:60,wave:66,magic:42,failScale:.65,
   hint:'Chắn đòn lượt sau',desc:'Chặn chiêu, giảm 45% sát thương trực tiếp lượt sau. Thất bại vẫn giảm 35% sát thương của chiêu.',
-  pose:'Ngươi trụ vững hai chân. Ánh vàng từ ngực áo lan dọc hai cánh tay.',win:'Thánh ấn trụ vững · Chắn đòn 1 lượt',miss:'Thánh ấn rạn nứt'},
+  pose:'Ta trụ vững hai chân. Ánh vàng từ ngực áo lan dọc hai cánh tay.',win:'Thánh ấn trụ vững · Chắn đòn 1 lượt',miss:'Thánh ấn rạn nứt'},
  {id:'pin',name:'Phá Huyệt',cost:.12,line:65,wave:31,magic:48,
   hint:'+30% trong 2 lượt',desc:'Ngắt chiêu. Đòn trực tiếp vào mục tiêu mạnh thêm 30% trong 2 lượt. Nhanh nhẹn, cung và thương giúp nhắm trúng.',
-  pose:'Ngươi đợi đối thủ dồn sức, để lộ chỗ hiểm.',win:'Trúng huyệt · +30% sát thương trực tiếp trong 2 lượt',miss:'Đánh trượt chỗ hiểm'}
+  pose:'Ta đợi đối thủ dồn sức, để lộ chỗ hiểm.',win:'Trúng huyệt · +30% sát thương trực tiếp trong 2 lượt',miss:'Đánh trượt chỗ hiểm'}
 ]
 const hiddenResponses=[
  {id:'disrupt',name:'Triệt Khí',cost:.14,line:45,wave:39,magic:76,
   hint:'Hồi 20% năng lượng',desc:'Cắt luồng linh lực của địch, hồi 20% năng lượng tối đa.',
-  pose:'Ngươi chạm hai ngón tay vào chỗ linh lực vừa tụ lại.',win:'Mạch địch đứt · hồi khí',miss:'Khí mạch tuột khỏi tay'},
+  pose:'Ta chạm hai ngón tay vào chỗ linh lực vừa tụ lại.',win:'Mạch địch đứt · hồi khí',miss:'Khí mạch tuột khỏi tay'},
  {id:'blood',name:'Hoàn Huyết',cost:.17,line:64,wave:57,magic:38,
   hint:'Hồi 8% máu',desc:'Hóa lực đánh thành khí huyết, hồi 8% máu tối đa.',
   pose:'Máu rịn qua kẽ giáp, kết thành từng vảy đỏ sẫm.',win:'Huyết giáp hấp lực · hồi máu',miss:'Vảy máu vỡ vụn'},
  {id:'soul',name:'Tiếp Dẫn',cost:.13,line:40,wave:58,magic:69,
   hint:'Thu 1 hồn',desc:'Đưa một linh hồn qua đòn đánh, thu thêm 1 hồn trong 3 lượt, tối đa 3 hồn.',
-  pose:'Ngươi hé cửa âm quan, đưa tay đón kẻ đang gõ cửa bên kia.',win:'Linh hồn nhập trận',miss:'Âm quan khép sớm'},
+  pose:'Ta hé cửa âm quan, đưa tay đón kẻ đang gõ cửa bên kia.',win:'Linh hồn nhập trận',miss:'Âm quan khép sớm'},
  {id:'mirror',name:'Huyễn Ảnh',cost:.15,line:73,wave:34,magic:55,
   hint:'Chí mạng kế tiếp',desc:'Để địch đánh vào ảnh giả. Đòn đánh trúng tiếp theo sẽ chí mạng.',
-  pose:'Ánh sáng gãy đôi. Bóng ngươi trên mặt đất chậm mất nửa nhịp.',win:'Địch đánh nhầm ảnh · tích chí mạng',miss:'Địch nhận ra chân thân'}
+  pose:'Ánh sáng gãy đôi. Bóng ta trên mặt đất chậm mất nửa nhịp.',win:'Địch đánh nhầm ảnh · tích chí mạng',miss:'Địch nhận ra chân thân'}
 ]
 const normalMechs=split('heavy|reflect|stack|heal|shield|drain')
 const eliteMechs={'Hấp năng':'drain','Phản chấn':'reflect','Huyết thực':'heal','Tụ lực':'stack'}
@@ -286,7 +286,7 @@ const statusHints={choang:'Mất lượt.',chay_mau:'Mất máu mỗi lượt.',
  giam_khang:'Nhận thêm sát thương.',tang_suc:'Công tăng.',tich_tang:'Mỗi tầng tăng sát thương. Phòng thủ để xóa.',phan_don:'Đánh vào sẽ bị phản lại.',vet_thuong:'Không hồi máu được.',
  nguyen:'Nhận thêm sát thương.',suy_yeu:'Công giảm.',lac_huong:'Đòn đánh lệch sang kẻ khác.',khang_khoa:'Tạm miễn khống chế.',huyet_chu:'Mất máu mỗi lượt, thuốc máu yếu đi.',
  cuong_no:'Mỗi tầng tăng công. Đánh kép cao dễ xóa tầng.',trong_thuong:'Mất máu mỗi lượt. Phòng thủ hoặc uống thuốc để dứt.',phan_the:'Phòng thủ đúng nhịp: đòn kế mạnh hơn.',lo_he:'Mất miễn hệ và kháng hệ.',he_khi:'Mỗi lượt gây sát thương hệ. Cần kháng.',bao_don:'Lượt tới tung đòn lớn. Phòng thủ hoặc ngắt.',trieu_hoi:'Linh thú cùng đánh.',binh_khang:'Tăng kháng bốn hệ.',
- combo:'Đang trong chuỗi combo.',ho_than:'Giảm sát thương nhận.',mien_he:'Miễn một hệ.',ket_tinh:'Máu tăng.',tang_toc:'Đòn đánh nặng hơn.',hut_nang:'Rút năng lượng theo nhịp.',
+ combo:'Đang trong chuỗi liên chiêu.',ho_than:'Giảm sát thương nhận.',mien_he:'Miễn một hệ.',ket_tinh:'Máu tăng.',tang_toc:'Đòn đánh nặng hơn.',hut_nang:'Rút năng lượng theo nhịp.',
  cham:'Có lúc không kịp ra đòn thường.',vo_giap:'Mỗi tầng nhận thêm sát thương.',day_lui:'Chưa thể bị đẩy lùi tiếp.'}
 for(const s of statuses)s.hint=statusHints[s.id]
 // --- Combo: [tên, hiệu ứng, [[nhánh trong lớp 0..2, kỹ năng 0..8]…]] ---

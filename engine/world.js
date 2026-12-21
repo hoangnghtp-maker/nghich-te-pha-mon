@@ -67,8 +67,8 @@ if(chest){(p.opened??=[]).push(p.map);extraDrop(false,true);foundItem(loot(m.lev
 p.scene=roll(3)
 if(!p.scene&&p.aided?.includes(p.map))p.scene=1
 if(!p.scene)(p.aided??=[]).push(p.map)
-if(!p.scene){log('Một người chạy lũ níu tay áo Thức tỉnh giả, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.');p.gold+=25}
-else if(p.scene===1){const hurt=p.hp<calc().hp;rest();log(hurt?'Nước suối ngấm qua lớp băng. Gỡ vải ra đã thấy liền da.':'Ngươi vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.')}
+if(!p.scene){log('Một người chạy lũ níu tay áo ta, dúi túi bạc vào tay rồi trỏ về con đường tắc nghẽn.');p.gold+=25}
+else if(p.scene===1){const hurt=p.hp<calc().hp;rest();log(hurt?'Nước suối ngấm qua lớp băng. Gỡ vải ra đã thấy liền da.':'Ta vốc nước rửa mặt rồi ngồi nghỉ dưới bóng cây.')}
 else{log('Sau gáy có tiếng giẫm lá khô. Sậy tách đôi!');field(false)}
 }
 function bloodText(){return 'Huyết Tế '+Math.floor(blood())+' • Máu và công địch +'+Number((danger()*100).toFixed(1))+'%'}

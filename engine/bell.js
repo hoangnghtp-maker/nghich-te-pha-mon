@@ -58,7 +58,7 @@ function rollback(outcome){
   checkpoint=JSON.parse(JSON.stringify(old))
  }
  p=old.p;stash=old.stash;ntRecall(p)
- loss='Ngươi đã chết. Quay về điểm lưu ở '+bellName()+'.'
+ loss='Ta đã chết. Quay về điểm lưu ở '+bellName()+'.'
 }
 function walk(){
  if(p.fight||p.realm)return
