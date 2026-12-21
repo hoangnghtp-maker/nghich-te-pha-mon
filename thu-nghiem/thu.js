@@ -308,12 +308,12 @@ const thuNguoi={
   noi:['Gửi thì gửi. Lấy thì lấy.','Sổ người mất tích ta để trong kho. Ngươi ra rừng lau, gặp ai còn sống thì hỏi tên, về nói ta.']},
  n6:{vai:'Minh Chủ • Đồng Tế Minh',
   ta:['Vân Đằng không rời tay khỏi cán giáo, mắt lướt từ vũ khí xuống đôi giày ta rồi mới gật đầu. Sau lưng anh, mấy tân binh đang tập đâm vào bao cát.',
-      'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ta, anh giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
+      'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ta, ông giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
   noi:['Đứng thẳng lên. Ra khỏi cổng là hết người đỡ lưng, tân binh ạ.','Ta cho mượn một lính thì ngươi liệu mà mang nó về. Nó mà nằm lại ngoài ấy, ta tính sổ với ngươi trước.']},
  n7:{vai:'Ký Sử Quan',
   ta:['Tử Vân ngồi bệt dưới hiên kho, sổ đặt trên đầu gối, lá cờ hiệu dựng sau lưng cứ chực đổ. Cậu thấy ta thì lóng ngóng đứng dậy, làm sánh cả mực ra tay.',
       'Tử Vân chép sổ dưới ngọn đèn lồng, lấy tay che một vết mực còn ướt.'],
-  noi:['Tiền bối cho tiểu đệ xin cái tên, sổ trấn phải ghi đủ người ra kẻ vào. Chữ tiểu đệ xấu, tiền bối đừng cười.','Ai ra khỏi cổng tiểu đệ cũng ghi giờ. Tiền bối nhớ về để tiểu đệ còn gạch tên khỏi cột chưa về.']}
+  noi:['Ngài cho ta xin cái tên, sổ trấn phải ghi đủ người ra kẻ vào. Chữ ta xấu, ngài đừng cười.','Ai ra khỏi cổng ta cũng ghi giờ. Ngài nhớ về để ta còn gạch tên khỏi cột chưa về.']}
 }
 function thuTa(n){const t=thuNguoi[n.id].ta;return typeof t==='function'?t():t[thuGio()===3?1:0]}
 function thuNoiChuyen(n){
@@ -328,7 +328,7 @@ const thuViec={
  1:{moi:'Có đàn quái nằm ngang lối dân chạy. Cậu lần theo vệt kéo trên bùn, dẹp chúng rồi ta đưa người qua.',nhan:'Nhận lời dẹp lối rừng lau',tra:'Báo lối đã thông',
     da:'Thấy vết kéo ở Lô Hoa Lâm thì đi dọc mép bùn. Đừng bước vào chính giữa.',
     ghi:['Ôn Lam nhờ ta mở lối cho dân chạy nạn.','Ta theo vết kéo ở Lô Hoa Lâm để dẹp đàn quái chặn lối.','Ta đã dẹp đàn quái, cần về báo Ôn Lam.','Ta mở được lối qua rừng lau. Đàn quái từ bãi sắt tràn xuống.']},
- 24:{moi:'Đò trôi về mà lão Độ Phu thì mất. Tiền bối tìm hộ tiểu đệ tấm vé trong hòm ở rừng lau nhé. Có vé là biết lão đi luồng nào.',nhan:'Nhận lời tìm hòm',tra:'Đưa Tử Vân tấm vé',
+ 24:{moi:'Đò trôi về mà lão Độ Phu thì mất. Ngài tìm hộ ta tấm vé trong hòm ở rừng lau nhé. Có vé là biết lão đi luồng nào.',nhan:'Nhận lời tìm hòm',tra:'Đưa Tử Vân tấm vé',
     da:'Hòm còn niêm sáp, giấu trong bụi lau cạnh bãi đò.',
     ghi:['Tử Vân nhờ ta tìm lão Độ Phu.','Ta phải lục bụi lau ở Lô Hoa Lâm lấy vé đò.','Ta đã có vé, cần mang về hiên kho cho Tử Vân.','Ta đã giao vé đò cho Tử Vân.']}
 }
