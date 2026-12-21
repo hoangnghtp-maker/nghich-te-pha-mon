@@ -764,7 +764,7 @@ function thuTrangBi(o){
  const s=calc()
  const dolls=join(thuO9,([i,label])=>{
   const item=p.eq[i],hands=i===3&&p.eq[0]&&isTwoHand(baseOf(p.eq[0]))
-  const empty=hands?(baseOf(p.eq[0]).t===6&&p.c===4?'Chờ tiễn nang':'Đang bận'):'Trống'
+  const empty=hands?(baseOf(p.eq[0]).t===6&&p.c===4?'Chờ ống tên':'Đang bận'):'Trống'
   const kind=item&&(i===0||i===3)?' · '+types[baseOf(item).t]:''
   const text='<span><small>'+label+(item&&!item.dur?' · Hỏng':kind)+'</small><b>'+(item?thuTenDo(item):empty)+'</b></span>'
   const icon='<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="'+thuNetDo[i]+'"/></svg>'
