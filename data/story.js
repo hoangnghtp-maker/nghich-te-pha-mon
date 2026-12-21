@@ -84,6 +84,8 @@ function storyGoal(v){
  if(v.quests[22]===3)return 'Cừu Liệt giữ lõi cuối cho Dị Quân. Ta phải tới Khai Môn Đài trước khi cổng mở.'
  if(v.quests[17]===3)return 'Ta mang Phá Môn xuống Mạt Thế Đê. Tạ Hải còn giữ lối vào Thủy Táng Địa Cung.'
  if(v.quests[11]===3)return 'Ta lên Vân Lô tìm lõi thứ bảy. Lục Dung biết đường vào Thiên Công Phường.'
+ if(v.quests[10]===3)return 'Lõi Khô Tỉnh và Cẩm Lĩnh đã vỡ. Ta còn phải vào Hoàng Sa Điện, nơi Nữ Đế giữ lõi cuối của vùng cát.'
+ if(v.quests[7]===3)return 'Đoàn xe chở nước đã qua được Hổ Phách Khâu. Ta phải phá lõi ở Khô Tỉnh và Cẩm Lĩnh trước khi vào Hoàng Sa Điện.'
  if(v.quests[5]===3)return 'Ta tới Thái Dương Thị tìm tháp tiếp theo. Đoàn xe chở nước qua Hổ Phách Khâu đang cần người mở đường.'
  return 'Ta phải tìm đường tới tháp phía bắc. Ôn Lam đang đợi tin từ Liễu Bi.'
 }

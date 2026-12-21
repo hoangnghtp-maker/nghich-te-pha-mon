@@ -674,7 +674,7 @@ function thuTranDanh(){
  const dich='<div class="dich n'+f.es.filter(x=>x.hp>0).length+(thuXem?' xem':'')+'">'+join(f.es,(x,i)=>x.hp<=0?'':B(thuPheArt(x)+'<b>'+(x.grade?'<em>'+x.grade+'</em> ':'')+hoa(thuTenQuai(x))+'</b>'+thanh(x.hp,x.max,'hp')+'<small>'+x.hp+'/'+x.max+'</small>'+statusRow(i,f),
   ()=>{thuXem=f.target===i?!thuXem:true;f.target=i},(i===f.target?'target':'')+(foes[x.id]?.boss?' trum':'')+'" data-unit="'+x.uid))+'</div>'
  const phe='<div class="phe"><div class="unit" data-unit="p">'+thuHinh('nho')+'<b>'+esc(p.name)+'</b><small>'+p.hp+'/'+s.hp+' • '+p.mp+'/'+s.mp+'</small>'+thanh(p.hp,s.hp,'hp')+thanh(p.mp,s.mp,'mp')+statusRow('p',f)+'</div>'+
-  (a?'<div class="unit" data-unit="a">'+art(a.id,'fighter')+'<b>'+esc(factionAllyName(a.id))+'</b><small> '+a.hp+'/'+maxAlly(a)+' • '+a.mp+'/'+NT.mana+'</small>'+thanh(a.hp,maxAlly(a),'hp')+thanh(a.mp,NT.mana,'mp')+statusRow('a',f)+'</div>':thuVang())+'</div>'
+  (a?'<div class="unit" data-unit="a">'+art(a.id,'fighter')+'<b>'+esc(factionAllyName(a.id))+'</b><small> '+a.hp+'/'+maxAlly(a)+' • '+a.mp+'/'+NT.mana+'</small>'+thanh(a.hp,maxAlly(a),'hp')+thanh(a.mp,NT.mana,'mp')+statusRow('a',f)+'</div>':thuVang()?'<div class="unit vang">'+thuVang()+'</div>':'')+'</div>'
  const chain=comboView(f,s).find(c=>c.on)
  const x=f.es[f.target]
  const tech=classResponse()
