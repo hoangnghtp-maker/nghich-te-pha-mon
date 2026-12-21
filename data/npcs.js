@@ -44,7 +44,7 @@ const townWords=[
  ['Chân cầu có vết nứt dài. Ta nghe nước chảy vào khe đá mà không ngủ được.','Viên đá đầu tiên có người đặt lại rồi. Nó còn nhỏ hơn cái đục của ta.','Ta đóng thùng đinh đem ra đê, để ngoài cổng chứ chưa dỡ.','Người ta viết thư báo nước dâng khi các bậc đá vẫn còn nhìn thấy được. Giờ chúng chìm hết rồi.'],
  ['Cứ gọi thật to tên người vừa được vớt lên. Họ nghe thấy thì biết mình đã được cứu.','Hôm nay ta băng tay cho người vá đê. May là họ chỉ bị dằm gỗ đâm.','Ta cần thêm băng ở chân bệ, nhiều người của Đồng Tế Minh bị đá cứa vào tay quá.','Dưới chân bệ à? Ta dặn thợ lót da vào găng.'],
  ['Ta bán hết dây rồi, đến thắt lưng của phu hội cũng đem tết lại.','Chuyến sau ta chở vải khô. Trước lúc đi ta muốn ngồi nghe nước chảy một lát.','Người có bạc cứ chen lên. Mưa có chừa nhà nào đâu.','Cửa ấy nặng lắm, phải mấy người mới đẩy nổi. Tính tiền công thì tính số người đẩy, đừng tính số lần mở.'],
- ['Thẻ thất lạc treo bên trái, đồ người nhà gửi treo bên phải.','Còn đôi giày nhỏ. Đứa nhận lại lớn nhanh, xỏ chẳng vừa.','Nhặt được thẻ khoan rửa. Có khi tên viết bằng than.','Để ta luồn dây mới. Có người run tay lắm, cầm thẻ sẽ đánh rơi.'],
+ ['Thẻ thất lạc treo bên trái, đồ người nhà gửi treo bên phải.','Còn đôi giày nhỏ. Đứa nhận lại lớn nhanh, xỏ chẳng vừa.','Nhặt được thẻ thì khoan rửa. Có khi tên viết bằng than.','Để ta luồn dây mới. Có người run tay lắm, cầm thẻ sẽ đánh rơi.'],
  ['Đồng Tế Minh đang giữ hai mép đê. Ai bế trẻ nhỏ thì đi giữa hàng.','Bọn nhỏ chạy ngược lại cảm ơn, lính ta phải đuổi theo mãi.','Đội đi tuần trên đê nhặt được lá thư trong cống. Lần sau phát thư, ta cử người đi cùng.','Có người báo nước dâng đúng một canh trước khi bậc đá cuối cùng chìm. Ta chép lại giờ.'],
  ['Bọn trẻ dưới đê đếm giỏi lắm. Đêm nào chúng cũng đếm xem nhà mình còn thiếu mấy người.','Đêm qua lão ngủ quên, đến sáng vẫn cầm bút.','Xây đê phải biết viên đá đầu tiên đặt ở đâu. Muốn phá một cái bệ thì cũng phải xem nó đặt trên nền gì.','Hai nửa bản vẽ khớp rồi. Lão cứ lo dưới đoạn đê đó có một khoảng rỗng.']
 ]
@@ -70,7 +70,7 @@ function dockMemory(id){
   if(p.quests[5]===3)return 'Cậu đi miền cát nhớ bọc thuốc hai lượt vải. Ta đã thấy cát lọt cả vào bình nút kín.'
   if(p.quests[0]===3&&lead)return p.lead==='cart'?'Ta đã dặn đội canh chừa một chỗ cho bà Cúc trên đò.':'Bà Cúc gửi cậu nắm cơm. Bà dặn ăn đi cho nóng.'
  }
- if(id==='n6'&&lead)return p.lead==='cart'?'Nhờ dấu ngươi rạch trên cây, ta đã tìm được đường cứu sáu người khỏi bãi xe. Ta vẫn chưa cứu được bà Cúc.':'Bà Cúc vẫn nhớ lối qua doi bùn. Bà vẽ cho đội canh một đường tránh chỗ quái tụ.'
+ if(id==='n6'&&lead)return p.lead==='cart'?'Nhờ dấu cậu rạch trên cây, ta đã tìm được đường cứu sáu người khỏi bãi xe. Ta vẫn chưa cứu được bà Cúc.':'Bà Cúc vẫn nhớ lối qua doi bùn. Bà vẽ cho đội canh một đường tránh chỗ quái tụ.'
  if(id==='n3'&&p.choices[0]===1)return 'Chỗ thuốc mua bằng tiền thuê đò đã cứu cả dãy hiên. Ta vẫn để dành một gói cho lão Độ Phu.'
  if(id==='n5'&&p.quests[25]>=2)return 'Sát Bá đóng dấu lên lệnh trưng lúa. Ta so rồi, đúng là dấu hắn đóng trên cửa kho.'
 }

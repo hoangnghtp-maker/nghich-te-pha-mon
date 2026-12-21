@@ -308,7 +308,7 @@ const thuNguoi={
   noi:['Gửi thì gửi. Lấy thì lấy.','Sổ người mất tích ta để trong kho. Ngươi ra rừng lau, gặp ai còn sống thì hỏi tên, về nói ta.']},
  n6:{vai:'Minh Chủ • Đồng Tế Minh',
   ta:['Vân Đằng không rời tay khỏi cán giáo, mắt lướt từ vũ khí xuống đôi giày ta rồi mới gật đầu. Sau lưng anh, mấy tân binh đang tập đâm vào bao cát.',
-      'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ta, anh giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
+      'Vân Đằng đứng dưới ngọn đuốc đầu cầu, đếm từng người lính đổi gác. Thấy ta, ông giơ tay chặn lại, soi đuốc vào mặt rồi mới hạ xuống.'],
   noi:['Đứng thẳng lên. Ra khỏi cổng là hết người đỡ lưng, tân binh ạ.','Ta cho mượn một lính thì ngươi liệu mà mang nó về. Nó mà nằm lại ngoài ấy, ta tính sổ với ngươi trước.']},
  n7:{vai:'Ký Sử Quan',
   ta:['Tử Vân ngồi bệt dưới hiên kho, sổ đặt trên đầu gối, lá cờ hiệu dựng sau lưng cứ chực đổ. Cậu thấy ta thì lóng ngóng đứng dậy, làm sánh cả mực ra tay.',
