@@ -402,7 +402,7 @@ if(e.hp>0&&!e.shield&&fx['triệu hồi']){
  const damage=Math.ceil(f.pet)
  if(!e.bulwark)fxPush({t:'hit',unit:e.uid,n:Math.min(e.hp,damage),el:-1,ally:true})
  e.hp-=damage
- if(e.frenzy&&p.c===2&&p.xac&&Math.random()<XAC.quay){e.frenzy=0;log('Vật triệu hồi quấy phá, '+foes[e.id].name+' mất đà cuồng nộ.')}
+ if(e.frenzy&&e.frenzy<BB.frenzyMax&&p.c===2&&p.xac&&Math.random()<XAC.quay){e.frenzy=0;log('Vật triệu hồi quấy phá, '+foes[e.id].name+' mất đà cuồng nộ.')}
  f.trigger.petdmg=true
  if(!e.bulwark){f.trigger.petheal=p.hp<s.hp;f.trigger.petmana=p.mp<s.mp;p.hp+=pas.petheal;p.mp+=pas.petmana}
 }
