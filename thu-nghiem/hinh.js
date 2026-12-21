@@ -69,8 +69,9 @@ if(typeof document!=='undefined'&&document.getElementById&&document.documentElem
 const thuKieuLoe=[[0,2],[0,3,4],[0,1,6]]
 let thuNhip=0
 function thuTiaNhip(){
- const hs=document.querySelectorAll('.art.hao')
- if(!hs.length||typeof fxCalm==='function'&&fxCalm())return hs.forEach(e=>e.classList.remove('loe'))
+ const hs=document.querySelectorAll('.art.hao'),tinh=typeof fxCalm==='function'&&fxCalm()
+ document.documentElement.classList.toggle('tiaTinh',tinh)
+ if(!hs.length||tinh)return hs.forEach(e=>e.classList.remove('loe'))
  thuNhip++
  document.querySelectorAll('#thuTia feTurbulence').forEach((t,i)=>t.setAttribute('seed',(thuNhip*7+i*3)%97+1))
  hs.forEach(e=>e.classList.toggle('loe',thuKieuLoe[+e.dataset.kieu||0].includes((thuNhip+e.dataset.kieu*5)%(+e.dataset.tg||15))))

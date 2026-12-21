@@ -232,6 +232,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .giua>.hinhNguoi{width:min(100cqw,calc((100cqh - var(--bo,0)*13px - 8px)/1.5))}
 .giua .boTen{white-space:nowrap;max-width:100cqw;overflow:hidden;text-overflow:ellipsis}
 .giua .boTen.mot{white-space:normal}
+.giua .boTen:not(.mot){font-size:min(10px,9.4cqw)}
+.tiaTinh .art.haoSao::after{animation:none}
 .bupBe .viTri:nth-child(even){grid-column:1}
 .bupBe .viTri:nth-child(odd){grid-column:3}
 .soMon{align-self:center;justify-self:center;color:var(--mo);font-size:12px}
