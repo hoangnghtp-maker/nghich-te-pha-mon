@@ -246,7 +246,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .giua .boTen{white-space:nowrap;max-width:100cqw;overflow:hidden;text-overflow:ellipsis}
 .giua .boTen.mot{white-space:normal}
 .giua .boTen:not(.mot){font-size:min(10px,9.4cqw)}
-.tiaTinh .art.haoSao::after{animation:none}
+.tiaTinh .art.haoSao::after,.tiaTinh .boFx::before{animation:none}
+.tiaTinh .boFx i{display:none}
 .bupBe .viTri:nth-child(even){grid-column:1}
 .bupBe .viTri:nth-child(odd){grid-column:3}
 .soMon{align-self:center;justify-self:center;color:var(--mo);font-size:12px}
@@ -260,7 +261,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .viTri span{min-width:0;line-height:1.15}
 .viTri span:not(.art){justify-self:stretch;overflow:hidden}
 .viTri span small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.viTri span small{display:block;font-size:11px;color:#baafa0}
+.viTri span small{display:block;font-size:11px;color:#baafa0;line-height:1.35;padding-top:1px}
 .viTri span b{display:block;color:var(--q,inherit);font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thuKhung .tui .viTri button.o{background:linear-gradient(100deg,#273238,#1c2328)}
 .thuKhung .viTri button.o .art{max-height:58px}
@@ -305,8 +306,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .bupBe{row-gap:1px}
  .monDaChon .mauDo{width:42px;height:44px}
  .thuKhung .dich .art.quai{height:8dvh}
- .thuKhung .dich .trum .art.quai{height:20dvh}
- .thuKhung .dich:not(.n1) .trum .art.quai{height:15dvh}
+ .thuKhung .dich .trum .art.quai{height:21dvh}
+ .thuKhung .dich:not(.n1) .trum .art.quai{height:16dvh}
+ .phe .hinhNguoi.nho{height:51px;width:34px}
+ .duBao{font-size:11px;line-height:1.3;padding:4px 7px}
+ .thuKhung:has(.dich.xem) .duBao{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .thuKhung .dich.n1 button.trum{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;justify-items:start;column-gap:10px;flex-basis:100%;text-align:left}
  .thuKhung .dich.n1 .trum .art.quai{grid-row:1/span 6}
  .thuKhung .dich.xem .trum .art.quai{height:8dvh}
@@ -356,7 +360,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes boVu{0%{opacity:0;transform:translateX(-30%)}30%,70%{opacity:.8}100%{opacity:0;transform:translateX(90%)}}
 @keyframes boNhip{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes boTia{0%{opacity:0;transform:rotate(var(--goc)) scaleX(.2)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--goc)) translateX(160%) scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.art.haoSao::after,.boFx i{animation:none}.boFx{display:none}}
+@media(prefers-reduced-motion:reduce){.art.haoSao::after,.boFx i,.boFx::before{animation:none}.boFx{display:none}}
 
 /* Cảnh cao trào */
 .phongCanh.canhDong img{animation:canhKeo 14s ease-in-out infinite alternate;transform-origin:50% 35%}
