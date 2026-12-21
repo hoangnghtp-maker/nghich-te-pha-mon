@@ -3,7 +3,7 @@ const TW=Object.freeze({
  guards:3,      // số toán canh phải hạ trước khi gặp trùm tháp
  perCore:.03,   // mỗi tháp đã phá làm máu và công của tháp chưa phá tăng thêm
  wait:10,       // số trận phải đánh thêm (ở đâu cũng được) trước khi vào lại tháp đã quét
- chest:3,       // vàng trong hòm cuối tháp, tính theo số trận
+ chest:2,       // vàng trong hòm cuối tháp, tính theo số trận (hạ từ 3 để tháp chỉ lời hơn đi săn khoảng 20–25%)
  jackpot:1,     // phần nghìn rơi báu vật Tinh Không mỗi lần quét xong tháp
  cycle:20,      // cứ sau số trận này, tháp có hòm thưởng gấp đôi đổi sang tháp khác
  near:5         // ưu tiên món đồ tháp không cao hơn ta quá số cấp này
@@ -73,3 +73,16 @@ for(const [name,t,like,plus,flavor,pic] of [
  const u={id:'u'+uniques.length,name,base,flavor,plus,bonus:20,when:-1,reward:-1,rule:plus.map(([stat,value])=>modNames[stat]+' +'+value).join(' • '),pic:relicPic}
  uniques.push(u);towerRelics.push(u);shelves[0][1].push(u)
 }
+// --- Đồ tay trái theo nghề bù cho cấp 11 và 21: trước đây pháp khí, tế khí và ống tên nhảy thẳng từ cấp 1 lên 16 rồi 31. ---
+// Nối sau cùng để không đổi id cũ. Mỗi món viết riêng; hình tạm dùng lại hình món cùng loại gần cấp nhất (art).
+const offhandMore=[
+ {t:17,tier:2,stat:3,w:1,h:2,like:0,name:'Trúc Phong Linh',desc:'Chiếc chuông gió làm từ mấy ống trúc già buộc dây gai. Gió thổi qua thì các ống gõ vào nhau.',imp:[[35,10],[29,5]]},   // bể năng lượng, sét
+ {t:17,tier:4,stat:3,w:1,h:2,like:1,name:'Hỏa Sa Bình',desc:'Chiếc bình gốm nhỏ đựng cát lấy từ miệng núi lửa. Cầm lâu thì lòng bàn tay ấm lên.',imp:[[35,14],[27,8]]},                // bể năng lượng, lửa
+ {t:18,tier:2,stat:3,w:1,h:2,like:4,name:'Xà Cốt Hoàn',desc:'Chiếc vòng xâu từ các đốt xương sống rắn hổ. Thầy cúng vùng đầm lầy đeo nó khi làm lễ.',imp:[[30,5],[4,1],[34,4]]},      // độc, hút máu, máu
+ {t:18,tier:4,stat:3,w:1,h:2,like:5,name:'Hắc Đào Hồn Bình',desc:'Chiếc bình sành đen, miệng bịt vải đỏ. Người ta dùng nó đựng tro của những kẻ chết trận.',imp:[[35,10],[30,8],[5,1]]}, // bể, độc, hút năng lượng
+ {t:19,tier:2,stat:1,w:1,h:3,like:8,name:'Lang Bì Tiễn Nang',desc:'Chiếc bao tên may từ da sói thảo nguyên. Mũi tên bên trong có đầu sắt mài ba cạnh.',imp:[[31,6],[32,2]]},           // công vật lý, chí mạng
+ {t:19,tier:4,stat:1,w:1,h:3,like:9,name:'Thiết Mộc Tiễn Đồng',desc:'Ống tên đục từ gỗ lim nên rất nặng tay. Mũi tên đầu thép trong ống dài hơn tên thường một gang.',imp:[[31,9],[14,4]]} // công, xuyên kháng
+].map(({like,...b})=>{
+ const x={...b,id:'i'+bases.length,slot:3,grade:Math.floor(b.tier/BT.tiers),lv:1+b.tier*5,req:7+b.tier*3,build:b.t===19?0:1,art:bases[firstOffhand+like].id}
+ bases.push(x);basesByTier[b.tier].push(x);return x
+})
