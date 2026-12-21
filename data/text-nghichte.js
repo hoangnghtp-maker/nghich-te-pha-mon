@@ -35,11 +35,11 @@ const ntText={
   },
   "q48": {
    "name": "Dẫn Linh Tái Luyện",
-   "desc": "Dẹp đợt ma vật mới ở khu mộ trong 20 lượt."
+   "desc": "Dẹp đợt quái mới ở khu mộ trong 20 lượt."
   },
   "q49": {
    "name": "Chiết Quang Tái Luyện",
-   "desc": "Đuổi theo con ma vật tiếp theo, hạ nó trong 10 lượt."
+   "desc": "Đuổi theo con quái tiếp theo, hạ nó trong 10 lượt."
   },
   "q50": {
    "name": "Trấn Ngoại Ủy Thác",

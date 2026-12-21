@@ -171,7 +171,7 @@ function treat(){
  a.wound=false;a.hp=maxAlly(a);a.mp=NT.mana
 }
 const allyTech={
- 0:['Đỡ vai','Chia sức đòn thường kế tiếp với ngươi.'],
+ 0:['Đỡ vai','Chia sức đòn thường kế tiếp với ta.'],
  2:['Linh vệ','Gọi linh thể tăng sức đánh và đỡ một phần đòn thường.'],
  3:['Tiếp sức','Chữa cho người bị thương nặng hơn.'],
  4:['Tên ghìm','Bắn vào khớp chân khi địch lấy đà, giảm sức đòn lớn.']

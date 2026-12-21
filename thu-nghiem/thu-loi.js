@@ -376,7 +376,7 @@ const thuAn=[
  ['Ta kết ấn, làn khói xanh chui vào mũi miệng {q}, nó sặc, khạc ra bọt.','Ấn độc tan thành một làn sương xanh quanh đầu {q}, mắt nó đỏ ngầu, chảy nước.']
 ]
 const thuAnTan=['Ta kết ấn, nhưng nó tan ngay trên da {q}, không để lại dấu gì.','Ấn của ta chạm vào {q} rồi tắt, chỉ còn một sợi khói mỏng.']
-const thuBom=['Ta châm ngòi, ném quả bom đồng vào giữa chúng, tiếng nổ làm bùn bắn lên tận ngọn lau.','Quả bom đồng lăn tới chân {q} rồi nổ, mảnh đồng găm đầy vào bụi lau chung quanh.']
+const thuBom=['Ta châm ngòi, ném quả Hỏa Lôi vào giữa chúng, tiếng nổ làm bùn bắn lên tận ngọn lau.','Quả Hỏa Lôi lăn tới chân {q} rồi nổ, mảnh đồng găm đầy vào bụi lau chung quanh.']
 const thuThuoc=[
  ['Ta cắn vỡ Hồi Huyết Đan. Vị tanh ngọt trôi xuống cổ.','Hồi Huyết Đan vừa tan, vết thương đã thôi rỉ máu.'],
  ['Ta nuốt một viên Hồi Khí Đan, hai tay bớt tê.','Hồi Khí Đan tan dưới lưỡi. Ta thấy mình đã lấy lại sức để ra chiêu.'],
