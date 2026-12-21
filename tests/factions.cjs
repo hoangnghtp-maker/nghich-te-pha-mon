@@ -25,8 +25,8 @@ function factionsTests(){
   assert.equal(factionNext().id,1)
   scene(1);scene(2,'pass')
   p.map=1;scene(3)
-  assert.equal(p.fight.faction.power,factionBase()+4)
-  rest();assert(factionEscape('wound'))
+  assert(!p.fight,'Độc Giác lần đầu là cảnh trốn, không vào trận');assert.equal(p.factions.events[3],'trốn')
+  if(route===factionOwners[0]){const keep=JSON.stringify(p);p.map=8;scene(14,'rescue');assert(!p.fight,'Đoàn xe mất tích khi còn yếu là cảnh trốn');assert.equal(p.factions.events[14],'trốn');assert.equal(p.factions.allies.n3?.status,'theo');Object.assign(p,JSON.parse(keep))}
   delete p.factions.wound;rest()
   for(const [i,q] of coreQuests.entries()){
    if(q===23){
@@ -78,23 +78,23 @@ function factionsTests(){
  resume(0,decodeSave(JSON.stringify(migrateSaved)).p)
  assert.deepEqual(snapshot().p.factions,migrateSaved.p.factions)
  fresh();p.map=1
- const drop=make(bases[0],2);p.eq[0]=drop;rest();scene(3)
+ const drop=make(bases[0],2);p.eq[0]=drop;rest();scene(12,'escape')
  p.hp=Math.ceil(calc().hp/2)-1
  assert.equal(factionEscape('gear','eq','0'),false)
  p.hp=Math.ceil(calc().hp/2)
- assert(factionEscape('gear','eq','0'));assert(!p.eq[0]);assert.equal(p.factions.events[3],'trốn')
- fresh();p.map=1;scene(3)
+ assert(factionEscape('gear','eq','0'));assert(!p.eq[0]);assert.equal(p.factions.events[12],'trốn')
+ fresh();p.map=1;scene(12,'escape')
  assert(factionEscape('wound'));assert.equal(p.gold,0);assert.equal(calc().hp,Math.floor(factionCalc().hp*.6))
  walk();assert(save());assert.equal(calc().hp,factionCalc().hp)
  assert(!read(0).factions.wound)
- fresh();factionRecruit('n0');p.map=1;scene(3)
+ fresh();factionRecruit('n0');p.map=1;scene(12,'escape');p.fight.faction.power+=6
  assert(factionEscape('ally'));assert.equal(p.factions.allies.n0.status,'chết')
  assert.equal(factionNext().id,29);scene(29,'ok','n0')
  assert.equal(factionNext().id,30);scene(30,'accept','n0')
  assert.equal(companion().c,4);assert.equal(factionAllyName('n0'),'Bạch Chỉ')
  assert.equal(factionNext().id,31);scene(31,'fight','n0');win()
  assert.equal(p.factions.allies.n0.revenge,'thắng')
- fresh();factionRecruit('n0');p.map=1;scene(3);companion().lv=p.lv+3
+ fresh();factionRecruit('n0');p.map=1;scene(12,'escape');companion().lv=p.lv+3
  assert(factionEscape('ally'));assert.equal(p.factions.allies.n0.status,'bị bắt')
  assert.equal(factionNext().id,28);scene(28,'fight','n0');win();assert.equal(companion().id,'n0')
  fresh();factionRecruit('n0');p.map=14;p.factions.weapon=true;scene(19)

@@ -80,7 +80,7 @@ Mỗi đồng đội có sẵn một tuyến bù khi chết:
 |---|---|---|---|---|
 | 1 | **Đầu cầu** | Mất mát | Mở đầu | Quái tràn vào bến, anh Túc chặn cầu rồi chết. Con quái húc anh xuống sông bị anh chém gãy một sừng; từ đó ta gọi nó là **Độc Giác**. |
 | 2 | **Kho lúa** | Đấu đá | Ngày thứ năm | Liệp Hồn Đường cướp lúa. Ta đứng nhìn thì Đồng Tế Minh thêm khinh. Ta xông vào thì gặp đầu mục đà +3; đây là trận dạy cách **Bỏ trốn**. |
-| 3 | **Vết sừng gãy** | Quái khủng, chạy thoát | Lần đầu tới Lô Hoa Lâm | Độc Giác (đà +4) xé xác một toán lính. Không đánh nổi, buộc phải trốn. |
+| 3 | **Vết sừng gãy** | Quái khủng, chạy thoát | Lần đầu tới Lô Hoa Lâm | Độc Giác (đà +4) xé xác một toán lính. Khi sức ta còn kém nó từ 2 đà trở lên thì không vào trận: chỉ có nút lùi vào bãi lau, kể cảnh trốn, không mất máu, vàng hay đồ. Đủ sức thì đánh như thường. |
 | 4 | **Lõi đầu tiên** | Tranh đoạt, mời gia nhập | Phá lõi 1 | Cả ba phe tới cùng lúc. Lần chọn giao lõi đầu tiên. Phe nào cũng ngỏ lời mời ta gia nhập. |
 | 5 | **Món nợ gạo** | Đấu đá | Sau lõi 2 | Thương hội đòi nợ, đòi lấy kho thuốc của Đồng Tế Minh. Ta trả thay, đứng ra làm chứng hoặc mặc kệ. Mặc kệ thì Ôn Lam rời đội một thời gian. |
 | 6 | **Kẻ bỏ phe** | Gia nhập | Gặp Đỉnh Vũ | Liệp Hồn Đường truy sát Đỉnh Vũ. Ta che cho hắn thì được đồng đội, mất lòng Liệp Hồn Đường. Giao hắn ra thì được thưởng tiền. |
@@ -96,7 +96,7 @@ Mỗi đồng đội có sẵn một tuyến bù khi chết:
 | 11 | **Rượu của Cừu Liệt** | Mời gia nhập | Sau lõi 4 | Cừu Liệt (đà +4) mời ta uống rượu. Nhận lời thì có đồ mạnh và tin về trùm. Từ chối hai lần thì mở sự kiện 12. |
 | 12 | **Khách điếm nửa đêm** | Ám sát | Từ chối Cừu Liệt, hoặc giao ≥2 lõi cho Đồng Tế Minh | Ba thích khách (đà ±1) đánh lúc ta không mặc giáp, lượt đầu chưa dùng được đan dược. Đánh hoặc trốn. |
 | 13 | **Vết thương** | Tình cảm | Sau sự kiện 12, nếu có Ôn Lam | Ôn Lam thức canh, băng bó cho ta. Lần đầu nàng kể về nhà mình. |
-| 14 | **Đoàn xe mất tích** | Quái khủng | Ở Hổ Phách Khâu | Độc Giác lớn hơn trước, vẫn đà +4. Cả đoàn xe của thương hội bị diệt. Thanh Liên sống sót; cứu Thanh Liên thì có thêm đồng đội. |
+| 14 | **Đoàn xe mất tích** | Quái khủng | Ở Hổ Phách Khâu | Độc Giác lớn hơn trước, vẫn đà +4. Cả đoàn xe của thương hội bị diệt. Thanh Liên sống sót; cứu Thanh Liên thì có thêm đồng đội. Khi còn yếu thì không vào trận: chọn cứu là cảnh lôi Thanh Liên ra khỏi gầm xe rồi cùng trốn (cô theo ta), chọn lùi là cảnh bỏ đi. Không mất gì. |
 | 15 | **Nữ Đế sụp ngai** | Tranh đoạt | Phá lõi 6 | Thương hội và Liệp Hồn Đường đánh nhau ngay trong điện để giành lõi. Ta chọn phe mình đứng về, hoặc ôm lõi đi. |
 
 ## 4. Hồi III · Vân Lô

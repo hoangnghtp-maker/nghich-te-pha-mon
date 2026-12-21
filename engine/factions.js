@@ -150,8 +150,20 @@ function factionFinish(id,outcome='xong',ally){
   if(key)a[key]=outcome
  }
 }
+// Cảnh "quái khủng": còn yếu hơn nó nhiều thì không cho vào trận, kể cảnh trốn thoát rồi ghi kết quả 'trốn'.
+let factionLastScene=null
+const factionFleeScenes={
+ 3:'Con quái chưa kịp quay hẳn đầu thì ta đã lùi vào bãi lau, nín thở bò tới mép nước. Sau lưng, tiếng xương lính gãy răng rắc. Với sức ta bây giờ, đứng lại là chết.',
+ 14:{rescue:'Ta lách vào gầm xe, ghì vai nhấc càng xe lên vừa đủ để Thanh Liên rút chân ra. Độc Giác húc lật cỗ xe kế bên. Hai đứa lăn xuống rãnh cát, bò mãi tới khi không còn nghe tiếng nó.',pass:'Ta lùi khỏi đoàn xe, nấp sau đồi cát. Độc Giác lật hết cỗ này tới cỗ khác rồi mới bỏ đi. Lúc ta quay lại, chỗ Thanh Liên nằm chỉ còn vệt máu kéo dài.'}
+}
 function factionStart(id,ids,opt={}){
  const n=factionInit(),power=opt.power??factionPower(ids[0],opt.offset)
+ if(opt.forced&&!opt.escape&&factionFleeScenes[id]&&power>=factionPace()+2){
+  const t=factionFleeScenes[id]
+  factionLastScene=typeof t==='string'?t:t?.[opt.choice]||null
+  factionFinish(id,'trốn',opt.ally)
+  return null
+ }
  start(ids,opt.kind||'phe',Math.max(1,power-p.diff*BT.areaStep))
  const f=p.fight
  if(!f)return
@@ -378,7 +390,7 @@ function factionChoose({id,ally},choice){
  case 13:n.lam=Math.max(2,n.lam||0);return finish()
  case 14:
   if(choice==='rescue')factionRecruit('n3')
-  return battle(['doc_giac'],{forced:true})
+  return battle(['doc_giac'],{forced:true,choice})
  case 15:
   if(choice==='kim'||choice==='liep'){factionAssign(11,choice);return finish()}
   return finish()
