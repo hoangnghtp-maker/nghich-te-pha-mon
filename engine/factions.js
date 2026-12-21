@@ -83,7 +83,7 @@ function factionReady(id){
  case 18:return core(7)
  case 19:return n.weapon&&n.rel.liep<3&&!e[24]
  case 20:return m>=10&&n.lam>=2&&companion()?.id==='n0'&&activePartner()
- case 21:return m>=10&&m<15&&!core(8)&&!n.vanDead&&factionPace()>n.fixed.van_dang
+ case 21:return m>=10&&m<15&&!core(8)&&!n.vanDead&&factionPace()>factionPower('van_dang')
  case 22:return m===16&&q[18]>=1
  case 23:return core(8)
  case 24:return m===19&&q[23]===1&&!core(9)
@@ -358,7 +358,7 @@ function factionChoose({id,ally},choice){
  case 7:
   if(choice==='cede'){factionAssign(5,'liep');return finish()}
   if(choice==='escape'&&p.hp*2<calc().hp)return
-  return battle(['sat_ba','liep1'],{offset:2,forced:choice==='escape'&&p.hp*2>=calc().hp})
+  return battle(['sat_ba','liep1'],{offset:2,escape:choice==='escape',forced:choice==='escape'&&p.hp*2>=calc().hp})
  case 8:factionKnow('kim');return finish()
  case 9:
   if(choice==='fight')return battle(['liep1','liep0','liep0'])

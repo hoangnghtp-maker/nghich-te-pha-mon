@@ -128,7 +128,7 @@ function factionsTests(){
  const fight=p.fight;turn('guard');assert.equal(fight.turn,1)
  fresh();scene(21,'fight')
  assert.equal(factionSpeech('van_dang','mo'),'Vân Đằng · '+chonThoaiPhe('n6','mo',2,{cheDo:'thachDau',uuTienDau:true}))
- fresh();p.map=10;p.lv=16;factionLock()
+ fresh();p.map=10;p.lv=40;factionLock()
  assert(factionReady(21))
  assert(!factionReady(18))
  p.nt.cores=coreQuests.slice(0,8)
