@@ -299,7 +299,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .monDaChon .mauDo{width:42px;height:44px}
  .thuKhung .dich .art.quai{height:8dvh}
  .thuKhung .dich .trum .art.quai{height:20dvh}
- .thuKhung .dich:not(.n1) .trum .art.quai{height:15dvh}
+ .thuKhung .dich:not(.n1) .trum .art.quai{height:12dvh}
+ .thuKhung .dich.n1 button.trum{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;justify-items:start;column-gap:10px;flex-basis:100%;text-align:left}
+ .thuKhung .dich.n1 .trum .art.quai{grid-row:1/span 6}
+ .thuKhung .dich.xem .trum .art.quai{height:8dvh}
 }
 
 /* Hình nhân vật theo đồ đang mặc */
