@@ -1,0 +1,33 @@
+// Pháp Sư đứng sau lính; Tử Linh Sư giữ xác để gọi lên, dùng xác người thì Đồng Tế Minh ghét và chặn đánh.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const root=__dirname+'/../',store=new Map()
+const ctx=vm.createContext({console,assert,localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
+for(const [,file] of fs.readFileSync(root+'index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
+ if(file.startsWith('ui/'))break
+ vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx,{filename:file})
+}
+vm.runInContext('('+(()=>{
+ const fresh=c=>{resume(0,null);create(c,'An',[0,4,5]);p.queue=[];p.scene=null;p.at='trạm';screen=''}
+ fresh(0);p.merc={eq:{},hp:1};const base=mercMax()
+ fresh(1);p.merc={eq:{},hp:1};assert.equal(mercMax(),Math.ceil(base*HO_PHAP.life))
+ fresh(2);p.lv=10
+ const fight=(ids,L)=>({es:ids.map(id=>({id,tier:0})),L,fx:{}})
+ xacSauTran(fight(['e0'],10));assert.equal(p.xac.k,XAC.grade[0]);assert(!p.xac.human)
+ xacSauTran(fight(['b0'],10));assert.equal(p.xac.k,XAC.grade[2])
+ xacSauTran(fight(['e1'],10));assert.equal(p.xac.k,XAC.grade[2],'xác yếu hơn không được thay xác mạnh')
+ xacSauTran(fight(['minh0'],10));assert(!p.xacNguoi,'xác lính thường yếu hơn xác trùm');
+ xacSauTran(fight(['sat_ba'],10));assert(p.xacNguoi&&!p.xac.human,'xác người phải tự chọn mới lấy')
+ const rel=factionInit().rel.minh
+ xacLay();assert(p.xac.human);assert.equal(xacSuc(),XAC.human[1])
+ for(let i=0;i<XAC.uses;i++)assert.equal(xacDung({}),XAC.human[1])
+ assert.equal(factionInit().rel.minh,rel-1)
+ const f={};xacDung(f);xacDung(f);assert.equal(factionInit().xac,XAC.uses+1,'một trận chỉ tính một lần')
+ p.lv=p.xac.lv+XAC.stale+1;assert.equal(xacSuc(),XAC.human[1]*XAC.old)
+ const v=JSON.parse(JSON.stringify(p));assert.deepEqual(v.xac,p.xac)
+ p.lv=10;assert(save());assert.deepEqual(read(0).xac,p.xac)
+ factionInit().rel.minh=0;p.map=6;p.at='đường'
+ let met=false;for(let i=0;i<200&&!met;i++){met=xacBiSan();}
+ assert(met&&p.fight.es.every(x=>factionFoes[x.id].house==='minh')&&factionCanEscape())
+ fresh(0);p.xac={name:'x',lv:1,human:true,k:2};assert.equal(xacDung({}),1);assert(!xacBiSan())
+}).toString()+')()',ctx)
+console.log('dong-hanh: đạt')

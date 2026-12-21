@@ -81,6 +81,7 @@ if(boss&&t){
  if(!towerReady())return log('Ta phải hạ đủ '+TW.guards+' toán canh thì mới lên được chỗ trùm tháp.')
 }
 if(boss&&m.boss==='b11'&&!p.nt.cores.includes(23))return factionFinalBoss()
+if(!boss&&xacBiSan())return
 start(boss?[m.boss]:forestLesson()?[pick(m.mobs.slice(0,3))]:seq(roll(4)?1:2+roll(2),()=>pick(m.mobs)),boss?'trùm':'săn')}
 function tower(){if(p.floor<100){let f=floorData(p.floor+1,p.seed);start(f.mobs,'tháp',f.level)}}
 function victory(){
@@ -100,6 +101,7 @@ else if(f.kind==='canh'||f.kind==='đỉnh')towerVictory(f)
 else if(!['giới','cày','tối thượng','q41','lõi','ẩn','phe'].includes(f.kind)){if(!(f.kind==='trùm'&&coreQuests.some(i=>quests[i].m===p.map&&!p.nt.cores.includes(i))))mark(f.kind);if(b&&!p.clear.includes(p.map))p.clear.push(p.map)}
 bonusVictory(f,b);sound('loot')
 factionAfterVictory(f)
+xacSauTran(f)
 log('Thắng trận • '+f.earnedXP+' kinh nghiệm • '+(p.gold-gold)+' vàng.','#9affbd')
 if(earlyHunt(f)&&f.es.every(normalMonster)){
  const max=calc().hp,gain=Math.max(0,Math.min(max-p.hp,Math.floor(max*.15)))
@@ -254,7 +256,7 @@ else{
 N=skillNow(k,rank);sub=k.sub
 p.mp-=cost
 // Phần chính không phải đòn đánh: vật gọi lên, thế thủ, hồi máu.
-if(k.pet){f.pet=Math.max(fx['triệu hồi']?f.pet:0,s.atk*N.pet/100*(1+pas.petdmg/100));fx['triệu hồi']=Math.max(fx['triệu hồi']||0,N.bdur)}
+if(k.pet){f.pet=Math.max(fx['triệu hồi']?f.pet:0,s.atk*N.pet/100*(1+pas.petdmg/100)*xacDung(f));fx['triệu hồi']=Math.max(fx['triệu hồi']||0,N.bdur)}
 if(k.buff==='ward')f.guardWard=Math.max(f.guardWard||0,N.bdur)
 else if(k.buff)fx[k.buff]=Math.max(fx[k.buff]||0,N.bdur+1)
 if(k.heal){p.hp+=Math.ceil(s.hp*N.heal/100);fxPush({t:'heal',unit:'p'})}
@@ -504,7 +506,8 @@ if(!big&&Math.random()<NT.focus&&activePartner()){
  const a=activePartner(),n=arcGuard(a,f,x,dmg)
  hurtAlly(a,n);fxPush({t:'hit',unit:'a',n,el})
 }
-else if(p.merc?.hp>0&&!p.merc.rest&&!big&&roll(3)===0){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
+else if(p.c===2&&p.xac&&f.fx['triệu hồi']&&!big&&roll(3)===0){log('Vật triệu hồi lao ra đỡ đòn thay ta.')}
+else if(p.merc?.hp>0&&!p.merc.rest&&!big&&(p.c===1?roll(3)>0:roll(3)===0)){p.merc.hp=Math.max(0,p.merc.hp-dmg);log('Người lính đỡ đòn thay ta và mất '+dmg+' máu.')}
 else{f.bigHit=big;dmg=capMonsterHit(f,x,s,arcGuard(p,f,x,wardDamage(f,dmg)));f.bigHit=false;if(!dmg)break attack
 f.trigger[M.life]=true
 f.trigger[el<0?M.armor:12]=true

@@ -7,7 +7,7 @@ factionInit(p,false);factionLock()
 enterAct(0);trigger("nghe",classes[c].id);refresh();rest();log(bible.origin);log(bible.acts[0][1]);return p
 }
 function rest(){let s=calc();p.hp=s.hp;p.mp=s.mp;p.sp=s.sp;if(p.merc?.hp>0)p.merc.hp=mercMax()}
-function mercMax(){return 65+p.lv*9+Object.values(p.merc.eq).reduce((n,x)=>n+10+baseOf(x).tier*4+x.r*4,0)}
+function mercMax(){return Math.ceil((65+p.lv*9+Object.values(p.merc.eq).reduce((n,x)=>n+10+baseOf(x).tier*4+x.r*4,0))*(p.c===1?HO_PHAP.life:1))}
 function needed(){return 70+p.lv*24+Math.round(1*Math.max(0,p.lv-10)**2)}
 function xp(n){if(p.lv===60)return
 p.xp+=n
