@@ -476,3 +476,25 @@ for(const [i,b] of bosses.entries()){
  const e=essenceBosses.indexOf(b.id)
  b.table={unique:[uniques[firstRelic+i%24].id,uniques[firstRelic+(i+11)%24].id,uniques[(i*7)%60].id],set:sets[8+i%8].id,essence:e<0?null:essences[(e+b.check)%6].id,runes:[runes[(i*3)%20].id,runes[(i*3+7)%20].id]}
 }
+
+// Máu, sức đánh thường và phần máu mất khi bị đỡ/phản đòn thành công.
+const bossProfiles={
+ b2:{life:1.13,force:0.9,counter:0.105,sanctuary:.075},
+ b3:{life:1.35,force:0.92,counter:0.06,guard:0.128,barrier:.005,revenant:.025,pin:.01,sanctuary:0.15,parry:0.11},
+ b4:{life:0.75,force:0.48,counter:0.19,sanctuary:0.25,guard:0.18,barrier:0.06},
+ b5:{life:1,force:0.71,counter:0.135,revenant:.115},
+ b6:{life:.97,force:.88,counter:.055},
+ b7:{life:0.97,force:0.77,counter:0.112},
+ b8:{life:1.33,force:0.62,counter:0.14,guard:0.244,parry:0.25,barrier:0,revenant:0.2,sanctuary:0.13,pin:0.075},
+ b9:{life:1.15,force:0.61,counter:0.13},
+ b10:{life:1.77,force:0.92,counter:0.18,parry:0.015,revenant:0.23,guard:0.24,sanctuary:0.25,barrier:0.26,pin:0.13},
+ b11:{life:1.4,force:0.65,counter:0.17,pin:0.05,parry:.14,sanctuary:.15},
+ b12:{life:0.94,force:0.77,counter:0.09},
+ b13:{life:1.29,force:1.13,counter:0.01},
+ b27:{life:0.97,force:0.64,counter:0.139,sanctuary:0.07,barrier:0.075},
+ rematch:{life:1.19,force:0.8,counter:0.115}
+}
+function bossProfile(id,kind){
+ if(kind==='đỉnh'&&id==='b11')return bossProfiles.rematch
+ if(['trùm','hầm','q41'].includes(kind))return bossProfiles[id]
+}

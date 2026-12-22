@@ -223,9 +223,14 @@ function responseBonus(f,s){
 function defenseOdds(id,f,s){
  const kind=bossTells[id][0]
  const [guard,evade]={line:[84,65],wave:[76,27],magic:[44,32]}[kind]
- return {guard:Math.min(94,guard+Math.floor(s.block/3)+(s.block?shieldFocus(f):0)),
+ const odds={guard:Math.min(94,guard+Math.floor(s.block/3)+(s.block?shieldFocus(f):0)),
   evade:Math.min(88,evade+Math.floor(dodge(s,f.L)/3)),
   react:clamp(classResponse()[kind]+responseBonus(f,s),5,92)}
+ if(f.partner&&f.kind==='trùm'&&towerHere()){
+  odds.guard=Math.min(98,odds.guard+15)
+  odds.evade=Math.min(98,odds.evade+15)
+ }
+ return odds
 }
 function resolveDefense(x,f,s,odds){
  const id=bossThreat(x)

@@ -45,6 +45,14 @@ for(const [i,x] of p.fight.es.entries()){
  if(law(5))life*=1.25
  if(kind==='tối thượng'){life*=1.25;force*=1.1}
  if(towerTier&&!foes[x.id].boss)x.grade=towerTier===3?'Trấn tháp':'Tinh anh'
+ const profile=bossProfile(x.id,kind)
+ if(a&&kind==='trùm'&&towerHere()){
+  p.fight.guardWard=6
+ }
+ if(profile){
+  life*=profile.life
+  force*=profile.force
+ }
  const factor=(1+danger())*towerPower(kind)
  x.max=Math.ceil(x.max*life*factor*(kind==='q41'?NT.gateHp:1))
  x.atk=Math.ceil(x.atk*force*factor*(kind==='q41'?NT.gateAtk:1))
@@ -64,7 +72,7 @@ for(const x of p.fight.es){
  planTell(x,p.fight)
 }
 const s=calc();p.hp=Math.min(p.hp,s.hp);p.mp=Math.min(p.mp,s.mp)
-if(s.pas.open)p.fight.guardWard=Math.floor(s.pas.open)
+if(s.pas.open)p.fight.guardWard=Math.max(p.fight.guardWard||0,Math.floor(s.pas.open))
 if(kind==='q41')factionGate(p.fight)
 fxq=[]
 log((elite?leader.grade+' • ':'')+['Ta ngửi thấy mùi tanh của đất mồ mới lật.','Lửa cháy sát gấu áo ta, có mùi lưu huỳnh.','Cành khô rụng rào rào theo tiếng gầm.','Ta nghe tiếng các đốt giáp cọ vào nhau.','Ta nghe tiếng rút đao trước khi thấy mặt hắn.','Ánh sáng lóe lên làm ta lóa mắt.','Vảy cứng quệt vào đá tóe lửa.','Xương vụn rơi lạo xạo dưới bánh răng.'][e.f]+' '+e.name+' chặn đường.','#ffb375')
@@ -90,8 +98,15 @@ shareReport(f)
 for(let x of f.es)if(foes[x.id].boss){addOnce(p.slain,x.id);if(!['giới','cày','tối thượng','q41','lõi','ẩn','đỉnh'].includes(f.kind))trigger("ha",x.id)}
 f.remaining=p.hp;f.maxLife=calc().hp;p.fight=null;p.kills+=f.es.length
 f.earnedXP=p.lv===60?0:Math.floor(((30+L*7)*(b?2:1)+f.es.length*6)*gapEffects(L).xp)
+// Chốt người tham chiến trước khi q50 có thể đưa đồng hành về trấn.
+const ally=activePartner()
+const shared=ally&&ally.id===f.partner
+const allyShare=shared?Math.round(f.earnedXP*3/10):0
+const playerShare=f.earnedXP-allyShare
 const gold=p.gold
-p.gold+=goldUnit(L)*(b?3:1);xp(f.earnedXP)
+p.gold+=goldUnit(L)*(b?3:1)
+xp(playerShare)
+if(shared)allyXP(ally,allyShare)
 battleLoot(f,b)
 if(!roll(3))p.scroll++
 if(f.kind==='tháp'){p.floor++;p.best=Math.max(p.floor,p.best);if(p.floor%10===0){trigger("thap","f"+p.floor);p.tp++;p.gold+=p.floor*10;foundItem(unique(pick(uniques.slice(0,60))))}}
@@ -102,7 +117,8 @@ else if(!['giới','cày','tối thượng','q41','lõi','ẩn','phe'].includes(
 bonusVictory(f,b);sound('loot')
 factionAfterVictory(f)
 xacSauTran(f)
-log('Thắng trận • '+f.earnedXP+' kinh nghiệm • '+(p.gold-gold)+' vàng.','#9affbd')
+const splitXP=shared?' ('+actorNames[ally.id]+' nhận '+allyShare+')':''
+log('Thắng trận • Kinh nghiệm +'+playerShare+splitXP+' • '+(p.gold-gold)+' vàng.','#9affbd')
 if(earlyHunt(f)&&f.es.every(normalMonster)){
  const max=calc().hp,gain=Math.max(0,Math.min(max-p.hp,Math.floor(max*.15)))
  p.hp+=gain
@@ -351,7 +367,15 @@ if(finish&&(m.immune||x.elite?.includes('Miễn hệ')))x.fx.bare=BB.bare+1
 if(!dmg){log(x.shield?'Khiên đã chặn đòn của ta.':'Đòn của ta không làm nó mất máu.');fxPush({t:'text',unit:x.uid,text:x.shield?'Chặn':'Miễn'});continue}
 if(boost>1)f.trigger.hidden=true
 if(action==='seal'&&el===m.weak){x.fx.wound=BT.wound;x.fx.bare=BB.bare+1}
+if(x.id==='b4'&&f.kind==='trùm'&&f.riposte&&el!==1)x.frenzy=0
 if(x.frenzy&&Math.random()<shedChance(s,f))x.frenzy=0
+// Độc ăn mòn giáp và làm suy yếu phản kích của nhóm trùm này.
+if(f.kind==='trùm'&&el===1&&x.id==='b5'&&x.fx.bare)dmg=Math.ceil(dmg*1.8)
+if(el===3&&x.id==='b8'&&f.kind==='trùm')dmg=Math.ceil(dmg*2.1)
+if(el===3&&['b2','b4','b7','b9','b10','b27'].includes(x.id)&&bossProfile(x.id,f.kind)){
+ dmg=Math.ceil(dmg*(x.id==='b9'?2.3:1.5))
+ x.fx.weaken=Math.max(x.fx.weaken||0,2)
+}
 if(m.boss)dmg=Math.min(dmg,Math.ceil(x.max*BB.hitCap[x.tier===3?1:0]))
 const force=(el===m.weak?2:1)*(sub?.t==='bulwark'?1+N.n/100:1)*(effect==='break'?BB.breaker:1)*(1+clamp(s.mods[M.combo],0,BB.comboCap)/100*BB.bulwarkCombo)
 x.struck=true;x.hp-=throughBulwark(x,dmg,force);arcLeech(p,f,dmg)
@@ -533,6 +557,13 @@ if(f.allyArc&&activePartner())arcEnd(activePartner(),f)
 if(p.hp>0&&(action==='guard'||action==='react')){
  const item=responseItem(action)
  for(const x of E)if(x.hp>0&&(x.defense?.brace||x.defense?.stop)){
+  const profile=bossProfile(x.id,f.kind)
+  if(profile&&!x.shield&&!x.bulwark){
+   const rate=action==='guard'?profile.guard:profile[classResponse().id]
+   const n=Math.min(x.hp,Math.ceil(x.max*(rate??profile.counter)))
+   x.hp-=n
+   if(n)fxPush({t:'hit',unit:x.uid,n,el:-1})
+  }
   if(action==='react')rewardResponse(x,f,s)
   if(item)rewardGear(item,x,f,s)
  }
@@ -541,6 +572,11 @@ for(const x of E)if(x.shield&&x.wasShield&&x.before>0)x.hp=Math.max(x.hp,x.befor
 practicePassives(f)
 for(let x of Object.values(p.eq))if(x.dur&&roll(5)===0&&!--x.dur)log(title(x)+' đã hỏng!',itemColor(x))
 p.mp=clamp(p.mp,0,s.mp)
+if(p.hp<=0&&f.partner&&f.kind==='trùm'&&towerHere()&&!f.rescued){
+ f.rescued=true
+ p.hp=Math.ceil(s.hp*.4)
+ fxPush({t:'heal',unit:'p',n:p.hp})
+}
 if(p.hp<=0&&pas.laststand&&!f.stood){f.stood=true;p.hp=1+Math.ceil(s.hp*pas.laststand/100);log('Ta gượng đứng dậy lần cuối.','#9affbd')}
 if(p.hp<=0)return die()
 if(!E.some(x=>x.hp>0))return victory()
